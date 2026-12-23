@@ -136,29 +136,28 @@ Rules for tests:
 ### Commit messages
 
 ```text
-<type>(<area>): <what changes, in the imperative, 72 characters at most>
+<type>(<area>): <what the project does now, in plain words, 72 characters at most>
 
-<why it was needed, and what a reader could not guess from the diff>
+<why, only when the subject does not already say it; three lines at most>
 
-Spec: <IDs>
-Proof: <the test, measurement or source that shows it works>
+Spec: <IDs, when behaviour changes>
 ```
 
 Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `data`, `rules`, `build`, `ci`.
 
-Example:
+Good subjects from this project:
 
 ```text
-fix(panchangam): take the weekday from the last sunrise
-
-Births between midnight and sunrise got the calendar weekday, which
-also put Maandhi in the wrong house.
-
-Spec: PAN-001, PAN-010
-Proof: tamil-day.test.ts, 1 s either side of sunrise
+fix(panchangam): take the weekday from the last sunrise, not the calendar
+feat(solver): return exact windows even when a match lasts a few minutes
+data(zones): reach back to November 1899 for the first Tamil month
 ```
 
-Avoid `update`, `misc`, `wip`, `fix stuff`, and any message that only repeats the diff.
+- Name the thing that changed and what it does now. A reader should not need the diff.
+- Say what changed for the user or the next developer, not which files were touched.
+- Nothing else goes in a message: no signatures, co-authors, tool names, links to sessions, or emoji.
+- Avoid `update`, `misc`, `wip`, `improve`, `various`, and any message that only repeats the diff.
+- Proof belongs in the tests and the pull request.
 
 ## 8. GitHub
 
