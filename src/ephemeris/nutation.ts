@@ -1,4 +1,5 @@
 import { MAS_PER_RADIAN } from "./angles.ts";
+import { meanNode } from "./mean-node.ts";
 import { NUTATION_TERMS } from "./nutation-terms.ts";
 import type { Centuries } from "./time-scale.ts";
 
@@ -23,7 +24,7 @@ export function readNutation(t: Centuries, into: Nutation): void {
   const sunAnomaly = radians(1_287_104.79305 + 129_596_581.0481 * t);
   const moonLatitude = radians(335_779.526232 + 1_739_527_262.8478 * t);
   const elongation = radians(1_072_260.70369 + 1_602_961_601.209 * t);
-  const node = radians(450_160.398036 - 6_962_890.5431 * t);
+  const node = meanNode(t) / MAS_PER_RADIAN;
 
   const term = (index: number): number => TERMS[index] as number;
   let longitude = 0;
