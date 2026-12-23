@@ -14,15 +14,23 @@ export interface DaysShown {
   readonly tamil: DatedTamilDay | NoSunrise;
   /** True from midnight until sunrise. */
   readonly differ: boolean;
-  /** Set when a sunrise is so close that clock error can put the birth on its other side. */
+  /** Set when a sunrise is so close that the birth may belong to the day on its other side. */
   readonly nearSunrise: {
     readonly sunrise: UtcMs;
     readonly otherDay: DatedTamilDay | NoSunrise;
   } | null;
 }
 
-/** How far from sunrise a birth time still counts as uncertain. Source: SPEC.md, TIME-006. */
-const CLOCK_ERROR_MS = 5 * 60_000;
+const MINUTE_MS = 60_000;
+
+/**
+ * How far from sunrise a birth time is still uncertain, by clock error or by another definition
+ * of sunrise. Far from the equator the Sun rises at a flatter angle, so definitions differ more.
+ * Source: SPEC.md, TIME-006.
+ */
+function closeToSunriseMs(place: Place): number {
+  return (Math.abs(place.latitude) <= 40 ? 5 : 12) * MINUTE_MS;
+}
 
 /** What is needed to show the calendar day beside the Tamil day. */
 export function daysAt(sky: Sky, place: Place, clock: LocalClock, at: UtcMs): DaysShown {
@@ -42,8 +50,9 @@ function nearSunrise(
   clock: LocalClock,
   at: UtcMs,
 ): DaysShown["nearSunrise"] {
-  // Exactly 5 minutes counts on both sides, so the end is 1 ms later.
-  const around = interval(utcMs(at - CLOCK_ERROR_MS), utcMs(at + CLOCK_ERROR_MS + 1));
+  const close = closeToSunriseMs(place);
+  // The limit itself counts on both sides, so the interval ends 1 ms later.
+  const around = interval(utcMs(at - close), utcMs(at + close + 1));
   const [sunrise] = sunrisesDuring(sky, place, around);
   if (sunrise === undefined) return null;
   const otherSide = at < sunrise ? sunrise : utcMs(sunrise - 1);

@@ -64,23 +64,33 @@ describe("TIME-005 the calendar day and the Tamil day", () => {
   });
 });
 
-describe("TIME-006 within 5 minutes of sunrise", () => {
+describe("TIME-006 close to sunrise", () => {
+  /** The other possible weekday when the clock is `offset` ms from Wednesday's sunrise. */
+  function otherWeekday(latitude: number, offset: number): number | null {
+    const where = place(latitude, 82.5);
+    const noon = daysAt(sky, where, clock, at("2026-03-04T12:00:00+05:30"));
+    const rise = dated(noon.tamil).sunrise;
+    const { nearSunrise } = daysAt(sky, where, clock, utcMs(rise + offset));
+    if (nearSunrise === null) return null;
+    expect(nearSunrise.sunrise).toBe(rise);
+    return dated(nearSunrise.otherDay).vaaram;
+  }
+
   it.each([
-    ["5 min 1 ms before", -5 * MINUTE - 1, null],
-    ["5 min before", -5 * MINUTE, WEDNESDAY],
-    ["1 ms before", -1, WEDNESDAY],
-    ["at sunrise", 0, TUESDAY],
-    ["1 ms after", 1, TUESDAY],
-    ["5 min after", 5 * MINUTE, TUESDAY],
-    ["5 min 1 ms after", 5 * MINUTE + 1, null],
-  ])("%s, the other possible Tamil day is %3$s", (_, offset, other) => {
-    const { nearSunrise } = shownAt(utcMs(sunrise + offset));
-    if (other === null) {
-      expect(nearSunrise).toBeNull();
-    } else {
-      expect(nearSunrise?.sunrise).toBe(sunrise);
-      expect(dated(nearSunrise?.otherDay).vaaram).toBe(other);
-    }
+    [0, 5],
+    [40, 5],
+    [-40, 5],
+    [40.001, 12],
+    [-40.001, 12],
+    [60, 12],
+  ])("at latitude %s it means within %s minutes, both ends included", (latitude, minutes) => {
+    const close = minutes * MINUTE;
+    expect(otherWeekday(latitude, -close - 1)).toBeNull();
+    expect(otherWeekday(latitude, -close)).toBe(WEDNESDAY);
+    expect(otherWeekday(latitude, -1)).toBe(WEDNESDAY);
+    expect(otherWeekday(latitude, 0)).toBe(TUESDAY);
+    expect(otherWeekday(latitude, close)).toBe(TUESDAY);
+    expect(otherWeekday(latitude, close + 1)).toBeNull();
   });
 
   it("gives the date of the other day too", () => {
