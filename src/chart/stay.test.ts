@@ -70,7 +70,11 @@ describe("CHART-004 how long the Lagnam holds", () => {
       fc.property(
         anyInstant,
         fc.constantFrom<Varga>("D1", "D9", "D10", "D60"),
-        fc.double({ min: -66, max: 66, noNaN: true }),
+        // The polar circle of this sky is at 66.5608°, and close to it the Lagnam races.
+        fc.oneof(
+          fc.double({ min: -66, max: 66, noNaN: true }),
+          fc.constantFrom(-66.559, 66.5, 66.559),
+        ),
         fc.double({ min: -180, max: 180, noNaN: true }),
         (at, varga, latitude, longitude) => {
           const where = place(latitude, longitude);
@@ -80,7 +84,7 @@ describe("CHART-004 how long the Lagnam holds", () => {
           expectWholeStay(stay, lagnamSign(where, varga), SECOND);
         },
       ),
-      { numRuns: 60 },
+      { numRuns: 100 },
     );
   });
 
