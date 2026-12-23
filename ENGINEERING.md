@@ -25,7 +25,9 @@ src/
   chart/        Lagnam, houses, divisional charts, dasa.
   rules/        Rule language and evaluator.
   solver/       Search over time.
+  places/       Offline search for towns, in Tamil and English.
   fame/         Shared features with well-known people.
+  ask/          Turns a question into a board.
   present/      The only door to the interface. Enforces positive-only.
   app/          React interface, Tamil and English.
 rulebook/       Rules as data, with sources and examples.
@@ -129,6 +131,7 @@ Rules for tests:
 - Every commit on `main` builds and passes all tests, so `git bisect` always works. A failing test lives on the branch and lands together with the code that fixes it.
 - History is linear and commits are signed.
 - Refactoring and behaviour changes go in separate commits.
+- `bash tools/backup.sh <folder on another drive>` saves every branch and all unfinished work. Run it after each merge into `integration`.
 
 ### Commit messages
 
@@ -257,7 +260,7 @@ A wrong date, time or yoga is the most serious kind of bug, ahead of a crash.
 - Each agent owns a set of folders, a branch and a worktree, listed in `BOARD.md`. It writes nowhere else.
 - `BOARD.md` in the main worktree is the one shared board. The lead edits the tables. Everyone else only adds lines to the log, and never edits or removes them.
 - An agent logs when it starts, when it is blocked, when it needs a shared type changed, and when it finishes, with what it ran and what failed.
-- An agent never merges, rebases, pushes, or touches another branch.
+- An agent may push its own branch after a commit that passed every check. It never force-pushes, merges, rebases, or touches another branch.
 - The agent that writes a calculation does not produce the values that check it.
 
 ## 15. Ready and done
