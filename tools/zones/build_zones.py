@@ -10,7 +10,7 @@ Each zone becomes one line, "offsets|order|gaps", with numbers in base 36:
 offsets  the zone's different offsets from UTC in seconds, starting with the one in use first
 order    for each change, the position in `offsets` of the new offset, as one digit
 gaps     for each change, the seconds on the wall clock since the change before it. Both are
-         read just before the clock is moved. The first counts from 1900-01-01 00:00.
+         read just before the clock is moved. The first counts from the start of the data.
 
 Wall-clock gaps are the same in every place that shares a rule, which makes the file compress well.
 """
@@ -38,9 +38,10 @@ def seconds_at(day: date) -> int:
     return (day - date(1970, 1, 1)).days * DAY
 
 
-# The local range in UTC is up to 16 hours wider at each end. One day covers every offset.
-WINDOW_START = seconds_at(FIRST_DATE) - DAY
-WINDOW_END = seconds_at(LAST_DATE) + 2 * DAY
+# The panchangam looks up to 35 days back for the start of a Tamil month and a few days ahead for
+# the end of a tithi, so the data reaches past the range that users can enter.
+WINDOW_START = seconds_at(date(1899, 11, 1))
+WINDOW_END = seconds_at(date(2100, 2, 1))
 
 
 class Change(NamedTuple):
@@ -189,7 +190,7 @@ def encode(zone: Zone) -> str:
     order = ""
     gaps = []
     old_offset = zone.first_offset
-    previous_wall = seconds_at(FIRST_DATE)
+    previous_wall = WINDOW_START
     for change in zone.changes:
         if change.offset not in offsets:
             offsets.append(change.offset)
@@ -211,7 +212,15 @@ def build() -> dict[str, bytes]:
     source = (SOURCE / "tzdata.zi").read_bytes()
     names = read_names(source.decode())
     zones = {name: encode(read_zone((SOURCE / name).read_bytes())) for name in names.zones}
-    data = as_json({"version": names.version, "zones": zones, "links": names.links})
+    data = as_json(
+        {
+            "version": names.version,
+            "start": WINDOW_START,
+            "end": WINDOW_END,
+            "zones": zones,
+            "links": names.links,
+        }
+    )
     manifest = {
         "file": "zones.json",
         "version": names.version,
