@@ -1,6 +1,7 @@
 import type { Sky } from "../ephemeris/sky.ts";
 import { DEGREE_MAS, FULL_CIRCLE_MAS, wrapMas } from "../units/angle.ts";
-import { firstInstant, type Interval, type UtcMs, utcMs } from "../units/instant.ts";
+import { type Interval, type UtcMs, utcMs } from "../units/instant.ts";
+import { firstZero } from "./first-zero.ts";
 
 /** An angle that always grows, cut into equal parts. Every limb and the Tamil month is one. */
 export interface GrowingAngle {
@@ -38,7 +39,7 @@ export function partAt(sky: Sky, angle: GrowingAngle, at: UtcMs): Part {
 // The angle is `arc` away from a border, and its speed stays between two known limits. So it
 // reaches the border no sooner than arc / fastest and no later than arc / slowest. Other borders
 // are at least a whole part further, and the search is for one border by name, so it can neither
-// skip a part nor stop at the wrong one. A speed outside the limits makes `firstInstant` throw
+// skip a part nor stop at the wrong one. A speed outside the limits makes `firstZero` throw
 // instead of giving a wrong time. The angle is rounded down here, so the true arc is up to 1 mas
 // shorter ahead and up to 1 mas longer behind; for the Sun that is worth 24 ms.
 
@@ -65,9 +66,11 @@ function borderBetween(
   before: number,
   after: number,
 ): UtcMs {
-  const hasPassed = (at: UtcMs) => wrapMas(angle.exactAt(sky, at) - border) < FULL_CIRCLE_MAS / 2;
-  return firstInstant(
-    hasPassed,
+  // How far past the border the angle is, negative before it, in whole milliarcseconds.
+  const past = (at: UtcMs) =>
+    wrapMas(angle.exactAt(sky, at) - border + FULL_CIRCLE_MAS / 2) - FULL_CIRCLE_MAS / 2;
+  return firstZero(
+    past,
     utcMs(Math.max(before, sky.range.start)),
     utcMs(Math.min(after, sky.range.end - 1)),
   );
