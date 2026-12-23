@@ -133,3 +133,9 @@ it("PAN-008 has no date when the Sun did not set around the start of the month",
     sun: "staysUp",
   });
 });
+
+it("PAN-008 looks no further ahead than the next sunrise, so a sky's last days have dates", () => {
+  const sky = clockworkSky({ sun: { at: at("2100-01-30T12:00:00Z"), degrees: 300, perDay: 1 } });
+  expect(sky.range.end).toBe(at("2100-02-20T00:00:00Z"));
+  expect(dateAt(sky, at("2100-02-18T12:00:00Z"))).toMatchObject({ month: 11, day: 20 });
+});
