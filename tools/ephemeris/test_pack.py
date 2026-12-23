@@ -74,7 +74,7 @@ def test_the_largest_fitting_error_is_a_tenth_of_the_budget(body: str) -> None:
 @needs_kernel
 @pytest.mark.parametrize("body", SETTINGS)
 def test_the_pack_holds_longitude_without_nutation(body: str) -> None:
-    """EPH-004"""
+    """EPH-004, EPH-008"""
     tt = START_JD + np.random.default_rng(7).uniform(0, DAYS, 1500)
     gap = largest_gap(evaluate(committed(body)[1], tt), skyfield_longitude(body, tt))
     assert gap <= LAYOUT[body]["maxError"] * 1.05

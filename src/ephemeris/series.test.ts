@@ -12,9 +12,9 @@ function slowValueAt(series: Series, sinceEpochMs: number): number {
   return own.reduce((sum, coefficient, k) => sum + coefficient * Math.cos(k * Math.acos(x)), 0);
 }
 
-it("EPH-002 sums a piece exactly as the definition does", () => {
+it("EPH-002 sums a piece exactly as the definition does", async () => {
   const coefficient = fc.integer({ min: -1_000_000, max: 1_000_000 });
-  fc.assert(
+  await fc.assert(
     fc.property(
       fc
         .integer({ min: 2, max: 26 })

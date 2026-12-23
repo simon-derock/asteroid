@@ -1,16 +1,18 @@
 import { expect, it } from "vitest";
 import { DEGREE_MAS, FULL_CIRCLE_MAS } from "../units/angle.ts";
 import { utcMs } from "../units/instant.ts";
+import { MAS_PER_RADIAN } from "./angles.ts";
 import { meanNode } from "./mean-node.ts";
 import { readNutation } from "./nutation.ts";
 import { meanAyanamsa, meanObliquity } from "./precession.ts";
 import { greenwichSiderealTime } from "./sidereal-time.ts";
-import { type Centuries, centuriesSinceJ2000, J2000_MS, type TtMs } from "./time-scale.ts";
+import { type Centuries, centuriesSinceJ2000, DAY_MS, J2000_MS, type TtMs } from "./time-scale.ts";
 
-// Worked examples from Meeus, Astronomical Algorithms, 2nd edition. They use the IAU 1980 nutation
-// and the IAU 1976 precession. The newer models differ from those by up to 0.05 arcseconds in 1987.
-const EXAMPLE = Date.UTC(1987, 3, 10);
-const example = centuriesSinceJ2000(EXAMPLE as TtMs);
+// Expected values in radians from the test suite of ERFA (BSD 3-Clause), the library behind
+// Astropy: github.com/liberfa/erfa, src/t_erfa_c.c. It uses Modified Julian Dates.
+const atMjd = (mjd: number): number => (mjd - 40_587) * DAY_MS;
+const ERFA_DAY = 53_736;
+const day = centuriesSinceJ2000(atMjd(ERFA_DAY) as TtMs);
 
 function nutationAt(t: Centuries): { longitude: number; obliquity: number } {
   const nutation = { longitude: 0, obliquity: 0 };
@@ -18,47 +20,56 @@ function nutationAt(t: Centuries): { longitude: number; obliquity: number } {
   return nutation;
 }
 
-/** Milliarcseconds of an angle given in hours, minutes and seconds. */
-function hours(h: number, m: number, s: number): number {
-  return (h * 3600 + m * 60 + s) * 15_000;
+/** Radians of sidereal time in the first turn, with the same date used as UT1 and as TT. */
+function siderealTime(nutationInLongitude: number, trueObliquity: number): number {
+  const angle = greenwichSiderealTime(
+    utcMs(atMjd(ERFA_DAY)),
+    day,
+    nutationInLongitude,
+    trueObliquity,
+  );
+  return (angle % FULL_CIRCLE_MAS) / MAS_PER_RADIAN;
 }
 
-function insideTurn(mas: number): number {
-  return ((mas % FULL_CIRCLE_MAS) + FULL_CIRCLE_MAS) % FULL_CIRCLE_MAS;
-}
+/** One milliarcsecond in radians. */
+const MAS = 1 / MAS_PER_RADIAN;
 
-it("CHART-001 nutation matches the published example 22.a to 0.05 arcseconds", () => {
-  const { longitude, obliquity } = nutationAt(example);
-  expect(Math.abs(longitude - -3788)).toBeLessThan(50);
-  expect(Math.abs(obliquity - 9443)).toBeLessThan(50);
+it("CHART-001 nutation agrees with eraNut00b to 0.01 mas", () => {
+  const { longitude, obliquity } = nutationAt(day);
+  expect(Math.abs(longitude * MAS - -0.9632552291148363e-5)).toBeLessThan(0.01 * MAS);
+  expect(Math.abs(obliquity * MAS - 0.4063197106621159e-4)).toBeLessThan(0.01 * MAS);
 });
 
-it("CHART-001 obliquity matches the published example 22.a to 0.05 arcseconds", () => {
-  const expected = 23 * DEGREE_MAS + 26 * 60_000 + 27_407;
-  expect(Math.abs(meanObliquity(example) - expected)).toBeLessThan(50);
+it("CHART-001 mean obliquity agrees with eraObl06", () => {
+  const t = centuriesSinceJ2000(atMjd(54_388) as TtMs);
+  expect(meanObliquity(t) * MAS).toBeCloseTo(0.4090749229387258, 12);
 });
 
-it("CHART-001 sidereal time matches the published example 12.a to 0.1 arcseconds", () => {
-  const { longitude, obliquity } = nutationAt(example);
-  const tilt = meanObliquity(example) + obliquity;
-  const mean = greenwichSiderealTime(utcMs(EXAMPLE), example, 0, tilt);
-  const apparent = greenwichSiderealTime(utcMs(EXAMPLE), example, longitude, tilt);
-  expect(Math.abs(insideTurn(mean) - hours(13, 10, 46.3668))).toBeLessThan(100);
-  expect(Math.abs(insideTurn(apparent) - hours(13, 10, 46.1351))).toBeLessThan(100);
+it("CHART-001 mean sidereal time agrees with eraGmst06 and eraEect00 to 0.1 mas", () => {
+  const expected = 1.7541749718700912 + 0.20460850048851252e-8;
+  expect(Math.abs(siderealTime(0, 0) - expected)).toBeLessThan(0.1 * MAS);
 });
 
-it("CHART-001 the Earth turns once in 86,164.0989 seconds, the stellar day of the IERS", () => {
-  const at = (ms: number) =>
-    greenwichSiderealTime(utcMs(J2000_MS + ms), 0 as Centuries, 0, 0) - FULL_CIRCLE_MAS;
-  // One millisecond of rotation is 15 milliarcseconds.
-  const perMs = at(1) - at(0);
-  const leftOver = insideTurn(at(86_164_098) - at(0)) - FULL_CIRCLE_MAS;
-  expect(perMs).toBeCloseTo(15.04, 2);
-  expect(-leftOver / perMs).toBeCloseTo(0.9, 1);
+it("CHART-001 apparent sidereal time agrees with eraGst06a to 1 mas", () => {
+  const { longitude, obliquity } = nutationAt(day);
+  const found = siderealTime(longitude, meanObliquity(day) + obliquity);
+  expect(Math.abs(found - 1.754166137675019)).toBeLessThan(MAS);
+});
+
+it("CHART-001 sidereal time swings by 2.64 mas with the Moon's node", () => {
+  // The node is at 90° and then at 270°, 9.3 years apart. Everything else is taken away.
+  const swing = [0.01812, 0.11119].map((year) => {
+    const t = year as Centuries;
+    const precession = 14.506 + 4_612_156.534 * t + 1391.5817 * t ** 2 - 0.00044 * t ** 3;
+    const rotation = greenwichSiderealTime(utcMs(J2000_MS), t, 0, 0) - precession;
+    return rotation - 0.779057273264 * FULL_CIRCLE_MAS;
+  });
+  expect(swing[0]).toBeCloseTo(2.64, 2);
+  expect(swing[1]).toBeCloseTo(-2.64, 2);
 });
 
 it("EPH-004 the ayanamsa has its defining value at its defining moment", () => {
-  const moment = centuriesSinceJ2000((J2000_MS + (2_435_553.5 - 2_451_545) * 86_400_000) as TtMs);
+  const moment = centuriesSinceJ2000((J2000_MS + (2_435_553.5 - 2_451_545) * DAY_MS) as TtMs);
   expect(meanAyanamsa(moment)).toBeCloseTo(23.245524743 * DEGREE_MAS, 4);
 });
 

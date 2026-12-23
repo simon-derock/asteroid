@@ -4,25 +4,45 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { DEGREE_MAS, FULL_CIRCLE_MAS, type Mas, SIGN_MAS, signOf } from "../units/angle.ts";
 import { firstInstant, type UtcMs, utcMs } from "../units/instant.ts";
-import { BODIES, type Body, loadSky, type Sky } from "./index.ts";
+import { type Pack, readPack } from "./pack.ts";
+import { loadSky, skyFromPack } from "./pack-sky.ts";
+import { valueAt } from "./series.ts";
+import { BODIES, type Body } from "./sky.ts";
 
 const FOLDER = "data/ephemeris";
 const DAY = 86_400_000;
-const DATA_BUDGET_MAS = 100;
 
-const sky = await committedSky();
-const selfCheck: {
-  longitudes: Record<Exclude<Body, "rahu" | "ketu">, [number, number][]>;
-  orientation: Record<string, [number, number][]>;
-} = JSON.parse(readFileSync(`${FOLDER}/self-check.json`, "utf8"));
+const manifest = JSON.parse(readFileSync(`${FOLDER}/manifest.json`, "utf8"));
+const bytes = new Uint8Array(readFileSync(`${FOLDER}/${manifest.file}`));
+const sha256 = async (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
+const pack = await committedPack();
+const sky = skyFromPack(pack);
 
-async function committedSky(): Promise<Sky> {
-  const manifest = JSON.parse(readFileSync(`${FOLDER}/manifest.json`, "utf8"));
-  const bytes = new Uint8Array(readFileSync(`${FOLDER}/${manifest.file}`));
-  const sha256 = async (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
-  const result = await loadSky(manifest, bytes, sha256);
+async function committedPack(): Promise<Pack> {
+  const result = await readPack(manifest, bytes, sha256);
   if (!result.ok) throw new Error(result.message);
-  return result.sky;
+  return result.pack;
+}
+
+type Row = readonly (number | string | boolean)[];
+
+/** One file of tests/golden. Its README explains the columns and the tolerances. */
+function golden(name: string) {
+  const file: {
+    columns: string[];
+    rows: Row[];
+    tolerance: Record<string, number>;
+  } = JSON.parse(readFileSync(`tests/golden/${name}.json`, "utf8"));
+  const column = (title: string): number => {
+    const index = file.columns.indexOf(title);
+    if (index < 0) throw new Error(`${name} has no column ${title}`);
+    return index;
+  };
+  return { rows: file.rows, tolerance: file.tolerance, column };
+}
+
+function largest(errors: number[]): number {
+  return Math.max(...errors.map(Math.abs));
 }
 
 /** The shorter way round from `b` to `a`, in milliarcseconds. */
@@ -38,6 +58,14 @@ function chennai(text: string): UtcMs {
 
 const anyInstant = fc.integer({ min: sky.range.start, max: sky.range.end - 1 }).map(utcMs);
 const anyBody = fc.constantFrom(...BODIES);
+
+it("EPH-006 gives a sky with the version of its data, or the reason why not", async () => {
+  const loaded = await loadSky(manifest, bytes, sha256);
+  expect(loaded.ok && loaded.packVersion).toBe(manifest.version);
+  expect(loaded.ok && loaded.sky.range).toEqual(pack.range);
+  const refused = await loadSky(manifest, bytes.slice(1), sha256);
+  expect(refused.ok ? "loaded" : refused.reason).toBe("hash");
+});
 
 describe("range", () => {
   it.each(BODIES)("EPH-005 %s has a position at both ends of the range and none beyond", (body) => {
@@ -67,8 +95,8 @@ describe("range", () => {
 });
 
 describe("angles", () => {
-  it("NUM-001 the whole longitude is the exact one rounded down, inside one turn", () => {
-    fc.assert(
+  it("NUM-001 the whole longitude is the exact one rounded down, inside one turn", async () => {
+    await fc.assert(
       fc.property(anyBody, anyInstant, (body, at) => {
         const exact = sky.exactSiderealLongitude(body, at);
         expect(exact).toBeGreaterThanOrEqual(0);
@@ -91,8 +119,8 @@ describe("angles", () => {
     expect(signOf(sky.siderealLongitude("moon", passage))).toBe(1);
   });
 
-  it("EPH-007 Ketu is exactly opposite Rahu", () => {
-    fc.assert(
+  it("EPH-007 Ketu is exactly opposite Rahu", async () => {
+    await fc.assert(
       fc.property(anyInstant, (at) => {
         const rahu = sky.exactSiderealLongitude("rahu", at);
         const ketu = sky.exactSiderealLongitude("ketu", at);
@@ -102,30 +130,72 @@ describe("angles", () => {
   });
 });
 
-describe("agreement with Skyfield, by the same stream (a self-check, not the final gate)", () => {
-  const bodies = Object.entries(selfCheck.longitudes) as [Body, [number, number][]][];
-
-  it.each(bodies)("EPH-002 EPH-003 BUD-001 %s is within 0.02 arcseconds", (body, rows) => {
-    const errors = rows.map(([at, expected]) => {
-      const { ayanamsa } = sky.orientation(utcMs(at));
-      return Math.abs(gap(sky.exactSiderealLongitude(body, utcMs(at)) + ayanamsa, expected));
-    });
-    expect(rows.length).toBeGreaterThanOrEqual(60);
-    expect(Math.max(...errors)).toBeLessThan(DATA_BUDGET_MAS / 5);
-  });
-
-  it.each([
-    ["nutationInLongitude", 5],
-    ["trueObliquity", 5],
-    ["greenwichSiderealTime", 5],
-  ] as const)("CHART-001 %s is within %d mas", (field, limit) => {
-    const rows = selfCheck.orientation[field] ?? [];
-    const errors = rows.map(([at, expected]) =>
-      Math.abs(gap(sky.orientation(utcMs(at))[field], expected)),
+describe("golden values from the independent calculation in tools/reference", () => {
+  it("TIME-004 Delta T is within 5 ms", async () => {
+    const { rows, column } = golden("positions");
+    const { deltaT } = pack.series;
+    const errors = rows.map(
+      (row) =>
+        valueAt(deltaT, (row[column("at")] as number) - pack.epochMs) -
+        (row[column("deltaT")] as number),
     );
-    expect(rows.length).toBeGreaterThanOrEqual(60);
-    expect(Math.max(...errors)).toBeLessThan(limit);
+    expect(largest(errors)).toBeLessThanOrEqual(5);
   });
+
+  it.each(BODIES)("EPH-002 EPH-004 EPH-007 BUD-001 %s agrees at 500 moments", (body) => {
+    const { rows, column, tolerance } = golden("positions");
+    // Ketu is not in the file, because it is opposite Rahu by definition.
+    const [source, offset] =
+      body === "ketu" ? (["rahu", FULL_CIRCLE_MAS / 2] as const) : ([body, 0] as const);
+    const errors = rows.map((row) =>
+      gap(
+        sky.exactSiderealLongitude(body, row[column("at")] as UtcMs),
+        (row[column(source)] as number) + offset,
+      ),
+    );
+    expect(errors).toHaveLength(500);
+    expect(largest(errors)).toBeLessThanOrEqual(tolerance[source] as number);
+  });
+
+  it("EPH-002 planets agree while they stand still before turning", () => {
+    const { rows, column, tolerance } = golden("positions-stations");
+    const errors = rows.map((row) =>
+      gap(
+        sky.exactSiderealLongitude(row[column("body")] as Body, row[column("at")] as UtcMs),
+        row[column("longitude")] as number,
+      ),
+    );
+    expect(largest(errors)).toBeLessThanOrEqual(tolerance.longitude as number);
+  });
+
+  it("EPH-003 planets agree close to the Sun, and stay near their true place behind it", () => {
+    const { rows, column, tolerance } = golden("positions-near-sun");
+    const errorsFrom = (name: string, behindSun: boolean) =>
+      rows
+        .filter((row) => row[column("behindSun")] === behindSun)
+        .map((row) =>
+          gap(
+            sky.exactSiderealLongitude(row[column("body")] as Body, row[column("at")] as UtcMs),
+            row[column(name)] as number,
+          ),
+        );
+    expect(largest(errorsFrom("longitude", false))).toBeLessThanOrEqual(
+      tolerance.longitude as number,
+    );
+    expect(largest(errorsFrom("withoutSunDeflection", true))).toBeLessThanOrEqual(1800);
+  });
+
+  it.each(["ayanamsa", "trueObliquity", "nutationInLongitude", "greenwichSiderealTime"] as const)(
+    "CHART-001 EPH-004 %s agrees at 100 moments",
+    (field) => {
+      const { rows, column, tolerance } = golden("orientation");
+      const errors = rows.map((row) =>
+        gap(sky.orientation(row[column("at")] as UtcMs)[field], row[column(field)] as number),
+      );
+      expect(errors).toHaveLength(100);
+      expect(largest(errors)).toBeLessThanOrEqual(tolerance[field] as number);
+    },
+  );
 });
 
 describe("SPEC.md section 20", () => {
