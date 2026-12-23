@@ -4,7 +4,7 @@ import type { UtcMs } from "../units/instant.ts";
 import type { Place } from "../units/place.ts";
 import { type GrowingAngle, partAt } from "./growing-angle.ts";
 import { type NoSunrise, type SolarDay, solarDayAt } from "./sunrise.ts";
-import { middleOfDaylight } from "./tamil-day.ts";
+import { type LocalClock, middleOfDaylight, type TamilDay, tamilDayAt } from "./tamil-day.ts";
 
 /** 1 is Chithirai and 12 is Panguni. It is the number of the sign the Sun is in at sunset. */
 export type TamilMonth = Brand<number, "TamilMonth">;
@@ -14,6 +14,10 @@ export interface TamilDate {
   readonly month: TamilMonth;
   /** 1 on the first day of the month, up to 32. */
   readonly day: number;
+}
+
+export interface DatedTamilDay extends TamilDay {
+  readonly date: TamilDate | NoSunrise;
 }
 
 const DAY_MS = 86_400_000;
@@ -44,4 +48,16 @@ function firstDayWithSunsetFrom(sky: Sky, place: Place, at: UtcMs): SolarDay | N
   const day = solarDayAt(sky, place, at);
   if (day.kind === "noSunrise" || at <= day.sunset) return day;
   return solarDayAt(sky, place, day.nextSunrise);
+}
+
+/** The Tamil day that `at` belongs to, with its weekday and its date. */
+export function datedTamilDayAt(
+  sky: Sky,
+  place: Place,
+  clock: LocalClock,
+  at: UtcMs,
+): DatedTamilDay | NoSunrise {
+  const day = tamilDayAt(sky, place, clock, at);
+  if (day.kind === "noSunrise") return day;
+  return { ...day, date: tamilDateOf(sky, place, day) };
 }
