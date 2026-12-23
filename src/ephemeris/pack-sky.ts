@@ -1,5 +1,6 @@
 import { FULL_CIRCLE_MAS, type Mas, wrapMas } from "../units/angle.ts";
 import type { UtcMs } from "../units/instant.ts";
+import { wrapExact } from "./angles.ts";
 import { deflectionInLongitude } from "./deflection.ts";
 import { meanNode } from "./mean-node.ts";
 import { type Nutation, readNutation } from "./nutation.ts";
@@ -28,7 +29,7 @@ export async function loadSky(
   return { ok: true, sky: skyFromPack(result.pack), packVersion: result.pack.version };
 }
 
-function skyFromPack(pack: Pack): Sky {
+export function skyFromPack(pack: Pack): Sky {
   const { range, epochMs, series } = pack;
   const nutation: Nutation = { longitude: 0, obliquity: 0 };
 
@@ -84,16 +85,4 @@ function skyFromPack(pack: Pack): Sky {
     siderealLongitude: (body, at) => Math.floor(exactSiderealLongitude(body, at)) as Mas,
     orientation,
   };
-}
-
-/** 2^20. A whole angle needs 31 bits, so this many parts of one always fit in a number. */
-const PARTS = 1_048_576;
-
-/**
- * Wraps into one turn and keeps the fraction, cut to whole parts so that adding it back is exact.
- * Otherwise an angle just below a full circle could round up to one.
- */
-function wrapExact(value: number): number {
-  const fraction = value - Math.floor(value);
-  return wrapMas(value) + Math.floor(fraction * PARTS) / PARTS;
 }
