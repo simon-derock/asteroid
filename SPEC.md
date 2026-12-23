@@ -40,6 +40,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 | `sunrise.v1`         | Sunrise and sunset         | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius), sea level, flat horizon |
 | `tamilDay.v1`        | Tamil day                  | From one sunrise to the next at the given place                                              |
 | `tamilMonth.v1`      | First day of a Tamil month | The first Tamil day whose sunset finds the Sun in the new sidereal sign                      |
+| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT. ΔT comes from IERS data up to the last measured month, then from the model of Stephenson, Morrison and Hohenkerk (2016) |
 | `ayanamsa.lahiri.v1` | Ayanamsa                   | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession          |
 | `node.mean.v1`       | Rahu                       | Mean lunar node. Ketu is exactly opposite                                                    |
 | `house.wholeSign.v1` | Houses                     | The Lagnam's sign is house 1; each following sign is the next house                          |
@@ -71,9 +72,9 @@ For a divisor that does not split a sign into whole mas (such as D7), the part i
 ## 4. Time and place
 
 - **TIME-001 [v1]** Input is a local date, a local time and a place. The app converts them with IANA time zone rules bundled in the app, so every browser gives the same answer.
-- **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses.
-- **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31.
-- **TIME-004 [v1]** UTC is used as UT1. The two differ by at most 0.9 seconds, which moves the Lagnam by about 16″ at most at Chennai's latitude.
+- **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses between two instants. For a skipped time they are the same clock reading with the old and with the new offset.
+- **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31, as local dates. Planet data extends past both ends so that every local time in the range works.
+- **TIME-004 [v1]** UTC is used as UT1 everywhere, so one clock drives the Earth's rotation and, through `deltaT.v1`, the planets. The two differ by at most 0.9 seconds while leap seconds are in use. That moves the Lagnam by about 16″ at most at Chennai's latitude, and the Moon by about 0.5″.
 - **TIME-005 [v1]** The app shows both days when they differ: the calendar day and the Tamil day.
 - **TIME-006 [v1]** A birth within 5 minutes of sunrise shows both possible Tamil days, because clock error can change the answer.
 
@@ -84,8 +85,9 @@ Example for TIME-005, Chennai:
 ## 5. Planet positions
 
 - **EPH-001 [v1]** Positions come from data packs built from NASA JPL DE440, with no server and no third-party astrology library.
-- **EPH-002 [v1]** Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn agree with the reference calculation within 0.1″ of longitude over the full supported range.
-- **EPH-003 [v1]** Positions are geocentric and apparent, including light time and aberration. Light deflection near the Sun is added by formula instead of being stored.
+- **EPH-002 [v1]** Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn agree with the reference calculation within 0.1″ of longitude over the full supported range, compared at the same Terrestrial Time.
+- **EPH-003 [v1]** Positions are geocentric and apparent, including light time and aberration. Light deflection near the Sun is added by formula instead of being stored. Behind the Sun's disc, where the formula has no meaning, the shift shrinks evenly to zero at the centre.
+- **EPH-008 [v1]** Mars, Jupiter and Saturn are placed at the centre of mass of the planet and its moons, as in DE440s. The planet itself is within about 0.1″ of that point.
 - **EPH-004 [v1]** Sidereal longitude is mean tropical longitude minus mean ayanamsa. Nutation cancels and is not applied twice.
 - **EPH-005 [v1]** A date outside a pack's range is an error. The app never extrapolates.
 - **EPH-007 [v1]** The mean node comes from a formula and agrees with the reference within 0.2″. Measured: 0.152″ from 1850 to 2150.
@@ -275,6 +277,8 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 18. Data sources and licences
 
+The project's own code and rule texts are under the [Apache License 2.0](LICENSE).
+
 | Source                  | Use                                 | Licence                                                          |
 | ----------------------- | ----------------------------------- | ---------------------------------------------------------------- |
 | NASA JPL DE440          | Planet positions                    | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
@@ -318,7 +322,7 @@ Chennai is 13.0827°N, 80.2707°E, UTC+05:30. Tolerance is 1 second unless state
 | Sun enters Magaram, 2026-01-14            | 15:07:20              | Prototype                                                       |
 | Thai 1 in 2026                            | 14 January            | Prototype and a published almanac                               |
 | Thai 1 in 2027                            | 15 January            | Prototype: the Sun enters at 21:10:25 on the 14th, after sunset |
-| Mean Lahiri ayanamsa, 2000-01-01 00:00 TT | 23.857056° ± 0.2″     | Own formula; another library differs by a constant 0.13″        |
+| Mean Lahiri ayanamsa, 2000-01-01 12:00 TT | 23.857056° ± 0.2″     | Own formula; another library differs by a constant 0.13″        |
 
 A value needs two independent calculations before it becomes a permanent test. Only the Pournami time has them so far.
 
@@ -330,5 +334,4 @@ A value needs two independent calculations before it becomes a permanent test. O
 | OPEN-2 | Length of the dasa year: 365.25, 365.2425 or 360 days     | CHART-005           |
 | OPEN-3 | Which phone model is the reference for the speed budgets? | Board work          |
 | OPEN-4 | Exact opening-day rules and their source texts            | MUH-001             |
-| OPEN-5 | Project licence; Apache 2.0 is proposed                   | First public commit |
 | OPEN-6 | Terms for reusing the government holiday list             | PAN-009             |
