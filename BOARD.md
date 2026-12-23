@@ -6,7 +6,7 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 
 | Stream | Owns | Requirements | Status |
 |---|---|---|---|
-| `time` | `src/units/civil*`, `src/units/zone*`, `data/zones/`, `tools/zones/` | TIME-001 to TIME-004 | Working |
+| `time` | `src/units/civil*`, `src/units/zone*`, `data/zones/`, `tools/zones/` | TIME-001 to TIME-004 | On integration |
 | `ephemeris` | `src/ephemeris/` except `sky.ts`, `data/ephemeris/`, `tools/ephemeris/` | EPH-001 to EPH-008, BUD-001, BUD-005 | Working |
 | `panchangam` | `src/panchangam/` | PAN-001 to PAN-008, PAN-010, TIME-005, TIME-006 | Working |
 | `chart` | `src/chart/` | CHART-001, CHART-003 to CHART-005, VARGA-001, VARGA-003 | Working |
@@ -64,3 +64,9 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 01:23 | chart | NOTE | For everyone who uses fast-check 5.0.1: fc.assert returns a promise, also for plain properties. Without 'await' a failing property shows as an Unhandled Error while its own test is reported as passed (the run still exits 1). Write it('...', async () => { await fc.assert(...) }). For the lead: src/units/angle.test.ts and instant.test.ts have the same mistake, and Biome's noFloatingPromises may be able to catch it
 - 2026-12-24 01:23 | referee | REQUEST | sunrise.v1 does not say from where the Sun is seen. Seen from the place (topocentric, Skyfield default) sunrise is later than from the Earth's centre by 0.65 s in Chennai, 1.0 s at 45 deg and 2.0 s at 60 deg, which breaks a 1 s tolerance. My reading: seen from the place, on the WGS84 ellipsoid, latitude as on maps (geodetic). Easy form: lower the geocentric altitude by the Sun's parallax, 8.794 arcsec x cos(altitude) / distance in au
 - 2026-12-24 01:23 | referee | REQUEST | SPEC section 20 Sun entries do not follow ayanamsa.lahiri.v1. By the definition the Sun enters Magaram at 15:07:17.0 on 2026-01-14 and 21:10:22.3 on 2027-01-14 (UTC+05:30), not 15:07:20 and 21:10:25. The 3.1 s is exactly the 0.13 arcsec by which another library's Lahiri differs, so the prototype used that value there. Both Thai 1 dates stay the same. Please change the two times; two independent calculations agree on mine within 5 ms
+- 2026-12-24 01:25 | interface | START | src/app and index.html: the board, panchangam, birth chart, words box and About, in Tamil and English, against a fake Engine
+- 2026-12-24 01:25 | wording | START | src/present: glossary, wording in Tamil and English, the positive-only door, the word checker; docs/glossary.md generated from code
+- 2026-12-24 01:25 | rulebook | START | Reading primary texts; yogas, opening rules and supporting tables as sourced drafts
+- 2026-12-24 01:25 | places | START | Offline place search from GeoNames: tools/places builder, data/places pack, src/places search in Tamil and English
+- 2026-12-24 01:25 | lead | NOTE | The time stream is on integration. Use src/units/zone-index.ts for local dates, times and zones; (at) => offsetAt(at, zone) is the clock that panchangam functions take. Never offer the zone named Factory in a place list.
+- 2026-12-24 01:25 | lead | NOTE | Decided: sunrise.v1 is as seen from the place, so the Sun's parallax of 8.8 arcsec counts (panchangam: solve for -50 arcmin + 8.794 arcsec of geocentric altitude). SPEC section 20 now has the Sun entering Magaram at 15:07:17 and 21:10:22. Both were found by the referee.
