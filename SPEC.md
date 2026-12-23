@@ -72,8 +72,8 @@ For a divisor that does not split a sign into whole mas (such as D7), the part i
 ## 4. Time and place
 
 - **TIME-001 [v1]** Input is a local date, a local time and a place. The app converts them with IANA time zone rules bundled in the app, so every browser gives the same answer.
-- **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses.
-- **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31.
+- **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses between two instants. For a skipped time they are the same clock reading with the old and with the new offset.
+- **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31, as local dates. Planet data extends past both ends so that every local time in the range works.
 - **TIME-004 [v1]** UTC is used as UT1 everywhere, so one clock drives the Earth's rotation and, through `deltaT.v1`, the planets. The two differ by at most 0.9 seconds while leap seconds are in use. That moves the Lagnam by about 16″ at most at Chennai's latitude, and the Moon by about 0.5″.
 - **TIME-005 [v1]** The app shows both days when they differ: the calendar day and the Tamil day.
 - **TIME-006 [v1]** A birth within 5 minutes of sunrise shows both possible Tamil days, because clock error can change the answer.
@@ -86,7 +86,8 @@ Example for TIME-005, Chennai:
 
 - **EPH-001 [v1]** Positions come from data packs built from NASA JPL DE440, with no server and no third-party astrology library.
 - **EPH-002 [v1]** Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn agree with the reference calculation within 0.1″ of longitude over the full supported range, compared at the same Terrestrial Time.
-- **EPH-003 [v1]** Positions are geocentric and apparent, including light time and aberration. Light deflection near the Sun is added by formula instead of being stored.
+- **EPH-003 [v1]** Positions are geocentric and apparent, including light time and aberration. Light deflection near the Sun is added by formula instead of being stored. Behind the Sun's disc, where the formula has no meaning, the shift shrinks evenly to zero at the centre.
+- **EPH-008 [v1]** Mars, Jupiter and Saturn are placed at the centre of mass of the planet and its moons, as in DE440s. The planet itself is within about 0.1″ of that point.
 - **EPH-004 [v1]** Sidereal longitude is mean tropical longitude minus mean ayanamsa. Nutation cancels and is not applied twice.
 - **EPH-005 [v1]** A date outside a pack's range is an error. The app never extrapolates.
 - **EPH-007 [v1]** The mean node comes from a formula and agrees with the reference within 0.2″. Measured: 0.152″ from 1850 to 2150.
