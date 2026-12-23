@@ -129,6 +129,7 @@ Rules for tests:
 - Every commit on `main` builds and passes all tests, so `git bisect` always works. A failing test lives on the branch and lands together with the code that fixes it.
 - History is linear and commits are signed.
 - Refactoring and behaviour changes go in separate commits.
+- `bash tools/backup.sh <folder on another drive>` saves every branch and all unfinished work. Run it after each merge into `integration`.
 
 ### Commit messages
 
