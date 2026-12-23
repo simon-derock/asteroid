@@ -11,4 +11,5 @@ export {
   vimshottari,
 } from "./dasa.ts";
 export { type Lagnam, lagnamAt } from "./lagnam.ts";
+export { bodyStay, type LagnamStay, lagnamStay, type Stay, type StayEdge } from "./stay.ts";
 export { VARGAS, type Varga, vargaSign } from "./varga.ts";
