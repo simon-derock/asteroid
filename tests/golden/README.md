@@ -71,6 +71,14 @@ The engine and this reference must agree on two steps:
 
 If positions differ, first compare `deltaT`. A row whose ΔT differs by `d` ms may differ by `d` times the body's speed, and that is not an error in the ephemeris.
 
+## Mean node
+
+`rahu` is the IERS mean longitude of the Moon's ascending node, minus the ayanamsa. In arcseconds, with T in Julian centuries from J2000.0:
+
+`450160.398036 − 6962890.5431 T + 7.4722 T² + 0.007702 T³ − 0.00005939 T⁴`
+
+Another published formula stays within the tolerance for the longitude, but its sign changes come up to a minute earlier or later, because Rahu moves only 2.2 mas in a second.
+
 ## Why these tolerances
 
 - **Longitudes, 100 mas.** EPH-002. For Rahu 200 mas, EPH-007, because two published formulas for the mean node already differ by 0.12″.
