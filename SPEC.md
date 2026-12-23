@@ -276,6 +276,8 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 18. Data sources and licences
 
+The project's own code and rule texts are under the [Apache License 2.0](LICENSE).
+
 | Source                  | Use                                 | Licence                                                          |
 | ----------------------- | ----------------------------------- | ---------------------------------------------------------------- |
 | NASA JPL DE440          | Planet positions                    | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
@@ -331,5 +333,4 @@ A value needs two independent calculations before it becomes a permanent test. O
 | OPEN-2 | Length of the dasa year: 365.25, 365.2425 or 360 days     | CHART-005           |
 | OPEN-3 | Which phone model is the reference for the speed budgets? | Board work          |
 | OPEN-4 | Exact opening-day rules and their source texts            | MUH-001             |
-| OPEN-5 | Project licence; Apache 2.0 is proposed                   | First public commit |
 | OPEN-6 | Terms for reusing the government holiday list             | PAN-009             |

@@ -258,7 +258,7 @@ A wrong date, time or yoga is the most serious kind of bug, ahead of a crash.
 - Each agent owns a set of folders, a branch and a worktree, listed in `BOARD.md`. It writes nowhere else.
 - `BOARD.md` in the main worktree is the one shared board. The lead edits the tables. Everyone else only adds lines to the log, and never edits or removes them.
 - An agent logs when it starts, when it is blocked, when it needs a shared type changed, and when it finishes, with what it ran and what failed.
-- An agent never merges, rebases, pushes, or touches another branch.
+- An agent may push its own branch after a commit that passed every check. It never force-pushes, merges, rebases, or touches another branch.
 - The agent that writes a calculation does not produce the values that check it.
 
 ## 15. Ready and done
