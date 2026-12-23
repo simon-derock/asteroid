@@ -17,7 +17,7 @@ Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`.
 
 ## Fixed interfaces
 
-Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/ephemeris/sky.ts`, `tests/support/synthetic-sky.ts`, `tools/*.mjs`, all configuration files, `SPEC.md`, `ENGINEERING.md`.
+Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/units/place.ts`, `src/ephemeris/sky.ts`, `tests/support/synthetic-sky.ts`, `tools/*.mjs`, all configuration files, `SPEC.md`, `ENGINEERING.md`.
 
 ## Waiting for the owner
 
