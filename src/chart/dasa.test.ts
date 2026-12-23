@@ -78,6 +78,12 @@ describe("CHART-005 Vimshottari periods", () => {
     expect(end(1.5 * NAKSHATRA_MAS) - end(1.5 * NAKSHATRA_MAS + 0.5)).toBeCloseTo(6574.5, -1);
   });
 
+  it("NUM-002 begins a period at the first whole millisecond on or after its border", () => {
+    // 1 mas into Ashwini is 7 years / 48,000,000 = 4,602.15 ms into the Ketu dasa.
+    const [ketu] = dasas(vimshottari(moonAt(1), BIRTH));
+    expect(ketu?.span).toEqual({ start: BIRTH - 4602, end: BIRTH + 7 * YEAR - 4602 });
+  });
+
   it("fills every period with nine parts, without a gap or an overlap, at all four levels", async () => {
     await fc.assert(
       fc.property(
@@ -179,6 +185,7 @@ describe("CHART-005 Vimshottari periods", () => {
     const cycle = vimshottari(moonAt(1.99 * NAKSHATRA_MAS), BIRTH);
     expect(currentLords(cycle, utcMs(BIRTH + 100 * YEAR))[0]).toBe("ketu");
     expect(currentLords(cycle, utcMs(BIRTH + 101 * YEAR))[0]).toBe("venus");
+    expect(currentLords(cycle, utcMs(BIRTH + 121 * YEAR))[0]).toBe("sun");
   });
 
   it("has no running period before birth, and one from the instant of birth", () => {
