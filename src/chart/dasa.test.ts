@@ -78,8 +78,8 @@ describe("CHART-005 Vimshottari periods", () => {
     expect(end(1.5 * NAKSHATRA_MAS) - end(1.5 * NAKSHATRA_MAS + 0.5)).toBeCloseTo(6574.5, -1);
   });
 
-  it("fills every period with nine parts, without a gap or an overlap, at all four levels", () => {
-    fc.assert(
+  it("fills every period with nine parts, without a gap or an overlap, at all four levels", async () => {
+    await fc.assert(
       fc.property(
         anyMoon,
         anyYear,
@@ -112,8 +112,8 @@ describe("CHART-005 Vimshottari periods", () => {
     );
   });
 
-  it("agrees with exact fractions to the millisecond, down to sookshmam", () => {
-    fc.assert(
+  it("agrees with exact fractions to the millisecond, down to sookshmam", async () => {
+    await fc.assert(
       fc.property(
         fc.nat(FULL_CIRCLE_MAS - 1),
         fc.nat(8),
@@ -146,8 +146,8 @@ describe("CHART-005 Vimshottari periods", () => {
     );
   });
 
-  it("names the four running lords, and changes them exactly at a border", () => {
-    fc.assert(
+  it("names the four running lords, and changes them exactly at a border", async () => {
+    await fc.assert(
       fc.property(anyMoon, anyYear, fc.integer({ min: 0, max: 119 * YEAR }), (moon, year, age) => {
         const cycle = vimshottari(moonAt(moon), BIRTH, year);
         const at = utcMs(BIRTH + age);
