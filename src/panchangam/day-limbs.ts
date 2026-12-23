@@ -1,5 +1,5 @@
 import type { Sky } from "../ephemeris/sky.ts";
-import { interval } from "../units/instant.ts";
+import { interval, utcMs } from "../units/instant.ts";
 import type { Place } from "../units/place.ts";
 import { type Limb, type LimbKind, limbsDuring } from "./limbs.ts";
 import { type SolarDay, sunrisesDuring } from "./sunrise.ts";
@@ -18,14 +18,26 @@ export type DayLimbs = { readonly [K in LimbKind]: readonly DayLimb<K>[] };
 /** Every limb that holds at some time during the day, in order. The first holds at sunrise. */
 export function limbsOfDay(sky: Sky, place: Place, day: SolarDay): DayLimbs {
   const during = interval(day.sunrise, day.nextSunrise);
-  const list = <K extends LimbKind>(limb: K): DayLimb<K>[] => {
-    const limbs = limbsDuring(sky, limb, during);
-    return limbs.map((one) => ({ ...one, sunrises: sunrisesDuring(sky, place, one).length }));
+  const limbs = {
+    tithi: limbsDuring(sky, "tithi", during),
+    nakshatra: limbsDuring(sky, "nakshatra", during),
+    yoga: limbsDuring(sky, "yoga", during),
+    karana: limbsDuring(sky, "karana", during),
   };
+  const all = Object.values(limbs).flat();
+  const start = utcMs(Math.min(...all.map((one) => one.start)));
+  const end = utcMs(Math.max(...all.map((one) => one.end)));
+  const sunrises = sunrisesDuring(sky, place, interval(start, end));
+
+  const counted = <K extends LimbKind>(list: Limb<K>[]): DayLimb<K>[] =>
+    list.map((one) => ({
+      ...one,
+      sunrises: sunrises.filter((at) => at >= one.start && at < one.end).length,
+    }));
   return {
-    tithi: list("tithi"),
-    nakshatra: list("nakshatra"),
-    yoga: list("yoga"),
-    karana: list("karana"),
+    tithi: counted(limbs.tithi),
+    nakshatra: counted(limbs.nakshatra),
+    yoga: counted(limbs.yoga),
+    karana: counted(limbs.karana),
   };
 }
