@@ -26,7 +26,7 @@ const START = utcMs(Date.UTC(2000, 0, 1));
 export function clockworkSky(clockwork: Clockwork = {}): Sky {
   const sun = clockwork.sun ?? { at: START, degrees: 0, perDay: 1 };
   const moon = clockwork.moon ?? { at: START, degrees: 0, perDay: 13 };
-  const range = interval(utcMs(Date.UTC(1990, 0, 1)), utcMs(Date.UTC(2040, 0, 1)));
+  const range = interval(utcMs(Date.UTC(1900, 0, 1)), utcMs(Date.UTC(2100, 0, 1)));
 
   const exact = (body: Body, at: UtcMs): number => {
     if (at < range.start || at >= range.end) throw new RangeError(`outside the sky: ${at}`);
