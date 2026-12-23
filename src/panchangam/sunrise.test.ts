@@ -148,4 +148,22 @@ describe("sunrise.v1 compared with checking the altitude every two minutes", () 
     expect(days).toBeGreaterThan(0);
     expect(gaps > 0).toBe(Math.abs(latitude) > 65.73);
   });
+
+  // The Sun is lowest 12 minutes before midnight here, because its declination falls quickly. It
+  // is down for 5 minutes, and up again at midnight itself.
+  it("PAN-001 finds a night that is over before midnight", () => {
+    const latitude = 88.772891;
+    const evening = Date.UTC(2026, 7, 12, 23);
+    const down: number[] = [];
+    for (let ms = evening; ms < evening + 2 * HOUR; ms += 1000) {
+      if (!isUp(latitude, ms)) down.push(ms);
+    }
+    const [first = 0, last = 0] = [down[0], down.at(-1)];
+    expect(last).toBeLessThan(Date.UTC(2026, 7, 13));
+    const { sunset, nextSunrise } = day(solarDayAt(sky, place(latitude, 0), utcMs(evening)));
+    expect(first - sunset).toBeGreaterThanOrEqual(0);
+    expect(first - sunset).toBeLessThan(1000);
+    expect(nextSunrise - last).toBeGreaterThan(0);
+    expect(nextSunrise - last).toBeLessThanOrEqual(1000);
+  });
 });

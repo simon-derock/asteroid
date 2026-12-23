@@ -182,8 +182,7 @@ function turningPoint(sun: Sun, start: UtcMs, end: UtcMs): UtcMs | null {
 
 function crossingBetween(sun: Sun, before: UtcMs, after: UtcMs): Crossing {
   const rises = sun.isUp(after);
-  // Height 0 still counts as up, so a sunset is the first instant below 0, however little.
-  const value = rises ? sun.height : (at: UtcMs) => -sun.height(at) - Number.MIN_VALUE;
+  const value = rises ? sun.height : (at: UtcMs) => -sun.height(at);
   return { rises, at: firstZero(value, before, after) };
 }
 

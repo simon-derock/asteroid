@@ -107,6 +107,25 @@ it("PAN-001 gives the local weekday of the sunrise itself away from the poles", 
   );
 });
 
+it("PAN-001 names two weekdays when the Sun rises twice on one calendar date", () => {
+  // At 66° north, shortly before the midnight sun, each sunrise comes minutes earlier than the
+  // last. This clock shows 00:01 at one sunrise, so the next one falls on the same date.
+  const tilted = clockworkSky({ obliquity: 23.44 });
+  const north = place(66, 0);
+  let today = day(tamilDayAt(tilted, north, hoursAhead(0), at("2026-04-01T12:00:00Z")));
+  while (today.sunrise % (24 * HOUR) > 1.5 * HOUR) {
+    today = day(tamilDayAt(tilted, north, hoursAhead(0), today.nextSunrise));
+  }
+  const midnight = Math.floor(today.sunrise / (24 * HOUR)) * 24 * HOUR;
+  const clock = () => midnight + 60_000 - today.sunrise;
+  const date = (ms: number) => new Date(ms + clock()).toISOString().slice(0, 10);
+  expect(date(today.nextSunrise)).toBe(date(today.sunrise));
+
+  const first = day(tamilDayAt(tilted, north, clock, today.sunrise)).vaaram;
+  const second = day(tamilDayAt(tilted, north, clock, today.nextSunrise)).vaaram;
+  expect(second).toBe((first % 7) + 1);
+});
+
 it("PAN-001 has no weekday where the Sun does not rise", () => {
   const north = clockworkSky({
     sun: { at: at("2026-03-04T00:00:00Z"), degrees: 90, perDay: 0 },
