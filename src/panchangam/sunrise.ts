@@ -31,11 +31,13 @@ const RADIANS_PER_MAS = (2 * Math.PI) / FULL_CIRCLE_MAS;
 /** 34′ of refraction and 16′ for the Sun's radius. Source: SPEC.md section 2, `sunrise.v1`. */
 const RISING_ALTITUDE_MAS = -50 * 60_000;
 /**
- * How much lower the Sun stands for someone on the surface than from the Earth's centre, where
- * `Sky` measures. Source: solar parallax, 8.794143″ at 1 au. It delays sunrise by about 0.6 s.
+ * Solar parallax in milliarcseconds: how much lower the Sun stands seen from the place than from
+ * the Earth's centre, where `Sky` measures. Source: 8.794143″ at 1 au; it varies by 0.15″. It
+ * delays sunrise by about 0.6 seconds in Chennai and up to about 2 seconds at 60° of latitude.
  */
 const SOLAR_PARALLAX_MAS = 8_794;
-const SIN_RISING = Math.sin((RISING_ALTITUDE_MAS + SOLAR_PARALLAX_MAS) * RADIANS_PER_MAS);
+const GEOCENTRIC_RISING_ALTITUDE_MAS = RISING_ALTITUDE_MAS + SOLAR_PARALLAX_MAS;
+const SIN_RISING = Math.sin(GEOCENTRIC_RISING_ALTITUDE_MAS * RADIANS_PER_MAS);
 
 /** The Tamil day's frame: the last sunrise at or before `at`, its sunset, and the next sunrise. */
 export function solarDayAt(sky: Sky, place: Place, at: UtcMs): SolarDay | NoSunrise {
