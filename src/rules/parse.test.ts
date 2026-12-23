@@ -53,7 +53,7 @@ describe("a problem names its place and what was expected", () => {
       ],
     });
     expect(found).toEqual([
-      expect.stringMatching(/^of\[0\]\.body: expected one of sun, .*, got "jupitre"$/),
+      expect.stringMatching(/^of\[0\]\.body: expected one of lagnam, sun, .*, got "jupitre"$/),
       'of[0].chart: expected one of D1, D9, D10, got "D7"',
       "of[0].signs[0]: expected a whole number from 1 to 12, got 0",
       "of[0].signs[1]: expected a whole number from 1 to 12, got 13",

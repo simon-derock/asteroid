@@ -1,5 +1,5 @@
 import type { Body, Sky } from "../ephemeris/sky.ts";
-import { type Chart, type Fact, isClearOfSun, type SignIn, sunLimitOf } from "../rules/index.ts";
+import { type Chart, isClearOfSun, type SignIn, sunLimitOf } from "../rules/index.ts";
 import { FULL_CIRCLE_MAS, type Mas, SIGN_MAS, wrapMas } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
 import {
@@ -11,8 +11,10 @@ import {
   staysBetween,
 } from "./stays.ts";
 
-/** The facts that are the same everywhere on Earth and depend on positions alone. */
-export type SkyFact = Extract<Fact, { kind: "sign" | "clearOfSun" }>;
+/** A fact that is the same everywhere on Earth and depends on positions alone. */
+export type SkyFact =
+  | { readonly kind: "sign"; readonly body: Body; readonly chart: Chart }
+  | { readonly kind: "clearOfSun"; readonly body: Body };
 
 const MINUTE = 60_000;
 const DAY = 86_400_000;

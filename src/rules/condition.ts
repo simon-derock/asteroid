@@ -1,4 +1,4 @@
-import type { Body } from "../ephemeris/sky.ts";
+import { BODIES, type Body } from "../ephemeris/sky.ts";
 import type { House, Sign } from "../units/angle.ts";
 
 // The rule language of SPEC.md section 8. Rules, boards and searches all use it (RULE-001).
@@ -7,7 +7,11 @@ import type { House, Sign } from "../units/angle.ts";
 export const CHARTS = ["D1", "D9", "D10"] as const;
 export type Chart = (typeof CHARTS)[number];
 
-export const REFERENCES = ["lagnam", "moon", "sun"] as const;
+export const POINTS = ["lagnam", ...BODIES] as const;
+/** Anything with a sign. The Lagnam is the point that rises, so it needs a place. */
+export type Point = (typeof POINTS)[number];
+
+export const REFERENCES = ["lagnam", "moon", "sun"] as const satisfies readonly Point[];
 /** Where houses are counted from. The reference itself is in house 1. */
 export type Reference = (typeof REFERENCES)[number];
 
@@ -30,7 +34,7 @@ export type Condition =
 export type Leaf =
   | {
       readonly kind: "inSign";
-      readonly body: Body;
+      readonly body: Point;
       readonly chart: Chart;
       readonly signs: readonly Sign[];
     }

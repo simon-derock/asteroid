@@ -7,15 +7,13 @@ import {
   LIMB_VALUES,
   type Limb,
   leavesOf,
-  type Reference,
+  type Point,
 } from "./condition.ts";
 import { ASPECTS, dignitiesIn, SIGN_LORDS, sunLimitOf } from "./tables.ts";
 
 /** Something about the sky that is a small whole number and stays the same for a while. */
 export type Fact =
-  | { readonly kind: "sign"; readonly body: Body; readonly chart: Chart }
-  /** The D1 sign of the Lagnam. */
-  | { readonly kind: "lagnam" }
+  | { readonly kind: "sign"; readonly body: Point; readonly chart: Chart }
   /** 1 when the body is clear of the Sun, otherwise 0. */
   | { readonly kind: "clearOfSun"; readonly body: Body }
   | { readonly kind: "limb"; readonly limb: Limb };
@@ -33,7 +31,7 @@ export interface LeafTest {
 }
 
 const first = (facts: ArrayLike<number>): number => facts[0] as number;
-const d1 = (body: Body): Fact => ({ kind: "sign", body, chart: "D1" });
+const d1 = (body: Point): Fact => ({ kind: "sign", body, chart: "D1" });
 
 export function leafTest(leaf: Leaf): LeafTest {
   switch (leaf.kind) {
@@ -45,7 +43,7 @@ export function leafTest(leaf: Leaf): LeafTest {
       };
     case "inHouse":
       return {
-        facts: [referenceFact(leaf.from), d1(leaf.body)],
+        facts: [d1(leaf.from), d1(leaf.body)],
         valueOf: (facts) => houseFrom(facts[0] as Sign, facts[1] as Sign),
         accepts: accepting(12, leaf.houses),
       };
@@ -55,7 +53,7 @@ export function leafTest(leaf: Leaf): LeafTest {
       return aspectTest(leaf);
     case "ownsHouse":
       return {
-        facts: [{ kind: "lagnam" }],
+        facts: [d1("lagnam")],
         valueOf: first,
         accepts: signsWhere((lagnam) => housesOwned(leaf.body, lagnam).some(isIn(leaf.houses))),
       };
@@ -106,7 +104,8 @@ export function distanceFromSun(ahead: Mas): number {
 
 /** The Lagnam and the weekday, which starts at sunrise, are the only facts that need a place. */
 export function factNeedsPlace(fact: Fact): boolean {
-  return fact.kind === "lagnam" || (fact.kind === "limb" && fact.limb === "vaaram");
+  if (fact.kind === "limb") return fact.limb === "vaaram";
+  return fact.body === "lagnam";
 }
 
 /** Whether a condition can only be decided for a known place (SOLVE-005). */
@@ -125,17 +124,13 @@ function aspectTest(leaf: Extract<Leaf, { kind: "aspects" }>): LeafTest {
   }
   const stepsToHouse = leaf.to - 1;
   return {
-    facts: [d1(leaf.from), { kind: "lagnam" }],
+    facts: [d1(leaf.from), d1("lagnam")],
     valueOf: (facts) => {
       const target = (((facts[1] as number) - 1 + stepsToHouse) % 12) + 1;
       return houseFrom(facts[0] as Sign, target as Sign);
     },
     accepts,
   };
-}
-
-function referenceFact(from: Reference): Fact {
-  return from === "lagnam" ? { kind: "lagnam" } : d1(from);
 }
 
 function allEqual(facts: ArrayLike<number>): number {

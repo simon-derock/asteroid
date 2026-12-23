@@ -1,6 +1,5 @@
-import type { Body } from "../ephemeris/sky.ts";
 import { wrapMas } from "../units/angle.ts";
-import { type Condition, type Leaf, LIMB_VALUES, leavesOf } from "./condition.ts";
+import { type Condition, type Leaf, LIMB_VALUES, leavesOf, type Point } from "./condition.ts";
 import { evaluate } from "./evaluate.ts";
 import { type Fact, leafTest } from "./facts.ts";
 import { momentOf, type SignIn } from "./moment.ts";
@@ -51,17 +50,15 @@ function bordersShown(leaf: Leaf, example: Example, signIn: SignIn): readonly ("
 }
 
 function justBefore(example: Example, fact: Fact): readonly Example[] {
-  const { longitudes, lagnam, limbs } = example;
+  const { longitudes, limbs } = example;
   switch (fact.kind) {
     case "sign":
     case "clearOfSun":
-      return bodiesIn(fact).flatMap((body) => {
-        const longitude = longitudes[body];
+      return pointsIn(fact).flatMap((point) => {
+        const longitude = longitudes[point];
         if (longitude === undefined) return [];
-        return { ...example, longitudes: { ...longitudes, [body]: wrapMas(longitude - 1) } };
+        return { ...example, longitudes: { ...longitudes, [point]: wrapMas(longitude - 1) } };
       });
-    case "lagnam":
-      return lagnam === undefined ? [] : [{ ...example, lagnam: wrapMas(lagnam - 1) }];
     case "limb": {
       const value = limbs?.[fact.limb];
       if (value === undefined) return [];
@@ -74,16 +71,15 @@ function justBefore(example: Example, fact: Fact): readonly Example[] {
 function missingFrom(example: Example, condition: Condition): readonly string[] {
   const missing = new Set<string>();
   for (const fact of leavesOf(condition).flatMap((leaf) => leafTest(leaf).facts)) {
-    for (const body of bodiesIn(fact)) {
-      if (example.longitudes[body] === undefined) missing.add(body);
+    for (const point of pointsIn(fact)) {
+      if (example.longitudes[point] === undefined) missing.add(point);
     }
-    if (fact.kind === "lagnam" && example.lagnam === undefined) missing.add("lagnam");
     if (fact.kind === "limb" && example.limbs?.[fact.limb] === undefined) missing.add(fact.limb);
   }
   return [...missing];
 }
 
-function bodiesIn(fact: Fact): readonly Body[] {
+function pointsIn(fact: Fact): readonly Point[] {
   if (fact.kind === "sign") return [fact.body];
   return fact.kind === "clearOfSun" ? [fact.body, "sun"] : [];
 }

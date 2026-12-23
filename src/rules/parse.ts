@@ -1,6 +1,14 @@
 import { BODIES, type Body } from "../ephemeris/sky.ts";
 import { FULL_CIRCLE_MAS, type House, type Mas, type Sign } from "../units/angle.ts";
-import { CHARTS, type Condition, DIGNITIES, LIMB_VALUES, LIMBS, REFERENCES } from "./condition.ts";
+import {
+  CHARTS,
+  type Condition,
+  DIGNITIES,
+  LIMB_VALUES,
+  LIMBS,
+  POINTS,
+  REFERENCES,
+} from "./condition.ts";
 import { ASPECTS, EXALTATION, signsOwnedBy, sunLimitOf } from "./tables.ts";
 
 // Rule files and shared boards are untrusted. Everything is checked here, once, and every
@@ -182,7 +190,7 @@ function readFields(
       return of && count !== undefined ? { kind, count, of } : undefined;
     }
     case "inSign": {
-      const body = reader.body(fields.body, at("body"));
+      const body = reader.oneOf(fields.body, at("body"), POINTS);
       const chart = reader.oneOf(fields.chart, at("chart"), CHARTS);
       const signs = reader.list(fields.signs, at("signs"), (item, where) =>
         reader.whole(item, where, 1, 12),

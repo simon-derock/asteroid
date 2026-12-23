@@ -10,6 +10,7 @@ const gajakesari = {
   name: { ta: "கஜகேசரி யோகம்", en: "Gajakesari Yoga" },
   source: { text: "Brihat Parashara Hora Shastra", verse: "to be confirmed" },
   variant: "Counted from the Moon alone",
+  effect: "supports",
   status: "draft",
   when: { kind: "inHouse", body: "jupiter", from: "moon", houses: [1, 4, 7, 10] },
   examples: [
@@ -41,7 +42,7 @@ describe("RULE-003 a rule names itself and its source", () => {
     expect(read(approved)).toEqual(approved);
   });
 
-  it.each(["id", "name", "source", "variant", "status", "when", "examples"])(
+  it.each(["id", "name", "source", "variant", "effect", "status", "when", "examples"])(
     "refuses a rule without %s",
     (key) => {
       expect(problems({ ...gajakesari, [key]: undefined })).not.toEqual([]);
@@ -111,8 +112,7 @@ describe("RULE-004 a rule is proved by its examples", () => {
     const DEGREE = 3_600_000;
     const at = (lagnam: number, moon: number, tithi: number, holds: boolean) => ({
       holds,
-      longitudes: { sun: 0, moon },
-      lagnam,
+      longitudes: { sun: 0, moon, lagnam },
       limbs: { tithi },
     });
     const examples = [
@@ -123,10 +123,10 @@ describe("RULE-004 a rule is proved by its examples", () => {
   });
 
   it("reads limbs and the Lagnam within their ranges", () => {
-    const example = { holds: true, longitudes: { moon: -1 }, lagnam: 0.5, limbs: { tithi: 31 } };
+    const example = { holds: true, longitudes: { moon: -1, lagnam: 0.5 }, limbs: { tithi: 31 } };
     expect(problems({ ...gajakesari, examples: [example] })).toEqual([
+      "examples[0].longitudes.lagnam: expected a whole number from 0 to 1295999999, got 0.5",
       "examples[0].longitudes.moon: expected a whole number from 0 to 1295999999, got -1",
-      "examples[0].lagnam: expected a whole number from 0 to 1295999999, got 0.5",
       "examples[0].limbs.tithi: expected a whole number from 1 to 30, got 31",
     ]);
   });

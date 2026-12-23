@@ -10,6 +10,8 @@ export {
   LIMBS,
   type Limb,
   leavesOf,
+  POINTS,
+  type Point,
   partsOf,
   REFERENCES,
   type Reference,
@@ -37,6 +39,7 @@ export { type Parsed, type Problem, parseCondition } from "./parse.ts";
 export {
   type ApprovedRule,
   type DraftRule,
+  type Effect,
   type Example,
   parseRule,
   parseRulebook,

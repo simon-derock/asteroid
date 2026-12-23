@@ -1,9 +1,12 @@
-import { BODIES } from "../ephemeris/sky.ts";
-import { type Condition, LIMB_VALUES, LIMBS } from "./condition.ts";
+import { type Condition, LIMB_VALUES, LIMBS, POINTS } from "./condition.ts";
 import type { Arrangement } from "./moment.ts";
 import { join, type Parsed, Reader, readCondition } from "./parse.ts";
 
 // A rule is data (RULE-001): a condition, where it comes from, and examples that prove it.
+
+const EFFECTS = ["supports", "weakens", "neutral"] as const;
+/** What a match means. Only support may be shown to users (POS-001); the rest orders results. */
+export type Effect = (typeof EFFECTS)[number];
 
 interface RuleBase {
   /** Permanent, such as `yoga.gajakesari.a`. */
@@ -12,6 +15,7 @@ interface RuleBase {
   readonly source: { readonly text: string; readonly verse: string };
   /** Which reading this is. Sources that disagree become separate rules (RULE-006). */
   readonly variant: string;
+  readonly effect: Effect;
   readonly when: Condition;
   readonly examples: readonly Example[];
 }
@@ -36,7 +40,7 @@ export interface Example extends Arrangement {
 const ID = /^[a-z0-9]+(?:[.-][a-z0-9]+)+$/;
 /** Allowed while a rule is a draft, never once it is approved. */
 const UNSETTLED_VERSE = /^(?:unknown|to be confirmed)$/i;
-const RULE_KEYS = ["id", "name", "source", "variant", "status", "when", "examples"];
+const RULE_KEYS = ["id", "name", "source", "variant", "effect", "status", "when", "examples"];
 
 export function parseRule(data: unknown): Parsed<Rule> {
   const reader = new Reader();
@@ -95,14 +99,16 @@ function readRule(reader: Reader, data: unknown, path: string): Rule | undefined
   const name = readTexts(reader, fields.name, at("name"), ["ta", "en"]);
   const source = readTexts(reader, fields.source, at("source"), ["text", "verse"]);
   const variant = reader.text(fields.variant, at("variant"));
+  const effect = reader.oneOf(fields.effect, at("effect"), EFFECTS);
   const when = readCondition(reader, fields.when, at("when"));
   const examples = reader.list(fields.examples, at("examples"), (item, where) =>
     readExample(reader, item, where),
   );
   const status = reader.oneOf(fields.status, at("status"), ["draft", "approved"]);
   const approval = readApproval(reader, status, fields.approvedBy, source?.verse, at);
-  if (!id || !name || !source || !variant || !when || !examples || !approval) return undefined;
-  return { id, name, source, variant, when, examples, ...approval };
+  if (!id || !name || !source || !variant || !effect || !when || !examples || !approval)
+    return undefined;
+  return { id, name, source, variant, effect, when, examples, ...approval };
 }
 
 function readApproval(
@@ -138,7 +144,7 @@ function readTexts<Key extends string>(
 }
 
 function readExample(reader: Reader, data: unknown, path: string): Example | undefined {
-  const fields = reader.record(data, path, ["holds", "longitudes"], ["lagnam", "limbs"]);
+  const fields = reader.record(data, path, ["holds", "longitudes"], ["limbs"]);
   if (fields === undefined) return undefined;
   const { holds } = fields;
   if (typeof holds !== "boolean") reader.reject(join(path, "holds"), "expected true or false");
@@ -147,11 +153,9 @@ function readExample(reader: Reader, data: unknown, path: string): Example | und
     reader,
     fields.longitudes,
     join(path, "longitudes"),
-    BODIES,
+    POINTS,
     longitude,
   );
-  const lagnam =
-    fields.lagnam === undefined ? undefined : longitude(fields.lagnam, join(path, "lagnam"));
   const limbs =
     fields.limbs === undefined
       ? undefined
@@ -162,7 +166,6 @@ function readExample(reader: Reader, data: unknown, path: string): Example | und
   return {
     holds,
     longitudes,
-    ...(lagnam === undefined ? {} : { lagnam }),
     ...(limbs === undefined ? {} : { limbs }),
   };
 }
