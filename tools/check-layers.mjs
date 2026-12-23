@@ -3,6 +3,7 @@
 import { globSync, readFileSync } from "node:fs";
 import { dirname, join, normalize, sep } from "node:path";
 
+// Tests beside the code may also use the helpers in tests/support/.
 const ORDER = [
   "units",
   "ephemeris",
@@ -10,7 +11,9 @@ const ORDER = [
   "chart",
   "rules",
   "solver",
+  "places",
   "fame",
+  "ask",
   "present",
   "app",
 ];
@@ -23,6 +26,8 @@ for (const file of globSync("src/**/*.{ts,tsx}")) {
     /(?:from|import)\s*\(?\s*"(\.[^"]+)"/g,
   )) {
     const other = normalize(join(dirname(file), target)).split(sep);
+    const helper = other[0] === "tests" && other[1] === "support";
+    if (helper && /\.test\.tsx?$/.test(file)) continue;
     if (other[0] !== "src") problems.push(`${file}: src may not import ${target}`);
     else if (ORDER.indexOf(other[1]) > own)
       problems.push(`${file}: ${ORDER[own]} may not import ${other[1]}`);
