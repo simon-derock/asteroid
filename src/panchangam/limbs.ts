@@ -47,7 +47,7 @@ const MOON_SPEED = { slowest: 11, fastest: 16 };
 const MOON_MINUS_SUN_SPEED = { slowest: 10, fastest: 15 };
 const MOON_PLUS_SUN_SPEED = { slowest: 12, fastest: 17 };
 
-export const LIMB_ANGLES: Readonly<Record<LimbKind, GrowingAngle>> = {
+const LIMB_ANGLES: Readonly<Record<LimbKind, GrowingAngle>> = {
   tithi: { exactAt: moonMinusSun, partMas: TITHI_MAS, ...MOON_MINUS_SUN_SPEED },
   nakshatra: { exactAt: moon, partMas: NAKSHATRA_MAS, ...MOON_SPEED },
   yoga: { exactAt: moonPlusSun, partMas: NAKSHATRA_MAS, ...MOON_PLUS_SUN_SPEED },
