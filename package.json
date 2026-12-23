@@ -8,10 +8,13 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "build": "vite build",
     "check": "npm run lint && npm run types && npm run layers && npm run trace && npm test",
+    "dev": "vite",
     "format": "biome check --write .",
     "layers": "node tools/check-layers.mjs",
     "lint": "biome ci .",
+    "preview": "vite preview --base /asteroid/",
     "test": "vitest run",
     "trace": "node tools/trace.mjs",
     "types": "tsc --noEmit && tsc --noEmit -p src/app"
