@@ -117,7 +117,9 @@ async function goneFromWeb(address) {
 
 async function main() {
   const list = ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.md"];
-  const files = execFileSync("git", list, { encoding: "utf8" }).split("\0").filter(existsSync);
+  const listed = execFileSync("git", list, { encoding: "utf8" }).split("\0");
+  // Lines in the log of BOARD.md are never corrected, so checking them would block everyone.
+  const files = listed.filter((file) => file !== "BOARD.md" && existsSync(file));
   const scripts = Object.keys(JSON.parse(readFileSync("package.json", "utf8")).scripts);
   const read = (path) => {
     if (!existsSync(path)) return undefined;
