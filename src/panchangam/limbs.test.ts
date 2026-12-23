@@ -89,28 +89,31 @@ describe("PAN-006 limbs with a Moon and Sun of any allowed speed", () => {
       moon: { at: START, degrees: s.moonStart, perDay: s.moon },
     });
 
-  it.each(LIMB_KINDS)("holds the %s from its start until just before its end", (limb: LimbKind) => {
-    fc.assert(
-      fc.property(speeds, fc.integer({ min: -40 * DAY, max: 40 * DAY }), (speed, offset) => {
-        const sky = skyOf(speed);
-        const now = utcMs(START + offset);
-        const found = limbAt(sky, limb, now);
-        const number = (ms: number) => limbNumberAt(sky, limb, ms as UtcMs);
-        expect(found.start).toBeLessThanOrEqual(now);
-        expect(found.end).toBeGreaterThan(now);
-        expect(number(now)).toBe(found.number);
-        expect(number(found.start)).toBe(found.number);
-        expect(number(found.end - 1)).toBe(found.number);
-        const count = { tithi: 30, nakshatra: 27, yoga: 27, karana: 60 }[limb];
-        expect(number(found.end)).toBe((found.number % count) + 1);
-        expect(number(found.start - 1)).toBe(((found.number - 2 + count) % count) + 1);
-      }),
-    );
-  });
+  it.each(LIMB_KINDS)(
+    "holds the %s from its start until just before its end",
+    async (limb: LimbKind) => {
+      await fc.assert(
+        fc.property(speeds, fc.integer({ min: -40 * DAY, max: 40 * DAY }), (speed, offset) => {
+          const sky = skyOf(speed);
+          const now = utcMs(START + offset);
+          const found = limbAt(sky, limb, now);
+          const number = (ms: number) => limbNumberAt(sky, limb, ms as UtcMs);
+          expect(found.start).toBeLessThanOrEqual(now);
+          expect(found.end).toBeGreaterThan(now);
+          expect(number(now)).toBe(found.number);
+          expect(number(found.start)).toBe(found.number);
+          expect(number(found.end - 1)).toBe(found.number);
+          const count = { tithi: 30, nakshatra: 27, yoga: 27, karana: 60 }[limb];
+          expect(number(found.end)).toBe((found.number % count) + 1);
+          expect(number(found.start - 1)).toBe(((found.number - 2 + count) % count) + 1);
+        }),
+      );
+    },
+  );
 });
 
-it("PAN-002 PAN-004 agree with the formulas in the spec, to the rounding of one position", () => {
-  fc.assert(
+it("PAN-002 PAN-004 agree with the formulas in the spec, to the rounding of one position", async () => {
+  await fc.assert(
     fc.property(fc.integer({ min: 0, max: 20_000 * DAY }), (offset) => {
       const now = utcMs(Date.UTC(1950, 0, 1) + offset);
       const sun = even.siderealLongitude("sun", now);
