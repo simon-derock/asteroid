@@ -14,13 +14,25 @@
     "lint": "biome ci .",
     "test": "vitest run",
     "trace": "node tools/trace.mjs",
-    "types": "tsc --noEmit"
+    "types": "tsc --noEmit && tsc --noEmit -p src/app"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
     "fast-check": "5.0.1",
     "typescript": "7.1.2",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
