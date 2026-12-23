@@ -54,9 +54,9 @@ def largest_gap(found: Array, expected: Array) -> float:
 
 def test_the_manifest_describes_the_file() -> None:
     """EPH-006, DATA-001"""
-    assert MANIFEST["byteLength"] == len(DATA)
+    assert MANIFEST["bytes"] == len(DATA)
     assert MANIFEST["sha256"] == hashlib.sha256(DATA).hexdigest()
-    for field in ("version", "sources", "range"):
+    for field in ("version", "origin", "licence", "range"):
         assert MANIFEST[field]
 
 
