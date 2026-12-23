@@ -1,0 +1,14 @@
+{
+  "file": "zones.json",
+  "version": "2026f",
+  "origin": "https://www.iana.org/time-zones",
+  "sourceFile": "tzdata.zi",
+  "sourceSha256": "49d01476c12dacecef55c4b02dc7080c743325880081f332701f682ca840262c",
+  "licence": "Public domain",
+  "firstDate": "1900-01-01",
+  "lastDate": "2099-12-31",
+  "zones": 447,
+  "links": 151,
+  "bytes": 314901,
+  "sha256": "3f353944e66344c9b21fc6347e42ecc3d08534b095b7830990f28dea18098a77"
+}
