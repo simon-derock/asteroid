@@ -1,12 +1,9 @@
-import { DEGREE_MAS } from "../units/angle.ts";
 import type { Centuries } from "./time-scale.ts";
 
 /**
- * Longitude of the Moon's mean ascending node from the mean equinox of date (node.mean.v1).
- * Source: Meeus, Astronomical Algorithms, 2nd edition, equation 47.7, after Chapront.
+ * Mean longitude of the Moon's ascending node, from the mean equinox of date (node.mean.v1), in
+ * milliarcseconds. Source: IERS Conventions (2010), section 5.7, after Simon and others (1994).
  */
 export function meanNode(t: Centuries): number {
-  const degrees =
-    (((-t / 60_616_000 + 1 / 467_441) * t + 0.0020754) * t - 1934.1362891) * t + 125.0445479;
-  return degrees * DEGREE_MAS;
+  return (((-0.05939 * t + 7.702) * t + 7472.2) * t - 6_962_890_543.1) * t + 450_160_398.036;
 }
