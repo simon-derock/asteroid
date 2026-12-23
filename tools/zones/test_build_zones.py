@@ -15,8 +15,6 @@ import pytest
 from build_zones import (
     DAY,
     TARGET,
-    WINDOW_END,
-    WINDOW_START,
     Change,
     build,
     changes_from_rule,
@@ -35,8 +33,8 @@ def periods(line: str) -> list[tuple[int, int]]:
     """Decodes one line of the file into (start, offset) pairs."""
     offsets, order, gaps = line.split("|")
     table = [int(text, 36) for text in offsets.split()]
-    wall = seconds_at(date(1900, 1, 1))
-    found = [(WINDOW_START, table[0])]
+    wall = DATA["start"]
+    found = [(DATA["start"], table[0])]
     for digit, gap in zip(order, gaps.split(), strict=True):
         wall += int(gap, 36)
         found.append((wall - found[-1][1], table[int(digit, 36)]))
@@ -82,7 +80,7 @@ def test_time_001_every_zone_agrees_with_python(part: int) -> None:
             assert offset_in_python(zone, start - 1) == old, (name, start)
             assert offset_in_python(zone, start) == new, (name, start)
         # A change missing from the file would show between the ones it has.
-        ends = [start for start, _ in found[1:]] + [WINDOW_END]
+        ends = [start for start, _ in found[1:]] + [DATA["end"]]
         for (start, offset), end in zip(found, ends, strict=True):
             for at in range(start, end, 3 * DAY):
                 assert offset_in_python(zone, at) == offset, (name, at)
