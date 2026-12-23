@@ -57,8 +57,8 @@ const degreesOf = (result: Lagnam): number =>
   result.kind === "rising" ? result.longitude / DEGREE_MAS : Number.NaN;
 
 describe("CHART-001 the Lagnam", () => {
-  it("is the point of the ecliptic on the eastern horizon, to 1 mas, up to 66 degrees north and south", () => {
-    fc.assert(
+  it("is the point of the ecliptic on the eastern horizon, to 1 mas, up to 66 degrees north and south", async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           siderealTime: fc.double({ min: 0, max: 359.999999, noNaN: true }),

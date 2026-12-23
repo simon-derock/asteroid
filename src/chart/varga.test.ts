@@ -102,8 +102,8 @@ describe("VARGA-001 the 16 divisional charts", () => {
     });
   });
 
-  it("counts D9 continuously from Mesham, one sign for each pada", () => {
-    fc.assert(
+  it("counts D9 continuously from Mesham, one sign for each pada", async () => {
+    await fc.assert(
       fc.property(longitude, (at) => {
         expect(vargaSign("D9", at)).toBe((Math.floor(at / PADA_MAS) % 12) + 1);
       }),
