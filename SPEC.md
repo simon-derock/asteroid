@@ -38,12 +38,13 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 | ID | Definition | Value |
 |---|---|---|
 | `sunrise.v1` | Sunrise and sunset | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius) as seen from the place, so about 8.8″ of solar parallax counts. Sea level, flat horizon |
-| `tamilDay.v1` | Tamil day | From one sunrise to the next at the given place |
-| `tamilMonth.v1` | First day of a Tamil month | The first Tamil day whose sunset finds the Sun in the new sidereal sign |
-| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT. ΔT comes from IERS data up to the last measured month, then from the model of Stephenson, Morrison and Hohenkerk (2016) |
+| `tamilDay.v1` | Tamil day | From one sunrise to the next at the given place. Where the Sun does not rise that day there is no Tamil day, and the app says so |
+| `tamilMonth.v1` | First day of a Tamil month | The first Tamil day whose sunset, at the given place, finds the Sun in the new sidereal sign |
+| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT, with the ΔT table bundled in Skyfield 1.55: IERS data and predictions to January 2027, then the model of Stephenson, Morrison and Hohenkerk (2016). Newer data makes a new version |
 | `ayanamsa.lahiri.v1` | Ayanamsa | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession |
-| `node.mean.v1` | Rahu | Mean lunar node. Ketu is exactly opposite |
+| `node.mean.v1` | Rahu | Mean longitude of the Moon's ascending node by the IERS polynomial, in arcseconds with T in Julian centuries TT from J2000.0: 450160.398036 − 6962890.5431 T + 7.4722 T² + 0.007702 T³ − 0.00005939 T⁴. Ketu is exactly opposite |
 | `house.wholeSign.v1` | Houses | The Lagnam's sign is house 1; each following sign is the next house |
+| `vimshottari.v1` | Order and years of the dasa lords | Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17, starting from Ashwini with Ketu |
 | `dasaYear.v1` | Vimshottari year | 365.25 days (awaiting astrologer review) |
 
 `sunrise.v1` differs by a few minutes from the "centre of the disc, no refraction" sunrise that some almanacs use. For Chennai on 2026-12-24 the prototype gave 06:27 and 06:31.
@@ -52,7 +53,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 
 - **NUM-001 [v1]** Angles that decide a boundary are whole numbers of milliarcseconds (mas), from 0 up to but not including 1,296,000,000.
 - **NUM-002 [v1]** Intervals include their start and exclude their end: `[start, end)`. A planet exactly at 30°00′00″ is in the second sign.
-- **NUM-003 [v1]** Instants are whole milliseconds of UTC. Results are shown to the minute and stored to the second.
+- **NUM-003 [v1]** Instants are whole milliseconds of UTC, inside the engine and when saved. A time shown to the minute is what a clock would show then: 06:27:36 is shown as 06:27.
 - **NUM-004 [v1]** Angles, instants, Julian days, signs and houses are separate types. Passing one where another is expected does not compile.
 
 Exact sizes in mas:
@@ -74,9 +75,10 @@ For a divisor that does not split a sign into whole mas (such as D7), the part i
 - **TIME-001 [v1]** Input is a local date, a local time and a place. The app converts them with IANA time zone rules bundled in the app, so every browser gives the same answer.
 - **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses between two instants. For a skipped time they are the same clock reading with the old and with the new offset.
 - **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31, as local dates. Planet data extends past both ends so that every local time in the range works.
-- **TIME-004 [v1]** UTC is used as UT1 everywhere, so one clock drives the Earth's rotation and, through `deltaT.v1`, the planets. The two differ by at most 0.9 seconds while leap seconds are in use. That moves the Lagnam by about 16″ at most at Chennai's latitude, and the Moon by about 0.5″.
+- **TIME-004 [v1]** UTC is used as UT1 everywhere, so one clock drives the Earth's rotation and, through `deltaT.v1`, the planets. The two differ by at most 0.9 seconds while leap seconds are in use. That moves the Lagnam by about 16″ at most at Chennai's latitude, and the Moon by about 0.5″. If leap seconds end, as planned for 2035, far future times drift by a few seconds more.
 - **TIME-005 [v1]** The app shows both days when they differ: the calendar day and the Tamil day.
-- **TIME-006 [v1]** A birth within 5 minutes of sunrise shows both possible Tamil days, because clock error can change the answer.
+- **TIME-006 [v1]** A birth close to sunrise shows both possible Tamil days, because clock error or another definition of sunrise can change the answer. Close means within 5 minutes up to 40° of latitude, and within 12 minutes beyond it.
+- **TIME-007 [v1]** For dates before 1970, the app notes that time zone records are certain only for each zone's main city.
 
 Example for TIME-005, Chennai:
 
@@ -104,19 +106,20 @@ The panchangam is the base layer. The board, the search and the rules all use it
 - **PAN-003 [v1]** Nakshatra is `floor(Moon / 13°20′) + 1`, from 1 to 27, with pada 1 to 4.
 - **PAN-004 [v1]** Yoga is `floor((Moon + Sun) / 13°20′) + 1`, from 1 to 27, using sidereal longitudes.
 - **PAN-005 [v1]** Karana is the half-tithi, from 1 to 60. Number 1 is Kimstughna, 2 to 57 repeat the seven moving karanas starting with Bava, and 58 to 60 are Shakuni, Chatushpada and Naga.
-- **PAN-006 [v1]** Every element shows its start and end time, accurate to 1 second in calculation. A tithi or nakshatra that is skipped or repeated at sunrise is handled.
+- **PAN-006 [v1]** Every element shows its start and end time, within 1 second of the exact crossing in the planet data used. One that covers two sunrises belongs to both days. One that covers none is listed in the day in which it falls.
 - **PAN-007 [v1]** For a birth, tithi, nakshatra, yoga and karana are those at the moment of birth. Weekday and Tamil date are those of the Tamil day.
-- **PAN-008 [v1]** Tamil date and month follow `tamilMonth.v1`.
+- **PAN-008 [v1]** Tamil date and month follow `tamilMonth.v1`. When the Sun enters a sign within 60 seconds of sunset, the app notes that the month could begin a day earlier or later.
+- **PAN-011 [v1]** Outside India, when the Tamil date in Chennai differs from the local one, both are shown.
 - **PAN-009 [v1]** For years with a published Tamil Nadu holiday list, a holiday that falls on a different day from the Thirukkanitham date is shown beside it. In 2026, Thai 1 is 14 January and the Pongal holiday is 15 January.
 - **PAN-010 [v1]** Anything that depends on the day or night lord, such as horai or Maandhi, uses the Tamil day, never the calendar day.
 
 ## 7. Chart
 
-- **CHART-001 [v1]** The Lagnam is computed for the exact place and time with true obliquity and apparent sidereal time. It agrees with the reference within 1″ between latitudes 60°S and 60°N.
+- **CHART-001 [v1]** The Lagnam is computed for the exact place and time with true obliquity and apparent sidereal time, then made sidereal by removing nutation and mean ayanamsa. Latitude is the one printed on maps. It agrees with the reference within 1″ between latitudes 60°S and 60°N.
 - **CHART-002 [v1]** The chart is drawn in the South Indian style: signs stay fixed and planets move. No other style is offered.
 - **CHART-003 [v1]** Each planet shows sign, degree, nakshatra, pada and house.
 - **CHART-004 [v1]** The app shows how long each part of the chart stays the same around the given time. Example: "The Lagnam holds from 05:12 to 07:20; the D9 Lagnam holds from 05:58 to 06:11."
-- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam.
+- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 5 days.
 
 ### 7.1 Divisional charts
 
@@ -124,14 +127,14 @@ The panchangam is the base layer. The board, the search and the rules all use it
 - **VARGA-002 [v1]** Only D1, D9 and D10 can be searched.
 - **VARGA-003 [v1]** D60 always shows that its Lagnam changes about every 2 minutes.
 
-Signs are numbered 1 to 12 from Mesham. "Odd" and "even" refer to that number. The part number `k` starts at 0 and the result counts forward from the start sign.
+Signs are numbered 1 to 12 from Mesham. "Odd" and "even" refer to that number. The part number `k` starts at 0. Unless the table names the sign of each part, the result counts forward `k` signs from the start sign. "9th from it" counts the sign itself as the 1st.
 
 | Chart | Start sign |
 |---|---|
 | D1 | The sign itself |
-| D2 | Odd: Simmam, then Kadagam. Even: Kadagam, then Simmam |
-| D3 | 1st, 5th and 9th from the sign |
-| D4 | 1st, 4th, 7th and 10th from the sign |
+| D2 | Two parts. Odd: Simmam, then Kadagam. Even: Kadagam, then Simmam |
+| D3 | Three parts: the sign itself, then the 5th and the 9th from it |
+| D4 | Four parts: the sign itself, then the 4th, 7th and 10th from it |
 | D7 | Odd: the sign. Even: 7th from it |
 | D9 | Movable: the sign. Fixed: 9th from it. Dual: 5th from it |
 | D10 | Odd: the sign. Even: 9th from it |
@@ -155,7 +158,7 @@ One language describes yogas, good times, board positions and searches. A yoga i
 
 - **RULE-001 [v1]** Rules are data, not code. Adding a rule needs no change to the engine.
 - **RULE-002 [v1]** Evaluating a rule returns a trace: each condition, its result, and the values used.
-- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, and its Tamil and English names.
+- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, and its effect: `supports`, `weakens` or `neutral`.
 - **RULE-004 [v1]** Every rule carries at least one example that matches, one that does not, and one at each boundary.
 - **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Draft rules never reach users.
 - **RULE-006 [v1]** When sources disagree, each version is its own rule. They are never merged silently.
@@ -166,7 +169,7 @@ type Condition =
   | { kind: "all" | "any"; of: Condition[] }
   | { kind: "not"; of: Condition }
   | { kind: "atLeast"; count: number; of: Condition[] }
-  | { kind: "inSign"; body: Body; chart: Chart; signs: Sign[] }
+  | { kind: "inSign"; body: Body | "lagnam"; chart: Chart; signs: Sign[] }
   | { kind: "inHouse"; body: Body; from: Reference; houses: House[] }
   | { kind: "together"; bodies: Body[] }
   | { kind: "aspects"; from: Body; to: Body | House; by?: House[] }
@@ -184,6 +187,7 @@ Example:
 id: yoga.gajakesari.a
 name: { ta: கஜகேசரி யோகம், en: Gajakesari Yoga }
 source: { text: Brihat Parashara Hora Shastra, verse: to be confirmed }
+effect: supports
 status: draft
 when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 ```
@@ -193,7 +197,7 @@ when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 - **SOLVE-001 [v1]** A result is a time window with a start and an end, never a single instant.
 - **SOLVE-002 [v1]** Results equal those of a slow, simple search that checks every instant. This is tested on thousands of random boards.
 - **SOLVE-003 [v1]** No window is missed, however short. A fast index may only shortlist, and it must include every slot in which a match is possible.
-- **SOLVE-004 [v1]** Window edges are the exact crossing times, accurate to 1 second in calculation.
+- **SOLVE-004 [v1]** Window edges are within 1 second of the exact crossing in the planet data used.
 - **SOLVE-005 [v1]** Conditions that do not depend on place are solved first. The Lagnam and sunrise are computed only inside the windows that remain.
 - **SOLVE-006 [v1]** When nothing matches, the search names the smallest changes that produce a match, with the number of windows each one gives.
 - **SOLVE-007 [v1]** "Must" conditions filter. "Prefer" conditions only order the results.
@@ -224,7 +228,7 @@ when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 
 Asteroid shows strengths. It does not show negative findings.
 
-- **POS-001 [v1]** The engine evaluates everything, including factors that weaken a result, and uses them to filter and order. Only supportive findings leave the engine.
+- **POS-001 [v1]** The engine evaluates everything, including factors that weaken a result, and uses them to filter and order. Only findings from approved rules that support the result, and really hold, leave the engine.
 - **POS-002 [v1]** The interface can only receive the `Highlight` type, which has no field for a negative finding. Code that tries to pass one does not compile.
 - **POS-003 [v1]** Positive never means untrue. A yoga that is not formed is never shown as formed.
 - **POS-004 [v1]** If a user asks about something their chart does not have, the answer is neutral and short, followed by what it does have.
@@ -324,7 +328,7 @@ Chennai is 13.0827°N, 80.2707°E, UTC+05:30. Tolerance is 1 second unless state
 | Thai 1 in 2027 | 15 January | The Sun enters at 21:10:22 on the 14th, after sunset |
 | Mean Lahiri ayanamsa, 2000-01-01 12:00 TT | 23.857056° ± 0.2″ | Own formula; another library differs by a constant 0.13″ |
 
-A value needs two independent calculations before it becomes a permanent test. Only the Pournami time has them so far.
+Every astronomical time in this table has two independent calculations. The full set of reference values is in [tests/golden](tests/golden/README.md).
 
 ## 21. Open questions
 
@@ -335,3 +339,4 @@ A value needs two independent calculations before it becomes a permanent test. O
 | OPEN-3 | Which phone model is the reference for the speed budgets? | Board work |
 | OPEN-4 | Exact opening-day rules and their source texts | MUH-001 |
 | OPEN-6 | Terms for reusing the government holiday list | PAN-009 |
+| OPEN-7 | Primary source for the last 0.66″ of `ayanamsa.lahiri.v1`, worth 16 seconds on a Sun entry | A later version of the ayanamsa |

@@ -27,8 +27,8 @@ src/
   solver/       Search over time.
   places/       Offline search for towns, in Tamil and English.
   fame/         Shared features with well-known people.
-  ask/          Turns a question into a board.
   present/      The only door to the interface. Enforces positive-only.
+  ask/          Turns a question into a board.
   app/          React interface, Tamil and English.
 rulebook/       Rules as data, with sources and examples.
 data/           Built packs, each with a manifest (version, source, licence, hash).
