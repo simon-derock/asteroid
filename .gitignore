@@ -1,0 +1,10 @@
+# Private strategy. SPEC.md and ENGINEERING.md are public.
+/PLAN.md
+
+# Build output, installed packages, local caches and agent worktrees.
+/node_modules/
+/dist/
+/.cache/
+/.venv/
+/.worktrees/
+__pycache__/

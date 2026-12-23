@@ -1,0 +1,25 @@
+{
+  "name": "asteroid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "npm run lint && npm run types && npm run layers && npm run trace && npm test",
+    "format": "biome check --write .",
+    "layers": "node tools/check-layers.mjs",
+    "lint": "biome ci .",
+    "test": "vitest run",
+    "trace": "node tools/trace.mjs",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "22.20.8",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
