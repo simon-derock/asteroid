@@ -9,10 +9,11 @@
   },
   "scripts": {
     "build": "vite build",
-    "check": "npm run lint && npm run types && npm run layers && npm run trace && npm run private-data && npm test",
+    "check": "npm run lint && npm run types && npm run layers && npm run trace && npm run licences && npm run private-data && npm test",
     "dev": "vite",
     "format": "biome check --write .",
     "layers": "node tools/check-layers.mjs",
+    "licences": "node tools/licences.mjs",
     "lint": "biome ci .",
     "preview": "vite preview --base /asteroid/",
     "private-data": "node tools/private-data.mjs",
