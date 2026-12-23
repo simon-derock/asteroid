@@ -31,6 +31,7 @@ export type Values =
   | { readonly kind: "ownsHouse"; readonly lagnamSign: Sign; readonly owned: readonly House[] }
   | { readonly kind: "dignity"; readonly sign: Sign; readonly dignities: readonly Dignity[] }
   | { readonly kind: "clearOfSun"; readonly distance: number; readonly limit: number }
+  /** 0 when the limb has no value, such as a weekday where the Sun does not rise. */
   | { readonly kind: "panchangam"; readonly value: number };
 
 /** One condition, its result, the values used, and the same for every condition inside it. */

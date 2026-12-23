@@ -1,8 +1,15 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { BODIES, type Body } from "../ephemeris/sky.ts";
-import { DEGREE_MAS, FULL_CIRCLE_MAS, type House, SIGN_MAS, wrapMas } from "../units/angle.ts";
-import { type Condition, LIMBS, type Limb, partsOf } from "./condition.ts";
+import {
+  DEGREE_MAS,
+  FULL_CIRCLE_MAS,
+  type House,
+  type Mas,
+  SIGN_MAS,
+  wrapMas,
+} from "../units/angle.ts";
+import { type Condition, LIMBS, type Limb, POINTS, type Point, partsOf } from "./condition.ts";
 import { evaluate, type Trace } from "./evaluate.ts";
 import { type Moment, momentOf } from "./moment.ts";
 import { anyCondition } from "./testing/arbitrary.ts";
@@ -14,10 +21,11 @@ function sky(
   lagnam = 0,
   limbs: Partial<Record<Limb, number>> = {},
 ): Moment {
-  const longitudes = Object.fromEntries(
+  const longitudes: Partial<Record<Point, Mas>> = Object.fromEntries(
     Object.entries(degrees).map(([body, value]) => [body, wrapMas(value * DEGREE_MAS)]),
   );
-  return momentOf({ longitudes, lagnam: wrapMas(lagnam * DEGREE_MAS), limbs }, signIn);
+  longitudes.lagnam = wrapMas(lagnam * DEGREE_MAS);
+  return momentOf({ longitudes, limbs }, signIn);
 }
 
 const MAS = 1 / DEGREE_MAS;
@@ -94,6 +102,24 @@ describe("RULE-002 a trace shows every condition, its result and the values used
 });
 
 describe("conditions change exactly at a border", () => {
+  it("counts the Lagnam's own sign like that of a planet, in every chart", () => {
+    const rising: Condition = {
+      kind: "inSign",
+      body: "lagnam",
+      chart: "D9",
+      signs: [2] as never,
+    };
+    expect(holds(rising, sky({}, 10 / 3 - MAS))).toBe(false);
+    expect(holds(rising, sky({}, 10 / 3))).toBe(true);
+    expect(holds(rising, sky({}, 20 / 3))).toBe(false);
+  });
+
+  it("holds nothing about a limb that has no value there", () => {
+    const moment: Moment = { ...sky({}), limb: () => undefined };
+    const weekday: Condition = { kind: "panchangam", limb: "vaaram", oneOf: [1, 2, 3, 4, 5, 6, 7] };
+    expect(evaluate(weekday, moment)).toMatchObject({ holds: false, values: { value: 0 } });
+  });
+
   it("counts a house from the Lagnam's sign", () => {
     const tenth: Condition = { kind: "inHouse", body: "sun", from: "lagnam", houses: houses(10) };
     expect(holds(tenth, sky({ sun: 270 - MAS }, 5))).toBe(false);
@@ -159,8 +185,8 @@ describe("conditions change exactly at a border", () => {
 
 /** The rules of SPEC.md section 8 again, written a second time without any shared code. */
 function judgedAgain(condition: Condition, at: Moment): boolean {
-  const sign = (body: Body): number => Math.floor(at.longitude(body) / SIGN_MAS);
-  const lagnam = Math.floor(at.lagnam() / SIGN_MAS);
+  const sign = (body: Point): number => Math.floor(at.longitude(body) / SIGN_MAS);
+  const lagnam = Math.floor(at.longitude("lagnam") / SIGN_MAS);
   const count = (from: number, to: number): number => ((to + 12 - from) % 12) + 1;
   const lords = "mars venus mercury moon sun mercury venus mars jupiter saturn saturn jupiter";
   const owned = (body: Body): number[] =>
@@ -214,21 +240,19 @@ function judgedAgain(condition: Condition, at: Moment): boolean {
       return Math.min(gap, FULL_CIRCLE_MAS - gap) >= limit;
     }
     case "panchangam":
-      return condition.oneOf.includes(at.limb(condition.limb));
+      return condition.oneOf.includes(at.limb(condition.limb) ?? 0);
   }
 }
 
 const anyMoment: fc.Arbitrary<Moment> = fc
   .record({
-    longitudes: fc.tuple(...BODIES.map(() => fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }))),
-    lagnam: fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }),
+    longitudes: fc.tuple(...POINTS.map(() => fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }))),
     limbs: fc.tuple(...LIMBS.map(() => fc.integer({ min: 1, max: 7 }))),
   })
-  .map(({ longitudes, lagnam, limbs }) =>
+  .map(({ longitudes, limbs }) =>
     momentOf(
       {
-        longitudes: Object.fromEntries(BODIES.map((b, i) => [b, wrapMas(longitudes[i] as number)])),
-        lagnam: wrapMas(lagnam),
+        longitudes: Object.fromEntries(POINTS.map((b, i) => [b, wrapMas(longitudes[i] as number)])),
         limbs: Object.fromEntries(LIMBS.map((limb, i) => [limb, limbs[i] as number])),
       },
       signIn,

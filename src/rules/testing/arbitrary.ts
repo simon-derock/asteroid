@@ -8,6 +8,7 @@ import {
   type Leaf,
   LIMB_VALUES,
   LIMBS,
+  POINTS,
   REFERENCES,
 } from "../condition.ts";
 import { ASPECTS } from "../tables.ts";
@@ -23,7 +24,7 @@ const houses = upTo(12, 5) as fc.Arbitrary<House[]>;
 
 const inSign: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("inSign"),
-  body,
+  body: fc.constantFrom(...POINTS),
   chart: fc.constantFrom(...CHARTS),
   signs,
 });
