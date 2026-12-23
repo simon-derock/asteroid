@@ -32,4 +32,5 @@ export {
   momentOf,
   type SignIn,
 } from "./moment.ts";
+export { type Parsed, type Problem, parseCondition } from "./parse.ts";
 export { type ReviewTable, sunLimitOf, TABLES, tablesUsed } from "./tables.ts";
