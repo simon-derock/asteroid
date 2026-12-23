@@ -1,6 +1,6 @@
 import type { Sky } from "../ephemeris/sky.ts";
 import { DEGREE_MAS, FULL_CIRCLE_MAS, wrapMas } from "../units/angle.ts";
-import { firstInstant, type UtcMs, utcMs } from "../units/instant.ts";
+import { firstInstant, type Interval, type UtcMs, utcMs } from "../units/instant.ts";
 import type { Place } from "../units/place.ts";
 
 /** From one sunrise to the next at one place, by `sunrise.v1`. */
@@ -48,6 +48,14 @@ export function solarDayAt(sky: Sky, place: Place, at: UtcMs): SolarDay | NoSunr
   const [sunset, nextSunrise] = horizonCrossings(sun, sunrise, end);
   if (sunset === undefined || nextSunrise === undefined) return withoutSunrise(sun, end);
   return { kind: "day", sunrise, sunset: sunset.at, nextSunrise: nextSunrise.at };
+}
+
+/** The sunrises that happen during an interval, its start included and its end not. */
+export function sunrisesDuring(sky: Sky, place: Place, during: Interval): UtcMs[] {
+  const sun = sunFrom(sky, place);
+  return horizonCrossings(sun, utcMs(during.start - 1), utcMs(during.end - 1))
+    .filter((crossing) => crossing.rises)
+    .map((crossing) => crossing.at);
 }
 
 /** The Sun as seen from one place. */

@@ -1,7 +1,7 @@
 import type { Sky } from "../ephemeris/sky.ts";
 import { type Brand, NAKSHATRA_MAS, type Nakshatra, PADA_MAS, type Pada } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
-import { type GrowingAngle, partAt, partIndexAt } from "./growing-angle.ts";
+import { type GrowingAngle, partAt, partIndexAt, partsDuring } from "./growing-angle.ts";
 
 /** 1 to 30. 15 is Pournami and 30 is Amavasai. */
 export type Tithi = Brand<number, "Tithi">;
@@ -59,6 +59,16 @@ const PADA_ANGLE: GrowingAngle = { exactAt: moon, partMas: PADA_MAS, ...MOON_SPE
 export function limbAt<K extends LimbKind>(sky: Sky, limb: K, at: UtcMs): Limb<K> {
   const { index, start, end } = partAt(sky, LIMB_ANGLES[limb], at);
   return { limb, number: (index + 1) as LimbNumbers[K], start, end };
+}
+
+/** Every limb of one kind that holds during an interval, in order and at its full length. */
+export function limbsDuring<K extends LimbKind>(sky: Sky, limb: K, during: Interval): Limb<K>[] {
+  return partsDuring(sky, LIMB_ANGLES[limb], during).map(({ index, start, end }) => ({
+    limb,
+    number: (index + 1) as LimbNumbers[K],
+    start,
+    end,
+  }));
 }
 
 /** Only the number of the limb, without searching for its start and end. */
