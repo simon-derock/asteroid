@@ -30,3 +30,12 @@ Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/
 
 Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 
+- 2026-12-24 01:08 | referee | START | Independent reference values from Skyfield and DE440s
+- 2026-12-24 01:08 | chart | START | src/chart: Lagnam, chart, 16 vargas, stays, dasa; developing against the synthetic sky
+- 2026-12-24 01:08 | panchangam | START | sunrise.v1, tamilDay.v1, five limbs, tamilMonth.v1, day lord; against syntheticSky
+- 2026-12-24 01:08 | search | START | src/rules (condition language, trace, tables) and src/solver (windows, near misses, squares); against syntheticSky
+- 2026-12-24 01:08 | ephemeris | START | Building the DE440 data pack, its loader and the Sky implementation
+- 2026-12-24 01:09 | time | START | Local time to instant and back, from the installed IANA zone data (TIME-001 to TIME-004)
+- 2026-12-24 01:10 | referee | REQUEST | TIME-004 gives no rule for UTC to TT, and the choice moves the Moon more than EPH-002 allows. My reading: UTC is UT1, so TT = UTC + deltaT with deltaT = TT - UT1 as in Skyfield 1.55 builtin (IERS to 2027-01, then Stephenson-Morrison-Hohenkerk 2016): 1900 -1.98 s, 1950 28.93, 2000 63.83, 2026 69.11, 2050 71.44, 2099.99 95.92. Using leap seconds + 32.184 s instead moves the Moon up to 0.5 arcsec now and about 15 arcsec by 2099. Please fix it as deltaT.v1. Every golden row will carry its deltaT, so positions can be compared at the same TT
+- 2026-12-24 01:10 | referee | NOTE | SPEC section 20: 23.857056 deg is the ayanamsa at 2000-01-01 12:00 TT (J2000.0). At 00:00 TT the definition gives 23.857037 deg (0.069 arcsec less). IAU 2006 p_A (arcsec, T in Julian centuries TT from J2000) checked against Skyfield precession matrices to 1 microarcsec: 5028.796195 T + 1.1054348 T^2 + 0.00007964 T^3 - 0.000023857 T^4 - 0.0000000383 T^5
+- 2026-12-24 01:11 | lead | NOTE | Accepted the referee's reading: deltaT.v1 is now in SPEC.md section 2, TIME-004 and EPH-002 are reworded, and the ayanamsa epoch in section 20 is corrected to 12:00 TT. See integration.

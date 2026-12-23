@@ -40,6 +40,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 | `sunrise.v1`         | Sunrise and sunset         | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius), sea level, flat horizon |
 | `tamilDay.v1`        | Tamil day                  | From one sunrise to the next at the given place                                              |
 | `tamilMonth.v1`      | First day of a Tamil month | The first Tamil day whose sunset finds the Sun in the new sidereal sign                      |
+| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT. ΔT comes from IERS data up to the last measured month, then from the model of Stephenson, Morrison and Hohenkerk (2016) |
 | `ayanamsa.lahiri.v1` | Ayanamsa                   | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession          |
 | `node.mean.v1`       | Rahu                       | Mean lunar node. Ketu is exactly opposite                                                    |
 | `house.wholeSign.v1` | Houses                     | The Lagnam's sign is house 1; each following sign is the next house                          |
@@ -73,7 +74,7 @@ For a divisor that does not split a sign into whole mas (such as D7), the part i
 - **TIME-001 [v1]** Input is a local date, a local time and a place. The app converts them with IANA time zone rules bundled in the app, so every browser gives the same answer.
 - **TIME-002 [v1]** A local time that a clock change skipped or repeated is never resolved silently. The user chooses.
 - **TIME-003 [v1]** The supported range is 1900-01-01 to 2099-12-31.
-- **TIME-004 [v1]** UTC is used as UT1. The two differ by at most 0.9 seconds, which moves the Lagnam by about 16″ at most at Chennai's latitude.
+- **TIME-004 [v1]** UTC is used as UT1 everywhere, so one clock drives the Earth's rotation and, through `deltaT.v1`, the planets. The two differ by at most 0.9 seconds while leap seconds are in use. That moves the Lagnam by about 16″ at most at Chennai's latitude, and the Moon by about 0.5″.
 - **TIME-005 [v1]** The app shows both days when they differ: the calendar day and the Tamil day.
 - **TIME-006 [v1]** A birth within 5 minutes of sunrise shows both possible Tamil days, because clock error can change the answer.
 
@@ -84,7 +85,7 @@ Example for TIME-005, Chennai:
 ## 5. Planet positions
 
 - **EPH-001 [v1]** Positions come from data packs built from NASA JPL DE440, with no server and no third-party astrology library.
-- **EPH-002 [v1]** Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn agree with the reference calculation within 0.1″ of longitude over the full supported range.
+- **EPH-002 [v1]** Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn agree with the reference calculation within 0.1″ of longitude over the full supported range, compared at the same Terrestrial Time.
 - **EPH-003 [v1]** Positions are geocentric and apparent, including light time and aberration. Light deflection near the Sun is added by formula instead of being stored.
 - **EPH-004 [v1]** Sidereal longitude is mean tropical longitude minus mean ayanamsa. Nutation cancels and is not applied twice.
 - **EPH-005 [v1]** A date outside a pack's range is an error. The app never extrapolates.
@@ -318,7 +319,7 @@ Chennai is 13.0827°N, 80.2707°E, UTC+05:30. Tolerance is 1 second unless state
 | Sun enters Magaram, 2026-01-14            | 15:07:20              | Prototype                                                       |
 | Thai 1 in 2026                            | 14 January            | Prototype and a published almanac                               |
 | Thai 1 in 2027                            | 15 January            | Prototype: the Sun enters at 21:10:25 on the 14th, after sunset |
-| Mean Lahiri ayanamsa, 2000-01-01 00:00 TT | 23.857056° ± 0.2″     | Own formula; another library differs by a constant 0.13″        |
+| Mean Lahiri ayanamsa, 2000-01-01 12:00 TT | 23.857056° ± 0.2″     | Own formula; another library differs by a constant 0.13″        |
 
 A value needs two independent calculations before it becomes a permanent test. Only the Pournami time has them so far.
 
