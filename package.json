@@ -17,6 +17,7 @@
     "layers": "node tools/check-layers.mjs",
     "licences": "node tools/licences.mjs",
     "lint": "biome ci .",
+    "mutation": "stryker run",
     "preview": "vite preview --base /asteroid/",
     "private-data": "node tools/private-data.mjs",
     "test": "vitest run",
