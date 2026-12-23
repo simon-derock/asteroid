@@ -2,7 +2,7 @@ import type { Sky } from "../ephemeris/sky.ts";
 import { type Brand, SIGN_MAS } from "../units/angle.ts";
 import type { UtcMs } from "../units/instant.ts";
 import type { Place } from "../units/place.ts";
-import { type GrowingAngle, partAt } from "./growing-angle.ts";
+import { type GrowingAngle, partStartAt } from "./growing-angle.ts";
 import { type NoSunrise, type SolarDay, solarDayAt } from "./sunrise.ts";
 import { type LocalClock, middleOfDaylight, type TamilDay, tamilDayAt } from "./tamil-day.ts";
 
@@ -36,7 +36,7 @@ const SUN_SIGN: GrowingAngle = {
  * there is no date to count from, and the answer says so.
  */
 export function tamilDateOf(sky: Sky, place: Place, day: SolarDay): TamilDate | NoSunrise {
-  const sign = partAt(sky, SUN_SIGN, day.sunset);
+  const sign = partStartAt(sky, SUN_SIGN, day.sunset);
   const first = firstDayWithSunsetFrom(sky, place, sign.start);
   if (first.kind === "noSunrise") return first;
   // The middles of two daylights are whole days apart, give or take minutes, so this is exact.

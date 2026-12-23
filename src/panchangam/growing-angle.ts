@@ -24,9 +24,15 @@ export function partIndexAt(sky: Sky, angle: GrowingAngle, at: UtcMs): number {
   return Math.floor(wrapMas(angle.exactAt(sky, at)) / angle.partMas);
 }
 
-export function partAt(sky: Sky, angle: GrowingAngle, at: UtcMs): Part {
+/** The start of the part that holds at `at`, for when its end does not matter. */
+export function partStartAt(sky: Sky, angle: GrowingAngle, at: UtcMs): Omit<Part, "end"> {
   const index = partIndexAt(sky, angle, at);
-  return { index, start: startOf(sky, angle, index, at), end: endOf(sky, angle, index, at) };
+  return { index, start: startOf(sky, angle, index, at) };
+}
+
+export function partAt(sky: Sky, angle: GrowingAngle, at: UtcMs): Part {
+  const { index, start } = partStartAt(sky, angle, at);
+  return { index, start, end: endOf(sky, angle, index, at) };
 }
 
 // The angle is `arc` away from a border, and its speed stays between two known limits. So it
