@@ -4,6 +4,7 @@ Longitudes are apparent (light time and aberration) but without light deflection
 measured from the mean equinox of date, so nutation is not in them (SPEC.md, EPH-003 and EPH-004).
 """
 
+import argparse
 import hashlib
 from pathlib import Path
 
@@ -42,10 +43,17 @@ def find_kernel() -> Path | None:
     return next((path for path in candidates if path.exists()), None)
 
 
-def check_kernel(path: Path) -> None:
+def kernel_from_command_line(description: str | None) -> Path:
+    """The kernel named with --kernel or found in .cache, once its hash is confirmed."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--kernel", type=Path, default=find_kernel())
+    path: Path | None = parser.parse_args().kernel
+    if path is None:
+        parser.error(f"put {KERNEL_NAME} in .cache or name it with --kernel")
     found = hashlib.sha256(path.read_bytes()).hexdigest()
     if found != KERNEL_SHA256:
-        raise ValueError(f"{path} is not the recorded {KERNEL_NAME}: SHA-256 {found}")
+        parser.error(f"{path} is not the recorded {KERNEL_NAME}: SHA-256 {found}")
+    return path
 
 
 class Positions:
