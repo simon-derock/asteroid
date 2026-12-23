@@ -239,8 +239,8 @@ function everyTrace(trace: Trace): readonly Trace[] {
   return [trace, ...trace.of.flatMap(everyTrace)];
 }
 
-it("RULE-002 every condition in a random trace agrees with a second, separate reading", () => {
-  fc.assert(
+it("RULE-002 every condition in a random trace agrees with a second, separate reading", async () => {
+  await fc.assert(
     fc.property(anyCondition, anyMoment, (condition, moment) => {
       for (const trace of everyTrace(evaluate(condition, moment))) {
         expect(trace.holds).toBe(judgedAgain(trace.condition, moment));

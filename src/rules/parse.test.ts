@@ -9,8 +9,8 @@ const problems = (data: unknown): string[] => {
 };
 
 describe("RULE-001 rules are data", () => {
-  it("reads every kind of condition back from JSON unchanged", () => {
-    fc.assert(
+  it("reads every kind of condition back from JSON unchanged", async () => {
+    await fc.assert(
       fc.property(anyCondition, (condition) => {
         const parsed = parseCondition(JSON.parse(JSON.stringify(condition)));
         expect(parsed).toEqual({ ok: true, value: condition });
@@ -19,7 +19,7 @@ describe("RULE-001 rules are data", () => {
     );
   });
 
-  it("never throws, whatever it is given", () => {
+  it("never throws, whatever it is given", async () => {
     const kind = fc.constantFrom("all", "not", "atLeast", "inSign", "aspects", "panchangam");
     const shaped = fc.record({
       kind,
@@ -32,7 +32,7 @@ describe("RULE-001 rules are data", () => {
       limb: fc.anything(),
       oneOf: fc.anything(),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.oneof(fc.anything(), shaped), (data) => {
         const parsed = parseCondition(data);
         if (!parsed.ok) expect(parsed.problems.length).toBeGreaterThan(0);
