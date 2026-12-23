@@ -4,6 +4,7 @@
 // the answer lies outside the sky's range. Near the poles, where the Sun may not rise, the answer
 // is a `NoSunrise` value instead.
 
+export { chennaiDateIfDifferent } from "./chennai-date.ts";
 export { type DayLimb, type DayLimbs, limbsOfDay } from "./day-limbs.ts";
 export { type DayLord, dayLordAt } from "./day-lord.ts";
 export { type CalendarWeekday, type DaysShown, daysAt } from "./days-shown.ts";
@@ -25,6 +26,7 @@ export {
 export { type Panchangam, panchangamAt } from "./panchangam.ts";
 export { type NoSunrise, type SolarDay, solarDayAt, sunrisesDuring } from "./sunrise.ts";
 export {
+  type CloseStart,
   type DatedTamilDay,
   datedTamilDayAt,
   type TamilDate,
