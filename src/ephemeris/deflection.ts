@@ -39,29 +39,26 @@ export function deflectionInLongitude(
   const side = isNearSide(planet, t) ? -1 : 1;
   const [p, q, r] = INVERSE_DISTANCE[planet];
 
-  // Where the line of sight meets the orbit. The orbit's radius depends on the answer, so start
-  // from the planet's direction as we see it. The second pass is close enough.
-  let cosineOfPlanet = cosineOfSun * cosine - sineOfSun * sine;
-  let sineOfPlanet = sineOfSun * cosine + cosineOfSun * sine;
-  let distance = 0;
-  let radius = 0;
-  let x = 0;
-  for (let pass = 0; pass < 2; pass++) {
-    radius = 1 / (p + q * cosineOfPlanet + r * sineOfPlanet);
-    const half = Math.sqrt(Math.max(0, radius ** 2 - (sunDistance * sine) ** 2));
-    distance = sunDistance * cosine + side * half;
-    x = distance * cosine - sunDistance;
-    const y = distance * sine;
-    cosineOfPlanet = (cosineOfSun * x - sineOfSun * y) / radius;
-    sineOfPlanet = (sineOfSun * x + cosineOfSun * y) / radius;
-  }
+  // Where the line of sight meets the orbit. The orbit's radius is taken in the direction in
+  // which we see the planet, which is close to its direction from the Sun when it matters.
+  const radius =
+    1 /
+    (p +
+      q * (cosineOfSun * cosine - sineOfSun * sine) +
+      r * (sineOfSun * cosine + cosineOfSun * sine));
+  const half = Math.sqrt(Math.max(0, radius ** 2 - (sunDistance * sine) ** 2));
+  const distance = sunDistance * cosine + side * half;
+  const x = distance * cosine - sunDistance;
+  const y = distance * sine;
   const [i, j, k, l] = LATITUDE_SLOPE[planet];
-  const z = radius * ((i + k * t) * cosineOfPlanet + (j + l * t) * sineOfPlanet);
+  const z =
+    (i + k * t) * (cosineOfSun * x - sineOfSun * y) +
+    (j + l * t) * (sineOfSun * x + cosineOfSun * y);
 
   // With these vectors, tan(a / 2) and the share of the shift that goes along the ecliptic
   // reduce to the expression below. `spread` is 1 / sin^2 of the angle between planet and Sun.
   // EPH-003: its limit at the edge of the disc makes the shift shrink evenly to zero inside.
-  const spread = (distance ** 2 + z ** 2) / ((distance * sine) ** 2 + z ** 2);
+  const spread = (distance ** 2 + z ** 2) / (y ** 2 + z ** 2);
   const atEdge = (sunDistance / SUN_RADIUS_AU) ** 2;
   const reach = Math.sqrt(radius ** 2 + z ** 2) + x;
   return ((BENDING * sine * reach) / (sunDistance * distance)) * Math.min(spread, atEdge);
