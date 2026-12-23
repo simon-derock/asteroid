@@ -69,9 +69,9 @@ describe("PAN-001 the weekday follows the clocks of the place, not its longitude
   });
 });
 
-it("PAN-001 gives each Tamil day the weekday after the one before it", () => {
+it("PAN-001 gives each Tamil day the weekday after the one before it", async () => {
   const tilted = clockworkSky({ obliquity: 23.44 });
-  fc.assert(
+  await fc.assert(
     fc.property(
       fc.integer({ min: -89, max: 89 }),
       fc.integer({ min: -180, max: 180 }),
@@ -90,9 +90,9 @@ it("PAN-001 gives each Tamil day the weekday after the one before it", () => {
   );
 });
 
-it("PAN-001 gives the local weekday of the sunrise itself away from the poles", () => {
+it("PAN-001 gives the local weekday of the sunrise itself away from the poles", async () => {
   const tilted = clockworkSky({ obliquity: 23.44 });
-  fc.assert(
+  await fc.assert(
     fc.property(
       fc.integer({ min: -60, max: 60 }),
       fc.integer({ min: -180, max: 180 }),

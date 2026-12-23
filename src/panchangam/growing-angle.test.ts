@@ -54,8 +54,8 @@ describe("PAN-006 the parts during an interval", () => {
     expect(parts.map((part) => part.index)).toEqual([1, 2]);
   });
 
-  it("goes from the last part to the first without a gap", () => {
-    fc.assert(
+  it("goes from the last part to the first without a gap", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -900, max: 900 }),
         fc.integer({ min: 1, max: 400 }),

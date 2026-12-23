@@ -85,9 +85,9 @@ describe("sunrise.v1 near the poles", () => {
   });
 });
 
-it("PAN-001 keeps every instant between its sunrise and the next", () => {
+it("PAN-001 keeps every instant between its sunrise and the next", async () => {
   const sky = clockworkSky({ obliquity: 23.44 });
-  fc.assert(
+  await fc.assert(
     fc.property(
       fc.integer({ min: -85, max: 85 }),
       fc.integer({ min: -180, max: 180 }),
