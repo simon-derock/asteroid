@@ -95,8 +95,8 @@ export function currentPeriods(cycle: Vimshottari, at: UtcMs): CurrentPeriods {
     periods.find(({ span }) => at < span.end);
 
   // After nine dasas the order starts again.
-  let dasa = running(dasas(cycle));
-  for (let start = CYCLE_YEARS * STEPS_PER_YEAR; !dasa; start += CYCLE_YEARS * STEPS_PER_YEAR) {
+  let dasa: DasaPeriod | undefined;
+  for (let start = 0; !dasa; start += CYCLE_YEARS * STEPS_PER_YEAR) {
     dasa = running(nineParts(cycle, "dasa", [], cycle.firstLord, start, STEPS_PER_YEAR));
   }
   const bukthi = running(subPeriods(cycle, dasa));
