@@ -88,6 +88,41 @@ describe("PAN-008 the month starts on the first Tamil day whose sunset finds the
   });
 });
 
+describe("PAN-008 a sign change within 60 seconds of sunset", () => {
+  const MINUTE = 60 * SECOND;
+  /**
+   * What is noted at noon on 3, 4, 5 and 20 March. This Sun is a little faster than 1° a day.
+   * Otherwise it would have entered the sign before exactly 30 days earlier, at sunset as well.
+   */
+  const notedAround = (entry: UtcMs) => {
+    const sky = clockworkSky({ sun: { at: entry, degrees: 270, perDay: 1.01 } });
+    return ["2026-03-03", "2026-03-04", "2026-03-05", "2026-03-20"].map(
+      (date) => dateAt(sky, at(`${date}T12:00:00Z`)).closeStarts,
+    );
+  };
+  const later = [{ month: THAI, couldBegin: "later" }];
+  const earlier = [{ month: THAI, couldBegin: "earlier" }];
+
+  it("notes that the month could begin a day later when the Sun enters just before sunset", () => {
+    for (const before of [MINUTE, 1, 0]) {
+      expect(notedAround(utcMs(sunset - before))).toEqual([[], later, later, later]);
+    }
+  });
+
+  it("notes that it could begin a day earlier when the Sun enters just after sunset", () => {
+    // The 4th is then the last day of Margazhi, and could be the first of Thai.
+    for (const after of [1, MINUTE]) {
+      expect(notedAround(utcMs(sunset + after))).toEqual([[], earlier, earlier, earlier]);
+    }
+  });
+
+  it("notes nothing 1 ms further away", () => {
+    for (const offset of [-MINUTE - 1, MINUTE + 1]) {
+      expect(notedAround(utcMs(sunset + offset))).toEqual([[], [], [], []]);
+    }
+  });
+});
+
 describe("PAN-008 compared with counting the days one by one", () => {
   it.each([
     ["Chennai's latitude", place(13.0827, 80.2707)],
