@@ -24,6 +24,7 @@ from build_zones import (
     rule_day,
     seconds_at,
 )
+from make_zone_samples import SAMPLES, build_samples
 
 DATA = json.loads((TARGET / "zones.json").read_bytes())
 MANIFEST = json.loads((TARGET / "manifest.json").read_bytes())
@@ -67,6 +68,7 @@ def test_time_001_two_builds_are_identical() -> None:
         pytest.skip("this machine has another version of the zone data")
     for name, content in first.items():
         assert (TARGET / name).read_bytes() == content
+    assert SAMPLES.read_text() == build_samples()
 
 
 @pytest.mark.parametrize("part", range(8))
