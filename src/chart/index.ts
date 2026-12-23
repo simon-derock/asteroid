@@ -1,4 +1,12 @@
 export {
+  type Chart,
+  chartAt,
+  type DivisionalChart,
+  divisionalChartAt,
+  type Housed,
+  type Placement,
+} from "./chart.ts";
+export {
   type CurrentPeriods,
   currentPeriods,
   DASA_LEVELS,
