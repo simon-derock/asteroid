@@ -10,4 +10,5 @@ export {
   type Vimshottari,
   vimshottari,
 } from "./dasa.ts";
+export { type Lagnam, lagnamAt } from "./lagnam.ts";
 export { VARGAS, type Varga, vargaSign } from "./varga.ts";
