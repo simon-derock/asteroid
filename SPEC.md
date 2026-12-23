@@ -35,16 +35,16 @@ Not in scope, in any release:
 
 Traditions and tools disagree on basic definitions. Each choice is fixed here and has a version. Every result records the versions it used, so an old result can always be reproduced.
 
-| ID                   | Definition                 | Value                                                                                        |
-| -------------------- | -------------------------- | -------------------------------------------------------------------------------------------- |
-| `sunrise.v1`         | Sunrise and sunset         | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius), sea level, flat horizon |
-| `tamilDay.v1`        | Tamil day                  | From one sunrise to the next at the given place                                              |
-| `tamilMonth.v1`      | First day of a Tamil month | The first Tamil day whose sunset finds the Sun in the new sidereal sign                      |
+| ID | Definition | Value |
+|---|---|---|
+| `sunrise.v1` | Sunrise and sunset | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius) as seen from the place, so about 8.8″ of solar parallax counts. Sea level, flat horizon |
+| `tamilDay.v1` | Tamil day | From one sunrise to the next at the given place |
+| `tamilMonth.v1` | First day of a Tamil month | The first Tamil day whose sunset finds the Sun in the new sidereal sign |
 | `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT. ΔT comes from IERS data up to the last measured month, then from the model of Stephenson, Morrison and Hohenkerk (2016) |
-| `ayanamsa.lahiri.v1` | Ayanamsa                   | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession          |
-| `node.mean.v1`       | Rahu                       | Mean lunar node. Ketu is exactly opposite                                                    |
-| `house.wholeSign.v1` | Houses                     | The Lagnam's sign is house 1; each following sign is the next house                          |
-| `dasaYear.v1`        | Vimshottari year           | 365.25 days (awaiting astrologer review)                                                     |
+| `ayanamsa.lahiri.v1` | Ayanamsa | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession |
+| `node.mean.v1` | Rahu | Mean lunar node. Ketu is exactly opposite |
+| `house.wholeSign.v1` | Houses | The Lagnam's sign is house 1; each following sign is the next house |
+| `dasaYear.v1` | Vimshottari year | 365.25 days (awaiting astrologer review) |
 
 `sunrise.v1` differs by a few minutes from the "centre of the disc, no refraction" sunrise that some almanacs use. For Chennai on 2026-12-24 the prototype gave 06:27 and 06:31.
 
@@ -57,15 +57,15 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 
 Exact sizes in mas:
 
-| Part                    | Size   | mas         |
-| ----------------------- | ------ | ----------- |
-| Sign                    | 30°    | 108,000,000 |
-| Nakshatra, yoga         | 13°20′ | 48,000,000  |
-| Tithi                   | 12°    | 43,200,000  |
-| Karana                  | 6°     | 21,600,000  |
-| Nakshatra pada, D9 part | 3°20′  | 12,000,000  |
-| D10 part                | 3°     | 10,800,000  |
-| D60 part                | 0°30′  | 1,800,000   |
+| Part | Size | mas |
+|---|---|---|
+| Sign | 30° | 108,000,000 |
+| Nakshatra, yoga | 13°20′ | 48,000,000 |
+| Tithi | 12° | 43,200,000 |
+| Karana | 6° | 21,600,000 |
+| Nakshatra pada, D9 part | 3°20′ | 12,000,000 |
+| D10 part | 3° | 10,800,000 |
+| D60 part | 0°30′ | 1,800,000 |
 
 For a divisor that does not split a sign into whole mas (such as D7), the part is `floor(masInSign × n / 108,000,000)`. The product stays exact in a JavaScript number.
 
@@ -126,24 +126,24 @@ The panchangam is the base layer. The board, the search and the rules all use it
 
 Signs are numbered 1 to 12 from Mesham. "Odd" and "even" refer to that number. The part number `k` starts at 0 and the result counts forward from the start sign.
 
-| Chart | Start sign                                                |
-| ----- | --------------------------------------------------------- |
-| D1    | The sign itself                                           |
-| D2    | Odd: Simmam, then Kadagam. Even: Kadagam, then Simmam     |
-| D3    | 1st, 5th and 9th from the sign                            |
-| D4    | 1st, 4th, 7th and 10th from the sign                      |
-| D7    | Odd: the sign. Even: 7th from it                          |
-| D9    | Movable: the sign. Fixed: 9th from it. Dual: 5th from it  |
-| D10   | Odd: the sign. Even: 9th from it                          |
-| D12   | The sign itself                                           |
-| D16   | Movable: Mesham. Fixed: Simmam. Dual: Dhanusu             |
-| D20   | Movable: Mesham. Fixed: Dhanusu. Dual: Simmam             |
-| D24   | Odd: Simmam. Even: Kadagam                                |
-| D27   | Fire: Mesham. Earth: Kadagam. Air: Thulam. Water: Magaram |
-| D30   | Unequal parts, see below                                  |
-| D40   | Odd: Mesham. Even: Thulam                                 |
-| D45   | Movable: Mesham. Fixed: Simmam. Dual: Dhanusu             |
-| D60   | The sign itself                                           |
+| Chart | Start sign |
+|---|---|
+| D1 | The sign itself |
+| D2 | Odd: Simmam, then Kadagam. Even: Kadagam, then Simmam |
+| D3 | 1st, 5th and 9th from the sign |
+| D4 | 1st, 4th, 7th and 10th from the sign |
+| D7 | Odd: the sign. Even: 7th from it |
+| D9 | Movable: the sign. Fixed: 9th from it. Dual: 5th from it |
+| D10 | Odd: the sign. Even: 9th from it |
+| D12 | The sign itself |
+| D16 | Movable: Mesham. Fixed: Simmam. Dual: Dhanusu |
+| D20 | Movable: Mesham. Fixed: Dhanusu. Dual: Simmam |
+| D24 | Odd: Simmam. Even: Kadagam |
+| D27 | Fire: Mesham. Earth: Kadagam. Air: Thulam. Water: Magaram |
+| D30 | Unequal parts, see below |
+| D40 | Odd: Mesham. Even: Thulam |
+| D45 | Movable: Mesham. Fixed: Simmam. Dual: Dhanusu |
+| D60 | The sign itself |
 
 D30, odd signs: 5° Mesham, 5° Kumbam, 8° Dhanusu, 7° Mithunam, 5° Thulam. Even signs: 5° Rishabam, 7° Kanni, 8° Meenam, 5° Magaram, 5° Viruchigam.
 
@@ -279,14 +279,14 @@ Asteroid shows strengths. It does not show negative findings.
 
 The project's own code and rule texts are under the [Apache License 2.0](LICENSE).
 
-| Source                  | Use                                 | Licence                                                          |
-| ----------------------- | ----------------------------------- | ---------------------------------------------------------------- |
-| NASA JPL DE440          | Planet positions                    | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
-| IANA time zone database | Local time                          | Public domain                                                    |
-| GeoNames                | Places                              | CC BY 4.0, credit shown in the app                               |
-| Wikidata                | Well-known people and organisations | CC0                                                              |
-| Noto Sans Tamil         | Font                                | SIL Open Font License 1.1                                        |
-| Open Gauquelin Database | People with birth times `[v2]`      | CC BY-SA 4.0, kept as a separate file                            |
+| Source | Use | Licence |
+|---|---|---|
+| NASA JPL DE440 | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
+| IANA time zone database | Local time | Public domain |
+| GeoNames | Places | CC BY 4.0, credit shown in the app |
+| Wikidata | Well-known people and organisations | CC0 |
+| Noto Sans Tamil | Font | SIL Open Font License 1.1 |
+| Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 
 - **DATA-001 [v1]** A source enters the project only with a recorded licence, origin, version and hash.
 - **DATA-002 [v1]** Code under AGPL or GPL, data under non-commercial terms, and data of unknown origin are not used.
@@ -297,41 +297,41 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 
 A change that breaks a budget fails the build.
 
-| ID          | Budget                                                  | Target   | Measured so far                               |
-| ----------- | ------------------------------------------------------- | -------- | --------------------------------------------- |
-| **BUD-001** | Planet longitude error                                  | ≤ 0.1″   | 0.02″ packing error                           |
-| **BUD-002** | Window edge error                                       | ≤ 1 s    | Not yet measured                              |
-| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms  | 1.8 ms on a laptop, D1 only, plain JavaScript |
-| **BUD-004** | Three-planet search over 200 years, mid-range phone     | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone  |
-| **BUD-005** | Planet data for 200 years                               | ≤ 1 MiB  | 994 KiB                                       |
-| **BUD-006** | First load, compressed, without the optional model      | ≤ 3 MiB  | Not yet measured                              |
-| **BUD-007** | Requests to other hosts after loading                   | 0        | Not yet measured                              |
+| ID | Budget | Target | Measured so far |
+|---|---|---|---|
+| **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.02″ packing error |
+| **BUD-002** | Window edge error | ≤ 1 s | Not yet measured |
+| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 1.8 ms on a laptop, D1 only, plain JavaScript |
+| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone |
+| **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 994 KiB |
+| **BUD-006** | First load, compressed, without the optional model | ≤ 3 MiB | Not yet measured |
+| **BUD-007** | Requests to other hosts after loading | 0 | Not yet measured |
 
 ## 20. Reference values
 
 Chennai is 13.0827°N, 80.2707°E, UTC+05:30. Tolerance is 1 second unless stated.
 
-| Case                                      | Expected              | Evidence                                                        |
-| ----------------------------------------- | --------------------- | --------------------------------------------------------------- |
-| Sunrise, 2026-12-24                       | 06:27:36              | Skyfield with DE440                                             |
-| Pournami ends, 2026-12-24                 | 06:58:14              | Two independent calculations                                    |
-| Thiruvathirai ends, 2026-12-25            | 01:47:17              | Prototype; a published almanac prints 01:47                     |
-| Yoga and karana at sunrise, 2026-12-24    | Shukla, Bava          | Prototype and a published almanac                               |
-| Tamil date, 2026-12-24 at 12:00           | Margazhi 9, Thursday  | Prototype and a published almanac                               |
-| Tamil date, 2026-12-24 at 05:00           | Margazhi 8, Wednesday | Follows from `tamilDay.v1`                                      |
-| Sun enters Magaram, 2026-01-14            | 15:07:20              | Prototype                                                       |
-| Thai 1 in 2026                            | 14 January            | Prototype and a published almanac                               |
-| Thai 1 in 2027                            | 15 January            | Prototype: the Sun enters at 21:10:25 on the 14th, after sunset |
-| Mean Lahiri ayanamsa, 2000-01-01 12:00 TT | 23.857056° ± 0.2″     | Own formula; another library differs by a constant 0.13″        |
+| Case | Expected | Evidence |
+|---|---|---|
+| Sunrise, 2026-12-24 | 06:27:36 | Skyfield with DE440 |
+| Pournami ends, 2026-12-24 | 06:58:14 | Two independent calculations |
+| Thiruvathirai ends, 2026-12-25 | 01:47:17 | Prototype; a published almanac prints 01:47 |
+| Yoga and karana at sunrise, 2026-12-24 | Shukla, Bava | Prototype and a published almanac |
+| Tamil date, 2026-12-24 at 12:00 | Margazhi 9, Thursday | Prototype and a published almanac |
+| Tamil date, 2026-12-24 at 05:00 | Margazhi 8, Wednesday | Follows from `tamilDay.v1` |
+| Sun enters Magaram, 2026-01-14 | 15:07:17 | Skyfield with DE440 and `ayanamsa.lahiri.v1` |
+| Thai 1 in 2026 | 14 January | Prototype and a published almanac |
+| Thai 1 in 2027 | 15 January | The Sun enters at 21:10:22 on the 14th, after sunset |
+| Mean Lahiri ayanamsa, 2000-01-01 12:00 TT | 23.857056° ± 0.2″ | Own formula; another library differs by a constant 0.13″ |
 
 A value needs two independent calculations before it becomes a permanent test. Only the Pournami time has them so far.
 
 ## 21. Open questions
 
-| ID     | Question                                                  | Needed by           |
-| ------ | --------------------------------------------------------- | ------------------- |
-| OPEN-1 | Which astrologer reviews and approves the rules?          | First public rule   |
-| OPEN-2 | Length of the dasa year: 365.25, 365.2425 or 360 days     | CHART-005           |
-| OPEN-3 | Which phone model is the reference for the speed budgets? | Board work          |
-| OPEN-4 | Exact opening-day rules and their source texts            | MUH-001             |
-| OPEN-6 | Terms for reusing the government holiday list             | PAN-009             |
+| ID | Question | Needed by |
+|---|---|---|
+| OPEN-1 | Which astrologer reviews and approves the rules? | First public rule |
+| OPEN-2 | Length of the dasa year: 365.25, 365.2425 or 360 days | CHART-005 |
+| OPEN-3 | Which phone model is the reference for the speed budgets? | Board work |
+| OPEN-4 | Exact opening-day rules and their source texts | MUH-001 |
+| OPEN-6 | Terms for reusing the government holiday list | PAN-009 |
