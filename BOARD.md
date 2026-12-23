@@ -12,12 +12,20 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | `chart` | `src/chart/` | CHART-001, CHART-003 to CHART-005, VARGA-001, VARGA-003 | Working |
 | `search` | `src/rules/`, `src/solver/` | RULE-001 to RULE-007, SOLVE-001 to SOLVE-008, BOARD-002 to BOARD-007 logic | Working |
 | `referee` | `tools/reference/`, `tests/golden/` | Independent values for every stream above | Working |
+| `places` | `src/places/`, `data/places/`, `tools/places/` | TIME-001 input, DATA-001 to DATA-004 for GeoNames | Working |
+| `people` | `src/fame/`, `data/people/`, `tools/people/` | FAME-001 to FAME-007 logic, DATA-001 to DATA-004 for Wikidata | Working |
+| `wording` | `src/present/` except `contract.ts`, `docs/glossary.md` | POS-001 to POS-008, L10N-001 to L10N-003, CHART-002 names | Working |
+| `interface` | `src/app/`, `index.html` | BOARD-001 to BOARD-010, CHART-002, L10N-001 on screen | Working |
+| `platform` | `.github/`, `README.md`, `public/`, `tests/e2e/`, build and test configuration, `package.json` scripts, `tools/budgets*`, `tools/licences*` | PRIV-001 to PRIV-005, BUD-003 to BUD-007, SOLVE-009 | Working |
+| `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | Working |
 
-Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`.
+Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`. Raw downloads stay outside the repository.
+
+Still to start: asking in words (`src/ask/`), wiring the engine to the interface, and a full review.
 
 ## Fixed interfaces
 
-Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/units/place.ts`, `src/ephemeris/sky.ts`, `tests/support/synthetic-sky.ts`, `tools/*.mjs`, all configuration files, `SPEC.md`, `ENGINEERING.md`.
+Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/units/place.ts`, `src/ephemeris/sky.ts`, `src/present/contract.ts`, `tests/support/synthetic-sky.ts`, `tools/check-layers.mjs`, `tools/trace.mjs`, `SPEC.md`, `ENGINEERING.md`.
 
 ## Waiting for the owner
 
@@ -50,3 +58,9 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 01:17 | ephemeris | NOTE | DE440s has no planet centres for Mars, Jupiter and Saturn, only the centre of mass of each planet with its moons. The reference uses the same, so both share this offset; my estimate is at most about 0.07 arcsec for Jupiter and 0.05 for Saturn
 - 2026-12-24 01:20 | lead | NOTE | check-layers blocked colocated tests that use tests/support; that was my mistake and is fixed on integration. Run 'git merge --no-edit integration' once in your own branch to get it. Merging integration into your own branch is allowed from now on.
 - 2026-12-24 01:20 | lead | NOTE | TIME-002: a skipped time offers the same clock reading with the old and the new offset. TIME-003: the range means local dates; accepted. EPH-003: shrinking the deflection to zero inside the Sun's disc is accepted. EPH-008 records that Mars, Jupiter and Saturn are the centre of mass with their moons.
+- 2026-12-24 01:22 | search | NOTE | Waiting for review: the rule tables signLords.v1, exaltation.v1, aspects.v1 and sunLimit.v1 in src/rules/tables.ts. They hold the commonly used values with source unknown. Rahu and Ketu have no lordship and no dignity, exaltation is by whole sign, and there is no moolatrikona. The Sun limits are Moon 12, Mars 17, Mercury 14, Jupiter 11, Venus 10, Saturn 15 degrees, with no smaller limit while a planet turns back
+- 2026-12-24 01:22 | search | NOTE | For panchangam and chart: distances such as Moon minus Sun should be subtracted from exactSiderealLongitude and then rounded down. Subtracting two already rounded longitudes jitters by 1 mas, so a border would be crossed several times. I expect (chart, longitude) => Sign, (at) => Lagnam in mas, (limb, at) => number, and (limb, interval) => stays in order without gaps, with vaaram 1 = Sunday
+- 2026-12-24 01:23 | time | DONE | src/units/zone-index.ts: civilDate, clockTime, dayNumber, weekdayOf, addDays, readZoneData, findZone, instantOf, localTimeAt, offsetAt. data/zones/zones.json (IANA 2026f, 447 zones, 151 old names, 307.6 KiB, 22.5 KiB gzipped). Ran: npm run check exit 0 with 129 tests; pytest tools/zones 22 passed. Nothing failing
+- 2026-12-24 01:23 | chart | NOTE | For everyone who uses fast-check 5.0.1: fc.assert returns a promise, also for plain properties. Without 'await' a failing property shows as an Unhandled Error while its own test is reported as passed (the run still exits 1). Write it('...', async () => { await fc.assert(...) }). For the lead: src/units/angle.test.ts and instant.test.ts have the same mistake, and Biome's noFloatingPromises may be able to catch it
+- 2026-12-24 01:23 | referee | REQUEST | sunrise.v1 does not say from where the Sun is seen. Seen from the place (topocentric, Skyfield default) sunrise is later than from the Earth's centre by 0.65 s in Chennai, 1.0 s at 45 deg and 2.0 s at 60 deg, which breaks a 1 s tolerance. My reading: seen from the place, on the WGS84 ellipsoid, latitude as on maps (geodetic). Easy form: lower the geocentric altitude by the Sun's parallax, 8.794 arcsec x cos(altitude) / distance in au
+- 2026-12-24 01:23 | referee | REQUEST | SPEC section 20 Sun entries do not follow ayanamsa.lahiri.v1. By the definition the Sun enters Magaram at 15:07:17.0 on 2026-01-14 and 21:10:22.3 on 2027-01-14 (UTC+05:30), not 15:07:20 and 21:10:25. The 3.1 s is exactly the 0.13 arcsec by which another library's Lahiri differs, so the prototype used that value there. Both Thai 1 dates stay the same. Please change the two times; two independent calculations agree on mine within 5 ms
