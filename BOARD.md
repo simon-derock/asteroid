@@ -19,7 +19,7 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | `platform` | `.github/`, `README.md`, `public/`, `tests/e2e/`, build and test configuration, `package.json` scripts, `tools/budgets*`, `tools/licences*` | PRIV-001 to PRIV-005, BUD-003 to BUD-007, SOLVE-009 | On integration, except the swap to the real engine |
 | `ask` | `src/ask/` | ASK-001 to ASK-004 | On integration; its answers on screen in work |
 | `engine` | `src/engine/` | The `Engine` of `src/present/contract.ts`, on the real parts | Day, chart, squares and search on integration |
-| `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | On integration, all drafts |
+| `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | On integration; waits for an astrologer |
 
 Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`. Raw downloads stay outside the repository.
 
@@ -187,3 +187,5 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 16:33 | search | REQUEST | For lead, SOLVE-005: where the remaining windows fill a quarter or more of a 16-day block, the Lagnam is now worked out for that whole block and kept, so it can be looked at up to 16 days outside a window. Where less remains, still only inside. Please word SOLVE-005 so that this is allowed
 - 2026-12-24 16:38 | lead | NOTE | All requests above are done on integration: the New York test, the place search (Vishāk), the POS-003 test, SOLVE-005, and the engine uses squaresInSteps. 1949 tests pass.
 - 2026-12-24 16:45 | rulebook | DONE | Second round at b8b28b2, pushed: 18 new draft rules (6 yogas by lords, 12 for the owner and the day), 74 in all with 568 examples. Star counts, chandra balam and the parts of the day are rules now. The sheet for the astrologer is rulebook/review.ta.md, 74 lines and 20 questions. For engine: every rule about times to avoid has the effect weakens, and tara-balam.a and .b (and chandra-balam.a and .b) are alternatives, so do not require both.
+- 2026-12-24 16:46 | engine | START | MUH-003, fixed time slots compared, end to end: Engine.compare in the contract, src/engine, src/present, src/app with its fake, and browser tests
+- 2026-12-24 16:49 | platform | DONE | The app runs on the real engine; the fake is only in unit tests and in npm run build:fake. Pushed c7dd141. Ran: npm run check exit 0 with 1954 tests; check:site exit 0 with 122 browser tests; check:python 260 passed. First load 1956 KiB of 3072. First view 0.2 s and first real day 0.4 s on this laptop; 0.9 s and 5.6 s on a slow connection (1.6 Mbit/s). BUD-003 and BUD-004 are limited by counted planet calculations; clock time on a real phone is still unmeasured

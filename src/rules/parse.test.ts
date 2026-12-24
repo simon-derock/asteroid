@@ -167,6 +167,13 @@ describe("a problem names its place and what was expected", () => {
     expect(problems(data)).toEqual([message]);
   });
 
+  it("VARGA-002 searches only D1, D9 and D10", () => {
+    const inChart = (chart: string) =>
+      parseCondition({ kind: "inSign", body: "moon", chart, signs: [4] }).ok;
+    const all = Array.from({ length: 60 }, (_, i) => `D${i + 1}`);
+    expect(all.filter(inChart)).toEqual(["D1", "D9", "D10"]);
+  });
+
   it("accepts the last value of each limb and refuses the next", () => {
     const last = { vaaram: 7, tithi: 30, nakshatra: 27, yoga: 27, karana: 60 };
     for (const [limb, value] of Object.entries(last)) {
