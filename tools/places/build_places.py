@@ -1,6 +1,9 @@
-"""Builds data/places/places.json and its manifest from downloaded GeoNames files.
+"""Builds data/places/places.json and its manifest from downloaded files.
 
-Run: .venv/bin/python tools/places/build_places.py <folder with the GeoNames files>
+Run: .venv/bin/python tools/places/build_places.py <GeoNames folder> <Wikidata folder>
+
+Places come from GeoNames. Wikidata adds Tamil names for places and areas in India, matched by
+the GeoNames ID it records. The query that fetches them stands in SOURCE.json beside its files.
 
 What is included:
 - every populated place in Tamil Nadu and Puducherry
@@ -28,6 +31,7 @@ import io
 import json
 import math
 import re
+import subprocess
 import sys
 import unicodedata
 import zipfile
@@ -51,6 +55,8 @@ FILES = (
     "cities500.zip",
     "countryInfo.txt",
 )
+# The answers of Wikidata, in slices, each compressed with zstd.
+LABEL_FILES = "india-tamil-labels-*.json.zst"
 CREDIT = (
     "Place data from GeoNames (https://www.geonames.org), licensed under CC BY 4.0 "
     "(https://creativecommons.org/licenses/by/4.0/). Selected and shortened for Asteroid."
@@ -72,14 +78,21 @@ PUDUCHERRY_DISTRICTS = {"634", "635", "636", "637"}
 AREA_NAMES = {"IN.25.628": "Tirunelveli"}
 # The seat of Theni district. Allinagaram is a part of it; people look for Theni.
 PLACE_NAMES = {"1278983": "Theni"}
-# "District" and "taluk" at the end of a Tamil name.
-AREA_WORDS = re.compile(" (?:மாவட்டம்|வட்டம்)$")
+# "District", "taluk", "mandal" and "village council" at the end of a Tamil name.
+AREA_WORDS = re.compile(" (?:மாவட்டம்|வட்டம்|மண்டலம்|ஊராட்சி)$")
 
 TWIN_KM_VILLAGE = 1.0
 TWIN_KM_TOWN = 10.0
 FAR_FROM_TALUK_KM = 60.0
 # Some villages in Kerala carry the code of Puducherry. They lie 40 km from its nearest district.
 WRONG_STATE_KM = 15.0
+# Wikidata sometimes gives the GeoNames ID of another place with the same name, but its
+# coordinates for the right one can also be 45 km off, as for Kulithalai.
+LABEL_KM = 50.0
+# Some labels belong to another town, such as தர்மபுரி for Fazilka. From 0 to 1; 1 sounds the same.
+LABEL_LIKENESS = 0.45
+# "Constituency" at the end of a Tamil name. It says nothing about the town.
+NOT_A_TOWN = "தொகுதி"
 # Zones really in use where the zone tables do not list the country.
 ALSO_USED = {"Europe/Belgrade": "XK", "Europe/Moscow": "GE", "Asia/Jerusalem": "PS"}
 
@@ -158,7 +171,8 @@ def read_india(folder: Path, areas: dict[str, Area], seen: Counter[str]) -> list
         if not (home or int(r[14]) > 0 or r[7] in SEATS):
             continue
         codes = [r[10], r[11], r[12]] if home else [r[10]]
-        towns.append(town(r, PLACE_NAMES.get(r[0], r[2]), codes, r[11]))
+        name = PLACE_NAMES.get(r[0], r[2])
+        towns.append(town(r, name[:1].upper() + name[1:], codes, r[11]))
         seen["read in India"] += 1
     puducherry = [place for place, district in towns if district in PUDUCHERRY_DISTRICTS]
     kept = []
@@ -206,6 +220,43 @@ def read_names(folder: Path, wanted: set[str]) -> Names:
             name = AREA_WORDS.sub("", tidy(r[3]))
             names[r[1]].append(AltName(int(r[0]), r[2], name, r[4] == "1", colloquial, historic))
     return names
+
+
+def read_labels(
+    folder: Path, towns: list[Town], areas: Iterable[Area], first_id: int, seen: Counter[str]
+) -> Names:
+    """Tamil labels from Wikidata. Both sources have to agree on the name and where it lies."""
+    places = {place.id: place for place in towns}
+    english = {area.id: area.name for area in areas} | {p.id: p.name for p in towns}
+    labels: Names = defaultdict(list)
+    known = set()
+    for path in sorted(folder.glob(LABEL_FILES)):
+        unpacked = subprocess.run(["zstd", "-dc", str(path)], capture_output=True, check=True)
+        for row in json.loads(unpacked.stdout)["results"]["bindings"]:
+            key = row["geonames"]["value"]
+            # What follows a comma or a bracket only tells two articles with one title apart.
+            name = AREA_WORDS.sub("", tidy(re.split(r"[,(]", row["ta"]["value"])[0]))
+            if (key, name) in known or key not in english:
+                continue
+            if key in places and not is_near(places[key], row.get("at", {}).get("value", "")):
+                seen["Tamil label of a place elsewhere"] += 1
+            elif not is_tamil(name) or name.endswith(NOT_A_TOWN):
+                seen["Tamil label that is no name"] += 1
+            elif likeness(english[key], name) < LABEL_LIKENESS:
+                seen["Tamil label of another name"] += 1
+            else:
+                known.add((key, name))
+                labels[key].append(AltName(first_id + len(known), "ta", name, False, False, False))
+                seen["Tamil label added"] += 1
+    return labels
+
+
+def is_near(place: Town, point: str) -> bool:
+    match = re.fullmatch(r"Point\((\S+) (\S+)\)", point)
+    if not match:
+        return False
+    other = place._replace(longitude=float(match[1]), latitude=float(match[2]))
+    return distance_km(place, other) <= LABEL_KM
 
 
 # Checking
@@ -356,7 +407,7 @@ def is_same(one: str, other: str) -> bool:
     return plain(one) == plain(other)
 
 
-TAMIL_SOUNDS = dict(zip("கஙசஞடணதநபமயரலவழளறனஜஷஸஹஶ", "knsntntnpmyrlvllrnsssks", strict=True)) | dict(
+TAMIL_SOUNDS = dict(zip("கஙசஞடணதநபமயரலவழளறனஜஷஸஹஶ", "knsntntnpmyrlvllrnssshs", strict=True)) | dict(
     zip("அஆஇஈஉஊஎஏஐஒஓஔாிீுூெேைொோௌ", "aaiiuueeaooaaiiuueeaooa", strict=True)
 )
 
@@ -369,6 +420,13 @@ def consonants(name: str) -> str:
     return re.sub(r"(.)\1+", r"\1", text)
 
 
+def likeness(english: str, tamil: str) -> float:
+    """How much two names sound alike, from 0 to 1. G has two sounds: Gingee is செஞ்சி."""
+    spellings = {english.casefold(), re.sub(r"g(?=[ei])", "j", english.casefold())}
+    sound = consonants(tamil)
+    return max(SequenceMatcher(None, consonants(e), sound).ratio() for e in spellings)
+
+
 def tamil_name(english: str, names: Iterable[AltName]) -> str:
     """
     The Tamil name to show. Preferred names come first. Of several, the one that sounds most like
@@ -379,10 +437,9 @@ def tamil_name(english: str, names: Iterable[AltName]) -> str:
     found = [n for n in found if n.preferred] or found
     if not found:
         return ""
-    sound = consonants(english)
 
     def closeness(name: AltName) -> tuple[float, int]:
-        return SequenceMatcher(None, sound, consonants(name.name)).ratio(), -name.id
+        return likeness(english, name.name), -name.id
 
     return max(found, key=closeness).name
 
@@ -513,7 +570,7 @@ def as_json(value: object) -> bytes:
     return (text + "\n").encode()
 
 
-def build(folder: Path) -> dict[str, bytes]:
+def build(folder: Path, label_folder: Path) -> dict[str, bytes]:
     """The content of each output file. It depends only on the downloaded files and the zones."""
     zone_data = json.loads(ZONES.read_bytes())
     # "Factory" means that no zone was set. It is not a place.
@@ -522,8 +579,13 @@ def build(folder: Path) -> dict[str, bytes]:
     areas = read_areas(folder)
     towns = read_india(folder, areas, seen) + read_world(folder, seen)
     towns = with_right_zones(check_places(towns, areas, zones, seen), seen)
-    area_ids = {areas[code].id for place in towns for code in place.areas}
-    names = read_names(folder, area_ids | {place.id for place in towns})
+    used = {areas[code] for place in towns for code in place.areas}
+    names = read_names(folder, {area.id for area in used} | {p.id for p in towns})
+    # Numbered after all others, so that of two equally good names the one in GeoNames wins.
+    last_id = max((name.id for some in names.values() for name in some), default=0)
+    for key, labels in read_labels(label_folder, towns, used, last_id, seen).items():
+        have = {name.name for name in names[key]}
+        names[key] += [label for label in labels if label.name not in have]
     towns = without_twins(towns, names, seen)
     names = share_tamil_names(towns, areas, names)
 
@@ -538,6 +600,11 @@ def build(folder: Path) -> dict[str, bytes]:
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "credit": CREDIT,
         "sources": {name: sha256(folder / name) for name in FILES},
+        "tamilNames": {
+            "origin": "https://query.wikidata.org/sparql",
+            "licence": "CC0 1.0",
+            "sources": {p.name: sha256(p) for p in sorted(label_folder.glob(LABEL_FILES))},
+        },
         "zoneVersion": zone_data["version"],
         "counts": count_names(towns, names),
         "checks": dict(sorted(seen.items())),
@@ -554,10 +621,10 @@ def sha256(path: Path) -> str:
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: build_places.py <folder with the GeoNames files>")
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: build_places.py <GeoNames folder> <Wikidata folder>")
     TARGET.mkdir(parents=True, exist_ok=True)
-    for name, content in build(Path(sys.argv[1])).items():
+    for name, content in build(Path(sys.argv[1]), Path(sys.argv[2])).items():
         (TARGET / name).write_bytes(content)
         packed = len(gzip.compress(content, 9, mtime=0))
         print(f"{name}: {len(content) / 1024:.1f} KiB, {packed / 1024:.1f} KiB with gzip")

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import subprocess
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -21,6 +22,7 @@ from build_places import (
     is_latin,
     is_same,
     is_tamil,
+    likeness,
     other_names,
     tamil_name,
 )
@@ -89,6 +91,16 @@ NAMES = [
 ]
 
 
+LABELS = [
+    ("2", "புதூர், மதுரை", "Point(78.15 9.95)"),
+    ("4", "வேறு புதூர்", "Point(80.2 13.0)"),  # Another place, 300 km away.
+    ("12", "கொச்சி தொகுதி", "Point(76.26 9.94)"),
+    ("12", "மதுரை", "Point(76.26 9.94)"),  # The name of another town.
+    ("22", "மேலூர் வட்டம்", ""),
+    ("999", "எங்கோ", "Point(78 9)"),
+]
+
+
 @pytest.fixture
 def folder(tmp_path: Path) -> Path:
     tables = {
@@ -117,6 +129,15 @@ def folder(tmp_path: Path) -> Path:
     (tmp_path / "admin2Codes.txt").write_text(
         "IN.25.623\tMadurai\tMadurai\t700\nIN.25.600\tSeat\tSeat district\t701\n"
         "IN.22.635\tPuducherry\tPuducherry\t702\nIN.13.1\tElsewhere\tElsewhere\t703\n"
+    )
+    rows = [
+        {"geonames": {"value": key}, "ta": {"value": name}} | ({"at": {"value": at}} if at else {})
+        for key, name, at in LABELS
+    ]
+    subprocess.run(
+        ["zstd", "-q", "-o", str(tmp_path / "india-tamil-labels-0.json.zst")],
+        input=json.dumps({"results": {"bindings": rows}}).encode(),
+        check=True,
     )
     return tmp_path
 
@@ -148,7 +169,7 @@ def unpack(data: dict[str, list[str]]) -> list[tuple[str, tuple[str, ...], str, 
 
 def test_data_004_the_builder_keeps_what_is_right(folder: Path) -> None:
     """DATA-004 wrong, repeated and abandoned entries are left out, and the rest is unchanged."""
-    built = build(folder)
+    built = build(folder, folder)
     found = unpack(json.loads(built["places.json"]))
     assert [(line.split("|")[0], areas, zone) for line, areas, zone, _, _ in found] == [
         ("Larnaca", ("Cyprus",), "Asia/Nicosia"),
@@ -165,6 +186,10 @@ def test_data_004_the_builder_keeps_what_is_right(folder: Path) -> None:
         ("Jaffna", ("Sri Lanka",), "Asia/Colombo"),
     ]
     assert json.loads(built["manifest.json"])["checks"] == {
+        "Tamil label added": 1,
+        "Tamil label of a place elsewhere": 1,
+        "Tamil label of another name": 1,
+        "Tamil label that is no name": 1,
         "a remark instead of a name": 1,
         "far from their taluk": 1,
         "impossible coordinates": 1,
@@ -182,8 +207,8 @@ def test_data_004_the_builder_keeps_what_is_right(folder: Path) -> None:
 
 def test_data_001_builds_repeat_exactly(folder: Path) -> None:
     """DATA-001 the same downloads always give the same bytes and the date of the download."""
-    built = build(folder)
-    assert build(folder) == built
+    built = build(folder, folder)
+    assert build(folder, folder) == built
     manifest = json.loads(built["manifest.json"])
     assert manifest["version"] == "2026-12-23"
     assert manifest["sha256"] == hashlib.sha256(built["places.json"]).hexdigest()
@@ -191,11 +216,18 @@ def test_data_001_builds_repeat_exactly(folder: Path) -> None:
 
 def test_l10n_001_names_in_the_file(folder: Path) -> None:
     """L10N-001 a district gets the Tamil name of its town, and other languages are left out."""
-    data = json.loads(build(folder)["places.json"])
+    data = json.loads(build(folder, folder)["places.json"])
     assert "Madurai|மதுரை|Koodal Nagar" in data["names"]
     assert "London|இலண்டன்|Londinium" in data["names"]
     named = [line.partition("|")[2] for line in data["areas"] if "Madurai" in line]
     assert named == ["Madurai|மதுரை", "Madurai|மதுரை"]  # The district and its taluk.
+
+
+def test_data_004_a_label_counts_only_for_the_same_spot(folder: Path) -> None:
+    """DATA-004 a Tamil name from Wikidata is used when both sources mean one place."""
+    names = json.loads(build(folder, folder)["places.json"])["names"]
+    assert [line for line in names if line.startswith("Pudur")] == ["Pudur|புதூர்", "Pudur"]
+    assert "Kochi" in names
 
 
 def name(key: int, text: str, language: str = "ta", preferred: bool = False) -> AltName:
@@ -234,6 +266,8 @@ def test_scripts_and_sounds() -> None:
     assert is_latin("Đà Lạt") and is_latin("Xi\u2019an")
     assert not is_latin("Нови Сад") and not is_latin("123")
     assert is_tamil("புது தில்லி") and not is_tamil("Dakahliaa மாகாணம்")
+    assert likeness("Gingee", "செஞ்சி") == 1 and likeness("Harihar", "ஹரிஹர்") == 1
+    assert likeness("Fazilka", "தர்மபுரி") < 0.45 < likeness("Egmore", "எழும்பூர்")
     assert consonants("Coimbatore") == consonants("கோயம்புத்தூர்")
 
 
