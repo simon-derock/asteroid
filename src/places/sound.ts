@@ -115,7 +115,8 @@ export function lettersOf(text: string): string {
 
 function spelledOut(tamil: string): string {
   // ற்ற and ன்ற are spoken, and written in English, as "tr" and "ndr".
-  const text = tamil.replace(/ற்ற/g, "ட்ர").replace(/ன்ற/g, "ன்ட்ர");
+  // கிருஷ்ண is written Krishna.
+  const text = tamil.replace(/ற்ற/g, "ட்ர").replace(/ன்ற/g, "ன்ட்ர").replace(/கிருஷ்/g, "க்ரிஷ்");
   let latin = "";
   for (let i = 0; i < text.length; i++) {
     const letter = text.charAt(i);
@@ -273,6 +274,7 @@ const UNFINISHED: readonly (readonly [RegExp, string])[] = [
   [/([^aeiouy])y$/, "$1ai"], // "my" on the way to "mys"
   [/[td]+$/, "ks"], // "meenat" on the way to "meenatshi"
   [/n$/, "mp"], // "sen" on the way to "senbagam"
+  [/ki(?:r(?:us?)?)?$/, "kri"], // கி on the way to கிருஷ்ணகிரி
 ];
 
 /** Every way the text so far may begin a name. The most likely reading comes first. */
