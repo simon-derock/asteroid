@@ -45,13 +45,14 @@ export function App({ keepOffline }: { readonly keepOffline?: KeepOffline }) {
   };
 
   // The engine takes calls in order, so the screen can change at once and ask in the new language.
-  const speak = useCallback((next: Language) => {
-    source.engine.setLanguage(next).catch(() => setFailed(true));
-  }, []);
+  const speak = useCallback(
+    (next: Language) => source.engine.setLanguage(next).catch(() => setFailed(true)),
+    [],
+  );
 
   const changeLanguage = (): void => {
     const next = language === "ta" ? "en" : "ta";
-    speak(next);
+    void speak(next);
     setLanguage(next);
     keepLanguage(store, next);
     if (place.id === FIRST_PLACE[next].id) {
@@ -75,8 +76,10 @@ export function App({ keepOffline }: { readonly keepOffline?: KeepOffline }) {
   useLayoutEffect(() => {
     if (begun.current) return;
     begun.current = true;
-    speak(language);
-    void keepOffline?.({ ready: () => undefined, newRelease: (use) => setRelease(() => use) });
+    // Storing everything would slow the first answer down on a slow connection, so it comes after.
+    void speak(language).then(() =>
+      keepOffline?.({ ready: () => undefined, newRelease: (use) => setRelease(() => use) }),
+    );
   });
 
   useEffect(() => {
