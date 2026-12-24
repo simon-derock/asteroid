@@ -8,6 +8,7 @@ Yogas and good times as data (SPEC.md section 8). Every file is a draft until a 
 | `opening/` | Rules for opening a shop or business, with [what they are for](opening/README.md) |
 | `tables/` | Sign lords, exaltation, friendship, aspects and other tables, each with its verse |
 | [`unverified.md`](unverified.md) | Yogas that are not rules yet, and what is missing |
+| [`review.ta.md`](review.ta.md) | One line per rule, in Tamil, for the astrologer to mark |
 | `testing/` | A second, separate reading of the rule language that checks every file |
 
 The texts, their editions and their copyright are in [docs/sources.md](../docs/sources.md).
@@ -35,3 +36,5 @@ npx vitest run rulebook
 2. Compare it with `when` and `variant`.
 3. Answer the questions in `notes`.
 4. Approve it, change it, or ask for another variant.
+
+An astrologer can do all of this on paper with [`review.ta.md`](review.ta.md).
