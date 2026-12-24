@@ -1,4 +1,5 @@
 import { nth } from "./bilingual.ts";
+import type { CitedPart } from "./citation.ts";
 import type { BoardChart, ViewChart, Wish } from "./contract.ts";
 import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
@@ -19,6 +20,14 @@ import {
   tamilMonthTerm,
   weekdayTerm,
 } from "./terms.ts";
+
+const CITED_PARTS: Readonly<Record<CitedPart, string>> = {
+  firstHalf: "first half",
+  secondHalf: "second half",
+  firstPart: "first part",
+  secondPart: "second part",
+  note: "note",
+};
 
 const WISHES: Readonly<Record<Wish, string>> = { must: "must", prefer: "prefer" };
 
@@ -199,7 +208,8 @@ export const ENGLISH: Phrasebook = {
   fact,
   reason: (facts) => `${capital(list(facts))}.`,
   everyConditionMet: () => "Every condition of this rule is met.",
-  source: (title, verse) => `${title}, verse ${verse}`,
+  source: (title, { unit, numbers, several, part }) =>
+    `${title}, ${unit}${several ? "s" : ""} ${numbers}${part ? `, ${CITED_PARTS[part]}` : ""}`,
   inThisChart: (rule) => `${rule} is part of this chart.`,
   notInThisChart: (rule) => `${rule} is not part of this chart.`,
   supportiveOnly: () => "Asteroid shows supportive factors only.",

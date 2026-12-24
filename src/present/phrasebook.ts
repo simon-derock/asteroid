@@ -1,3 +1,4 @@
+import type { Citation } from "./citation.ts";
 import type { BoardChart, SignNumber, ViewChart, Wish } from "./contract.ts";
 import type { SkyFact } from "./sky-facts.ts";
 import type { PieceId } from "./terms.ts";
@@ -112,7 +113,7 @@ export interface Phrasebook {
   /** Joins facts into one sentence. */
   reason(facts: readonly string[]): string;
   everyConditionMet(): string;
-  source(title: string, verse: string): string;
+  source(title: string, citation: Citation): string;
   inThisChart(name: string): string;
   notInThisChart(name: string): string;
   supportiveOnly(): string;

@@ -1,3 +1,4 @@
+import { citation } from "../citation.ts";
 import type { BoardChart, BodyId, Language, SignNumber } from "../contract.ts";
 import type { BoardChange, Phrasebook, PracticalLimit, SquareReason } from "../phrasebook.ts";
 import { phrasesIn } from "../phrases.ts";
@@ -169,6 +170,18 @@ const REASONS: Samples<SquareReason> = {
   withOtherPieces: [{ kind: "withOtherPieces" }],
 };
 
+const CITATIONS = [
+  "274",
+  "11.2, first half",
+  "11.2, second half",
+  "15, first part",
+  "15, second part",
+  "7.2, note f",
+  "33.1-13",
+  "page 17",
+  "pages 9-14",
+];
+
 const allOf = <T extends { kind: string }>(samples: Samples<T>): readonly T[] =>
   Object.values(samples).flat() as T[];
 
@@ -205,7 +218,9 @@ function phraseSamples(book: Phrasebook, language: Language) {
     fact: everyFact,
     reason: [[twoFacts.slice(0, 1)], [twoFacts]],
     everyConditionMet: once,
-    source: Object.values(SOURCE_TITLES).map((title) => [title[language], "36.3–4"] as const),
+    source: Object.values(SOURCE_TITLES).flatMap((title) =>
+      CITATIONS.map((verse) => [title[language], citation(verse)] as const),
+    ),
     inThisChart: [[rule]],
     notInThisChart: [[rule]],
     supportiveOnly: once,
