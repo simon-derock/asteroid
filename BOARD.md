@@ -14,11 +14,12 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | `referee` | `tools/reference/`, `tests/golden/` | Independent values for every stream above | On integration |
 | `places` | `src/places/`, `data/places/`, `tools/places/` | TIME-001 input, DATA-001 to DATA-004 for GeoNames | Working |
 | `people` | `src/fame/`, `data/people/`, `tools/people/` | FAME-001 to FAME-007 logic, DATA-001 to DATA-004 for Wikidata | Working |
-| `wording` | `src/present/` except `contract.ts`, `docs/glossary.md` | POS-001 to POS-008, L10N-001 to L10N-003, CHART-002 names | Working |
+| `wording` | `src/present/` except `contract.ts`, `docs/glossary.md` | POS-001 to POS-008, L10N-001 to L10N-003, CHART-002 names | On integration |
 | `interface` | `src/app/`, `index.html` | BOARD-001 to BOARD-010, CHART-002, L10N-001 on screen | Working |
 | `platform` | `.github/`, `README.md`, `public/`, `tests/e2e/`, build and test configuration, `package.json` scripts, `tools/budgets*`, `tools/licences*` | PRIV-001 to PRIV-005, BUD-003 to BUD-007, SOLVE-009 | Working |
 | `ask` | `src/ask/` | ASK-001 to ASK-004 | Working |
-| `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | Working |
+| `engine` | `src/engine/` | The `Engine` of `src/present/contract.ts`, on the real parts | Working |
+| `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | On integration, all drafts |
 
 Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`. Raw downloads stay outside the repository.
 
@@ -145,3 +146,4 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 10:57 | rulebook | DONE | 56 draft rules with verse, page link and examples (43 yoga files for 28 yogas and 3 weighing rules, 13 for opening a shop), 10 sourced tables, docs/sources.md, rulebook/unverified.md. Ran: npm run check exit 0 with 445 tests; rulebook tests 73 passed with their own config, because the main vitest.config.ts does not include rulebook/ until agent/platform is merged. Open: rewrite eight rules with lordOf and add starCount, dayPart and tamilDate rules once search reads them; my own checker does not know these conditions yet either
 - 2026-12-24 10:57 | wording | DONE | src/present and docs/glossary.md, pushed. npm run check exit 0, 674 tests. New since the last note: squaresView and suggestions replace squareView and suggestion and take Squares and NearMiss of src/solver; a highlight's reason is what was seen in this chart, then the rule's explanation; Vesi and Vasi show their source text beside the name, because variant is in English only. For the wiring: when lordOf, starCount, dayPart, tamilDate and birthMoon arrive in the trace, AskedCondition in src/present/reasons.ts needs words for them, and will not compile until it has them
 - 2026-12-24 10:57 | rulebook | NOTE | Correction to my DONE line: the 43 yoga files are 40 supporting rules for 27 yogas, not 28, plus 3 weighing rules. The latest agent/search (7180714) accepts the files as they are and agrees on all 434 examples
+- 2026-12-24 10:58 | places | NOTE | On agent/places: src/places/index.ts with readPlaceData(json), searchPlaces(data, text, language, limit = 10) for typing and findPlaces(data, name, language) for one whole name (for ask). Results have every field of PlaceChoice, plus nameLanguage ('en' in Tamil mode means that no Tamil name is recorded) and otherName ('Madras' for Chennai). Fetching Tamil labels from Wikidata now, ten small requests
