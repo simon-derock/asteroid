@@ -11,6 +11,8 @@ import { sourcesFor } from "./testing/fast-sky.ts";
 import { windowsOf } from "./windows.ts";
 
 const DAY = 86_400_000;
+/** Looks for each change in D9: one is the least, and a full search needs about 25. */
+const LOOKS = 3.2;
 const sky = syntheticSky();
 
 const whole = (chart: "D1" | "D9" | "D10"): Division => chartDivision(signIn, chart);
@@ -99,6 +101,111 @@ describe("SOLVE-002 the Lagnam's changes, predicted from one turn of the Earth t
     expect(looks).toBe(0);
     index.staysAt("D1", D1, sky.range.start);
     expect(looks).toBeGreaterThan(0);
+  });
+});
+
+describe("what the Lagnam index keeps", () => {
+  const D1 = whole("D1");
+  const dayAt = (day: number) => sky.range.start + day * DAY;
+  const lagnam = lagnamAt(sky, 13, 80);
+
+  function counted(mostChanges?: number, pace = 1) {
+    const count = { looks: 0 };
+    const { start, end } = sky.range;
+    const range = interval(start, utcMs(start + Math.floor((end - start) / pace)));
+    const look = (at: number): Mas => lagnam(Math.floor(start + (at - start) * pace) as UtcMs);
+    const index = new LagnamIndex(
+      (at) => {
+        count.looks += 1;
+        return look(at);
+      },
+      range,
+      pace,
+      mostChanges,
+    );
+    return { count, index, look };
+  }
+
+  it("knows the longitude at the changes of the last days too, without a look", () => {
+    const { count, index, look } = counted();
+    const { times, end } = index.staysAt("D1", D1, sky.range.end - 1);
+    expect(end).toBe(sky.range.end);
+    expect(times.length).toBeGreaterThan(2);
+    for (const time of Array.from(times).slice(1)) {
+      count.looks = 0;
+      const known = [index.longitudeAt(time - 1), index.longitudeAt(time)];
+      expect(count.looks).toBe(0);
+      expect(known).toEqual([look(time - 1), look(time)]);
+    }
+  });
+
+  it("holds as many whole blocks as fit, the newest ones", () => {
+    const { count, index } = counted(1000);
+    const blocks = [0, 16, 32, 48, 64, 80, 96, 112];
+    const sizes = blocks.map((day) => index.staysAt("D1", D1, dayAt(day)).times.length);
+    // Each has 16 days with about 12 changes, so five of them fit.
+    expect(Math.min(...sizes) * 6).toBeGreaterThan(1000);
+    expect(Math.max(...sizes) * 5).toBeLessThan(1000);
+    count.looks = 0;
+    for (const day of blocks.slice(-5)) index.staysAt("D1", D1, dayAt(day));
+    expect(count.looks).toBe(0);
+    index.staysAt("D1", D1, dayAt(blocks.at(-6) as number));
+    expect(count.looks).toBeGreaterThan(0);
+  });
+
+  it("holds the newest block even when it is larger than the limit", () => {
+    const { count, index } = counted(1);
+    index.staysAt("D1", D1, dayAt(0));
+    index.staysAt("D1", D1, dayAt(20));
+    count.looks = 0;
+    index.staysAt("D1", D1, dayAt(20));
+    expect(count.looks).toBe(0);
+  });
+
+  it("holds several divisions of the same days", () => {
+    const { count, index } = counted();
+    for (const chart of ["D1", "D9", "D10"] as const) index.staysAt(chart, whole(chart), 0);
+    count.looks = 0;
+    for (const chart of ["D1", "D9", "D10"] as const) index.staysAt(chart, whole(chart), 0);
+    expect(count.looks).toBe(0);
+  });
+
+  it.each([1, 10])("is right and quick when the sky runs %i times as fast", (pace) => {
+    const { count, index, look } = counted(undefined, pace);
+    const { times, end } = index.staysAt("D9", whole("D9"), sky.range.start);
+    expect(end - sky.range.start).toBe((16 * DAY) / pace);
+    expect(count.looks / times.length).toBeLessThan(LOOKS);
+    const step = LAGNAM_STEP / pace;
+    const slow = staysBetween({ longitudeAt: look, step }, whole("D9"), sky.range.start, end);
+    expect(Array.from(times)).toEqual(Array.from(slow.times));
+  });
+
+  it("searches when a prediction does not come true", () => {
+    // From the fourth turn on, the Lagnam almost stops at 180 degrees, each time a little sooner or
+    // later, so neither the time nor the speed of an earlier turn is a help.
+    const turn = 86_164_099;
+    const circle = 1_296_000_000;
+    const near = 0.06;
+    const strange = (at: number): Mas => {
+      const n = Math.floor(at / turn);
+      const u = at / turn - n;
+      const stop = n % 2 === 0 ? 0.49 : 0.51;
+      const part = (u - stop) / near;
+      const edge = stop + Math.sign(part) * near;
+      const passed = n < 3 || Math.abs(part) >= 1 ? u : 0.5 + (edge - 0.5) * Math.abs(part) ** 3;
+      return (Math.floor(passed * circle) % circle) as Mas;
+    };
+    const index = new LagnamIndex(strange, interval(utcMs(0), utcMs(40 * DAY)), 1);
+    for (const division of [only("D1", 7), D1]) {
+      const { times, values, end } = index.staysAt(JSON.stringify(division.values), division, 0);
+      const slow = staysBetween({ longitudeAt: strange, step: LAGNAM_STEP }, division, 0, end);
+      expect(Array.from(times)).toEqual(Array.from(slow.times));
+      expect(Array.from(values)).toEqual(Array.from(slow.values));
+      for (const time of Array.from(times).slice(1)) {
+        expect(index.longitudeAt(time)).toBe(strange(time));
+        expect(index.longitudeAt(time - 1)).toBe(strange(time - 1));
+      }
+    }
   });
 });
 
