@@ -8,8 +8,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "budgets": "node tools/budgets.mjs",
     "build": "vite build",
-    "check": "npm run lint && npm run types && npm run layers && npm run trace && npm run docs && npm run licences && npm run private-data && npm test",
+    "check": "npm run check:code && npm test",
+    "check:code": "npm run lint && npm run types && npm run layers && npm run trace && npm run docs && npm run licences && npm run private-data",
     "dev": "vite",
     "docs": "node tools/links.mjs",
     "docs:web": "node tools/links.mjs --web",
