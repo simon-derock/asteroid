@@ -1,0 +1,85 @@
+{
+  "id": "yoga.adhi.a",
+  "name": {
+    "ta": "அதி யோகம்",
+    "en": "Adhi Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.2",
+    "link": "https://archive.org/details/b2488442x/page/n177"
+  },
+  "variant": "Mercury, Jupiter and Venus all in the 6th, 7th or 8th from the Moon",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் மூவரும் சந்திரனிலிருந்து 6, 7, 8-ஆம் ராசிகளுக்குள் இருக்கிறார்கள். தலைமைப் பொறுப்பையும் வசதியையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter and Venus all stand within the 6th, 7th and 8th signs from the Moon. The text links this with positions of leadership and comfort."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "moon",
+        "houses": [6, 7, 8]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "moon",
+        "houses": [6, 7, 8]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "moon",
+        "houses": [6, 7, 8]
+      }
+    ]
+  },
+  "notes": [
+    "The translator counts seven forms, by which of the three signs are filled. The planets may share a sign.",
+    "The translator's note says Saravali adds that they must not be hidden by the Sun nor aspected by malefics. That passage has not been read, so it is not a rule yet.",
+    "Jataka Parijata 7.113 and Sadhagalankaram 281 agree."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mercury": 576000000,
+        "jupiter": 792000000,
+        "venus": 684000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "mercury": 576000000,
+        "jupiter": 900000000,
+        "venus": 684000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 0,
+        "mercury": 824400000,
+        "jupiter": 781200000,
+        "venus": 799200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 324000000,
+        "mercury": 824400000,
+        "jupiter": 781200000,
+        "venus": 799200000
+      }
+    }
+  ]
+}

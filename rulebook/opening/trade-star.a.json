@@ -1,0 +1,41 @@
+{
+  "id": "opening.trade-star.a",
+  "name": {
+    "ta": "விற்பனைக்கான நட்சத்திரம்",
+    "en": "Nakshatra for selling"
+  },
+  "source": {
+    "text": "Brihat Samhita",
+    "verse": "98.9",
+    "link": "https://archive.org/details/b29353130/page/n463"
+  },
+  "variant": "The three light nakshatras",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "அசுவினி, பூசம், அஸ்தம் ஆகிய நட்சத்திரங்களில் ஒன்று நடக்கிறது. விற்பனை தொடங்க நூல் இவற்றைச் சொல்கிறது.",
+    "en": "The Moon is in Ashwini, Poosam or Hastham. The text gives these for starting to sell."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "nakshatra",
+    "oneOf": [1, 8, 13]
+  },
+  "notes": ["This edition prints the chapter as 51 (98)."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 8
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "yoga.parvata.a",
+  "name": {
+    "ta": "பர்வத யோகம்",
+    "en": "Parvata Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.128, first half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n236"
+  },
+  "variant": "Benefics in the angles, the 6th and 8th empty",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் மூவரும் லக்னத்திலிருந்து 1, 4, 7, 10-ஆம் வீடுகளில் இருக்க, 6, 8-ஆம் வீடுகள் காலியாக உள்ளன. நல்வாய்ப்பு, கல்வி, தலைமை ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter and Venus all stand in the 1st, 4th, 7th or 10th from the Lagnam, and the 6th and 8th are empty. The text links this with good fortune, learning and leadership."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "inHouse",
+              "body": "sun",
+              "from": "lagnam",
+              "houses": [6, 8]
+            },
+            {
+              "kind": "inHouse",
+              "body": "moon",
+              "from": "lagnam",
+              "houses": [6, 8]
+            },
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "lagnam",
+              "houses": [6, 8]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "lagnam",
+              "houses": [6, 8]
+            },
+            {
+              "kind": "inHouse",
+              "body": "rahu",
+              "from": "lagnam",
+              "houses": [6, 8]
+            },
+            {
+              "kind": "inHouse",
+              "body": "ketu",
+              "from": "lagnam",
+              "houses": [6, 8]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The verse also allows benefics in the 6th and 8th. With all three benefics in the angles, only a waxing Moon could be one. This rule leaves that case out, so it may miss a chart but never adds one.",
+    "Are Rahu and Ketu enough to spoil an empty house?"
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 360000000,
+        "jupiter": 684000000,
+        "venus": 396000000,
+        "sun": 306000000,
+        "moon": 900000000,
+        "mars": 1116000000,
+        "saturn": 1224000000,
+        "rahu": 252000000,
+        "ketu": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 360000000,
+        "jupiter": 684000000,
+        "venus": 396000000,
+        "sun": 306000000,
+        "moon": 900000000,
+        "mars": 576000000,
+        "saturn": 1224000000,
+        "rahu": 252000000,
+        "ketu": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 648000000,
+        "mercury": 550800000,
+        "jupiter": 925200000,
+        "venus": 568800000,
+        "sun": 579600000,
+        "moon": 1267200000,
+        "mars": 133200000,
+        "saturn": 187200000,
+        "rahu": 601200000,
+        "ketu": 1249200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 540000000,
+        "mercury": 1281600000,
+        "jupiter": 1267200000,
+        "venus": 1245600000,
+        "sun": 1198800000,
+        "moon": 979200000,
+        "mars": 673200000,
+        "saturn": 997200000,
+        "rahu": 547200000,
+        "ketu": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 972000000,
+        "mercury": 86400000,
+        "jupiter": 997200000,
+        "venus": 21600000,
+        "sun": 21600000,
+        "moon": 655200000,
+        "mars": 367200000,
+        "saturn": 205200000,
+        "rahu": 331200000,
+        "ketu": 979200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 540000000,
+        "mercury": 111600000,
+        "jupiter": 439200000,
+        "venus": 126000000,
+        "sun": 64800000,
+        "moon": 961200000,
+        "mars": 1123200000,
+        "saturn": 727200000,
+        "rahu": 43200000,
+        "ketu": 691200000
+      }
+    }
+  ]
+}

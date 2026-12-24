@@ -1,0 +1,211 @@
+{
+  "id": "yoga.gajakesari.b",
+  "name": {
+    "ta": "கஜகேசரி யோகம்",
+    "en": "Gajakesari Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.116, second half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n233"
+  },
+  "variant": "The Moon aspected by Venus, Jupiter and Mercury, none of them debilitated or hidden by the Sun",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சுக்கிரன், குரு, புதன் மூவரும் நல்ல நிலையில் இருந்து சந்திரனைப் பார்க்கிறார்கள். பொலிவு, அறிவு, நல்ல குணம் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Venus, Jupiter and Mercury all aspect the Moon while in good condition. The text links this with presence, intelligence and good qualities."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "aspects",
+        "from": "venus",
+        "to": "moon"
+      },
+      {
+        "kind": "aspects",
+        "from": "jupiter",
+        "to": "moon"
+      },
+      {
+        "kind": "aspects",
+        "from": "mercury",
+        "to": "moon"
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "dignity",
+          "body": "venus",
+          "oneOf": ["debilitated"]
+        }
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "dignity",
+          "body": "jupiter",
+          "oneOf": ["debilitated"]
+        }
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "dignity",
+          "body": "mercury",
+          "oneOf": ["debilitated"]
+        }
+      },
+      {
+        "kind": "clearOfSun",
+        "body": "venus"
+      },
+      {
+        "kind": "clearOfSun",
+        "body": "jupiter"
+      },
+      {
+        "kind": "clearOfSun",
+        "body": "mercury"
+      }
+    ]
+  },
+  "notes": [
+    "The two halves are written as two definitions of one yoga. Both could also be required together.",
+    "Being debilitated is judged by whole sign."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "venus": 954000000,
+        "moon": 252000000,
+        "jupiter": 1116000000,
+        "mercury": 907200000,
+        "sun": 846000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 954000000,
+        "moon": 252000000,
+        "jupiter": 1116000000,
+        "mercury": 907200000,
+        "sun": 882000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "venus": 90000000,
+        "moon": 648000000,
+        "jupiter": 1177200000,
+        "mercury": 0,
+        "sun": 54000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 61200000,
+        "moon": 756000000,
+        "jupiter": 43200000,
+        "mercury": 97200000,
+        "sun": 147600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 954000000,
+        "moon": 252000000,
+        "jupiter": 972000000,
+        "mercury": 907200000,
+        "sun": 846000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "venus": 954000000,
+        "moon": 252000000,
+        "jupiter": 1080000000,
+        "mercury": 907200000,
+        "sun": 846000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "venus": 954000000,
+        "moon": 252000000,
+        "jupiter": 885600000,
+        "mercury": 907200000,
+        "sun": 846000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 838800001,
+        "moon": 205200000,
+        "jupiter": 763200000,
+        "mercury": 777600000,
+        "sun": 874800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 806400000,
+        "moon": 205200000,
+        "jupiter": 835200001,
+        "mercury": 777600000,
+        "sun": 874800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 806400000,
+        "moon": 205200000,
+        "jupiter": 763200000,
+        "mercury": 824400001,
+        "sun": 874800000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "venus": 648000000,
+        "moon": 61200000,
+        "jupiter": 943200000,
+        "mercury": 691200000,
+        "sun": 777600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 540000000,
+        "moon": 1141200000,
+        "jupiter": 241200000,
+        "mercury": 478800000,
+        "sun": 388800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "venus": 1018800000,
+        "moon": 421200000,
+        "jupiter": 835200000,
+        "mercury": 1188000000,
+        "sun": 1130400000
+      }
+    }
+  ]
+}

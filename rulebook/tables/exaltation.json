@@ -1,0 +1,43 @@
+{
+  "id": "exaltation.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "1.13",
+    "link": "https://archive.org/details/b2488442x/page/n48"
+  },
+  "status": "draft",
+  "notes": [
+    "The debilitation sign is the 7th from the exaltation sign, at the same degree.",
+    "The degree is the point of deepest exaltation. The text gives none for Rahu and Ketu."
+  ],
+  "values": {
+    "sun": {
+      "sign": 1,
+      "degree": 10
+    },
+    "moon": {
+      "sign": 2,
+      "degree": 3
+    },
+    "mars": {
+      "sign": 10,
+      "degree": 28
+    },
+    "mercury": {
+      "sign": 6,
+      "degree": 15
+    },
+    "jupiter": {
+      "sign": 4,
+      "degree": 5
+    },
+    "venus": {
+      "sign": 12,
+      "degree": 27
+    },
+    "saturn": {
+      "sign": 7,
+      "degree": 20
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "opening.vishti.a",
+  "name": {
+    "ta": "விஷ்டி கரணம்",
+    "en": "Vishti karana"
+  },
+  "source": {
+    "text": "Brihat Samhita",
+    "verse": "99.7",
+    "link": "https://archive.org/details/b29353130/page/n466"
+  },
+  "variant": "Vishti karana",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "விஷ்டி கரணம் நடக்கிறது. நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "Vishti karana is running. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "karana",
+    "oneOf": [8, 15, 22, 29, 36, 43, 50, 57]
+  },
+  "notes": ["Kalaprakasika 33.19 agrees and adds the four fixed karanas.", "Never shown to users."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "karana": 8
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "karana": 10
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "karana": 9
+      }
+    }
+  ]
+}

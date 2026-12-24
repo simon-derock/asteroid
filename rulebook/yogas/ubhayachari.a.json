@@ -1,0 +1,183 @@
+{
+  "id": "yoga.ubhayachari.a",
+  "name": {
+    "ta": "உபயசரி யோகம்",
+    "en": "Ubhayachari Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.121-124",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n234"
+  },
+  "variant": "Benefics alone on both sides of the Sun",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியனின் இரு பக்கத்து ராசிகளிலும் புதன், குரு அல்லது சுக்கிரன் இருக்கிறார்கள். செல்வம், மகிழ்ச்சி, இரக்கம் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter or Venus stands in the signs on both sides of the Sun. The text links this with wealth, happiness and kindness."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "sun",
+            "houses": [2]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "sun",
+            "houses": [12]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "sun",
+              "houses": [2, 12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "sun",
+              "houses": [2, 12]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The verse also says that malefics give this yoga an unfavourable result, so none may stand there. The Moon is left out, as the Gujarati translation says; the verse only says planets."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 144000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 252000000,
+        "mars": 684000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 180000000,
+        "mars": 684000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 1080000000,
+        "mercury": 982800000,
+        "jupiter": 961200000,
+        "venus": 1123200000,
+        "mars": 997200000,
+        "saturn": 1249200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 324000000,
+        "mercury": 370800000,
+        "jupiter": 493200000,
+        "venus": 244800000,
+        "mars": 187200000,
+        "saturn": 421200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 972000000,
+        "mercury": 982800000,
+        "jupiter": 961200000,
+        "venus": 1123200000,
+        "mars": 997200000,
+        "saturn": 1249200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 385200000,
+        "mercury": 432000000,
+        "jupiter": 540000000,
+        "venus": 255600000,
+        "mars": 691200000,
+        "saturn": 1105200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "mercury": 108000000,
+        "jupiter": 792000000,
+        "venus": 252000000,
+        "mars": 684000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 648000000,
+        "mercury": 666000000,
+        "jupiter": 97200000,
+        "venus": 536400000,
+        "mars": 925200000,
+        "saturn": 169200000
+      }
+    }
+  ]
+}

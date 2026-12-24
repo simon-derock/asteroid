@@ -17,6 +17,6 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "vitest.config.ts"],
+  "include": ["src", "tests", "rulebook", "vitest.config.ts"],
   "exclude": ["src/app", "tests/e2e"]
 }

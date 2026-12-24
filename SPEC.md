@@ -40,7 +40,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 | `sunrise.v1` | Sunrise and sunset | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius) as seen from the place, so about 8.8″ of solar parallax counts. Sea level, flat horizon |
 | `tamilDay.v1` | Tamil day | From one sunrise to the next at the given place. Where the Sun does not rise that day there is no Tamil day, and the app says so |
 | `tamilMonth.v1` | First day of a Tamil month | The first Tamil day whose sunset, at the given place, finds the Sun in the new sidereal sign |
-| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT, with the ΔT table bundled in Skyfield 1.55: IERS data and predictions to January 2027, then the model of Stephenson, Morrison and Hohenkerk (2016). Newer data makes a new version |
+| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT, with the ΔT table bundled in Skyfield 1.55: Morrison, Stephenson, Hohenkerk and Zawilski (2021) before 1973, IERS data and predictions to January 2027, then a curve towards the long-term parabola of Stephenson, Morrison and Hohenkerk (2016). Newer data makes a new version |
 | `ayanamsa.lahiri.v1` | Ayanamsa | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession |
 | `node.mean.v1` | Rahu | Mean longitude of the Moon's ascending node by the IERS polynomial, in arcseconds with T in Julian centuries TT from J2000.0: 450160.398036 − 6962890.5431 T + 7.4722 T² + 0.007702 T³ − 0.00005939 T⁴. Ketu is exactly opposite |
 | `house.wholeSign.v1` | Houses | The Lagnam's sign is house 1; each following sign is the next house |
@@ -53,7 +53,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 
 - **NUM-001 [v1]** Angles that decide a boundary are whole numbers of milliarcseconds (mas), from 0 up to but not including 1,296,000,000.
 - **NUM-002 [v1]** Intervals include their start and exclude their end: `[start, end)`. A planet exactly at 30°00′00″ is in the second sign.
-- **NUM-003 [v1]** Instants are whole milliseconds of UTC, inside the engine and when saved. A time shown to the minute is what a clock would show then: 06:27:36 is shown as 06:27.
+- **NUM-003 [v1]** Instants are whole milliseconds of UTC, inside the engine and when saved. A time shown to the minute is what a clock would show then: 06:27:36 is shown as 06:27. In the interface, English times are written with am and pm, and Tamil times with the part of the day.
 - **NUM-004 [v1]** Angles, instants, Julian days, signs and houses are separate types. Passing one where another is expected does not compile.
 
 Exact sizes in mas:
@@ -92,16 +92,16 @@ Example for TIME-005, Chennai:
 - **EPH-008 [v1]** Mars, Jupiter and Saturn are placed at the centre of mass of the planet and its moons, as in DE440s. The planet itself is within about 0.1″ of that point.
 - **EPH-004 [v1]** Sidereal longitude is mean tropical longitude minus mean ayanamsa. Nutation cancels and is not applied twice.
 - **EPH-005 [v1]** A date outside a pack's range is an error. The app never extrapolates.
-- **EPH-007 [v1]** The mean node comes from a formula and agrees with the reference within 0.2″. Measured: 0.152″ from 1850 to 2150.
+- **EPH-007 [v1]** The mean node comes from a formula and agrees with the reference within 0.2″. Measured: 0.0005″.
 - **EPH-006 [v1]** Each pack carries its version, source, range and SHA-256 hash. A mismatch stops loading.
 
-Measured: 994 KiB for 200 years at 0.02″ maximum fitting error, before compression. The error was sampled on 420 days for the Moon and 2,400 days for the others.
+Measured: 826 KiB for 200 years, or 574 KiB compressed. The largest error against 500 independently calculated moments is 0.009″.
 
 ## 6. Panchangam
 
 The panchangam is the base layer. The board, the search and the rules all use it.
 
-- **PAN-001 [v1]** The weekday (vaaram) is the weekday on which the current Tamil day began.
+- **PAN-001 [v1]** The weekday (vaaram) belongs to the whole Tamil day. It is the weekday of the local date in the middle of that day's daylight, so it never depends on the hour of sunrise.
 - **PAN-002 [v1]** Tithi is `floor((Moon − Sun) / 12°) + 1`, from 1 to 30.
 - **PAN-003 [v1]** Nakshatra is `floor(Moon / 13°20′) + 1`, from 1 to 27, with pada 1 to 4.
 - **PAN-004 [v1]** Yoga is `floor((Moon + Sun) / 13°20′) + 1`, from 1 to 27, using sidereal longitudes.
@@ -158,9 +158,9 @@ One language describes yogas, good times, board positions and searches. A yoga i
 
 - **RULE-001 [v1]** Rules are data, not code. Adding a rule needs no change to the engine.
 - **RULE-002 [v1]** Evaluating a rule returns a trace: each condition, its result, and the values used.
-- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, and its effect: `supports`, `weakens` or `neutral`.
+- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, a short explanation in both languages, a link to the page, and its effect: `supports`, `weakens` or `neutral`.
 - **RULE-004 [v1]** Every rule carries at least one example that matches, one that does not, and one at each boundary.
-- **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Draft rules never reach users.
+- **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Notes list what the verse says but the rule cannot test, and an approved rule has none left. Draft rules never reach users.
 - **RULE-006 [v1]** When sources disagree, each version is its own rule. They are never merged silently.
 - **RULE-007 [v1]** The same rule gives the same answer in the chart, on the board and in the search.
 
@@ -176,9 +176,14 @@ type Condition =
   | { kind: "ownsHouse"; body: Body; houses: House[] }
   | { kind: "dignity"; body: Body; oneOf: Dignity[] }
   | { kind: "clearOfSun"; body: Body }
-  | { kind: "panchangam"; limb: Limb; oneOf: number[] };
+  | { kind: "panchangam"; limb: Limb; oneOf: number[] }
+  | { kind: "starCount"; oneOf: number[] } // From the owner's nakshatra to the Moon's, 1 to 27.
+  | { kind: "dayPart"; oneOf: number[] } // Eighths of the daylight, 1 to 8. Used inside the engine only.
+  | { kind: "tamilDate"; month: number; days: number[] };
 
-type Reference = "lagnam" | "moon" | "sun";
+// Wherever a condition takes a Body, it may also name a planet by the house it rules.
+type Body = Planet | { lordOf: House };
+type Reference = "lagnam" | "moon" | "sun" | "birthMoon";
 ```
 
 Example:
@@ -240,7 +245,7 @@ Asteroid shows strengths. It does not show negative findings.
 ## 13. Shared with well-known people
 
 - **FAME-001 [v1]** Beside a chart, a small widget names one well-known person and one thing the two charts share. A tap shows the next.
-- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, and the data set is named.
+- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, among those for whom it is certain, and the data set is named. The person's recorded birth date is shown.
 - **FAME-003 [v1]** When a person's birth time is unknown, only features that stay the same for that whole day are compared. Lagnam and houses are never shown for them.
 - **FAME-004 [v1]** People are ordered by how widely known they are, with Tamil and Indian people first for Tamil users.
 - **FAME-005 [v1]** The widget states a shared feature. It never says the user will become like that person.
@@ -267,7 +272,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 16. Languages
 
-- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other.
+- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. There are two exceptions: the button that switches the language names the other one in its own script, and a place without a recorded Tamil name keeps its English name. Asteroid never makes up a Tamil spelling.
 - **L10N-002 [v1]** A missing translation fails the build.
 - **L10N-003 [v1]** Every astrological term has one approved Tamil form and one approved English form, kept in one glossary.
 
@@ -288,8 +293,8 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | NASA JPL DE440 | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
-| Wikidata | Well-known people and organisations | CC0 |
-| Noto Sans Tamil | Font | SIL Open Font License 1.1 |
+| Wikidata | Well-known people, Tamil names of places in India | CC0 |
+| Anek Tamil | Font | SIL Open Font License 1.1 |
 | Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 
 - **DATA-001 [v1]** A source enters the project only with a recorded licence, origin, version and hash.
@@ -303,11 +308,11 @@ A change that breaks a budget fails the build.
 
 | ID | Budget | Target | Measured so far |
 |---|---|---|---|
-| **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.02″ packing error |
+| **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.009″ against independent values |
 | **BUD-002** | Window edge error | ≤ 1 s | Not yet measured |
-| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 1.8 ms on a laptop, D1 only, plain JavaScript |
-| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone |
-| **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 994 KiB |
+| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 4.5 ms at most on a laptop, for D1, D9 and D10 over 200 years |
+| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.8 ms prepared and 72 ms unprepared, on a laptop |
+| **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 826 KiB, 574 KiB compressed |
 | **BUD-006** | First load, compressed, without the optional model | ≤ 3 MiB | Not yet measured |
 | **BUD-007** | Requests to other hosts after loading | 0 | Not yet measured |
 
@@ -340,3 +345,4 @@ Every astronomical time in this table has two independent calculations. The full
 | OPEN-4 | Exact opening-day rules and their source texts | MUH-001 |
 | OPEN-6 | Terms for reusing the government holiday list | PAN-009 |
 | OPEN-7 | Primary source for the last 0.66″ of `ayanamsa.lahiri.v1`, worth 16 seconds on a Sun entry | A later version of the ayanamsa |
+| OPEN-8 | Reuse terms of the two ΔT tables inside Skyfield. The US Naval Observatory marks its data "approved for public release"; the terms of the 2021 table are not confirmed | DATA-001, first release |

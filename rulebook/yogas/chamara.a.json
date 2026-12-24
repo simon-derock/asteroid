@@ -1,0 +1,193 @@
+{
+  "id": "yoga.chamara.a",
+  "name": {
+    "ta": "சாமர யோகம்",
+    "en": "Chamara Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.136, first half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n238"
+  },
+  "variant": "The lord of the Lagnam exalted in an angle and aspected by Jupiter",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "லக்ன அதிபதி உச்சமாக 1, 4, 7, 10-ஆம் வீட்டில் இருக்க, குரு அவரைப் பார்க்கிறார். கல்வி, பேச்சுத் திறன், மரியாதை ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lord of the Lagnam is exalted in the 1st, 4th, 7th or 10th house, and Jupiter aspects it. The text links this with learning, eloquence and respect."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "dignity",
+        "body": {
+          "lordOf": 1
+        },
+        "oneOf": ["exalted"]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 1
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "aspects",
+        "from": "jupiter",
+        "to": {
+          "lordOf": 1
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Only Mars, Mercury and Saturn can do this: for the other lords the exaltation sign is never an angle from a Lagnam they rule."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mars": 1008000000,
+        "jupiter": 360000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mars": 1008000000,
+        "jupiter": 468000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "mars": 1069200000,
+        "jupiter": 151200000,
+        "mercury": 540000000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 216000000,
+        "mars": 511200000,
+        "jupiter": 1069200000,
+        "mercury": 543600000,
+        "saturn": 457200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mars": 1008000000,
+        "jupiter": 648000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mars": 972000000,
+        "jupiter": 360000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1033200000,
+        "mars": 367200000,
+        "jupiter": 1177200000,
+        "mercury": 1198800000,
+        "saturn": 756000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "mars": 1008000000,
+        "jupiter": 360000000,
+        "mercury": 144000000,
+        "saturn": 252000000,
+        "venus": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mars": 1080000000,
+        "jupiter": 360000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 324000000,
+        "mars": 511200000,
+        "jupiter": 1069200000,
+        "mercury": 543600000,
+        "saturn": 457200000,
+        "moon": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 619200000,
+        "mars": 511200000,
+        "jupiter": 1069200000,
+        "mercury": 648000000,
+        "saturn": 457200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 972000000,
+        "mars": 367200000,
+        "jupiter": 1177200000,
+        "mercury": 1198800000,
+        "saturn": 691200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1033200000,
+        "mars": 367200000,
+        "jupiter": 1177200000,
+        "mercury": 1198800000,
+        "saturn": 648000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1188000000,
+        "mars": 1008000000,
+        "jupiter": 360000000,
+        "mercury": 144000000,
+        "saturn": 252000000
+      }
+    }
+  ]
+}

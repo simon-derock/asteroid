@@ -1,0 +1,26 @@
+{
+  "id": "starCount.v1",
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.1-13",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n423"
+  },
+  "status": "draft",
+  "notes": [
+    "Counted from the owner's nakshatra, which is 1, to the Moon's nakshatra of the day.",
+    "In the second nine, only one quarter of the 3rd, 5th and 7th is left out: the first, the last and the third. In the third nine all are good, but verses 10 and 14 leave out the 22nd and the 27th.",
+    "Page 190 of the English part calls the 27th good for most work. The verse does not.",
+    "Verse 33.16 also leaves out the 1st, 10th and 19th.",
+    "The Moon in the 8th sign from the birth sign (Chandrashtamam) is left out as well, with exceptions on page 191 of the English part.",
+    "No rule uses this table yet: see opening/README.md."
+  ],
+  "values": {
+    "good": [2, 4, 6, 8, 9, 11, 13, 15, 17, 18, 20, 21, 23, 24, 25, 26],
+    "leftOut": [1, 3, 5, 7, 10, 19, 22, 27],
+    "leftOutInOneQuarter": {
+      "12": 1,
+      "14": 4,
+      "16": 3
+    }
+  }
+}
