@@ -87,8 +87,8 @@ describe("TIME-001 local time to instant and back", () => {
     for (const name of data.links.keys()) expect(findZone(data, name)).toBeDefined();
   });
 
-  it("returns to the same instant from any local time it shows", () => {
-    fc.assert(
+  it("returns to the same instant from any local time it shows", async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...everyZone),
         fc.integer({ min: FIRST_WALL + 16 * HOUR, max: LAST_WALL - 16 * HOUR }),
@@ -242,7 +242,7 @@ describe("TIME-002 a clock change is never resolved silently", () => {
     expect(localTimeAt(found.withOldOffset, zone)).toMatchObject(local("2026-03-08 03:30"));
   });
 
-  it("agrees with a slow search that tries every offset the zone ever used", () => {
+  it("agrees with a slow search that tries every offset the zone ever used", async () => {
     const nearAChange = fc.constantFrom(...everyZone).chain((zone) =>
       fc.record({
         zone: fc.constant(zone),
@@ -250,7 +250,7 @@ describe("TIME-002 a clock change is never resolved silently", () => {
         shift: fc.integer({ min: -26 * HOUR, max: 26 * HOUR }),
       }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(nearAChange, ({ zone, period, shift }) => {
         const wall = Math.min(Math.max(period.start + shift, FIRST_WALL), LAST_WALL);
         const offsets = new Set(zone.periods.map(({ offsetMs }) => offsetMs));

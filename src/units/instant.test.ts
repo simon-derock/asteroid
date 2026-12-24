@@ -12,8 +12,8 @@ describe("NUM-003 instants", () => {
     expect(() => interval(utcMs(6), utcMs(5))).toThrow(RangeError);
   });
 
-  it("finds the exact first millisecond of a change", () => {
-    fc.assert(
+  it("finds the exact first millisecond of a change", async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -4e12, max: 4e12 }),
         fc.integer({ min: 1, max: 1e10 }),
