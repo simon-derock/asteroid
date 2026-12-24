@@ -26,6 +26,7 @@ export type {
   WantedPiece,
 } from "./phrasebook.ts";
 export { phrasesIn } from "./phrases.ts";
+export { areaOf, placeText } from "./place-text.ts";
 export type { JudgedCondition } from "./reasons.ts";
 export { strayWords } from "./script.ts";
 export {
