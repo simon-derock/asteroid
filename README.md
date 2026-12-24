@@ -16,9 +16,12 @@ Asteroid is in development. There is no release and no public site yet.
 | Planet positions from 1900 to 2099, from NASA JPL DE440 | Works, compared with a separate calculation |
 | Time zones, sunrise, Tamil day, tithi, nakshatra, yoga, karana, Tamil date | Works, compared with a separate calculation |
 | Lagnam, 16 divisional charts, dasa periods | Works, compared with a separate calculation |
-| Working offline, and contacting no other host | Works, tested in Chrome |
-| Board, search, places, well-known people, questions in words | Being built |
-| Yogas and good times for opening a business | Drafts only. None is shown until an astrologer has approved it |
+| Board and search over D1, D9 and D10 | Works, compared with a slow search that checks every step |
+| Finding a town, in Tamil or English | Works offline. Few small places have a recorded Tamil name |
+| Questions in words, in Tamil or English | Works for planets, signs, houses, towns and dates, with a fixed grammar |
+| What a chart shares with a well-known person | Works |
+| Working offline, and contacting no other host | Works, tested in Chrome only |
+| Yogas and the rules for opening a business | Drafts. None is shown until an astrologer has approved it |
 
 [SPEC.md](SPEC.md) lists everything the first release must do.
 
@@ -39,11 +42,11 @@ npm run dev
 npm run check
 ```
 
-This checks format, types, documents, licences and private data, and runs all tests. It takes less than a minute and needs no connection. The other checks need more time or more tools:
+This checks format, types, documents, licences and private data, and runs all tests. It takes a minute or two and needs no connection. The other checks need more time or more tools:
 
 | Command | What it does | Needs |
 | --- | --- | --- |
-| `npm run check:site` | Builds the site, measures its size and tests it in a browser | Google Chrome |
+| `npm run check:site` | Builds the site, measures its size and tests it in a browser. The interface's own tests use a second build with invented answers | Google Chrome |
 | `npm run check:python` | Checks the tools that build the data, and the separate calculation | [uv](https://docs.astral.sh/uv/) and [one file from NASA](tests/golden/README.md#rebuild-or-check) |
 | `npm run mutation` | Puts mistakes into changed code to see whether a test notices | |
 | `npm run docs:web` | Looks for dead links to other sites | A connection |
@@ -95,6 +98,9 @@ assert(days.tamil.kind === "day" && days.tamil.vaaram === 4);
 | --- | --- | --- |
 | [NASA JPL DE440](https://ssd.jpl.nasa.gov/planets/eph_export.html) | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html) |
 | [IANA time zone database](https://www.iana.org/time-zones) | Local time | Public domain |
+| [GeoNames](https://www.geonames.org) | Places, selected and shortened | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Wikidata](https://www.wikidata.org) | Well-known people, and Tamil names of places | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Anek Tamil](https://github.com/EkType/Anek) | Font | [SIL Open Font License 1.1](src/app/fonts/OFL.txt) |
 
 Each folder in `data/` has a `manifest.json` with the exact origin, version, licence and hash.
 
