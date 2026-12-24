@@ -1,0 +1,104 @@
+{
+  "file": "planets.bin",
+  "version": "1.0.0",
+  "origin": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/",
+  "sourceFile": "de440s.bsp",
+  "sourceSha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+  "licence": "Free to use, no fee",
+  "licenceTerms": "https://naif.jpl.nasa.gov/naif/rules.html",
+  "deltaT": {
+    "origin": "Tables inside Skyfield 1.55. From 1973-01-02 to 2027-01-22: IERS finals2000A.all, the last year or so being IERS predictions. Before: Table S15.2020 of Morrison, Stephenson, Hohenkerk and Zawilski (2021), doi:10.1098/rspa.2020.0776. After: Skyfield's curve from the data to the long-term parabola of Stephenson, Morrison and Hohenkerk (2016), doi:10.1098/rspa.2016.0404",
+    "licence": "Skyfield: MIT. Terms of the two tables inside it: unknown"
+  },
+  "builtWith": {
+    "numpy": "2.5.5",
+    "skyfield": "1.55"
+  },
+  "bytes": 845820,
+  "sha256": "61d32f54bc1e8fb21746699de10a85665fc13b2554c05f03e19b92fcf33ce4e1",
+  "range": {
+    "start": "1899-11-11T00:00:00Z",
+    "end": "2100-02-20T00:00:00Z"
+  },
+  "epoch": "1899-11-10T00:00:00Z",
+  "notes": [
+    "Longitudes are in milliarcseconds, for Terrestrial Time since epoch. They are geocentric, from the mean equinox of date, with light time and aberration but without light deflection.",
+    "deltaT is TT minus UT1 in milliseconds, for UT1 since epoch (deltaT.v1).",
+    "Mars, Jupiter and Saturn are the centre of mass of the planet and its moons.",
+    "maxError is the largest fitting and rounding error found over every piece."
+  ],
+  "series": [
+    {
+      "name": "sun",
+      "byteOffset": 0,
+      "pieces": 2286,
+      "pieceDays": 32,
+      "terms": 13,
+      "wideTerms": 3,
+      "maxError": 8.16
+    },
+    {
+      "name": "moon",
+      "byteOffset": 73152,
+      "pieces": 9144,
+      "pieceDays": 8,
+      "terms": 12,
+      "wideTerms": 6,
+      "maxError": 5.63
+    },
+    {
+      "name": "mercury",
+      "byteOffset": 402336,
+      "pieces": 2286,
+      "pieceDays": 32,
+      "terms": 21,
+      "wideTerms": 10,
+      "maxError": 8.66
+    },
+    {
+      "name": "venus",
+      "byteOffset": 544068,
+      "pieces": 2286,
+      "pieceDays": 32,
+      "terms": 16,
+      "wideTerms": 6,
+      "maxError": 7.18
+    },
+    {
+      "name": "mars",
+      "byteOffset": 644652,
+      "pieces": 1143,
+      "pieceDays": 64,
+      "terms": 26,
+      "wideTerms": 7,
+      "maxError": 9.0
+    },
+    {
+      "name": "jupiter",
+      "byteOffset": 720090,
+      "pieces": 1143,
+      "pieceDays": 64,
+      "terms": 19,
+      "wideTerms": 5,
+      "maxError": 9.95
+    },
+    {
+      "name": "saturn",
+      "byteOffset": 774954,
+      "pieces": 1143,
+      "pieceDays": 64,
+      "terms": 17,
+      "wideTerms": 4,
+      "maxError": 9.46
+    },
+    {
+      "name": "deltaT",
+      "byteOffset": 822960,
+      "pieces": 1143,
+      "pieceDays": 64,
+      "terms": 9,
+      "wideTerms": 1,
+      "maxError": 4.26
+    }
+  ]
+}
