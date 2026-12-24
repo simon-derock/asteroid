@@ -8,6 +8,7 @@ import {
   type Leaf,
   LIMB_VALUES,
   LIMBS,
+  type LordOf,
   POINTS,
   REFERENCES,
 } from "../condition.ts";
@@ -16,6 +17,12 @@ import { ASPECTS } from "../tables.ts";
 // Random valid conditions of every kind. Tests only.
 
 const body = fc.constantFrom(...BODIES);
+const lord: fc.Arbitrary<LordOf> = fc.record({
+  lordOf: fc.integer({ min: 1, max: 12 }) as fc.Arbitrary<House>,
+});
+/** Mostly a planet by its name, and otherwise by a house it rules. */
+const orLord = <T>(planet: fc.Arbitrary<T>): fc.Arbitrary<T | LordOf> =>
+  fc.oneof({ weight: 3, arbitrary: planet }, { weight: 1, arbitrary: lord });
 const planet = fc.constantFrom(...BODIES.filter((b) => b !== "rahu" && b !== "ketu"));
 const upTo = (last: number, most: number) =>
   fc.uniqueArray(fc.integer({ min: 1, max: last }), { minLength: 1, maxLength: most });
@@ -24,19 +31,28 @@ const houses = upTo(12, 5) as fc.Arbitrary<House[]>;
 
 const inSign: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("inSign"),
-  body: fc.constantFrom(...POINTS),
+  body: orLord(fc.constantFrom(...POINTS)),
   chart: fc.constantFrom(...CHARTS),
   signs,
 });
 
 const inHouse: fc.Arbitrary<Leaf> = fc
-  .record({ kind: fc.constant("inHouse"), body, from: fc.constantFrom(...REFERENCES), houses })
+  .record({
+    kind: fc.constant("inHouse"),
+    body: orLord(body),
+    from: fc.constantFrom(...REFERENCES),
+    houses,
+  })
   .filter((leaf) => leaf.body !== leaf.from);
 
 const together: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("together"),
   bodies: fc
-    .uniqueArray(body, { minLength: 2, maxLength: 3 })
+    .uniqueArray(orLord(body), {
+      minLength: 2,
+      maxLength: 3,
+      selector: (one) => JSON.stringify(one),
+    })
     .filter((bodies) => !(bodies.includes("rahu") && bodies.includes("ketu"))),
 });
 
@@ -55,21 +71,33 @@ const aspects: fc.Arbitrary<Leaf> = body.chain((from) =>
   ),
 );
 
+const lordAspects: fc.Arbitrary<Leaf> = fc
+  .record(
+    {
+      kind: fc.constant("aspects"),
+      from: orLord(body),
+      to: lord,
+      by: fc.uniqueArray(fc.constant(7 as House), { minLength: 1 }),
+    },
+    { requiredKeys: ["kind", "from", "to"] },
+  )
+  .filter(({ from, to }) => JSON.stringify(from) !== JSON.stringify(to));
+
 const ownsHouse: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("ownsHouse"),
-  body: planet,
+  body: orLord(planet),
   houses,
 });
 
 const dignity: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("dignity"),
-  body: planet,
+  body: orLord(planet),
   oneOf: fc.uniqueArray(fc.constantFrom(...DIGNITIES), { minLength: 1 }),
 });
 
 const clearOfSun: fc.Arbitrary<Leaf> = fc.record({
   kind: fc.constant("clearOfSun"),
-  body: fc.constantFrom(...BODIES.filter((b) => !["sun", "rahu", "ketu"].includes(b))),
+  body: orLord(fc.constantFrom(...BODIES.filter((b) => !["sun", "rahu", "ketu"].includes(b)))),
 });
 
 const panchangam: fc.Arbitrary<Leaf> = fc.constantFrom(...LIMBS).chain((limb) =>
@@ -80,11 +108,31 @@ const panchangam: fc.Arbitrary<Leaf> = fc.constantFrom(...LIMBS).chain((limb) =>
   }),
 );
 
+const starCount: fc.Arbitrary<Leaf> = fc.record({
+  kind: fc.constant("starCount"),
+  oneOf: upTo(27, 12),
+});
+
+const dayPart: fc.Arbitrary<Leaf> = fc.record({
+  kind: fc.constant("dayPart"),
+  oneOf: upTo(8, 4),
+});
+
+const tamilDate: fc.Arbitrary<Leaf> = fc.record({
+  kind: fc.constant("tamilDate"),
+  month: fc.integer({ min: 1, max: 12 }),
+  days: upTo(32, 20),
+});
+
 export const anyLeaf: fc.Arbitrary<Leaf> = fc.oneof(
   { weight: 3, arbitrary: inSign },
   { weight: 2, arbitrary: inHouse },
   together,
   aspects,
+  lordAspects,
+  starCount,
+  dayPart,
+  tamilDate,
   ownsHouse,
   dignity,
   clearOfSun,

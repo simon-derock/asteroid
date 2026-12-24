@@ -3,6 +3,7 @@ import { arcFrom, FULL_CIRCLE_MAS, type Mas, type Sign, wrapMas } from "../units
 import type { UtcMs } from "../units/instant.ts";
 import type { Chart, Limb, Point } from "./condition.ts";
 import { type Fact, sunBandOf } from "./facts.ts";
+import type { Owner } from "./owner.ts";
 
 /** The sign a longitude falls in, in a divisional chart. Built by `src/chart`. */
 export type SignIn = (chart: Chart, longitude: Mas) => Sign;
@@ -16,6 +17,18 @@ export interface Moment {
   signIn: SignIn;
   /** Undefined where the limb has no value, such as a weekday without a sunrise. */
   limb(limb: Limb): number | undefined;
+  /** What is known of the owner's birth. */
+  readonly owner: Owner;
+  /** 1 to 8 while the Sun is up, otherwise undefined. */
+  dayPart(): number | undefined;
+  /** Undefined where the Sun does not rise. */
+  tamilDate(): MonthDay | undefined;
+}
+
+/** A Tamil date: month 1 is Chithirai. */
+export interface MonthDay {
+  readonly month: number;
+  readonly day: number;
 }
 
 /** Where the values come from. The last two are already bound to a place. */
@@ -26,6 +39,9 @@ export interface MomentSources {
   readonly limbAt: (limb: Limb, at: UtcMs) => number | undefined;
   /** Left out while no place is chosen. */
   readonly lagnamAt?: (at: UtcMs) => Mas;
+  readonly dayPartAt?: (at: UtcMs) => number | undefined;
+  readonly tamilDateAt?: (at: UtcMs) => MonthDay | undefined;
+  readonly owner?: Owner;
   /** See `driftAt`. Only tests that speed the sky up change it. */
   readonly probe?: number;
 }
@@ -45,7 +61,7 @@ export function driftAt(sky: Sky, body: Body, at: number, probe = PROBE): number
 }
 
 export function momentAt(sources: MomentSources, at: UtcMs): Moment {
-  const { sky, signIn, limbAt, lagnamAt, probe } = sources;
+  const { sky, signIn, limbAt, lagnamAt, probe, owner = {} } = sources;
   return {
     signIn,
     longitude: (point) => {
@@ -57,7 +73,15 @@ export function momentAt(sources: MomentSources, at: UtcMs): Moment {
       wrapMas(sky.exactSiderealLongitude(body, at) - sky.exactSiderealLongitude("sun", at)),
     isBackward: (body) => driftAt(sky, body, at, probe) < 0,
     limb: (limb) => limbAt(limb, at),
+    owner,
+    dayPart: () => atPlace(sources.dayPartAt, "the part of the day")(at),
+    tamilDate: () => atPlace(sources.tamilDateAt, "the Tamil date")(at),
   };
+}
+
+function atPlace<T>(find: T | undefined, what: string): T {
+  if (find === undefined) throw new Error(`${what} needs a place`);
+  return find;
 }
 
 /** An invented sky, for a rule's examples and for tests. It may leave things out. */
@@ -66,6 +90,10 @@ export interface Arrangement {
   readonly limbs?: Readonly<Partial<Record<Limb, number>>>;
   /** The bodies that move backward. The rest move forward. */
   readonly backward?: readonly Body[];
+  readonly owner?: Owner;
+  /** 1 to 8, or 0 between sunset and sunrise. */
+  readonly dayPart?: number;
+  readonly tamilDate?: MonthDay;
 }
 
 /** Throws when asked for something the arrangement leaves out. */
@@ -77,12 +105,20 @@ export function momentOf(arrangement: Arrangement, signIn: SignIn): Moment {
     aheadOfSun: (body) => arcFrom(longitude("sun"), longitude(body)),
     isBackward: (body) => arrangement.backward?.includes(body) ?? false,
     limb: (limb) => given(arrangement.limbs?.[limb], limb),
+    owner: arrangement.owner ?? {},
+    dayPart: () => given(arrangement.dayPart, "dayPart"),
+    tamilDate: () => given(arrangement.tamilDate, "tamilDate"),
   };
 }
 
 function given<T>(value: T | undefined, what: string): T {
-  if (value === undefined) throw new Error(`the arrangement gives no value for ${what}`);
+  if (value === undefined) throw new Error(`no value for ${what}`);
   return value;
+}
+
+/** Counts nakshatras forward. The first one is 1. */
+export function starsFrom(from: number, to: number): number {
+  return ((to - from + 27) % 27) + 1;
 }
 
 /** 0 stands for "no value". No condition accepts it. */
@@ -96,5 +132,17 @@ export function factAt(fact: Fact, moment: Moment): number {
       return moment.isBackward(fact.body) ? 1 : 0;
     case "limb":
       return moment.limb(fact.limb) ?? 0;
+    case "birthMoon":
+      return given(moment.owner.moonSign, "the owner's moonSign");
+    case "starCount": {
+      const from = given(moment.owner.nakshatra, "the owner's nakshatra");
+      return starsFrom(from, moment.limb("nakshatra") ?? 0);
+    }
+    case "dayPart":
+      return moment.dayPart() ?? 0;
+    case "tamilDay": {
+      const date = moment.tamilDate();
+      return date?.month === fact.month ? date.day : 0;
+    }
   }
 }

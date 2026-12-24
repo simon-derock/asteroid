@@ -2,7 +2,6 @@ import type { Body } from "../ephemeris/sky.ts";
 import {
   type Condition,
   type Fact,
-  factNeedsPlace,
   type LeafTest,
   leafTest,
   leavesOf,
@@ -90,8 +89,9 @@ const COST: Readonly<Record<Body, number>> = {
   moon: 8,
 };
 const LIMB_COST = 9;
-/** The Lagnam and sunrise come last, inside the windows that remain (SOLVE-005). */
-const PLACE_COST = 10;
+/** What needs a place comes last, inside the windows that remain (SOLVE-005). */
+const DAY_COST = 10;
+const LAGNAM_COST = 11;
 
 function cheapestFirst(conditions: readonly Condition[]): readonly Condition[] {
   // Sorting keeps the given order between equals, so the work is the same every time.
@@ -103,6 +103,17 @@ export function costOf(condition: Condition): number {
 }
 
 function factCost(fact: Fact): number {
-  if (factNeedsPlace(fact)) return PLACE_COST;
-  return fact.kind === "limb" || fact.body === "lagnam" ? LIMB_COST : COST[fact.body];
+  switch (fact.kind) {
+    case "birthMoon":
+      return 0;
+    case "limb":
+      return fact.limb === "vaaram" ? DAY_COST : LIMB_COST;
+    case "starCount":
+      return LIMB_COST;
+    case "dayPart":
+    case "tamilDay":
+      return DAY_COST;
+    default:
+      return fact.body === "lagnam" ? LAGNAM_COST : COST[fact.body];
+  }
 }

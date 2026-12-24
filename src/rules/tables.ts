@@ -1,6 +1,6 @@
 import type { Body } from "../ephemeris/sky.ts";
 import { DEGREE_MAS, type House, house, houseFrom, type Sign, sign } from "../units/angle.ts";
-import { type Condition, type Dignity, leavesOf } from "./condition.ts";
+import { type Condition, type Dignity, leavesOf, lordsIn } from "./condition.ts";
 
 // Every table here waits for an astrologer's review (OPEN-1). Texts, verses, links to the scanned
 // pages and open doubts are in rulebook/tables/. A changed value needs a new id once a release
@@ -124,7 +124,9 @@ export function tablesUsed(condition: Condition): readonly string[] {
   const used = new Set<string>();
   for (const leaf of leavesOf(condition)) {
     if (leaf.kind === "aspects") used.add(ASPECTS.id);
-    if (leaf.kind === "ownsHouse" || leaf.kind === "dignity") used.add(SIGN_LORDS.id);
+    if (leaf.kind === "ownsHouse" || leaf.kind === "dignity" || lordsIn(leaf).length > 0) {
+      used.add(SIGN_LORDS.id);
+    }
     if (leaf.kind === "dignity") used.add(EXALTATION.id);
     if (leaf.kind === "clearOfSun") used.add(SUN_LIMIT_DEGREES.id);
   }

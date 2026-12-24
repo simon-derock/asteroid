@@ -1,8 +1,15 @@
-import { wrapMas } from "../units/angle.ts";
-import { type Condition, type Leaf, LIMB_VALUES, leavesOf, type Point } from "./condition.ts";
+import { signOf, wrapMas } from "../units/angle.ts";
+import {
+  type Condition,
+  type Leaf,
+  LIMB_VALUES,
+  type Limb,
+  leavesOf,
+  type Point,
+} from "./condition.ts";
 import { evaluate } from "./evaluate.ts";
-import { type Fact, leafTest } from "./facts.ts";
-import { momentOf, type SignIn } from "./moment.ts";
+import { type Fact, isPlain, leafTest, withPlanets } from "./facts.ts";
+import { type MonthDay, momentOf, type SignIn } from "./moment.ts";
 import type { Problem } from "./parse.ts";
 import type { Example, Rule } from "./rule.ts";
 
@@ -45,39 +52,76 @@ function bordersShown(leaf: Leaf, example: Example, signIn: SignIn): readonly ("
   const now = judge(example);
   return leafTest(leaf)
     .facts.flatMap((fact) => justBefore(example, fact))
-    .filter((earlier) => judge(earlier) !== now)
+    .filter((earlier) => missingFrom(earlier, leaf).length === 0 && judge(earlier) !== now)
     .map(() => (now ? "start" : "end"));
 }
 
 function justBefore(example: Example, fact: Fact): readonly Example[] {
-  const { longitudes, limbs } = example;
+  const { longitudes, limbs, dayPart, tamilDate } = example;
   switch (fact.kind) {
     case "sign":
-    case "backward":
     case "sunBand":
       return pointsIn(fact).flatMap((point) => {
         const longitude = longitudes[point];
         if (longitude === undefined) return [];
         return { ...example, longitudes: { ...longitudes, [point]: wrapMas(longitude - 1) } };
       });
-    case "limb": {
-      const value = limbs?.[fact.limb];
-      if (value === undefined) return [];
-      const before = value === 1 ? LIMB_VALUES[fact.limb] : value - 1;
-      return [{ ...example, limbs: { ...limbs, [fact.limb]: before } }];
-    }
+    case "limb":
+      return limbBefore(example, fact.limb);
+    case "starCount":
+      return limbBefore(example, "nakshatra");
+    case "dayPart":
+      // The night, 0, comes before the first part and after the last.
+      return dayPart === undefined ? [] : [{ ...example, dayPart: (dayPart + 8) % 9 }];
+    case "tamilDay":
+      return tamilDate === undefined
+        ? []
+        : datesBefore(tamilDate).map((date) => ({ ...example, tamilDate: date }));
+    case "backward":
+    case "birthMoon":
+      return [];
   }
+
+  function limbBefore(given: Example, limb: Limb): readonly Example[] {
+    const value = limbs?.[limb];
+    if (value === undefined) return [];
+    const before = value === 1 ? LIMB_VALUES[limb] : value - 1;
+    return [{ ...given, limbs: { ...limbs, [limb]: before } }];
+  }
+}
+
+/** Tamil months have 29 to 32 days, so before the 1st there are four possible dates. */
+function datesBefore({ month, day }: MonthDay): readonly MonthDay[] {
+  if (day > 1) return [{ month, day: day - 1 }];
+  const last = month === 1 ? 12 : month - 1;
+  return [29, 30, 31, 32].map((length) => ({ month: last, day: length }));
 }
 
 function missingFrom(example: Example, condition: Condition): readonly string[] {
   const missing = new Set<string>();
-  for (const fact of leavesOf(condition).flatMap((leaf) => leafTest(leaf).facts)) {
-    for (const point of pointsIn(fact)) {
-      if (example.longitudes[point] === undefined) missing.add(point);
+  const need = (value: unknown, name: string): void => {
+    if (value === undefined) missing.add(name);
+  };
+  for (const fact of leavesOf(condition).flatMap((leaf) => factsNeeded(leaf, example))) {
+    for (const point of pointsIn(fact)) need(example.longitudes[point], point);
+    if (fact.kind === "limb") need(example.limbs?.[fact.limb], fact.limb);
+    if (fact.kind === "birthMoon") need(example.owner?.moonSign, "owner.moonSign");
+    if (fact.kind === "starCount") {
+      need(example.owner?.nakshatra, "owner.nakshatra");
+      need(example.limbs?.nakshatra, "nakshatra");
     }
-    if (fact.kind === "limb" && example.limbs?.[fact.limb] === undefined) missing.add(fact.limb);
+    if (fact.kind === "dayPart") need(example.dayPart, "dayPart");
+    if (fact.kind === "tamilDay") need(example.tamilDate, "tamilDate");
   }
   return [...missing];
+}
+
+/** Only the planets that really are the lords have to be placed. */
+function factsNeeded(leaf: Leaf, { longitudes: { lagnam } }: Example): readonly Fact[] {
+  if (isPlain(leaf)) return leafTest(leaf).facts;
+  const rising: Fact = { kind: "sign", body: "lagnam", chart: "D1" };
+  if (lagnam === undefined) return [rising];
+  return [rising, ...leafTest(withPlanets(leaf, signOf(lagnam))).facts];
 }
 
 function pointsIn(fact: Fact): readonly Point[] {
