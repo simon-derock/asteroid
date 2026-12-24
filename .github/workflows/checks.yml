@@ -1,0 +1,132 @@
+# Every step here is an npm script that anyone can run at home. ENGINEERING.md section 9.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      keep-site:
+        description: Keep the tested site, so that it can be published unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code:
+    name: Code and documents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The private data check reads every commit since main.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: npm run check:code
+      - run: npm run docs:web
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm test
+
+  reference:
+    name: Data tools and reference calculation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # From NASA JPL, https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/
+      KERNEL_SHA256: c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2
+      UV_PYTHON: "3.12"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.5"
+          enable-cache: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: kernel
+        with:
+          path: .cache/de440s.bsp
+          key: de440s-${{ env.KERNEL_SHA256 }}
+      - name: Download the planet positions of NASA
+        if: steps.kernel.outputs.cache-hit != 'true'
+        run: >
+          curl --fail --silent --show-error --location --retry 3 --create-dirs
+          --output .cache/de440s.bsp
+          https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
+      - run: echo "$KERNEL_SHA256  .cache/de440s.bsp" | sha256sum --check
+      - run: npm run check:python
+
+  site:
+    name: Site, budgets and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # The runner already has Google Chrome, so no browser is downloaded.
+      - run: npm run check:site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-report
+          path: .cache/browser/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: inputs.keep-site
+        with:
+          path: dist
+
+  mutation:
+    name: Mutation
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [units, ephemeris, panchangam, chart, rules, solver, places, fame, ask, present]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The changed files are found by comparing with main.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: npm run mutation
+        env:
+          MUTATE: ${{ matrix.folder }}
+
+  # The one check that branch protection needs to require.
+  all:
+    name: All checks
+    if: always()
+    needs: [code, tests, reference, site, mutation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: test "$FAILED" = false

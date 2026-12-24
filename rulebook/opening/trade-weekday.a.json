@@ -1,0 +1,44 @@
+{
+  "id": "opening.trade-weekday.a",
+  "name": {
+    "ta": "விற்பனைக்கான கிழமை",
+    "en": "Weekday for selling"
+  },
+  "source": {
+    "text": "Brihat Samhita",
+    "verse": "104.61-63",
+    "link": "https://archive.org/details/b29353130/page/n486"
+  },
+  "variant": "Weekdays whose list names goods for sale or merchants",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "ஞாயிறு, புதன் அல்லது வெள்ளிக்கிழமை. விற்பனைப் பொருள்களையும் வணிகர்களையும் நூல் இந்தக் கிழமைகளுடன் இணைக்கிறது.",
+    "en": "It is Sunday, Wednesday or Friday. The text links these days with goods for sale and with merchants."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "vaaram",
+    "oneOf": [1, 4, 6]
+  },
+  "notes": [
+    "This edition prints the chapter as 57 (104).",
+    "Sunday differs from Kalaprakasika 33.18, which leaves out the days of malefics for good work."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 4
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      }
+    }
+  ]
+}

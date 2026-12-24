@@ -1,0 +1,26 @@
+{
+  "id": "sunLimit.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "7.2, note f",
+    "link": "https://archive.org/details/b2488442x/page/n103"
+  },
+  "status": "draft",
+  "notes": [
+    "The verse only names the state. The numbers are in the translator's note, page 62.",
+    "Surya Siddhanta 9.6-8 and 10.1 gives the same numbers, but as degrees of time between the two risings or settings, not as distance along the zodiac.",
+    "While retrograde, Mercury has 12 and Venus 8. The condition clearOfSun uses the larger value always, so it never calls a planet clear that the text calls hidden."
+  ],
+  "values": {
+    "moon": 12,
+    "mars": 17,
+    "mercury": 14,
+    "jupiter": 11,
+    "venus": 10,
+    "saturn": 15
+  },
+  "whileRetrograde": {
+    "mercury": 12,
+    "venus": 8
+  }
+}

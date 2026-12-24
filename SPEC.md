@@ -53,7 +53,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 
 - **NUM-001 [v1]** Angles that decide a boundary are whole numbers of milliarcseconds (mas), from 0 up to but not including 1,296,000,000.
 - **NUM-002 [v1]** Intervals include their start and exclude their end: `[start, end)`. A planet exactly at 30°00′00″ is in the second sign.
-- **NUM-003 [v1]** Instants are whole milliseconds of UTC, inside the engine and when saved. A time shown to the minute is what a clock would show then: 06:27:36 is shown as 06:27.
+- **NUM-003 [v1]** Instants are whole milliseconds of UTC, inside the engine and when saved. A time shown to the minute is what a clock would show then: 06:27:36 is shown as 06:27. In the interface, English times are written with am and pm, and Tamil times with the part of the day.
 - **NUM-004 [v1]** Angles, instants, Julian days, signs and houses are separate types. Passing one where another is expected does not compile.
 
 Exact sizes in mas:
@@ -272,7 +272,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 16. Languages
 
-- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other.
+- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. The one exception is the button that switches the language, which names the other one in its own script.
 - **L10N-002 [v1]** A missing translation fails the build.
 - **L10N-003 [v1]** Every astrological term has one approved Tamil form and one approved English form, kept in one glossary.
 
@@ -310,8 +310,8 @@ A change that breaks a budget fails the build.
 |---|---|---|---|
 | **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.009″ against independent values |
 | **BUD-002** | Window edge error | ≤ 1 s | Not yet measured |
-| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 1.8 ms on a laptop, D1 only, plain JavaScript |
-| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone |
+| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 4.5 ms at most on a laptop, for D1, D9 and D10 over 200 years |
+| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.8 ms prepared and 72 ms unprepared, on a laptop |
 | **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 826 KiB, 574 KiB compressed |
 | **BUD-006** | First load, compressed, without the optional model | ≤ 3 MiB | Not yet measured |
 | **BUD-007** | Requests to other hosts after loading | 0 | Not yet measured |

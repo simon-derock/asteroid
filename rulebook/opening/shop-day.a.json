@@ -1,0 +1,112 @@
+{
+  "id": "opening.shop-day.a",
+  "name": {
+    "ta": "கடை திறக்கும் நாள்",
+    "en": "Day for opening a shop"
+  },
+  "source": {
+    "text": "Muhurta Chintamani",
+    "verse": "2.17, second half",
+    "link": "https://archive.org/details/sclk-muhurta-chintamani-marathi-bhashantara-sahita-by-r/page/n28"
+  },
+  "variant": "Tithi, weekday, nakshatra and Lagnam for a new shop",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதிய கடை திறக்க நூல் சொல்லும் திதி, கிழமை, நட்சத்திரம், லக்னம் ஆகியவை அமைந்துள்ளன.",
+    "en": "The tithi, weekday, nakshatra and Lagnam that the text gives for opening a new shop all agree."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "panchangam",
+        "limb": "tithi",
+        "oneOf": [
+          1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30
+        ]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "vaaram",
+        "oneOf": [1, 2, 4, 5, 6, 7]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "nakshatra",
+        "oneOf": [1, 4, 5, 8, 12, 13, 14, 17, 21, 26, 27]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "inSign",
+          "body": "lagnam",
+          "chart": "D1",
+          "signs": [11]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "This is the only verse found that names a new shop. The text is from Kashi, about 1600, not from the Tamil country, but it is used all over India. Do Tamil astrologers follow it?",
+    "The nakshatra groups are those of Brihat Samhita 98.6-10. Abhijit, a 28th nakshatra, belongs to one of them and is left out.",
+    "New Moon is not excluded for a shop in so many words; the first half of the verse asks for a good tithi for selling."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 144000000
+      },
+      "limbs": {
+        "tithi": 5,
+        "vaaram": 5,
+        "nakshatra": 8
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000
+      },
+      "limbs": {
+        "tithi": 5,
+        "vaaram": 3,
+        "nakshatra": 8
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1080000000
+      },
+      "limbs": {
+        "tithi": 22,
+        "vaaram": 4,
+        "nakshatra": 26
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1188000000
+      },
+      "limbs": {
+        "tithi": 16,
+        "vaaram": 1,
+        "nakshatra": 9
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000
+      },
+      "limbs": {
+        "tithi": 4,
+        "vaaram": 5,
+        "nakshatra": 8
+      }
+    }
+  ]
+}

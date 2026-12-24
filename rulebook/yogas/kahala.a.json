@@ -1,0 +1,627 @@
+{
+  "id": "yoga.kahala.a",
+  "name": {
+    "ta": "காகள யோகம்",
+    "en": "Kahala Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.130, second half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n236"
+  },
+  "variant": "The lord of the 4th exalted or in its own sign, with or aspected by the lord of the 10th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "4-ஆம் வீட்டு அதிபதி உச்சமாகவோ சொந்த ராசியிலோ இருக்க, 10-ஆம் வீட்டு அதிபதி அவருடன் சேர்ந்தோ அவரைப் பார்த்தோ இருக்கிறார். ஆற்றலையும் துணிவையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lord of the 4th house is in its exaltation or own sign, and the lord of the 10th joins or aspects it. The text links this with energy and courage."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "moon",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["moon", "saturn"]
+              },
+              {
+                "kind": "aspects",
+                "from": "saturn",
+                "to": "moon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "sun",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["sun", "saturn"]
+              },
+              {
+                "kind": "aspects",
+                "from": "saturn",
+                "to": "sun"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "mercury",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["mercury", "jupiter"]
+              },
+              {
+                "kind": "aspects",
+                "from": "jupiter",
+                "to": "mercury"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "venus",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["venus", "mars"]
+              },
+              {
+                "kind": "aspects",
+                "from": "mars",
+                "to": "venus"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "mars",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["mars", "venus"]
+              },
+              {
+                "kind": "aspects",
+                "from": "venus",
+                "to": "mars"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "jupiter",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["jupiter", "mercury"]
+              },
+              {
+                "kind": "aspects",
+                "from": "mercury",
+                "to": "jupiter"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["saturn", "moon"]
+              },
+              {
+                "kind": "aspects",
+                "from": "moon",
+                "to": "saturn"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["saturn", "sun"]
+              },
+              {
+                "kind": "aspects",
+                "from": "sun",
+                "to": "saturn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The eight pairs are the lords of the 4th and 10th for the twelve Lagnams.",
+    "The first half of the verse gives another form: the lords of the 9th and 4th in angles from each other, with a strong lord of the Lagnam. It cannot be expressed yet."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "moon": 360000000,
+        "saturn": 1008000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "moon": 468000000,
+        "saturn": 1116000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 648000000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "moon": 331200000,
+        "saturn": 205200000,
+        "sun": 108000000,
+        "mercury": 144000000,
+        "jupiter": 1249200000,
+        "venus": 162000000,
+        "mars": 403200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 1188000000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 648000000,
+        "moon": 403200000,
+        "saturn": 1051200000,
+        "sun": 1162800000,
+        "mercury": 1080000000,
+        "jupiter": 637200000,
+        "venus": 1270800000,
+        "mars": 493200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 216000000,
+        "moon": 511200000,
+        "saturn": 1105200000,
+        "sun": 529200000,
+        "mercury": 468000000,
+        "jupiter": 367200000,
+        "venus": 374400000,
+        "mars": 547200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 864000000,
+        "moon": 511200000,
+        "saturn": 1105200000,
+        "sun": 529200000,
+        "mercury": 468000000,
+        "jupiter": 367200000,
+        "venus": 374400000,
+        "mars": 547200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 432000000,
+        "moon": 1015200000,
+        "saturn": 61200000,
+        "sun": 763200000,
+        "mercury": 820800000,
+        "jupiter": 1105200000,
+        "venus": 648000000,
+        "mars": 403200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1080000000,
+        "moon": 1249200000,
+        "saturn": 367200000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 0,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "moon": 324000000,
+        "saturn": 1008000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 961200000,
+        "moon": 1267200000,
+        "saturn": 493200000,
+        "sun": 378000000,
+        "mercury": 324000000,
+        "jupiter": 331200000,
+        "venus": 457200000,
+        "mars": 385200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 961200000,
+        "moon": 1267200000,
+        "saturn": 493200000,
+        "sun": 378000000,
+        "mercury": 410400000,
+        "jupiter": 432000000,
+        "venus": 457200000,
+        "mars": 385200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 367200000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 756000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 295200000,
+        "moon": 259200000,
+        "saturn": 1177200000,
+        "sun": 547200000,
+        "mercury": 583200000,
+        "jupiter": 1188000000,
+        "venus": 547200000,
+        "mars": 871200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 385200000,
+        "moon": 655200000,
+        "saturn": 1177200000,
+        "sun": 334800000,
+        "mercury": 378000000,
+        "jupiter": 925200000,
+        "venus": 208800000,
+        "mars": 108000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "moon": 360000000,
+        "saturn": 1008000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 756000000,
+        "moon": 360000000,
+        "saturn": 1008000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 367200000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 799200000,
+        "venus": 756000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "moon": 432000000,
+        "saturn": 1008000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 666000000,
+        "mars": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 781200000,
+        "moon": 511200000,
+        "saturn": 1105200000,
+        "sun": 432000000,
+        "mercury": 468000000,
+        "jupiter": 367200000,
+        "venus": 374400000,
+        "mars": 547200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 439200000,
+        "moon": 511200000,
+        "saturn": 241200000,
+        "sun": 536400000,
+        "mercury": 522000000,
+        "jupiter": 43200000,
+        "venus": 648000000,
+        "mars": 7200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 367200000,
+        "sun": 594000000,
+        "mercury": 540000000,
+        "jupiter": 799200000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 421200000,
+        "moon": 1249200000,
+        "saturn": 367200000,
+        "sun": 594000000,
+        "mercury": 529200000,
+        "jupiter": 1188000000,
+        "venus": 648000000,
+        "mars": 1195200000
+      }
+    }
+  ]
+}

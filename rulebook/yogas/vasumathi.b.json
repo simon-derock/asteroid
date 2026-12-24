@@ -1,0 +1,84 @@
+{
+  "id": "yoga.vasumathi.b",
+  "name": {
+    "ta": "வசுமதி யோகம்",
+    "en": "Vasumathi Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.9",
+    "link": "https://archive.org/details/b2488442x/page/n182"
+  },
+  "variant": "Counted from the Moon, all three benefics",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் மூவரும் சந்திரனிலிருந்து 3, 6, 10, 11-ஆம் வீடுகளில் இருக்கிறார்கள். வளரும் செல்வத்தை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter and Venus all stand in the 3rd, 6th, 10th or 11th from the Moon. The text links this with growing wealth."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "moon",
+        "houses": [3, 6, 10, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "moon",
+        "houses": [3, 6, 10, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "moon",
+        "houses": [3, 6, 10, 11]
+      }
+    ]
+  },
+  "notes": [
+    "The stanza rates this form below the one counted from the Lagnam.",
+    "The stanza gives the arrangement but not the name."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mercury": 1008000000,
+        "jupiter": 252000000,
+        "venus": 1116000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "mercury": 1008000000,
+        "jupiter": 360000000,
+        "venus": 1116000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 324000000,
+        "mercury": 597600000,
+        "jupiter": 907200000,
+        "venus": 597600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 432000000,
+        "mercury": 597600000,
+        "jupiter": 907200000,
+        "venus": 597600000
+      }
+    }
+  ]
+}
