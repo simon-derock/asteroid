@@ -1,0 +1,103 @@
+{
+  "id": "yoga.khadga.a",
+  "name": {
+    "ta": "கட்க யோகம்",
+    "en": "Khadga Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.150",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n242"
+  },
+  "variant": "The lords of the 2nd and 9th in each other's houses, the lord of the Lagnam in an angle or trine",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "2-ஆம், 9-ஆம் வீடுகளின் அதிபதிகள் ஒருவர் வீட்டில் ஒருவர் மாறி இருக்க, லக்ன அதிபதி 1, 4, 5, 7, 9, 10-ஆம் வீடுகளில் ஒன்றில் இருக்கிறார். கல்வி, ஆற்றல், நன்றியுணர்வு ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lords of the 2nd and 9th houses stand in each other's houses, and the lord of the Lagnam in the 1st, 4th, 5th, 7th, 9th or 10th. The text links this with learning, energy and gratitude."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 9
+        },
+        "from": "lagnam",
+        "houses": [2]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 2
+        },
+        "from": "lagnam",
+        "houses": [9]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 1
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 5, 7, 9, 10]
+      }
+    ]
+  },
+  "notes": ["Not possible for Kanni and Meenam as the Lagnam, where one planet rules both houses."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 846000000,
+        "moon": 252000000,
+        "mars": 468000000,
+        "mercury": 810000000,
+        "jupiter": 144000000,
+        "venus": 900000000,
+        "saturn": 1116000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 846000000,
+        "moon": 252000000,
+        "mars": 576000000,
+        "mercury": 810000000,
+        "jupiter": 144000000,
+        "venus": 900000000,
+        "saturn": 1116000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "sun": 846000000,
+        "moon": 252000000,
+        "mars": 468000000,
+        "mercury": 810000000,
+        "jupiter": 144000000,
+        "venus": 900000000,
+        "saturn": 1116000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "sun": 846000000,
+        "moon": 252000000,
+        "mars": 468000000,
+        "mercury": 810000000,
+        "jupiter": 144000000,
+        "venus": 900000000,
+        "saturn": 1116000000
+      }
+    }
+  ]
+}

@@ -9,70 +9,186 @@
     "verse": "page 55",
     "link": "https://archive.org/details/rmrl_04692_1928/page/n53"
   },
-  "variant": "A lord of the 9th or 10th also rules the 8th or 11th",
+  "variant": "A lord of the 9th or 10th also rules the 8th or 11th, or is joined by the lord of the 8th or 11th",
   "effect": "weakens",
   "status": "draft",
   "explanation": {
-    "ta": "9 அல்லது 10-ஆம் வீட்டு அதிபதியே 8 அல்லது 11-ஆம் வீட்டுக்கும் அதிபதியாக இருக்கும் நிலை. தர்ம கர்மாதிபதி யோகத்தை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
-    "en": "A lord of the 9th or 10th house also rules the 8th or 11th. This rule is only used to weigh Dharma Karmadhipati Yoga."
+    "ta": "9 அல்லது 10-ஆம் வீட்டு அதிபதியே 8 அல்லது 11-ஆம் வீட்டுக்கும் அதிபதியாக இருக்கும் நிலை, அல்லது அந்த வீட்டு அதிபதியுடன் சேர்ந்த நிலை. தர்ம கர்மாதிபதி யோகத்தை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "A lord of the 9th or 10th house also rules the 8th or 11th, or stands together with the lord of the 8th or 11th. This rule is only used to weigh Dharma Karmadhipati Yoga."
   },
   "when": {
-    "kind": "all",
+    "kind": "any",
     "of": [
       {
         "kind": "ownsHouse",
-        "body": "saturn",
-        "houses": [9, 10]
+        "body": {
+          "lordOf": 9
+        },
+        "houses": [8, 11]
       },
       {
         "kind": "ownsHouse",
-        "body": "saturn",
+        "body": {
+          "lordOf": 10
+        },
         "houses": [8, 11]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 9
+          },
+          {
+            "lordOf": 8
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 9
+          },
+          {
+            "lordOf": 11
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 10
+          },
+          {
+            "lordOf": 8
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 10
+          },
+          {
+            "lordOf": 11
+          }
+        ]
       }
     ]
   },
   "notes": [
-    "By whole signs only Saturn can do this, for Mesham and Mithunam as the Lagnam.",
-    "Jataka Chandrika 21 has the same rule.",
-    "The page also sets the yoga aside when the lords of the 8th or 11th are tied to the two lords. That half is not tested: it needs a way to name the lord of a house.",
+    "By whole signs the first part can only be Saturn, for Mesham and Mithunam as the Lagnam.",
+    "The page speaks of a relation. Only standing together is tested. Do aspect and exchange count too?",
+    "Jataka Chandrika 21 has the same rule. Its Sanskrit has the first part only, its English translation the second.",
     "Page 42 of the same book still calls Jupiter and Saturn yoga planets for Mithunam, by their strength. How should the two be reconciled?",
-    "Never shown to users."
+    "For the engine only. Never shown or listed for users (POS-008)."
   ],
   "examples": [
     {
       "holds": true,
       "longitudes": {
-        "lagnam": 36000000
+        "lagnam": 144000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 504000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     },
     {
       "holds": false,
       "longitudes": {
-        "lagnam": 144000000
+        "lagnam": 144000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 558000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     },
     {
       "holds": true,
       "longitudes": {
-        "lagnam": 0
+        "lagnam": 144000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 432000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     },
     {
       "holds": false,
       "longitudes": {
-        "lagnam": 108000000
+        "lagnam": 144000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 540000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     },
     {
       "holds": true,
       "longitudes": {
-        "lagnam": 216000000
+        "lagnam": 0,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 558000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     },
     {
       "holds": false,
       "longitudes": {
-        "lagnam": 324000000
+        "lagnam": 108000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 558000000,
+        "venus": 342000000,
+        "saturn": 468000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 216000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 558000000,
+        "venus": 342000000,
+        "saturn": 468000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 324000000,
+        "sun": 252000000,
+        "moon": 36000000,
+        "mars": 900000000,
+        "mercury": 288000000,
+        "jupiter": 558000000,
+        "venus": 342000000,
+        "saturn": 468000000
       }
     }
   ]

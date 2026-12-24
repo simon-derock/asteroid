@@ -1,0 +1,200 @@
+{
+  "id": "yoga.kendra-trikona-raja.a",
+  "name": {
+    "ta": "கேந்திர திரிகோண ராஜ யோகம்",
+    "en": "Raja Yoga of angles and trines"
+  },
+  "source": {
+    "text": "Jataka Chandrika",
+    "verse": "14",
+    "link": "https://archive.org/details/dli.ministry.03343/page/n20"
+  },
+  "variant": "A lord of the 1st, 4th, 7th or 10th together with a lord of the 5th or 9th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "1, 4, 7, 10-ஆம் வீடுகளில் ஒன்றின் அதிபதி, 5 அல்லது 9-ஆம் வீட்டு அதிபதியுடன் சேர்ந்து இருக்கிறார். நல்ல பலனை நூல் இந்தச் சேர்க்கையுடனேயே இணைக்கிறது.",
+    "en": "The lord of the 1st, 4th, 7th or 10th house stands together with the lord of the 5th or 9th. The text links good results with this union in itself."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 1
+          },
+          {
+            "lordOf": 5
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 1
+          },
+          {
+            "lordOf": 9
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 4
+          },
+          {
+            "lordOf": 5
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 4
+          },
+          {
+            "lordOf": 9
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 7
+          },
+          {
+            "lordOf": 5
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 7
+          },
+          {
+            "lordOf": 9
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 10
+          },
+          {
+            "lordOf": 5
+          }
+        ]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 10
+          },
+          {
+            "lordOf": 9
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The stanza says that the two help even if they have faults of their own.",
+    "Stanza 13 promises more when no lord of another house takes part, and stanza 16 speaks of a strong lord of an angle. Neither can be tested in a clear way yet.",
+    "The verse says a relation, the translation a conjunction. Do mutual aspect and exchange count too?",
+    "The 1st is counted as an angle, as the notes to stanza 15 do.",
+    "One planet that rules both an angle and a trine is a case of its own (stanza 20) and is not counted.",
+    "Many charts have it. Is it worth showing on its own?"
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 504000000,
+        "moon": 450000000,
+        "mars": 1008000000,
+        "mercury": 558000000,
+        "jupiter": 252000000,
+        "venus": 651600000,
+        "saturn": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 504000000,
+        "moon": 342000000,
+        "mars": 1008000000,
+        "mercury": 558000000,
+        "jupiter": 252000000,
+        "venus": 651600000,
+        "saturn": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 313200000,
+        "sun": 932400000,
+        "moon": 691200000,
+        "mars": 1195200000,
+        "mercury": 860400000,
+        "jupiter": 756000000,
+        "venus": 864000000,
+        "saturn": 727200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 943200000,
+        "sun": 547200000,
+        "moon": 349200000,
+        "mars": 565200000,
+        "mercury": 540000000,
+        "jupiter": 313200000,
+        "venus": 637200000,
+        "saturn": 277200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 277200000,
+        "sun": 576000000,
+        "moon": 349200000,
+        "mars": 313200000,
+        "mercury": 540000000,
+        "jupiter": 1051200000,
+        "venus": 540000000,
+        "saturn": 547200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 889200000,
+        "sun": 0,
+        "moon": 367200000,
+        "mars": 1105200000,
+        "mercury": 1278000000,
+        "jupiter": 1267200000,
+        "venus": 1202400000,
+        "saturn": 349200000
+      }
+    }
+  ]
+}

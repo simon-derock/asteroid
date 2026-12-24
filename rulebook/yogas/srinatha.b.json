@@ -1,0 +1,107 @@
+{
+  "id": "yoga.srinatha.b",
+  "name": {
+    "ta": "ஸ்ரீநாத யோகம்",
+    "en": "Srinatha Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.143",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n240"
+  },
+  "variant": "The lord of the 7th in the 10th, the lord of the 10th exalted and with the lord of the 9th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "7-ஆம் வீட்டு அதிபதி 10-ஆம் வீட்டில் இருக்க, 10-ஆம் வீட்டு அதிபதி உச்சமாகி 9-ஆம் வீட்டு அதிபதியுடன் இருக்கிறார். உயர்ந்த நிலையை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lord of the 7th house stands in the 10th, and the lord of the 10th is exalted and together with the lord of the 9th. The text links this with a high position."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 7
+        },
+        "from": "lagnam",
+        "houses": [10]
+      },
+      {
+        "kind": "dignity",
+        "body": {
+          "lordOf": 10
+        },
+        "oneOf": ["exalted"]
+      },
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 9
+          },
+          {
+            "lordOf": 10
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "This follows the Gujarati translation. The order of words in the verse suggests yoga.srinatha.a. Which is right?"
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 1098000000,
+        "moon": 144000000,
+        "mars": 360000000,
+        "mercury": 1062000000,
+        "jupiter": 720000000,
+        "venus": 1008000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 1098000000,
+        "moon": 144000000,
+        "mars": 360000000,
+        "mercury": 1062000000,
+        "jupiter": 828000000,
+        "venus": 1008000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "sun": 1098000000,
+        "moon": 144000000,
+        "mars": 360000000,
+        "mercury": 1062000000,
+        "jupiter": 720000000,
+        "venus": 1008000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 961200000,
+        "sun": 579600000,
+        "moon": 853200000,
+        "mars": 1141200000,
+        "mercury": 648000000,
+        "jupiter": 1267200000,
+        "venus": 568800000,
+        "saturn": 799200000
+      }
+    }
+  ]
+}
