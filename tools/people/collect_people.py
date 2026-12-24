@@ -89,12 +89,20 @@ EDITIONS = """SELECT ?p (COUNT(?article) AS ?editions) (MAX(?isTamil) AS ?tamil)
 } GROUP BY ?p"""
 
 
-# Births to the day that cite a publication or a web page, not only another Wikimedia project.
+# Births to the day that cite a publication or a web page.
 SOURCES = """SELECT DISTINCT ?p ?time WHERE {
   hint:Query hint:optimizer "None".
   VALUES ?p { PEOPLE }
   ?p p:P569 ?s. ?s psv:P569 ?v. ?v wikibase:timePrecision 11; wikibase:timeValue ?time.
   ?s prov:wasDerivedFrom ?ref. { ?ref pr:P248 ?any } UNION { ?ref pr:P854 ?any }
+}"""
+
+# Births to the day that name the Wikipedia edition they were taken from.
+IMPORTS = """SELECT DISTINCT ?p ?time WHERE {
+  hint:Query hint:optimizer "None".
+  VALUES ?p { PEOPLE }
+  ?p p:P569 ?s. ?s psv:P569 ?v. ?v wikibase:timePrecision 11; wikibase:timeValue ?time.
+  ?s prov:wasDerivedFrom ?ref. ?ref pr:P143 ?any.
 }"""
 
 # Names that are the same in every language are stored once, under "mul", and not under "en".
@@ -104,11 +112,13 @@ SHARED_NAMES = """SELECT ?p ?name WHERE {
   ?p rdfs:label ?name. FILTER(LANG(?name) = "mul")
 }"""
 
-WORK_NAMES = """SELECT ?p ?en ?ta WHERE {
+# Names of the articles. Labels are changed by anyone at any time and hold a surprising amount of
+# nonsense, while a Wikipedia article is renamed in the open.
+TITLES = """SELECT ?p ?site ?title WHERE {
   hint:Query hint:optimizer "None".
   VALUES ?p { PEOPLE }
-  OPTIONAL { ?p rdfs:label ?en. FILTER(LANG(?en) = "en") }
-  OPTIONAL { ?p rdfs:label ?ta. FILTER(LANG(?ta) = "ta") }
+  VALUES ?site { <https://en.wikipedia.org/> <https://ta.wikipedia.org/> }
+  ?article schema:about ?p. ?article schema:isPartOf ?site. ?article schema:name ?title.
 }"""
 
 # In square metres. A birthplace as large as a country says little about the local time.
@@ -117,6 +127,13 @@ AREAS = """SELECT ?p (MAX(?size) AS ?area) WHERE {
   VALUES ?p { PEOPLE }
   ?p p:P2046 ?s. ?s psn:P2046 ?v. ?v wikibase:quantityAmount ?size.
 } GROUP BY ?p"""
+
+# Which of these places lie in Tamil Nadu (Q1445) or Puducherry (Q66743).
+TAMIL_PLACES = """SELECT DISTINCT ?p WHERE {
+  hint:Query hint:optimizer "None".
+  VALUES ?p { PEOPLE }
+  ?p wdt:P131* ?land. FILTER(?land IN (wd:Q1445, wd:Q66743))
+}"""
 
 
 def by_number(items: Iterable[str]) -> list[str]:
@@ -139,37 +156,44 @@ def details(store: Store, kind: str, query: str, people: list[str], size: int) -
     return rows
 
 
-def editions(store: Store, people: list[str]) -> dict[str, int]:
+def edition_counts(rows: list[Row]) -> dict[str, int]:
     """Number of Wikipedia language editions with an article about each person."""
-    rows = details(store, "editions", EDITIONS, people, LIGHT_BATCH)
     return {item(row["p"]): int(row["editions"]) for row in rows}
 
 
-def shortlist(store: Store) -> list[str]:
+def shortlist(lists: dict[str, set[str]], editions: dict[str, int]) -> list[str]:
     """People whose details are worth fetching."""
-    lists = candidates(store)
-    count = editions(store, by_number(set().union(*lists.values())))
     limits = {
         "candidates-india": NEAR_EDITIONS,
         "candidates-tamil-article": TAMIL_ARTICLE_EDITIONS,
         "candidates-world": WORLD_EDITIONS,
     }
     return by_number(
-        q for name, limit in limits.items() for q in lists[name] if count.get(q, 0) >= limit
+        q for name, limit in limits.items() for q in lists[name] if editions.get(q, 0) >= limit
     )
 
 
 def collect(store: Store) -> dict[str, list[Row]]:
-    """Every answer for the shortlist, by kind."""
-    people = shortlist(store)
-    found = {kind: details(store, kind, text, people, BATCH) for kind, text in DETAILS.items()}
-    found["sources"] = details(store, "sources", SOURCES, people, LIGHT_BATCH)
+    """Every answer about the people on the shortlist, by kind."""
+
+    def ask(kind: str, query: str, about: list[str]) -> list[Row]:
+        found[kind] = details(store, kind, query, about, LIGHT_BATCH)
+        return found[kind]
+
+    found: dict[str, list[Row]] = {}
+    lists = candidates(store)
+    editions = ask("editions", EDITIONS, by_number(set().union(*lists.values())))
+    people = shortlist(lists, edition_counts(editions))
+    for kind, query in DETAILS.items():
+        found[kind] = details(store, kind, query, people, BATCH)
+    cited = {item(row["p"]) for row in ask("sources", SOURCES, people)}
+    ask("imports", IMPORTS, [q for q in people if q not in cited])
     unnamed = by_number(item(row["p"]) for row in found["names"] if "en" not in row)
-    found["shared-names"] = details(store, "shared-names", SHARED_NAMES, unnamed, LIGHT_BATCH)
-    works = by_number(item(row["work"]) for row in found["work"])
-    found["work-names"] = details(store, "work-names", WORK_NAMES, works, LIGHT_BATCH)
+    ask("shared-names", SHARED_NAMES, unnamed)
+    ask("titles", TITLES, by_number(item(row["p"]) for row in found["names"] if "ta" in row))
     places = by_number(item(row["place"]) for row in found["birthplaces"])
-    found["areas"] = details(store, "areas", AREAS, places, LIGHT_BATCH)
+    ask("areas", AREAS, places)
+    ask("tamil-places", TAMIL_PLACES, places)
     return found
 
 

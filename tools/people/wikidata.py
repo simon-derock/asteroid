@@ -54,20 +54,30 @@ class Store:
         packed = subprocess.run(
             ["zstd", "-19", "-q", "-c"], input=body, capture_output=True, check=True
         ).stdout
-        file.write_bytes(packed)
+        _write(file, packed)
         self.index["files"][file.name] = {
             "query": query,
             "fetched": datetime.now(UTC).isoformat(timespec="seconds"),
             "bytes": len(packed),
             "sha256": hashlib.sha256(packed).hexdigest(),
         }
-        self.index_file.write_text(json.dumps(self.index, indent=1, ensure_ascii=False) + "\n")
+        _write(self.index_file, json.dumps(self.index, indent=1, ensure_ascii=False).encode())
+
+    def last_day(self) -> str:
+        return str(max(entry["fetched"] for entry in self.index["files"].values())[:10])
 
     def digest(self) -> str:
         """One hash for all answers together, so a build can name exactly what it read."""
         files = self.index["files"]
         lines = "".join(f"{name} {files[name]['sha256']}\n" for name in sorted(files))
         return hashlib.sha256(lines.encode()).hexdigest()
+
+
+def _write(file: Path, content: bytes) -> None:
+    """Replaces a file in one step, so stopping the tool never leaves half of one."""
+    part = file.with_suffix(".part")
+    part.write_bytes(content)
+    part.replace(file)
 
 
 def unpack(file: Path) -> bytes:
