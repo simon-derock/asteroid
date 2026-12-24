@@ -12,6 +12,7 @@ export {
 } from "./search.ts";
 export { type SkyFact, SkyIndex } from "./sky-index.ts";
 export { windowsWhere } from "./solve.ts";
+export { type Here, openIndex, type Sources, sourcesAt } from "./sources.ts";
 export {
   type Blocked,
   linkedSigns,
