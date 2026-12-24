@@ -1,0 +1,15 @@
+// The only door from the engine to the interface. The interface itself imports `contract.ts` for
+// its types and `terms.ts` for names; everything else in this folder is internal.
+export { type Bilingual, nth } from "./bilingual.ts";
+export type {
+  BoardChange,
+  CalendarDate,
+  PracticalLimit,
+  SquareReason,
+  TamilDayName,
+} from "./phrasebook.ts";
+export { phrasesIn } from "./phrases.ts";
+export { strayWords } from "./script.ts";
+export type { HouseOrigin, LimbName, SkyFact, WithheldFact } from "./sky-facts.ts";
+export { type AcceptedNames, acceptedNames } from "./spellings.ts";
+export { type PieceId, type Terms, termsIn } from "./terms.ts";
