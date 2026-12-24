@@ -141,7 +141,7 @@ function jointAfter(line: Line, end: number, between: boolean) {
   const joins =
     line.link(next, "to", "pre") ||
     line.link(next, "until", "pre") ||
-    line.link(next, "from", "post") ||
+    isFrom(line, next) ||
     line.mark(next) === "dash" ||
     (between && line.link(next, "and"));
   if (joins) return { used: [next], next: line.after(next) };
@@ -200,7 +200,7 @@ function trailAt(line: Line, at: number): Relation | undefined {
   if (line.link(at, "before", "post")) return "before";
   if (line.link(at, "until", "post") || line.link(at, "within", "post")) return "until";
   if (line.link(at, "after", "post")) return "after";
-  return line.link(at, "from", "post") ? "from" : undefined;
+  return isFrom(line, at) ? "from" : undefined;
 }
 
 /** "Within 3 months" and "in 3 months" are a range; "3 months" alone says nothing. */
@@ -275,6 +275,9 @@ function countedAt(line: Line, at: number, context: DateContext): Operand | unde
   const unit = line.sense(unitAt, "unit");
   if (!unit) return undefined;
   const lead = which ? [at] : [];
+  // "The second week of February" is not two weeks, and "the last week of January" not last week.
+  if (count && isOrdinal(line, second)) return undefined;
+  if (which && unit.unit === "week" && monthNameAt(line, line.after(unitAt))) return undefined;
   if (count) {
     if (count.value < 1 || count.value > LONGEST_COUNT) return undefined;
     // "In 3 months" needs its "in", but "next 3 months" is complete.
@@ -286,6 +289,19 @@ function countedAt(line: Line, at: number, context: DateContext): Operand | unde
   if (!which || unit.unit === "year") return undefined;
   const days = stepped(unit.unit, which.step, context.today);
   return { when: { kind: "days", readings: [days] }, used: [at, unitAt], end: unitAt };
+}
+
+function isOrdinal(line: Line, at: number): boolean {
+  const number = line.sense(at, "number");
+  return (
+    number?.ordinal === true || line.ends(at, "ordinal") || line.sense(at, "link") !== undefined
+  );
+}
+
+/** முதல் is "from" after a date, but "first" in முதல் வாரம். */
+function isFrom(line: Line, at: number): boolean {
+  if (!line.link(at, "from", "post")) return false;
+  return !line.sense(at, "number") || !line.sense(line.after(at), "unit");
 }
 
 function lengthFrom({ count, unit }: { count: number; unit: Unit }, today: number): Days {

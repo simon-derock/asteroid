@@ -67,6 +67,10 @@ const CALENDAR: WordList = [
     "day after tomorrow, the day after tomorrow, நாளை மறுநாள், நாளை மறுதினம், நாளன்று, நாளன்னைக்கு, நாளாநாள்",
   ],
   [{ is: "dayFromToday", days: -1 }, "yesterday, நேற்று, நேத்து, நேத்திக்கு"],
+  [
+    { is: "partOfTime" },
+    "early, late, mid, middle of, end of, beginning of, start of, first half of, second half of, கடைசி, கடைசில, இறுதி, ஆரம்பத்தில், ஆரம்பத்துல, தொடக்கத்தில், மத்தியில், மத்தில",
+  ],
   [{ is: "dateWord" }, "date, dates, தேதி, தேதிகள், தேதியன்று ~ thethi, thedhi"],
   [
     { is: "feast", tamil: true, month: 10, day: 1 },
@@ -175,7 +179,7 @@ const PLACING: WordList = [
   [{ is: "inOrder" }, "respectively, முறையே"],
   [
     { is: "together" },
-    "together, conjunct, conjunction, conjoined, joined, joins, சேர்ந்து, சேர்க்கை, இணைந்து, இணைவு, ஒன்றாக, ஒன்று சேர்ந்து, ஒண்ணா, சேர, சேர்ந்த",
+    "together, in the same sign, in the same house, same sign, same house, ஒரே ராசியில், ஒரே வீட்டில், ஒரே இடத்தில், conjunct, conjunction, conjoined, joined, joins, சேர்ந்து, சேர்க்கை, இணைந்து, இணைவு, ஒன்றாக, ஒன்று சேர்ந்து, ஒண்ணா, சேர, சேர்ந்த",
   ],
   [{ is: "opposite" }, "opposite, opposition, opposing, எதிரில், எதிரே, சமசப்தமம்"],
   [
@@ -203,7 +207,7 @@ const PLACING: WordList = [
 const PURPOSE: WordList = [
   [
     { is: "venture" },
-    "shop, shops, store, business, office, company, showroom, hospital, pharmacy, medical shop, tea shop, hostel, school, gym, restaurant, hotel, clinic, firm, startup, factory, branch, bakery, boutique, salon, supermarket, கடை, தொழில், வியாபாரம், அலுவலகம், ஆபீஸ், ஆபிஸ், நிறுவனம், கம்பெனி, உணவகம், ஹோட்டல், மருத்துவமனை, மருந்துக்கடை, டீக்கடை, பள்ளி, ஷோரூம், தொழிற்சாலை, பிசினஸ், கிளை ~ kadai, thozhil, viyabaram",
+    "shop, shops, store, business, office, company, showroom, hospital, pharmacy, medical shop, tea shop, hostel, school, gym, restaurant, cafe, hotel, clinic, firm, startup, factory, branch, bakery, boutique, salon, supermarket, கடை, தொழில், வியாபாரம், அலுவலகம், ஆபீஸ், ஆபிஸ், நிறுவனம், கம்பெனி, உணவகம், ஹோட்டல், மருத்துவமனை, மருந்துக்கடை, டீக்கடை, பள்ளி, ஷோரூம், தொழிற்சாலை, பிசினஸ், கிளை ~ kadai, thozhil, viyabaram",
   ],
   [
     { is: "begin" },
@@ -267,11 +271,11 @@ const NOT_ANSWERED: WordList = [
   ],
   [
     { is: "refused", why: "lifespan" },
-    "lifespan, life span, longevity, life expectancy, how long will i live, how long will he live, how long will she live, how long do i live, how many years will i live, how long i will live, will i live, long life, ஆயுள், ஆயுசு, ஆயுட்காலம், ஆயுள்காலம், தீர்க்காயுசு, எத்தனை வருஷம் வாழ்வேன், எவ்வளவு காலம் வாழ்வேன், எவ்வளவு நாள் வாழ்வேன், வாழ்வேன், உயிரோடு இருப்பேன் ~ aayul, ayul, ayusu",
+    "lifespan, life span, longevity, life expectancy, how long will i live, how long will he live, how long will she live, how long do i live, how many years will i live, how long i will live, will i live, long life, ஆயுள், ஆயுசு, ஆயுட்காலம், ஆயுள்காலம், தீர்க்காயுசு, எத்தனை வருஷம் வாழ்வேன், எவ்வளவு காலம் வாழ்வேன், எவ்வளவு நாள் வாழ்வேன், வாழ்வேன், உயிரோடு இருப்பேன், உயிரோட இருப்பேன், உயிருடன் இருப்பேன், உயிர் வாழ்வேன் ~ aayul, ayul, ayusu",
   ],
   [
     { is: "refused", why: "illness" },
-    "ill, illness, sick, sickness, disease, diseases, get cancer, have cancer, has cancer, cancer treatment, cancer patient, cure, cured, heart attack, health problem, health problems, health issue, health issues, fever, diabetes, நோய், நோய்கள், வியாதி, புற்றுநோய், உடம்பு சரியில்லை, உடம்பு சரியாகும், உடல்நலக் குறைவு, காய்ச்சல், சர்க்கரை நோய் ~ viyathi",
+    "ill, illness, sick, sickness, disease, diseases, get cancer, have cancer, has cancer, cancer treatment, cancer patient, cure, cured, heart attack, health problem, health problems, health issue, health issues, fever, diabetes, நோய், நோய்கள், வியாதி, புற்றுநோய், உடம்பு, உடல்நலம், உடல்நிலை, உடம்பு சரியில்லை, குணமாகும், உடல்நலக் குறைவு, காய்ச்சல், சர்க்கரை நோய் ~ viyathi",
   ],
   [
     { is: "caesarean" },
@@ -293,11 +297,11 @@ const NOT_ANSWERED: WordList = [
 const FILLERS: WordList = [
   [
     { is: "filler" },
-    "a, an, the, is, am, are, be, been, being, was, were, will, would, can, could, should, shall, do, does, did, have, has, had, having, i, me, my, we, us, our, you, your, it, its, they, their, he, his, she, her, i'm, i'd, i'll, we're, it's, there, here, that, these, those, then, so, also, too, for, of, as, please, pls, plz, kindly, tell, show, give, find, get, want, wants, wanted, wish, need, needs, look, looking, look for, search, check, know, like, let, see, suggest, say, help, good, best, better, great, right, suitable, auspicious, nice, favourable, favorable, lucky, time, times, timing, timings, moment, window, windows, slot, slots, period, when, what, which, where, how, who, hi, hello, hey, thanks, thank, vanakkam, new, some, any, one good time, planet, planets, planetary, position, positions, positioned, placed, place, placement, sitting, sits, sit, situated, occupying, occupies, located, stays, stay, falls, go, goes, going, come, comes, transit, transits, transiting, move, moves, arrangement, combination, horoscope, jathagam, astrology, astrology wise, chart, charts, either, if, own, happen, happens, occur, occurs, happening, between them, again, only, just, sir, madam, friend, month of, year of, town, city, village, near, around here, ceremony, ok, okay, plan, planning, planned, hoping, thinking, about to, want to, wants to, need to, like to, going to, plan to, planning to, able to, wish to, hoping to, have to, has to, trying to, to find, to know, to see, to check, to be",
+    "a, an, the, is, am, are, be, been, being, was, were, will, would, can, could, should, shall, do, does, did, have, has, had, having, i, put, me, my, we, us, our, you, your, it, its, they, their, he, his, she, her, i'm, i'd, i'll, we're, it's, there, here, that, these, those, then, so, also, too, counted, counting, for, of, as, please, pls, plz, kindly, tell, show, give, find, get, want, wants, wanted, wish, need, needs, look, looking, look for, search, check, know, like, let, see, suggest, say, help, good, best, better, great, right, suitable, auspicious, nice, favourable, favorable, lucky, time, times, timing, timings, moment, window, windows, slot, slots, period, when, what, which, where, how, who, hi, hello, hey, thanks, thank, vanakkam, new, some, any, one good time, planet, planets, planetary, position, positions, positioned, placed, place, placement, sitting, sits, sit, situated, occupying, occupies, located, stays, stay, falls, go, goes, going, come, comes, transit, transits, transiting, move, moves, arrangement, combination, horoscope, jathagam, astrology, astrology wise, chart, charts, either, if, own, happen, happens, occur, occurs, happening, between them, again, only, just, sir, madam, friend, month of, year of, town, city, village, near, around here, ceremony, ok, okay, plan, planning, planned, hoping, thinking, about to, want to, wants to, need to, like to, going to, plan to, planning to, able to, wish to, hoping to, have to, has to, trying to, to find, to know, to see, to check, to be",
   ],
   [
     { is: "filler" },
-    "எனக்கு, நான், நாங்கள், நாங்க, நாம், என், என்னுடைய, எங்கள், எங்க, உங்கள், நீங்கள், அவர், அவரது, எப்போது, எப்ப, எப்போ, எப்பொழுது, என்றைக்கு, என்னைக்கு, என்று, என்ன, எது, எந்த, எங்கே, எத்தனை, இருக்கும், இருக்கிறது, இருக்கின்றது, இருக்கிறார், இருக்கு, இருக்க, இருக்கணும், இருக்க வேண்டும், இருக்கும்போது, இருக்கும் போது, இருக்கிற, இருக்குற, இருந்தால், இருந்தா, இருப்பது, இருக்குமா, இருக்கா, உள்ள, உள்ளது, வேண்டும், வேணும், வேண்டிய, தேவை, சொல்லு, சொல்லுங்க, சொல்லுங்கள், சொல்லவும், சொல்ல, சொல்லுங்களேன், காட்டு, காட்டுங்கள், காட்டவும், கண்டுபிடி, கண்டுபிடிக்க, கண்டுபிடித்து, பார், பார்த்து, பாருங்க, பாருங்கள், தேடு, தேடுங்கள், தேடி, கொடு, கொடுங்க, கொடுங்கள், தாருங்கள், தரவும், நேரம், நேரங்கள், வேளை, சமயம், காலம், நல்ல, நல்லா, நல்லது, சிறந்த, உகந்த, சுப, சுபமான, சரியான, முகூர்த்தம், முஹூர்த்தம், ஒரு, அந்த, அது, இது, இதை, தயவுசெய்து, தயவு செய்து, வணக்கம், நன்றி, ஐயா, அம்மா, சார், போது, பொழுது, அன்று, அன்னைக்கு, அன்றைக்கு, வரும், வருவது, வருவார், வரும்போது, வருது, வருகிறது, வருமா, வரணும், வந்து, வந்தால், அமைய, அமையும், அமைந்த, அமைகிறது, அமைப்பு, ஆகும், கிரகம், கிரகங்கள், கிரக, பகவான், பகவான், ஜாதகம், ஜாதகத்தில், நிற்கும், நிற்க, நிற்கிற, சஞ்சரிக்கும், சஞ்சாரம், பெயர்ச்சி, நடக்கும், புது, புதிய, புதுசா, புதிதாக, சொந்த, மட்டும், தான், கூட, நகரம், ஊர், ஊரு, பக்கத்தில், அருகில், செய்ய, செய்யலாம், போகும், மற்ற, மேலும், பிளான், பண்ண, பண்ணலாம், ஆசை, நினைக்கிறேன், போகிறேன், போறேன், இருக்கேன், இருக்கிறேன், சொல்வீர்களா, முடியுமா, உதவி, வேண்டுகிறேன், விரும்புகிறேன்",
+    "எனக்கு, நான், நாங்கள், நாங்க, நாம், என், என்னுடைய, எங்கள், எங்க, உங்கள், நீங்கள், அவர், அவரது, எப்போது, எப்ப, எப்போ, எப்பொழுது, என்றைக்கு, என்னைக்கு, என்று, என்ன, எது, எந்த, எங்கே, எத்தனை, இருக்கும், இருக்கிறது, இருக்கின்றது, இருக்கிறார், இருக்கு, இருக்க, இருக்கணும், இருக்க வேண்டும், இருக்கும்போது, இருக்கும் போது, இருக்கிற, இருக்குற, இருந்தால், இருந்தா, இருப்பது, இருக்குமா, இருக்கா, உள்ள, உள்ளது, வேண்டும், வேணும், வேண்டிய, தேவை, சொல்லு, சொல்லுங்க, சொல்லுங்கள், சொல்லவும், சொல்ல, சொல்லுங்களேன், காட்டு, காட்டுங்கள், காட்டவும், கண்டுபிடி, கண்டுபிடிக்க, கண்டுபிடித்து, பார், பார்த்து, பாருங்க, பாருங்கள், தேடு, தேடுங்கள், தேடி, கொடு, கொடுங்க, கொடுங்கள், தாருங்கள், தரவும், நேரம், நேரங்கள், வேளை, சமயம், காலம், நல்ல, நல்லா, நல்லது, சிறந்த, உகந்த, சுப, சுபமான, சரியான, முகூர்த்தம், முஹூர்த்தம், ஒரு, அந்த, அது, இது, இதை, தயவுசெய்து, தயவு செய்து, வணக்கம், நன்றி, ஐயா, அம்மா, சார், போது, பொழுது, அன்று, அன்னைக்கு, அன்றைக்கு, வரும், வருவது, வருவார், வரும்போது, வருது, வருகிறது, வருமா, வரணும், வந்து, வந்தால், அமைய, அமையும், அமைந்த, அமைகிறது, அமைப்பு, ஆகும், கிரகம், கிரகங்கள், கிரக, பகவான், பகவான், ஜாதகம், ஜாதகத்தில், நிற்கும், நிற்க, நிற்கிற, சஞ்சரிக்கும், சஞ்சாரம், பெயர்ச்சி, நடக்கும், புது, புதிய, புதுசா, புதிதாக, சொந்த, மட்டும், தான், கூட, நகரம், ஊர், ஊரு, பக்கத்தில், பக்கத்துல, அருகில், வர்ற, செய்ய, செய்யலாம், போகும், மற்ற, மேலும், பிளான், பண்ண, பண்ணலாம், ஆசை, நினைக்கிறேன், போகிறேன், போறேன், இருக்கேன், இருக்கிறேன், சொல்வீர்களா, முடியுமா, உதவி, வேண்டுகிறேன், விரும்புகிறேன்",
   ],
   [
     { is: "filler" },
@@ -306,18 +310,34 @@ const FILLERS: WordList = [
 ];
 
 const NUMBERS: Readonly<Record<number, string>> = {
-  1: "one, first, ஒன்று, ஒண்ணு, ஒன்னு, முதல், முதலாம், முதலாவது ~ onnu, mudhal",
-  2: "two, second, இரண்டு, ரெண்டு ~ rendu, irandu",
-  3: "three, third, மூன்று, மூணு ~ moonu, moondru",
-  4: "four, fourth, நான்கு, நாலு, நாலாம் ~ naalu, naangu",
-  5: "five, fifth, ஐந்து, அஞ்சு ~ anju, ainthu",
-  6: "six, sixth, ஆறு ~ aaru",
-  7: "seven, seventh, ஏழு ~ ezhu, yezhu",
-  8: "eight, eighth, எட்டு ~ ettu",
-  9: "nine, ninth, ஒன்பது, ஒம்பது ~ onbathu, ombathu",
-  10: "ten, tenth, பத்து ~ pathu, paththu",
-  11: "eleven, eleventh, பதினொன்று, பதினொண்ணு, பதினோரு, பதினோராம், பதினொன்னு ~ pathinonnu, pathinondru",
-  12: "twelve, twelfth, பன்னிரண்டு, பன்னெண்டு, பன்னிரெண்டு, பன்னண்டு ~ panniendu, pannendu, pannirandu",
+  1: "one, ஒன்று, ஒண்ணு, ஒன்னு, முதல் ~ onnu, mudhal",
+  2: "two, இரண்டு, ரெண்டு ~ rendu, irandu",
+  3: "three, மூன்று, மூணு ~ moonu, moondru",
+  4: "four, நான்கு, நாலு ~ naalu, naangu",
+  5: "five, ஐந்து, அஞ்சு ~ anju, ainthu",
+  6: "six, ஆறு ~ aaru",
+  7: "seven, ஏழு ~ ezhu, yezhu",
+  8: "eight, எட்டு ~ ettu",
+  9: "nine, ஒன்பது, ஒம்பது ~ onbathu, ombathu",
+  10: "ten, பத்து ~ pathu, paththu",
+  11: "eleven, பதினொன்று, பதினொண்ணு, பதினோரு, பதினொன்னு ~ pathinonnu, pathinondru",
+  12: "twelve, பன்னிரண்டு, பன்னெண்டு, பன்னிரெண்டு, பன்னண்டு ~ panniendu, pannendu, pannirandu",
+};
+
+/** Numbers that only count places in a row. Tamil makes most of them with ஆம், an ending. */
+const ORDINALS: Readonly<Record<number, string>> = {
+  1: "first, முதலாம், முதலாவது",
+  2: "second",
+  3: "third",
+  4: "fourth, நாலாம்",
+  5: "fifth",
+  6: "sixth",
+  7: "seventh",
+  8: "eighth",
+  9: "ninth",
+  10: "tenth",
+  11: "eleventh, பதினோராம்",
+  12: "twelfth",
 };
 
 export const WORDS: WordList = [
@@ -334,5 +354,8 @@ export const WORDS: WordList = [
   ...FILLERS,
   ...Object.entries(NUMBERS).map(
     ([value, words]) => [{ is: "number", value: Number(value) }, words] as const,
+  ),
+  ...Object.entries(ORDINALS).map(
+    ([value, words]) => [{ is: "number", value: Number(value), ordinal: true }, words] as const,
   ),
 ];
