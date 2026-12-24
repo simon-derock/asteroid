@@ -32,6 +32,8 @@ export default {
   // Several agents share one machine, so each run stays small.
   concurrency: process.env.CI ? 4 : 2,
   tempDirName: ".cache/stryker",
+  // Copied for every run, but no TypeScript test reads them.
+  ignorePatterns: [".venv", ".worktrees", "dist", ".cache"],
   reporters: ["clear-text"],
   clearTextReporter: { logTests: false, reportTests: false },
   // ENGINEERING.md section 6. This number only goes up.
