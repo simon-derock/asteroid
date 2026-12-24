@@ -61,7 +61,7 @@ const FACTS: Samples<SkyFact> = {
   ),
   inHouse: every(
     bodies.flatMap((body) =>
-      (["lagnam", "moon", "sun"] as const).flatMap((from) =>
+      (["lagnam", "moon", "sun", "birthMoon"] as const).flatMap((from) =>
         houses.map((house) => ({ kind: "inHouse" as const, body, from, house })),
       ),
     ),
@@ -94,6 +94,8 @@ const FACTS: Samples<SkyFact> = {
     ),
   ),
   clearOfSun: every(bodies.map((body) => ({ kind: "clearOfSun", body }))),
+  starCount: every(range(27).map((count) => ({ kind: "starCount", count }))),
+  tamilDate: [{ kind: "tamilDate", month: 9, day: 9 }],
   limb: every([
     ...(
       [

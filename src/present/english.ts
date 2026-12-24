@@ -53,9 +53,10 @@ function list(items: readonly string[], last = "and"): string {
   return `${items.slice(0, -1).join(", ")}, ${last} ${items.at(-1)}`;
 }
 
-/** For 1 to 12, the only numbers a house can have. */
+/** Up to 27, the highest number counted here. */
 function ordinal(value: number): string {
-  return `${value}${["st", "nd", "rd"][value - 1] ?? "th"}`;
+  const last = value > 20 ? value % 10 : value;
+  return `${value}${["st", "nd", "rd"][last - 1] ?? "th"}`;
 }
 
 function clock(minute: number): string {
@@ -74,6 +75,9 @@ function tamilDay({ weekday, date: counted }: TamilDayName): string {
 }
 
 function houseFrom(house: number, from: HouseOrigin): string {
+  if (from === "birthMoon") {
+    return house === 1 ? "in the birth sign" : `in the ${ordinal(house)} house from the birth sign`;
+  }
   return `in the ${ordinal(house)} house${from === "lagnam" ? "" : ` from ${piece(from)}`}`;
 }
 
@@ -97,7 +101,7 @@ function fact(value: SkyFact): string {
     case "inSign":
       return `${piece(value.piece)} is in ${signName(value.sign)}${inChart(value.chart)}`;
     case "inHouse":
-      return value.house === 1 && value.from !== "lagnam"
+      return value.house === 1 && (value.from === "moon" || value.from === "sun")
         ? `${piece(value.body)} is with ${piece(value.from)}`
         : `${piece(value.body)} is ${houseFrom(value.house, value.from)}`;
     case "together":
@@ -121,6 +125,12 @@ function fact(value: SkyFact): string {
       return `${piece(value.body)} stands well apart from the Sun`;
     case "limb":
       return limb(value.value);
+    case "starCount":
+      return value.count === 1
+        ? "the Moon is in the owner's own nakshatra"
+        : `the Moon is in the ${ordinal(value.count)} nakshatra counted from the owner's`;
+    case "tamilDate":
+      return `the Tamil date is ${tamilDate(value.month, value.day)}`;
   }
 }
 

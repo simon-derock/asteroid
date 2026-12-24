@@ -3,8 +3,8 @@ import {
   type ApprovedRule,
   type Condition,
   evaluate,
+  missingInputs,
   momentAt,
-  needsPlace,
   type Trace,
 } from "../rules/index.ts";
 import { type Sources, sourcesAt, windowsOf, windowsWhere } from "../solver/index.ts";
@@ -49,14 +49,14 @@ interface Judged {
   readonly trace: Trace;
 }
 
-/** Near the poles there is no Lagnam, so rules that need one cannot be judged there. */
-export function inGroup(
+/** Without what a rule asks for, such as a Lagnam near the poles, it cannot be judged. */
+function inGroup(
   rules: readonly ApprovedRule[],
   group: RuleGroup,
-  { lagnamAt }: Sources,
+  sources: Sources,
 ): readonly ApprovedRule[] {
   return rules.filter(
-    ({ id, when }) => id.startsWith(`${group}.`) && (lagnamAt !== undefined || !needsPlace(when)),
+    ({ id, when }) => id.startsWith(`${group}.`) && missingInputs(when, sources).length === 0,
   );
 }
 
@@ -72,7 +72,16 @@ const asFinding = ({ rule, trace }: Judged): Finding => ({ kind: "rule", ...rule
  * The condition with everything fixed that a reason names: where the rule allows four houses, only
  * the one that was seen. While it holds, the rule holds, and so does every reason given for it.
  */
-function asSeen({ condition, values, of }: Trace): Condition {
+function asSeen(trace: Trace): Condition {
+  const { lords = [] } = trace;
+  if (lords.length === 0) return partAsSeen(trace);
+  const rules = lords.map(
+    ({ house, planet }): Condition => ({ kind: "ownsHouse", body: planet, houses: [house] }),
+  );
+  return and(partAsSeen(trace), ...rules);
+}
+
+function partAsSeen({ condition, values, of }: Trace): Condition {
   switch (condition.kind) {
     case "all":
     case "any":
@@ -86,6 +95,13 @@ function asSeen({ condition, values, of }: Trace): Condition {
       return values.kind === "inSign" ? { ...condition, signs: [values.sign] } : condition;
     case "inHouse":
       return values.kind === "inHouse" ? { ...condition, houses: [values.house] } : condition;
+    // A part of the day is never named, so the whole condition may stay as it is.
+    case "dayPart":
+      return condition;
+    case "starCount":
+      return values.kind === "starCount" ? { ...condition, oneOf: [values.count] } : condition;
+    case "tamilDate":
+      return values.kind === "tamilDate" ? { ...condition, days: [values.day] } : condition;
     case "panchangam":
       return values.kind === "panchangam" ? { ...condition, oneOf: [values.value] } : condition;
     case "together": {
@@ -102,6 +118,7 @@ function asSeen({ condition, values, of }: Trace): Condition {
         : condition;
   }
 }
+
 type InSign = Extract<Condition, { kind: "inSign" }>;
 
 const and = (...of: readonly Condition[]): Condition => ({ kind: "all", of });

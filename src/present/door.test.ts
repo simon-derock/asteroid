@@ -169,6 +169,29 @@ describe("POS-003 positive never means untrue", () => {
     expect(reasonsOf(judged(leaf, false))).toEqual([]);
   });
 
+  it("says which house a planet rules when the rule names it by that house", () => {
+    const lords = [
+      { house: 9, planet: "mars" },
+      { house: 10, planet: "venus" },
+    ] as const;
+    const trace: JudgedCondition = {
+      condition: { kind: "together", bodies: ["mars", "venus"] },
+      values: { kind: "together", signs: [{ sign: 8 }, { sign: 8 }] },
+      lords,
+      holds: true,
+      of: [],
+    };
+    expect(reasonsOf(trace)).toEqual([
+      { kind: "ownsHouse", body: "mars", houses: [9] },
+      { kind: "ownsHouse", body: "venus", houses: [10] },
+      { kind: "together", bodies: ["mars", "venus"], chart: "D1", sign: 8 },
+    ]);
+    // Nothing is said of the lords when the rest of the condition cannot be told either.
+    const hidden = { kind: "dignity", sign: 4, dignities: ["debilitated"] } as const;
+    const weak = { kind: "dignity", body: "mars", oneOf: ["debilitated"] } as const;
+    expect(reasonsOf({ ...trace, condition: weak, values: hidden })).toEqual([]);
+  });
+
   it("refuses values that belong to another condition", () => {
     const mixed: JudgedCondition = { ...HOLDS, values: { kind: "inSign", sign: 4 } };
     expect(() => reasonsOf(mixed)).toThrow(TypeError);

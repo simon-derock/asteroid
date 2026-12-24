@@ -76,6 +76,15 @@ const WITH_ORIGIN: Readonly<Record<HouseOrigin, string>> = {
   lagnam: "லக்னத்தில்",
   moon: "சந்திரனுடன்",
   sun: "சூரியனுடன்",
+  birthMoon: "ஜன்ம ராசியில்",
+};
+
+/** Before a house that is counted from one of these. */
+const FROM_ORIGIN: Readonly<Record<HouseOrigin, string>> = {
+  lagnam: PIECE_FORMS.lagnam.to,
+  moon: PIECE_FORMS.moon.to,
+  sun: PIECE_FORMS.sun.to,
+  birthMoon: "ஜன்ம ராசிக்கு",
 };
 
 const IN_CHART: Readonly<Record<BoardChart, string>> = {
@@ -154,7 +163,7 @@ function fact(value: SkyFact): string {
     case "inHouse":
       return value.house === 1
         ? `${WITH_ORIGIN[value.from]} ${name(value.body)}`
-        : `${PIECE_FORMS[value.from].to} ${nthOf(value.house)} வீட்டில் ${name(value.body)}`;
+        : `${FROM_ORIGIN[value.from]} ${nthOf(value.house)} வீட்டில் ${name(value.body)}`;
     case "together":
       return `${IN_CHART[value.chart]}${signForms(value.sign).in} ${value.bodies.map(name).join(", ")} சேர்க்கை`;
     case "vargottama":
@@ -175,6 +184,14 @@ function fact(value: SkyFact): string {
       return `சூரியனிடமிருந்து விலகி நிற்கும் ${name(value.body)}`;
     case "limb":
       return limb(value.value);
+    case "starCount": {
+      const owner = "உரிமையாளரின் நட்சத்திரத்தி";
+      return value.count === 1
+        ? `${owner}லேயே ${name("moon")}`
+        : `${owner}லிருந்து ${nthOf(value.count)} நட்சத்திரத்தில் ${name("moon")}`;
+    }
+    case "tamilDate":
+      return `தமிழ்த் தேதி ${tamilDate(value.month, value.day)}`;
   }
 }
 

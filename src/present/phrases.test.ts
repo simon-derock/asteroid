@@ -78,6 +78,44 @@ describe("dates, spans and lengths", () => {
   });
 });
 
+describe("RULE-003 facts about the owner and the Tamil date", () => {
+  it.each([
+    [1, "the Moon is in the owner's own nakshatra", "உரிமையாளரின் நட்சத்திரத்திலேயே சந்திரன்"],
+    [
+      2,
+      "the Moon is in the 2nd nakshatra counted from the owner's",
+      "உரிமையாளரின் நட்சத்திரத்திலிருந்து 2-ஆம் நட்சத்திரத்தில் சந்திரன்",
+    ],
+    [
+      13,
+      "the Moon is in the 13th nakshatra counted from the owner's",
+      "உரிமையாளரின் நட்சத்திரத்திலிருந்து 13-ஆம் நட்சத்திரத்தில் சந்திரன்",
+    ],
+    [
+      22,
+      "the Moon is in the 22nd nakshatra counted from the owner's",
+      "உரிமையாளரின் நட்சத்திரத்திலிருந்து 22-ஆம் நட்சத்திரத்தில் சந்திரன்",
+    ],
+  ])("counts %i nakshatras", (count, english, tamil) => {
+    expect(en.fact({ kind: "starCount", count })).toBe(english);
+    expect(ta.fact({ kind: "starCount", count })).toBe(tamil);
+  });
+
+  it("counts houses from the sign of the Moon at birth", () => {
+    const fact = (house: number) =>
+      ({ kind: "inHouse", body: "moon", from: "birthMoon", house }) as const;
+    expect(en.fact(fact(11))).toBe("the Moon is in the 11th house from the birth sign");
+    expect(en.fact(fact(1))).toBe("the Moon is in the birth sign");
+    expect(ta.fact(fact(11))).toBe("ஜன்ம ராசிக்கு 11-ஆம் வீட்டில் சந்திரன்");
+    expect(ta.fact(fact(1))).toBe("ஜன்ம ராசியில் சந்திரன்");
+  });
+
+  it("names a Tamil date", () => {
+    expect(en.fact({ kind: "tamilDate", month: 9, day: 9 })).toBe("the Tamil date is Margazhi 9");
+    expect(ta.fact({ kind: "tamilDate", month: 9, day: 9 })).toBe("தமிழ்த் தேதி மார்கழி 9");
+  });
+});
+
 describe("CHART-004 and VARGA-003 say how long a part of the chart holds", () => {
   it("writes the example of the spec", () => {
     expect(en.holds("lagnam", "D1", "from 5:12 am to 7:20 am")).toBe(
