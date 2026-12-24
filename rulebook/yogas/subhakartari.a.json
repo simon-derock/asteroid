@@ -1,0 +1,185 @@
+{
+  "id": "yoga.subhakartari.a",
+  "name": {
+    "ta": "சுப கர்த்தரி யோகம்",
+    "en": "Subha Kartari Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.125",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n235"
+  },
+  "variant": "Benefics alone in the 2nd and the 12th from the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "லக்னத்தின் இரு பக்கத்து வீடுகளிலும் புதன், குரு அல்லது சுக்கிரன் இருக்கிறார்கள். பொலிவு, செல்வம், வலிமை ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter or Venus stands in the houses on both sides of the Lagnam. The text links this with presence, wealth and strength."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "lagnam",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [2]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "lagnam",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [12]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "inHouse",
+              "body": "sun",
+              "from": "lagnam",
+              "houses": [2, 12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "lagnam",
+              "houses": [2, 12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "lagnam",
+              "houses": [2, 12]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Malefics on both sides give the opposite yoga in the same verse. Nothing is said about a mixture, so any malefic there rules this one out."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 1278000000,
+        "jupiter": 576000000,
+        "venus": 111600000,
+        "sun": 36000000,
+        "mars": 684000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 1278000000,
+        "jupiter": 576000000,
+        "venus": 3600000,
+        "sun": 36000000,
+        "mars": 684000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 756000000,
+        "mercury": 622800000,
+        "jupiter": 925200000,
+        "venus": 651600000,
+        "sun": 626400000,
+        "mars": 637200000,
+        "saturn": 583200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 432000000,
+        "mercury": 439200000,
+        "jupiter": 403200000,
+        "venus": 270000000,
+        "sun": 342000000,
+        "mars": 565200000,
+        "saturn": 637200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 864000000,
+        "mercury": 817200000,
+        "jupiter": 745200000,
+        "venus": 1047600000,
+        "sun": 900000000,
+        "mars": 709200000,
+        "saturn": 295200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 540000000,
+        "mercury": 680400000,
+        "jupiter": 385200000,
+        "venus": 630000000,
+        "sun": 658800000,
+        "mars": 511200000,
+        "saturn": 763200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 1278000000,
+        "jupiter": 216000000,
+        "venus": 3600000,
+        "sun": 36000000,
+        "mars": 684000000,
+        "saturn": 900000000
+      }
+    }
+  ]
+}
