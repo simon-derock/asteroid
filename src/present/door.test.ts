@@ -156,7 +156,7 @@ describe("POS-003 positive never means untrue", () => {
           const rule = rules.find((one) => one.id === id) as RuleFinding;
           const true_ = new Set(reasonsOf(rule.trace).map(ta.fact));
           expect(title).toBe(rule.name.ta);
-          expect(source).toBe(`பிருகத் ஜாதகம், சுலோகம் ${rule.source.verse}`);
+          expect(source).toBe(`பிருகத் ஜாதகம், செய்யுள் ${rule.source.verse}`);
           const said = reason === ta.everyConditionMet() ? [] : reason.slice(0, -1).split("; ");
           expect(said).toEqual([...true_]);
         }
@@ -185,7 +185,7 @@ describe("POS-003 positive never means untrue", () => {
       id: "yoga.gajakesari.a",
       title: "கஜகேசரி யோகம்",
       reason: "சந்திரனுக்கு 4-ஆம் வீட்டில் குரு.",
-      source: "ஜாதக பாரிஜாதம், சுலோகம் 7.116",
+      source: "ஜாதக பாரிஜாதம், செய்யுள் 7.116",
     });
   });
 
@@ -194,6 +194,31 @@ describe("POS-003 positive never means untrue", () => {
     const rule = { ...gajakesari, trace: trace as typeof HOLDS };
     expect(highlight(rule, "en").reason).toBe("Every condition of this rule is met.");
   });
+});
+
+describe("RULE-003 a source in the words of each language", () => {
+  const cited = (verse: string, language: Language) =>
+    highlight({ ...gajakesari, source: { text: "Brihat Jataka", verse } }, language).source;
+
+  it.each([
+    ["274", "verse 274", "செய்யுள் 274"],
+    ["33.1-13", "verses 33.1–13", "செய்யுட்கள் 33.1–13"],
+    ["11.2, first half", "verse 11.2, first half", "செய்யுள் 11.2, முதல் பாதி"],
+    ["15, second part", "verse 15, second part", "செய்யுள் 15, இரண்டாம் பகுதி"],
+    ["7.2, note f", "verse 7.2, note", "செய்யுள் 7.2, அடிக்குறிப்பு"],
+    ["page 17", "page 17", "பக்கம் 17"],
+    ["pages 9-14", "pages 9–14", "பக்கங்கள் 9–14"],
+  ])("%s", (verse, english, tamil) => {
+    expect(cited(verse, "en")).toBe(`Brihat Jataka, ${english}`);
+    expect(cited(verse, "ta")).toBe(`பிருகத் ஜாதகம், ${tamil}`);
+  });
+
+  it.each(["unknown", "to be confirmed", "", "7.116 first half", "page", "chapter 7"])(
+    "refuses what it could not show in Tamil: %s",
+    (verse) => {
+      expect(() => cited(verse, "ta")).toThrow(RangeError);
+    },
+  );
 });
 
 describe("POS-004 asking about something the chart does not have", () => {

@@ -1,6 +1,7 @@
 // The only way from the engine to the interface (POS-001). Everything the engine found may come
 // in. Only strengths that are really there, and practical limits in neutral words, go out.
 import type { Bilingual } from "./bilingual.ts";
+import { citation } from "./citation.ts";
 import type { Highlight, Language, PlainFact } from "./contract.ts";
 import type { PracticalLimit } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
@@ -57,6 +58,7 @@ function isStrength(finding: RuleFinding): finding is Strength {
 
 /** Takes nothing but a strength, so passing any other finding does not compile (POS-002). */
 export function highlight(strength: Strength, language: Language): Highlight {
+  const { source } = strength;
   const phrases = phrasesIn(language);
   const reasons = [...new Set(reasonsOf(strength.trace).map(phrases.fact))];
   return {
@@ -64,7 +66,7 @@ export function highlight(strength: Strength, language: Language): Highlight {
     title: strength.name[language],
     // A rule made only of "not" conditions has nothing to name, but it still holds.
     reason: reasons.length > 0 ? phrases.reason(reasons) : phrases.everyConditionMet(),
-    source: phrases.source(sourceTitle(strength.source.text)[language], strength.source.verse),
+    source: phrases.source(sourceTitle(source.text)[language], citation(source.verse)),
   };
 }
 

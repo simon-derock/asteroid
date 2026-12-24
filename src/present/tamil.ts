@@ -1,4 +1,5 @@
 import { nth } from "./bilingual.ts";
+import type { CitedPart } from "./citation.ts";
 import type { BoardChart, SignNumber, ViewChart, Wish } from "./contract.ts";
 import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
@@ -79,6 +80,14 @@ const IN_CHART: Readonly<Record<BoardChart, string>> = {
   D1: "",
   D9: "நவாம்சத்தில் ",
   D10: "தசாம்சத்தில் ",
+};
+
+const CITED_PARTS: Readonly<Record<CitedPart, string>> = {
+  firstHalf: "முதல் பாதி",
+  secondHalf: "இரண்டாம் பாதி",
+  firstPart: "முதல் பகுதி",
+  secondPart: "இரண்டாம் பகுதி",
+  note: "அடிக்குறிப்பு",
 };
 
 const WISHES: Readonly<Record<Wish, string>> = { must: "கட்டாயம்", prefer: "விருப்பம்" };
@@ -279,7 +288,10 @@ export const TAMIL: Phrasebook = {
   fact,
   reason: (facts) => `${facts.join("; ")}.`,
   everyConditionMet: () => "இந்த விதியின் எல்லா நிபந்தனைகளும் பொருந்துகின்றன.",
-  source: (title, verse) => `${title}, சுலோகம் ${verse}`,
+  source: (title, { unit, numbers, several, part }) => {
+    const [one, more] = unit === "verse" ? ["செய்யுள்", "செய்யுட்கள்"] : ["பக்கம்", "பக்கங்கள்"];
+    return `${title}, ${several ? more : one} ${numbers}${part ? `, ${CITED_PARTS[part]}` : ""}`;
+  },
   inThisChart: (rule) => `இந்த ஜாதகத்தில் ${rule} உள்ளது.`,
   notInThisChart: (rule) => `இந்த ஜாதகத்தில் ${rule} இல்லை.`,
   supportiveOnly: () => "ஆஸ்டிராய்டு சாதகமான அம்சங்களை மட்டுமே காட்டும்.",
