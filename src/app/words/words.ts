@@ -56,9 +56,12 @@ export interface Words {
     readonly charts: string;
     readonly chart: (name: string) => string;
     readonly tray: string;
+    /** In the middle of an empty board, where the date will be. */
+    readonly courtyard: string;
     readonly start: string;
     readonly showMe: (piece: string) => string;
-    readonly held: (piece: string) => string;
+    readonly held: string;
+    readonly pickedUp: (piece: string, squares: number) => string;
     readonly heldLocked: (piece: string, sign: string) => string;
     readonly placed: (piece: string, sign: string, chart: string) => string;
     readonly putBack: string;
@@ -85,6 +88,11 @@ export interface Words {
     readonly keys: string;
     readonly finer: Readonly<Record<"D9" | "D10", string>>;
     readonly chooseOne: string;
+    /** Several arrangements at once, such as one for each sign of the Lagnam. */
+    readonly anyOf: (index: number, count: number) => string;
+    readonly onlyThis: string;
+    readonly previousBoard: string;
+    readonly nextBoard: string;
   };
 
   readonly search: {
@@ -163,7 +171,7 @@ export interface Words {
     readonly previous: string;
     readonly next: string;
     readonly otherDay: string;
-    readonly show: string;
+    readonly date: string;
     readonly calendarDay: string;
     readonly tamilDay: string;
     readonly sunrise: string;
@@ -184,10 +192,11 @@ export interface Words {
     readonly time: string;
     readonly place: string;
     readonly show: string;
+    readonly needDate: string;
+    readonly needTime: string;
     readonly needPlace: string;
     readonly change: string;
     readonly question: string;
-    readonly useThis: string;
     readonly charts: string;
     readonly highlights: string;
     readonly holds: string;
