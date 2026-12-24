@@ -1,0 +1,268 @@
+{
+  "id": "yoga.dhana.a",
+  "name": {
+    "ta": "தன யோகம்",
+    "en": "Dhana Yoga"
+  },
+  "source": {
+    "text": "Sundarasekaram",
+    "verse": "page 56",
+    "link": "https://archive.org/details/rmrl_04692_1928/page/n54"
+  },
+  "variant": "The lords of the 1st, 2nd, 4th and 11th in angles, each with a benefic",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "1, 2, 4, 11-ஆம் வீடுகளின் அதிபதிகள் நால்வரும் 1, 4, 7, 10-ஆம் வீடுகளில், ஒவ்வொருவரும் புதன், குரு அல்லது சுக்கிரனுடன் சேர்ந்து இருக்கிறார்கள். செல்வத்தை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lords of the 1st, 2nd, 4th and 11th houses all stand in the 1st, 4th, 7th or 10th house, each together with Mercury, Jupiter or Venus. The text links this with wealth."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 1
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 1
+              },
+              "mercury"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 1
+              },
+              "jupiter"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 1
+              },
+              "venus"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 2
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 2
+              },
+              "mercury"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 2
+              },
+              "jupiter"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 2
+              },
+              "venus"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 4
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 4
+              },
+              "mercury"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 4
+              },
+              "jupiter"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 4
+              },
+              "venus"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 11
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 11
+              },
+              "mercury"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 11
+              },
+              "jupiter"
+            ]
+          },
+          {
+            "kind": "together",
+            "bodies": [
+              {
+                "lordOf": 11
+              },
+              "venus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The page says: in angles, accompanied by benefics. This is read strictly: every one of the four has a benefic beside it, and a lord that is itself a benefic needs another one. Is one benefic among them enough?",
+    "The page gives no name. Dhana Yoga is the usual word for such a yoga."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 450000000,
+        "moon": 378000000,
+        "mars": 342000000,
+        "mercury": 414000000,
+        "jupiter": 900000000,
+        "venus": 360000000,
+        "saturn": 396000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 450000000,
+        "moon": 378000000,
+        "mars": 342000000,
+        "mercury": 414000000,
+        "jupiter": 900000000,
+        "venus": 360000000,
+        "saturn": 504000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 108000000,
+        "sun": 165600000,
+        "moon": 457200000,
+        "mars": 925200000,
+        "mercury": 122400000,
+        "jupiter": 205200000,
+        "venus": 154800000,
+        "saturn": 1213200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 216000000,
+        "sun": 759600000,
+        "moon": 709200000,
+        "mars": 1033200000,
+        "mercury": 781200000,
+        "jupiter": 817200000,
+        "venus": 759600000,
+        "saturn": 907200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 439200000,
+        "sun": 126000000,
+        "moon": 169200000,
+        "mars": 151200000,
+        "mercury": 144000000,
+        "jupiter": 216000000,
+        "venus": 216000000,
+        "saturn": 457200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 349200000,
+        "sun": 972000000,
+        "moon": 1051200000,
+        "mars": 1159200000,
+        "mercury": 990000000,
+        "jupiter": 997200000,
+        "venus": 972000000,
+        "saturn": 583200000
+      }
+    }
+  ]
+}
