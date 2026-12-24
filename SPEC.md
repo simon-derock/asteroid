@@ -119,7 +119,7 @@ The panchangam is the base layer. The board, the search and the rules all use it
 - **CHART-002 [v1]** The chart is drawn in the South Indian style: signs stay fixed and planets move. No other style is offered.
 - **CHART-003 [v1]** Each planet shows sign, degree, nakshatra, pada and house.
 - **CHART-004 [v1]** The app shows how long each part of the chart stays the same around the given time. Example: "The Lagnam holds from 05:12 to 07:20; the D9 Lagnam holds from 05:58 to 06:11."
-- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 5 days.
+- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 6 days.
 
 ### 7.1 Divisional charts
 
@@ -158,7 +158,7 @@ One language describes yogas, good times, board positions and searches. A yoga i
 
 - **RULE-001 [v1]** Rules are data, not code. Adding a rule needs no change to the engine.
 - **RULE-002 [v1]** Evaluating a rule returns a trace: each condition, its result, and the values used.
-- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, and its Tamil and English names.
+- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, and its effect: `supports`, `weakens` or `neutral`.
 - **RULE-004 [v1]** Every rule carries at least one example that matches, one that does not, and one at each boundary.
 - **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Draft rules never reach users.
 - **RULE-006 [v1]** When sources disagree, each version is its own rule. They are never merged silently.
@@ -169,7 +169,7 @@ type Condition =
   | { kind: "all" | "any"; of: Condition[] }
   | { kind: "not"; of: Condition }
   | { kind: "atLeast"; count: number; of: Condition[] }
-  | { kind: "inSign"; body: Body; chart: Chart; signs: Sign[] }
+  | { kind: "inSign"; body: Body | "lagnam"; chart: Chart; signs: Sign[] }
   | { kind: "inHouse"; body: Body; from: Reference; houses: House[] }
   | { kind: "together"; bodies: Body[] }
   | { kind: "aspects"; from: Body; to: Body | House; by?: House[] }
@@ -187,6 +187,7 @@ Example:
 id: yoga.gajakesari.a
 name: { ta: கஜகேசரி யோகம், en: Gajakesari Yoga }
 source: { text: Brihat Parashara Hora Shastra, verse: to be confirmed }
+effect: supports
 status: draft
 when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 ```
@@ -227,7 +228,7 @@ when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 
 Asteroid shows strengths. It does not show negative findings.
 
-- **POS-001 [v1]** The engine evaluates everything, including factors that weaken a result, and uses them to filter and order. Only supportive findings leave the engine.
+- **POS-001 [v1]** The engine evaluates everything, including factors that weaken a result, and uses them to filter and order. Only findings from approved rules that support the result, and really hold, leave the engine.
 - **POS-002 [v1]** The interface can only receive the `Highlight` type, which has no field for a negative finding. Code that tries to pass one does not compile.
 - **POS-003 [v1]** Positive never means untrue. A yoga that is not formed is never shown as formed.
 - **POS-004 [v1]** If a user asks about something their chart does not have, the answer is neutral and short, followed by what it does have.
@@ -249,7 +250,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 14. Asking in words
 
-- **ASK-001 [v1]** A question in Tamil or English becomes a board and a search, which the user sees and can change before it runs.
+- **ASK-001 [v1]** A question in Tamil or English becomes one or more boards and a search, which the user sees and can change before it runs. A house without a known Lagnam gives one board for each Lagnam sign.
 - **ASK-002 [v1]** The language layer only fills in the board. It never calculates a position, a date or a yoga.
 - **ASK-003 [v1]** Version 1 uses a fixed grammar and word lists, with no download and no network.
 - **ASK-004 [v1]** Words that are not understood are shown to the user, not guessed.
