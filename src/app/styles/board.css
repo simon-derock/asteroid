@@ -51,18 +51,18 @@
   min-height: var(--target);
   padding: 0.25rem;
   border: 0;
-  border-block-end: 3px solid var(--tile-line);
+  border-block-end: var(--hair);
   background: none;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: clamp(16px, 5.4vw, 1.0625rem);
-  font-stretch: 85%;
+  font-stretch: 75%;
   line-height: 1.2;
 }
 
 .tab[aria-pressed="true"] {
-  border-color: var(--act);
+  box-shadow: inset 0 -2px var(--red);
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .tab-dot {
@@ -71,16 +71,18 @@
   height: 0.5rem;
   margin-inline-start: 0.35rem;
   border-radius: 50%;
-  background: var(--act);
+  background: var(--red);
   vertical-align: middle;
 }
 
 .ring {
-  --row: calc((100cqi - 3 * var(--gap)) / 4);
+  --row: calc((100cqi - 5px) / 4);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(var(--row), auto));
-  gap: var(--gap);
+  gap: 1px;
+  border: var(--hair);
+  background: var(--ink);
 }
 
 .square {
@@ -93,33 +95,14 @@
   min-height: var(--target);
   padding: 5px 6px;
   border: 0;
-  border-radius: 2px;
-  background: var(--tile);
+  background: var(--paper);
   text-align: start;
-  transition: background-color var(--normal) ease;
-}
-
-/* A paler quarter circle in the corner that faces the courtyard, as on a cement floor tile. */
-.square::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--cx, 50%) var(--cy, 50%),
-    var(--tile-light) 56%,
-    transparent calc(56% + 1px)
-  );
-  pointer-events: none;
-}
-
-.square > * {
-  position: relative;
 }
 
 /* Text in the chart grows with the reader's setting until the square is full. */
 .square-name {
-  font-size: clamp(16px, 30cqi, 1rem);
+  align-self: flex-end;
+  font-size: 0.875rem;
   font-stretch: 75%;
   line-height: 1.25;
 }
@@ -174,117 +157,31 @@
   grid-area: 2 / 1;
 }
 
-.at-12,
-.at-1,
-.at-11 {
-  --cx: 100%;
-  --cy: 100%;
-}
-.at-2,
-.at-3,
-.at-4 {
-  --cx: 0%;
-  --cy: 100%;
-}
-.at-5,
-.at-6,
-.at-7 {
-  --cx: 0%;
-  --cy: 0%;
-}
-.at-8,
-.at-9,
-.at-10 {
-  --cx: 100%;
-  --cy: 0%;
+/* A number in red says that the planet can stand here, and how often. */
+.square-count {
+  position: absolute;
+  inset-block-end: 0.15rem;
+  inset-inline-end: 0.45rem;
+  color: var(--red);
+  font-size: clamp(16px, 40cqi, 1.625rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.2;
 }
 
 .square-tokens {
   display: flex;
-  flex-wrap: wrap;
-  align-content: flex-end;
-  gap: 2px;
+  flex-direction: column;
   flex: 1;
-  margin-block-start: 0.2rem;
-}
-
-.square-count {
-  position: absolute;
-  inset-block-end: 0.15rem;
-  inset-inline-end: 0.4rem;
-  font-size: clamp(16px, 42cqi, 1.5rem);
-  font-weight: 650;
-  font-stretch: 80%;
-  line-height: 1.2;
-}
-
-/* Lamps light around the ring, one after the other. */
-.is-lit {
-  background: var(--lit);
-  color: var(--on-lit);
-  box-shadow: inset 0 0 0 2px var(--lit-line);
-  animation: light var(--slow) var(--out) backwards;
-}
-
-.is-lit::before {
-  opacity: 0;
-}
-
-@keyframes light {
-  from {
-    opacity: 0.4;
-  }
-}
-
-.is-dim {
-  background: var(--tile-dim);
-  color: var(--ink-soft);
-}
-
-.is-dim::before {
-  opacity: 0.45;
-}
-
-.at-2 {
-  animation-delay: 15ms;
-}
-.at-3 {
-  animation-delay: 30ms;
-}
-.at-4 {
-  animation-delay: 45ms;
-}
-.at-5 {
-  animation-delay: 60ms;
-}
-.at-6 {
-  animation-delay: 75ms;
-}
-.at-7 {
-  animation-delay: 90ms;
-}
-.at-8 {
-  animation-delay: 105ms;
-}
-.at-9 {
-  animation-delay: 120ms;
-}
-.at-10 {
-  animation-delay: 135ms;
-}
-.at-11 {
-  animation-delay: 150ms;
-}
-.at-12 {
-  animation-delay: 165ms;
+  align-items: flex-start;
 }
 
 .square.is-over {
-  outline: 4px solid var(--act);
-  outline-offset: -4px;
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
 }
 
-/* The courtyard: open sky, and the date as a page of a tear-off calendar. */
+/* The middle: what to do next, and then the date that was found, with its number in red. */
 
 .courtyard {
   grid-area: 2 / 2 / 4 / 4;
@@ -297,41 +194,23 @@
   align-content: center;
   justify-items: center;
   min-width: 0;
-  padding: 6px;
-  border-radius: 2px;
-  background: var(--sky-open);
-  color: var(--on-sky-open);
+  padding: 8px;
+  background: var(--paper);
+  color: var(--ink);
   line-height: 1.25;
   text-align: center;
 }
 
-.sky-dawn {
-  background: var(--sky-dawn);
-  color: var(--on-sky-dawn);
-}
-.sky-day {
-  background: var(--sky-day);
-  color: var(--on-sky-day);
-}
-.sky-dusk {
-  background: var(--sky-dusk);
-  color: var(--on-sky-dusk);
-}
-.sky-night {
-  background: var(--sky-night);
-  color: var(--on-sky-night);
-}
-
 .page-title {
-  font-size: clamp(18px, 8cqi, 1.1875rem);
-  font-weight: 650;
+  font-size: clamp(16px, 8cqi, 1.1875rem);
+  font-weight: 700;
   text-wrap: balance;
 }
 
 .page-text {
   margin-block-start: 0.25rem;
-  font-size: clamp(16px, 6.5cqi, 1rem);
-  font-stretch: 88%;
+  font-size: clamp(16px, 6cqi, 1rem);
+  font-stretch: 75%;
   text-wrap: pretty;
 }
 
@@ -341,24 +220,20 @@
   font-size: clamp(16px, 7cqi, 1.0625rem);
 }
 
-.page-weekday {
-  font-weight: 600;
-}
-
 .page-day {
-  font-size: clamp(3.25rem, 21cqi, 6.5rem);
-  font-weight: 600;
+  color: var(--red);
+  font-size: clamp(3.25rem, 22cqi, 6.5rem);
+  font-weight: 700;
   font-feature-settings: "lnum";
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .page-month {
-  font-stretch: 85%;
+  font-stretch: 75%;
 }
 
 .page-time {
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .page:has(.page-day) > * {
@@ -382,19 +257,16 @@
   }
 }
 
-/* Pieces are round, squares are not. A must is filled. A prefer has a broken outline. */
+/* A piece is a name in a thin box, and on the board only the name, as in a printed chart. The
+   Lagnam is red. A piece in the hand is red too. A prefer has a broken line. */
 
 .token {
   display: inline-grid;
   place-items: center;
-  border-radius: 999px;
-  background: var(--fill);
-  color: var(--on-fill);
-  box-shadow: inset 0 0 0 1.5px var(--token-edge);
   font-size: 1rem;
-  font-weight: 600;
-  font-stretch: 75%;
-  line-height: 1.1;
+  font-weight: 700;
+  font-stretch: 62.5%;
+  line-height: 1.2;
   text-align: center;
   white-space: nowrap;
   touch-action: none;
@@ -402,26 +274,27 @@
   -webkit-user-select: none;
 }
 
-.token-short {
-  min-width: 1.75em;
-  height: 1.75em;
-  padding: 0 0.3em;
-  font-size: clamp(16px, 30cqi, 1rem);
+.of-lagnam {
+  color: var(--red);
 }
 
-.token-short .long {
+.token-short {
+  min-width: 1.75em;
+  min-height: 1.6em;
+  justify-items: start;
+  font-size: clamp(16px, 30cqi, 1.0625rem);
+}
+
+.token-short .brief {
   display: none;
 }
 
-@container (width > 6rem) {
-  .token-short {
-    padding: 0 0.6rem;
-  }
+@container (width < 4rem) {
   .token-short .long {
-    display: inline;
+    display: none;
   }
   .token-short .brief {
-    display: none;
+    display: inline;
   }
 }
 
@@ -431,60 +304,17 @@
   padding: 0.2rem 2px;
 }
 
-.of-sun {
-  --fill: var(--sun);
-  --on-fill: var(--on-sun);
-}
-.of-moon {
-  --fill: var(--moon);
-  --on-fill: var(--on-moon);
-}
-.of-mars {
-  --fill: var(--mars);
-  --on-fill: var(--on-mars);
-}
-.of-mercury {
-  --fill: var(--mercury);
-  --on-fill: var(--on-mercury);
-}
-.of-jupiter {
-  --fill: var(--jupiter);
-  --on-fill: var(--on-jupiter);
-}
-.of-venus {
-  --fill: var(--venus);
-  --on-fill: var(--on-venus);
-}
-.of-saturn {
-  --fill: var(--saturn);
-  --on-fill: var(--on-saturn);
-}
-.of-rahu {
-  --fill: var(--rahu);
-  --on-fill: var(--on-rahu);
-}
-.of-ketu {
-  --fill: var(--ketu);
-  --on-fill: var(--on-ketu);
-}
-/* The Lagnam is a point on the horizon and not a planet, so it is not round. */
-.of-lagnam {
-  --fill: var(--ink);
-  --on-fill: var(--wall);
-  border-radius: 5px;
-}
-
 .token.is-prefer {
-  border: 2px dashed currentColor;
-  background: var(--paper);
-  box-shadow: none;
-  color: var(--ink);
+  border-block-end: 2px dashed currentColor;
 }
 
 .in-hand {
   position: fixed;
   z-index: 50;
   margin: 0;
+  border: 1px solid var(--red);
+  background: var(--paper);
+  color: var(--red);
   pointer-events: none;
   will-change: transform;
 }
@@ -495,7 +325,7 @@
 
 .tray {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(4.05rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(4.6rem, 100%), 1fr));
   gap: 0.125rem 0.375rem;
 }
 
@@ -512,32 +342,31 @@
   touch-action: none;
 }
 
-.piece-pair {
-  grid-column: span 2;
+.piece .token {
+  border: var(--hair);
+  background: var(--paper);
 }
 
-.piece-pair .token:first-child {
-  border-start-end-radius: 4px;
-  border-end-end-radius: 4px;
+.piece-pair {
+  grid-column: span 2;
+  gap: 0;
 }
 
 .piece-pair .token:nth-child(2) {
-  border-start-start-radius: 4px;
-  border-end-start-radius: 4px;
+  border-inline-start: 0;
 }
 
 .piece.is-locked .token {
   padding-inline-end: 1.15rem;
-  background: var(--tile);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--tile-line);
+  border-style: dotted;
+  font-weight: 400;
 }
 
-/* A placed piece leaves a hollow behind in the tray. */
+/* A placed piece leaves only its name behind in the tray. */
 .piece.is-placed .token {
-  background: var(--tile-dim);
-  color: var(--ink);
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+  border-color: transparent;
+  background: none;
+  font-weight: 400;
 }
 
 .lock {
@@ -545,13 +374,12 @@
   inset-inline-end: 0.35rem;
   width: 0.875rem;
   height: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .piece.is-held .token {
-  box-shadow:
-    0 0 0 2px var(--wall),
-    0 0 0 5px var(--lit-line);
+  border: 2px solid var(--red);
+  color: var(--red);
 }
 
 .guide {
@@ -580,7 +408,7 @@
 /* Place, dates, hours and purpose. */
 
 .look {
-  border-block: 1px solid var(--tile-line);
+  border-block: var(--hair);
 }
 
 .look-facts {
@@ -599,21 +427,21 @@
 }
 
 .look-label {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.3;
 }
 
 .look-value {
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.3;
   text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 0.25em;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 0.35em;
 }
 
 .look-fact[aria-expanded="true"] {
-  box-shadow: inset 0 -3px var(--act);
+  box-shadow: inset 0 -2px var(--red);
 }
 
 .look-panel {
@@ -652,14 +480,17 @@
 }
 
 .word {
-  padding: 0.1rem 0.75rem;
-  border-radius: 6px;
-  background: var(--tile);
+  padding: 0.1rem 0.6rem;
+  border: var(--hair);
 }
 
 .word.is-faint {
-  background: none;
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  border-style: dotted;
+}
+
+.ask-row + .field-hint,
+.button + .hint {
+  margin-block-start: 0.5rem;
 }
 
 /* The bar at the foot of a phone would cover the end of an answer. */
@@ -685,18 +516,17 @@
 
 .ask-choice > p {
   flex: 1 0 100%;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ask-option {
   min-height: var(--target);
   max-width: 100%;
   padding: 0.35rem 1rem;
-  border: 1.5px solid var(--act);
-  border-radius: 6px;
+  border: var(--hair);
   background: var(--paper);
-  color: var(--act);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
   line-height: 1.3;
   text-align: start;
   overflow-wrap: anywhere;
@@ -725,8 +555,7 @@
   gap: 0.75rem;
   justify-items: start;
   padding: 1rem;
-  border-radius: 6px;
-  background: var(--tile-light);
+  border: 2px solid var(--red);
   font-size: 1.1rem;
 }
 
@@ -752,7 +581,7 @@
 .progress {
   width: 100%;
   height: 4px;
-  accent-color: var(--act);
+  accent-color: var(--red);
 }
 
 .windows {
@@ -763,11 +592,11 @@
 
 .window {
   padding-block: 0.75rem;
-  border-block-start: 1px solid var(--tile-line);
+  border-block-start: var(--hair);
 }
 
 .window.is-shown {
-  box-shadow: inset 0 3px var(--act);
+  box-shadow: inset 0 2px var(--red);
 }
 
 .window-time {
@@ -776,7 +605,7 @@
 }
 
 .window-length {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .window-actions {
@@ -791,7 +620,7 @@
 }
 
 .shown-note {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .area-more {
@@ -933,11 +762,14 @@
     order: 3;
     max-width: none;
   }
+  .slide {
+    padding: 0;
+  }
   .charts {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 1.75rem;
+    gap: 1rem;
     overflow: visible;
   }
   .area-results {

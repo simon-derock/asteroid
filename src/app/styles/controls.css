@@ -3,20 +3,19 @@
 .button,
 .quiet {
   min-height: var(--target);
-  padding: 0.35rem 1.1rem;
-  border-radius: 999px;
-  font-weight: 600;
+  padding: 0.35rem 1.25rem;
+  font-weight: 400;
   line-height: 1.25;
 }
 
 .button {
-  border: 1.5px solid var(--act);
-  background: var(--act);
-  color: var(--on-act);
+  border: var(--hair);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .button.is-plain {
-  border-color: var(--line);
+  border-color: var(--ink);
   background: none;
   color: var(--ink);
 }
@@ -25,9 +24,10 @@
   padding-inline: 0.75rem;
   border: 0;
   background: none;
-  color: var(--act);
+  color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 0.25em;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 0.35em;
 }
 
 .button:active,
@@ -39,7 +39,6 @@
 
 button:disabled {
   cursor: default;
-  opacity: 0.55;
 }
 
 .step {
@@ -48,9 +47,18 @@ button:disabled {
   place-items: center;
   width: var(--target);
   height: var(--target);
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border: 0;
   background: none;
+}
+
+.step:disabled {
+  visibility: hidden;
+}
+
+.button:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--ink);
 }
 
 .arrow {
@@ -82,7 +90,7 @@ button:disabled {
 .choice-label {
   display: block;
   margin-block-end: 0.35rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .field input,
@@ -93,15 +101,14 @@ button:disabled {
   width: 100%;
   min-height: 3rem;
   padding: 0.25rem 0.75rem;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
+  border: var(--hair);
   background: var(--paper);
   text-overflow: ellipsis;
 }
 
 .field [aria-invalid="true"] {
-  border-color: var(--ink);
-  border-width: 2.5px;
+  border-color: var(--red);
+  border-width: 2px;
 }
 
 /* Drawn from two gradients, because the policy of the page allows no image inside a style. */
@@ -109,13 +116,19 @@ button:disabled {
   padding-inline-end: 2.25rem;
   appearance: none;
   background-image:
-    linear-gradient(45deg, transparent 50%, var(--act) 50%),
-    linear-gradient(-45deg, transparent 50%, var(--act) 50%);
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ink) 50%);
   background-position:
     right 1.25rem center,
     right 0.875rem center;
   background-repeat: no-repeat;
   background-size: 0.4rem 0.4rem;
+}
+
+::placeholder {
+  color: var(--ink);
+  font-style: italic;
+  opacity: 1;
 }
 
 .field-row {
@@ -130,7 +143,7 @@ button:disabled {
 }
 
 .mini > span {
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1rem;
 }
 
@@ -147,7 +160,7 @@ button:disabled {
 
 .mini-month select {
   padding-inline: 0.5rem 1.75rem;
-  font-stretch: 85%;
+  font-stretch: 75%;
 }
 
 .mini-year {
@@ -158,8 +171,7 @@ button:disabled {
 .note {
   margin-block-start: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-inline-start: 4px solid var(--act);
-  background: var(--paper);
+  border: var(--hair);
 }
 
 .pair {
@@ -196,20 +208,19 @@ button:disabled {
   place-items: center;
   min-height: var(--target);
   padding: 0.25rem 1rem;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border: var(--hair);
   line-height: 1.25;
 }
 
 .choice-option input:checked + span {
-  border-color: var(--act);
-  background: var(--act);
-  color: var(--on-act);
-  font-weight: 600;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 400;
 }
 
 .choice-option input:focus-visible + span {
-  outline: 3px solid var(--act);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -219,8 +230,7 @@ button:disabled {
 
 .place-list {
   margin-block-start: 0.35rem;
-  border: 1.5px solid var(--line);
-  border-radius: 6px;
+  border: var(--hair);
   background: var(--paper);
   overflow: hidden;
 }
@@ -236,20 +246,17 @@ button:disabled {
 }
 
 .place-option span {
-  color: var(--ink-soft);
-}
-
-.place-option[aria-selected="true"] {
-  background: var(--tile);
-}
-
-.place-option[aria-selected="true"] span {
   color: var(--ink);
 }
 
+.place-option[aria-selected="true"] {
+  color: var(--red);
+  font-weight: 700;
+}
+
 .panel {
-  padding-block: 1.25rem;
-  border-block-start: 1px solid var(--tile-line);
+  padding-block: 1.75rem;
+  border-block-start: var(--hair);
 }
 
 .panel > .quiet {
@@ -267,11 +274,10 @@ button:disabled {
   min-height: 3rem;
   margin-block-start: 0.5rem;
   padding: 0.5rem 1rem;
-  border: 1.5px solid var(--lit-line);
-  border-radius: 6px;
-  background: var(--lit);
-  color: var(--on-lit);
-  font-weight: 600;
+  border: 1px solid var(--red);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
   text-align: start;
 }
 
@@ -280,8 +286,8 @@ summary {
   align-items: center;
   gap: 0.5rem;
   min-height: var(--target);
-  color: var(--act);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
   cursor: pointer;
   list-style: none;
 }
@@ -296,7 +302,7 @@ summary::before {
   width: 0.5rem;
   height: 0.5rem;
   border: solid currentColor;
-  border-width: 0 2px 2px 0;
+  border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
   transition: transform var(--quick) ease;
 }
@@ -314,8 +320,6 @@ details[open] > summary::before {
 .highlights li,
 .why li {
   display: grid;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 4px solid var(--lit);
 }
 
 .facts {

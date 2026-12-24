@@ -229,12 +229,20 @@ export interface Words {
     readonly charts: string;
     readonly highlights: string;
     readonly holds: string;
+    readonly starLord: string;
+    readonly house: string;
+    readonly houses: string;
+    readonly lord: string;
+    readonly lordIn: string;
+    readonly standing: string;
+    readonly meetings: string;
+    readonly starts: string;
+    readonly ends: string;
+    /** The parts of one period, such as the bukthis of the Rahu dasa. */
+    readonly partsOf: (lord: string, level: string, parts: string) => string;
     readonly dasa: string;
-    readonly dasaNow: string;
-    readonly dasaAll: string;
     readonly dasaLevels: readonly [string, string, string, string];
     readonly until: (end: string) => string;
-    readonly span: (start: string, end: string) => string;
     readonly pieces: string;
     readonly piece: string;
     readonly sign: string;

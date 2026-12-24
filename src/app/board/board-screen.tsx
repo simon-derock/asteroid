@@ -281,7 +281,7 @@ export function BoardScreen({
       const text = only ? words.board.heldLocked(nameOf(held), signName(only)) : words.board.held;
       return <OpenCourtyard title={nameOf(held)} text={text} />;
     }
-    if (window) return <DatePage window={window} zone={look.place.zone} />;
+    if (window) return <DatePage window={window} />;
     if (found.state === "searching") return <OpenCourtyard title={words.results.searching} busy />;
     if (found.state === "finished") return <OpenCourtyard title={words.results.suggestions} />;
     if (game.waiting) return <OpenCourtyard title={words.board.courtyard} />;

@@ -42,35 +42,35 @@ function contrast(theme: Map<string, string>, one: string, other: string): numbe
   return (high + 0.05) / (low + 0.05);
 }
 
-const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"];
-const TEXT: readonly (readonly [string, string])[] = [
-  ...["wall", "paper", "tile", "tile-light", "tile-dim"].map((on) => ["ink", on] as const),
-  ...["wall", "paper", "tile-dim"].map((on) => ["ink-soft", on] as const),
-  ...["wall", "paper"].map((on) => ["act", on] as const),
-  ["on-act", "act"],
-  ["on-lit", "lit"],
-  ...["open", "dawn", "day", "dusk", "night"].map(
-    (sky) => [`on-sky-${sky}`, `sky-${sky}`] as const,
-  ),
-  ...PLANETS.map((planet) => [`on-${planet}`, planet] as const),
-];
-
 describe("colours", () => {
+  it("has only paper, black and red, in both themes", () => {
+    expect([...light.keys()]).toEqual(["paper", "ink", "red"]);
+    expect([...byChoice.keys()]).toEqual(["paper", "ink", "red"]);
+  });
+
+  it("names a colour nowhere else, and makes no shade with opacity", () => {
+    for (const file of ["base", "board", "controls", "screens"]) {
+      const sheet = readFileSync(new URL(`./${file}.css`, import.meta.url), "utf8").replaceAll(
+        /\/\*[\s\S]*?\*\//g,
+        "",
+      );
+      expect(sheet, file).not.toMatch(
+        /#[0-9a-f]{3,8}\b|\b(rgb|hsl|hwb|lab|lch|oklab|oklch|color)\(/i,
+      );
+      expect(sheet, file).not.toMatch(/color-mix|gradient\(.*,\s*(?!transparent|var)[a-z]+ /);
+      const used = [...sheet.matchAll(/var\(--(paper|ink|red|[a-z-]+)\)/g)].map((m) => m[1]);
+      expect(used).toContain("ink");
+    }
+  });
+
   for (const [name, theme] of [
     ["light", light],
     ["dark", dark],
   ] as const) {
-    it(`gives text at least 4.5 to 1 in the ${name} theme`, () => {
-      for (const [text, on] of TEXT) {
-        expect(contrast(theme, text, on), `${text} on ${on}`).toBeGreaterThanOrEqual(4.5);
+    it(`gives text at least 7 to 1 in the ${name} theme`, () => {
+      for (const text of ["ink", "red"]) {
+        expect(contrast(theme, text, "paper"), text).toBeGreaterThanOrEqual(7);
       }
-    });
-
-    it(`gives the frame of a control at least 3 to 1 in the ${name} theme`, () => {
-      for (const on of ["wall", "paper"]) {
-        expect(contrast(theme, "line", on), on).toBeGreaterThanOrEqual(3);
-      }
-      expect(contrast(theme, "lit-line", "tile-dim")).toBeGreaterThanOrEqual(3);
     });
   }
 

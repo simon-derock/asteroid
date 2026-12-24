@@ -312,9 +312,9 @@ function Mark() {
         d="M2 2h20v20H2zM7 2v5M12 2v5M17 2v5M7 17v5M12 17v5M17 17v5M2 7h20M2 12h5M2 17h20M17 12h5M7 7v10M17 7v10"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1"
       />
-      <rect className="mark-lit" x="12.75" y="2.75" width="3.5" height="3.5" />
+      <circle className="mark-lit" cx="14.5" cy="4.5" r="1.5" />
     </svg>
   );
 }

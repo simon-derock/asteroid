@@ -265,6 +265,7 @@ describe("the chart", () => {
     expect(view.charts.D1).toHaveLength(10);
     expect(moon).toMatchObject({ name: "Moon", shortName: "Mo", sign: real.bodies.moon.sign });
     expect(moon?.nakshatra).toBe(`Thiruvathirai, pada ${real.bodies.moon.pada}`);
+    expect(moon?.starLord).toBe("Rahu");
     const [, degrees = "", minutes = ""] = /^(\d+)°(\d\d)′$/.exec(moon?.degree ?? "") ?? [];
     const shown = (Number(degrees) * 60 + Number(minutes)) * 60_000;
     expect(real.bodies.moon.intoSign - shown).toBeGreaterThanOrEqual(0);
@@ -274,7 +275,11 @@ describe("the chart", () => {
   it("VARGA-001 fills all 16 charts, without degrees in the divided ones", () => {
     expect(Object.keys(view.charts).sort()).toEqual([...VARGAS].sort());
     for (const varga of VARGAS) expect(view.charts[varga]).toHaveLength(10);
-    expect(view.charts.D9.every(({ degree, nakshatra }) => degree + nakshatra === "")).toBe(true);
+    expect(
+      view.charts.D9.every(
+        ({ degree, nakshatra, starLord }) => degree + nakshatra + starLord === "",
+      ),
+    ).toBe(true);
   });
 
   it("CHART-004 says how long the Lagnam holds", () => {

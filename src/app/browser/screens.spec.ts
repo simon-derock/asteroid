@@ -52,7 +52,10 @@ test("CHART-002 VARGA-001 the birth chart is South Indian and has 16 charts", as
   await expect(pick.locator("option")).toHaveCount(16);
   await pick.selectOption("D60");
   await expect(page.locator('[data-square^="birth-D60-"]')).toHaveCount(12);
-  await expect(page.locator(".ring [data-token]")).toHaveCount(10);
+  await expect(page.locator('[data-square^="birth-D60-"] [data-token]')).toHaveCount(10);
+  // Rasi and Navamsa stay beside the chart that is chosen.
+  await expect(page.locator(".ring")).toHaveCount(3);
+  await expect(page.locator('[data-square^="birth-D1-"] .entry-degree')).toHaveCount(10);
   await expect(page.getByText("changes about every 2 minutes")).toBeVisible();
   expect(page.url()).not.toMatch(/2001|04|Madurai/);
 });
@@ -63,7 +66,7 @@ test("TIME-002 a repeated time is never resolved silently", async ({ page }) => 
   await expect(page.getByText("came twice")).toBeVisible();
   await expect(page.locator(".ring")).toHaveCount(0);
   await page.getByRole("button", { name: /The second time/ }).click();
-  await expect(page.locator(".ring")).toBeVisible();
+  await expect(page.locator(".ring").first()).toBeVisible();
 });
 
 test("FAME-001 one person and one shared thing, and a tap shows the next", async ({ page }) => {
@@ -73,6 +76,32 @@ test("FAME-001 one person and one shared thing, and a tap shows the next", async
   const first = await name.textContent();
   await page.getByRole("button", { name: "Next person" }).click();
   await expect(name).not.toHaveText(first ?? "");
+});
+
+test("CHART-003 CHART-005 the sheet has a table of planets, of houses and of each dasa level", async ({
+  page,
+}) => {
+  await open(page, "#/birth");
+  await fillBirth(page, "Madurai", ["3", "2", "2001"], "04:05");
+  const table = (name: string) => page.getByRole("region", { name, exact: true }).locator("table");
+  await expect(table("Where each planet is").locator("tbody tr")).toHaveCount(10);
+  await expect(table("Houses").locator("tbody tr")).toHaveCount(12);
+  await expect(table("Vimshottari dasa").locator(".is-now")).toHaveCount(1);
+  await expect(page.locator(".is-dasa")).toHaveCount(4);
+  // Nothing on the sheet runs past the edge of its frame, however wide the screen is.
+  for (const width of [320, 412, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const cut = () =>
+      page
+        .locator(".sheet > .panel, .sheet .square, .sheet .page")
+        .evaluateAll((boxes) => [
+          ...boxes
+            .filter((box) => box.scrollWidth > box.clientWidth + 1)
+            .map((box) => box.textContent),
+          ...(document.documentElement.scrollWidth > innerWidth ? ["the page"] : []),
+        ]);
+    await expect.poll(cut, `${width}`).toEqual([]);
+  }
 });
 
 test("PRIV-004 saved charts are deleted in one step", async ({ page }) => {

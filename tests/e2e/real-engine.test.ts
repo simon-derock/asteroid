@@ -114,4 +114,19 @@ test("FAME-001 a birth chart names a real person and says what is shared", async
   await expect(person.locator(".person strong")).toHaveText(/\p{L}/u);
   await expect(person.locator(".shared")).toHaveText(/\p{L}/u);
   await expect(person).toContainText("Wikidata");
+
+  // Another dasa opens its own bukthis, and nothing runs past the edge of its frame (CHART-005).
+  const levels = page.locator(".is-dasa");
+  await expect(levels).toHaveCount(4);
+  await levels.first().locator('.pick[aria-pressed="false"]').first().click();
+  await expect(levels).toHaveCount(2);
+  const chosen = await levels.first().locator('.pick[aria-pressed="true"]').textContent();
+  await expect(levels.nth(1).getByRole("heading")).toHaveText(`${chosen} Dasa: Bukthi`);
+  await expect(levels.nth(1).locator("tbody tr")).toHaveCount(9);
+  const cut = await page
+    .locator(".sheet > .panel")
+    .evaluateAll((panels) =>
+      panels.filter((one) => one.scrollWidth > one.clientWidth).map((one) => one.textContent),
+    );
+  expect(cut).toEqual([]);
 });

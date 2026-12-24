@@ -114,6 +114,8 @@ export interface PieceView {
   /** Such as `14°42′`. Empty in divisional charts. */
   readonly degree: string;
   readonly nakshatra: string;
+  /** The planet that rules the nakshatra. Empty in divisional charts. */
+  readonly starLord: string;
 }
 
 export interface ChartView {

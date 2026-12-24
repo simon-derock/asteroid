@@ -1,11 +1,94 @@
 {
-  "name": "Anek Tamil",
-  "version": "1.003",
-  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/anektamil/AnekTamil%5Bwdth%2Cwght%5D.ttf",
-  "upstream": "https://github.com/EkType/Anek at 34074c6b406f4112e20c7ad10254a6e954d0324b",
-  "retrieved": "2026-12-24",
+  "name": "Noto Serif and Noto Serif Tamil",
+  "url": "https://notofonts.github.io/",
+  "package": "Debian fonts-noto-core and fonts-noto-extra 20201225-2",
+  "retrieved": "2026-12-25",
   "licence": "SIL Open Font License 1.1, see OFL.txt. No reserved font name",
-  "sha256Original": "4b2bb7d91a001180b88862177ef2901e027e6428dec7f8e269413db51f550013",
-  "sha256": "378ffdb30d5909270cf36e1e1045d2b90ef1a9873a5091a2214deb10b55bad7b",
-  "changes": "fontTools 4.46: subset to U+0020-007E, U+00A0-017F, U+0B80-0BFF, U+0964-0965 and common punctuation, default layout features plus tnum and lnum, no hinting; axes limited to wdth 75-100 and wght 400-700; saved as WOFF2"
+  "changes": "fontTools 4.46: Tamil cut to U+0B80-0BFF,U+0964-0965,U+200C-200D,U+25CC and Latin to U+0020-007E,U+00A0-017F,U+2009-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2032-2033,U+2039-203A,U+20B9,U+2190-2193,U+2212,U+2260,U+2264-2265,U+02BC,U+0300-0308, default layout features plus tnum and lnum, no hinting, saved as WOFF2",
+  "files": [
+    {
+      "file": "serif-tamil-regular.woff2",
+      "name": "NotoSerifTamil-Regular",
+      "version": "2.001",
+      "sha256Original": "f9c887e6c0b61f474b1916fdadd64d495321208efc0ecd1335e6526ca3d05488",
+      "sha256": "209e2b8b7e798d0ae6994187a982af59c51ef2f3bda484ce21eaecca522a056b"
+    },
+    {
+      "file": "serif-tamil-bold.woff2",
+      "name": "NotoSerifTamil-Bold",
+      "version": "2.001",
+      "sha256Original": "1cb01b8096603e16917c67769f0f6b3faad390cab02b35fa81662dd5611dcc22",
+      "sha256": "ccdabbb1553378d22a2d74d552b06d82d00fe94bd21a631a3c9d2d79eca9a7e7"
+    },
+    {
+      "file": "serif-tamil-narrow-regular.woff2",
+      "name": "NotoSerifTamil-Condensed",
+      "version": "2.001",
+      "sha256Original": "e3b675291e96fd07424e2d01597a844b9b37e6eb952f868dc7f722d5d342bb44",
+      "sha256": "8c12f8c93472673d6dbd973f0e1d7bbfac8d419a316ad132c04efb1746c8af86"
+    },
+    {
+      "file": "serif-tamil-narrow-bold.woff2",
+      "name": "NotoSerifTamil-CondensedBold",
+      "version": "2.001",
+      "sha256Original": "d53c93b6928e5ee002765520b3cebe5ca81d396d591552fc87eb0437100c3aad",
+      "sha256": "543f21e62b0431bd5bae1349e9741c17048973a1e5ffbed8ccd1b127d265a4f5"
+    },
+    {
+      "file": "serif-tamil-tight-regular.woff2",
+      "name": "NotoSerifTamil-ExtraCondensed",
+      "version": "2.001",
+      "sha256Original": "0393efd6e9b9f54c62ad761b5b15d18d913aca147da734f25255ada35ba4f419",
+      "sha256": "f5a3edc4d714e5bca2ae583bc2c41fff6ab0134937c4a17503ec7d6abddb341a"
+    },
+    {
+      "file": "serif-tamil-tight-bold.woff2",
+      "name": "NotoSerifTamil-ExtraCondensedBold",
+      "version": "2.001",
+      "sha256Original": "2c7ccd5cb6b587195f62c3e37e32cc608bf92f34bd82cb954e2da5c2714fc9ce",
+      "sha256": "a7ead6f2b0c16d15ed98fd2846dfb81301e40498f27a0db421ec90e75bda0b1d"
+    },
+    {
+      "file": "serif-latin-regular.woff2",
+      "name": "NotoSerif-Regular",
+      "version": "2.004",
+      "sha256Original": "9d7583b7dc9e812afd32a14280c5cac3160012efe50c8d08938f4fea266ff67f",
+      "sha256": "190797d561338e07cc618cfcd1a09af597952e4b8459c652fe2fd24d81c354af"
+    },
+    {
+      "file": "serif-latin-bold.woff2",
+      "name": "NotoSerif-Bold",
+      "version": "2.004",
+      "sha256Original": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe",
+      "sha256": "77a92d6ad0849f07d7e861864dfc1a1ced47a64177e8a03a1bd5b941d01cd1a4"
+    },
+    {
+      "file": "serif-latin-narrow-regular.woff2",
+      "name": "NotoSerif-Condensed",
+      "version": "2.004",
+      "sha256Original": "443acc12ea50d77b21acf612ea7464567e71c95abf1f0ad6b3576681ceac3548",
+      "sha256": "42a74ee699542d4538b3701c75c005a4317adf4180427432541859baf4971f1f"
+    },
+    {
+      "file": "serif-latin-narrow-bold.woff2",
+      "name": "NotoSerif-CondensedBold",
+      "version": "2.004",
+      "sha256Original": "a2af1a0ae7f3a230ddd7eed0b14a82280c936fe0b6249f19d67a56fdf3b09fad",
+      "sha256": "a4225128e625e12f151e144b1eeb7bfab06c444f30c49650cb6cb478a7005cbc"
+    },
+    {
+      "file": "serif-latin-tight-regular.woff2",
+      "name": "NotoSerif-ExtraCondensed",
+      "version": "2.004",
+      "sha256Original": "a3305d28693825075bbdb3a82a0cc8b6ce4953ddf7b9ad5ea476d9e7f95b638b",
+      "sha256": "b8e9920031cf49c42c73bb1e5c31058add8e1d8780697ceb751c9220cb8f2761"
+    },
+    {
+      "file": "serif-latin-tight-bold.woff2",
+      "name": "NotoSerif-ExtraCondensedBold",
+      "version": "2.004",
+      "sha256Original": "224903af7b338d9fa7eca4b4de3dc942cb2acb308472dac9c442891bc990d693",
+      "sha256": "4775d3744727e779a89cc3140d4deaffa9dad8f4d2f11195139b3555353ef4ac"
+    }
+  ]
 }

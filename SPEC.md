@@ -295,7 +295,7 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
 | Wikidata | Well-known people, Tamil names of places in India | CC0 |
-| Anek Tamil | Font | SIL Open Font License 1.1 |
+| Noto Serif, Noto Serif Tamil | Font | SIL Open Font License 1.1 |
 | Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 
 - **DATA-001 [v1]** A source enters the project only with a recorded licence, origin, version and hash.

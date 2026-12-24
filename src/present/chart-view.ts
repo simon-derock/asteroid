@@ -1,5 +1,12 @@
 import type { Chart, DivisionalChart, Placement, Stay, Vimshottari } from "../chart/index.ts";
-import { currentPeriods, DASA_LEVELS, type DasaPeriod, dasas, subPeriods } from "../chart/index.ts";
+import {
+  currentPeriods,
+  DASA_LEVELS,
+  type DasaPeriod,
+  dasas,
+  nakshatraLord,
+  subPeriods,
+} from "../chart/index.ts";
 import { BODIES, type Body } from "../ephemeris/sky.ts";
 import type { LocalClock } from "../panchangam/index.ts";
 import { DEGREE_MAS, type Sign } from "../units/angle.ts";
@@ -96,6 +103,7 @@ function pieceView(
     sign: sign as SignNumber,
     degree: placement ? degreeText(placement.intoSign) : "",
     nakshatra: placement ? phrases.nakshatraAndPada(placement.nakshatra, placement.pada) : "",
+    starLord: placement ? PIECES[nakshatraLord(placement.nakshatra)][language] : "",
   };
 }
 

@@ -91,6 +91,13 @@ const NAKSHATRA_MAS = 48_000_000;
 - No abstraction until the third real use.
 - No `TODO` without an issue number.
 
+### Look
+
+- Printed like a panchangam: black and red on white paper, and no other colour, tint or shade. In the dark theme it is white and red on black. A test in `src/app/styles` holds every style sheet to this.
+- Red is for headings, the Lagnam, what runs now, and what can be chosen on the board. Red is never the only sign: a number, a word or bold type says the same.
+- One serif typeface in three widths, thin black lines, square corners.
+- Planets are told apart by name.
+
 ## 5. Spec first
 
 1. **Specify.** Write or change the requirement in SPEC.md, with its ID and a concrete example.

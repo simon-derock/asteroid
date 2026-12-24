@@ -1,3 +1,5 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules it pairs never meet on one element */
+
 /* Panchangam */
 
 .day-screen {
@@ -6,7 +8,7 @@
 }
 
 .day-place {
-  color: var(--ink-soft);
+  color: var(--ink);
   text-align: center;
 }
 
@@ -23,40 +25,45 @@
   text-align: center;
 }
 
-/* Two pages of one calendar. The Tamil day is the one this app counts by, so it stands in the sky. */
+/* Two pages of one calendar. The Tamil day is the one this app counts by, so its number is red. */
 .two-days {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
-  gap: var(--gap);
-  margin-block: 0.5rem;
+  margin-block: 0.75rem;
+  border: var(--hair);
 }
 
 .page-pair {
   display: grid;
   align-content: start;
   justify-items: center;
-  padding: 1rem 0.5rem 1.25rem;
-  border-radius: 2px;
+  padding: 1.25rem 0.5rem 1.5rem;
   line-height: 1.25;
   text-align: center;
 }
 
 .page-pair .page-weekday {
   margin-block: 0.6rem 0.35rem;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
+  font-stretch: 75%;
+  overflow-wrap: normal;
 }
 
 .page-pair .page-day {
   font-size: clamp(4rem, 20vw, 7rem);
 }
 
+.is-calendar .page-day {
+  color: var(--ink);
+}
+
 .is-calendar {
-  background: var(--tile);
+  background: var(--paper);
 }
 
 .is-tamil {
-  background: var(--sky-day);
-  color: var(--on-sky-day);
+  border-inline-start: var(--hair);
+  background: var(--paper);
 }
 
 .day-begins {
@@ -71,12 +78,12 @@
 }
 
 .sun-times dt {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .sun-times dd {
   font-size: 1.375rem;
-  font-weight: 600;
+  font-weight: 400;
   font-feature-settings: "tnum";
 }
 
@@ -84,11 +91,11 @@
   display: grid;
   gap: 0.35rem;
   padding-block: 0.75rem;
-  border-block-start: 1px solid var(--tile-line);
+  border-block-start: var(--hair);
 }
 
 .limb dt {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .limb dd {
@@ -103,25 +110,23 @@
 }
 
 .now {
-  padding: 0 0.6rem;
-  border-radius: 999px;
-  background: var(--lit);
-  color: var(--on-lit);
-  font-weight: 600;
+  color: var(--red);
+  font-weight: 700;
 }
 
 .run {
   flex: 1 0 100%;
-  height: 4px;
-  margin-block-start: 0.25rem;
+  height: 3px;
+  margin-block-start: 0.35rem;
+  border-block-end: var(--hair);
 }
 
 .run-all {
-  fill: var(--tile);
+  fill: none;
 }
 
 .run-done {
-  fill: var(--act);
+  fill: var(--red);
 }
 
 @media (min-width: 48em) {
@@ -170,21 +175,16 @@
   width: auto;
 }
 
-.birth-figure {
-  container-type: inline-size;
-  max-width: 34rem;
-}
-
-.birth-figure > .ring {
-  margin-block: 0.75rem;
-}
-
 .save {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   gap: 0.5rem;
-  margin-block: 0.75rem;
+  margin-block: 1.5rem 0.75rem;
+}
+
+.save .button {
+  min-height: 3rem;
 }
 
 .save .field {
@@ -195,63 +195,248 @@
   flex: 1 0 100%;
 }
 
-.piece-list table {
-  width: 100%;
-  border-collapse: collapse;
+/* The sheet: three charts in a row, and the tables under them, each in a thin frame. */
+
+.birth-screen > .sheet {
+  max-width: none;
 }
 
-.piece-list th,
-.piece-list td {
-  padding: 0.4rem 0.5rem 0.4rem 0;
-  border-block-end: 1px solid var(--tile-line);
-  font-stretch: 85%;
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.sheet > .panel {
+  container-type: inline-size;
+  padding: 0;
+  border: var(--hair);
+}
+
+.sheet > .panel > h2 {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+}
+
+.sheet > .panel > :not(h2, .table) {
+  padding-inline: 0.6rem;
+}
+
+.sheet > .panel > :last-child:not(.table) {
+  padding-block-end: 0.6rem;
+}
+
+.figure {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+}
+
+.figure figcaption {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.figure select {
+  min-height: var(--target);
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  field-sizing: content;
+}
+
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+  align-items: baseline;
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 62.5%;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.entry .brief,
+.entry-degree {
+  display: none;
+}
+
+.entry-degree {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@container (width < 4.5rem) {
+  .entry {
+    font-size: 0.9375rem;
+  }
+}
+
+@container (width < 3.75rem) {
+  .entry .long {
+    display: none;
+  }
+  .entry .brief {
+    display: inline;
+  }
+}
+
+@container (width > 5.25rem) {
+  .entry-degree {
+    display: inline;
+  }
+}
+
+.page-star {
+  font-stretch: 62.5%;
+  text-wrap: balance;
+}
+
+.birth-screen > .sheet {
+  grid-column: 1 / -1;
+}
+
+.page-key {
+  margin-block-start: 0.25rem;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-stretch: 75%;
+  overflow-wrap: normal;
+}
+
+.table th,
+.table td {
+  padding: 0.3rem 0.4rem;
+  border: var(--hair);
+  line-height: 1.35;
   text-align: start;
   vertical-align: baseline;
 }
 
-.piece-list thead th {
-  color: var(--ink-soft);
-  font-weight: 400;
-}
-
-.number {
+.table td {
   font-feature-settings: "tnum";
 }
 
-.dasa-now {
-  display: grid;
-  gap: 0.25rem;
-  margin-block: 0.35rem 0.5rem;
+/* The frame of the panel closes the table on three sides. */
+.table tr > :first-child {
+  border-inline-start: 0;
 }
 
-.dasa-now li {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr));
-  gap: 0 0.75rem;
-  align-items: baseline;
-  padding-block: 0.3rem;
-  border-block-start: 1px solid var(--tile-line);
+.table tr > :last-child {
+  border-inline-end: 0;
 }
 
-.periods .periods {
-  padding-inline-start: 1.25rem;
+.table tbody tr:last-child > * {
+  border-block-end: 0;
 }
 
-.periods li {
-  min-height: var(--target);
-  padding-block: 0.4rem;
+.is-dasa :is(th, td) {
+  font-stretch: 62.5%;
 }
 
-.periods summary {
-  flex-wrap: wrap;
-  color: inherit;
-  font-weight: 400;
+.is-dasa tbody tr {
+  height: 2.4rem;
+}
+
+/* A line of text follows the table. */
+.table:not(:last-child) tbody tr:last-child > * {
+  border-block-end: var(--hair);
+}
+
+.table + .hint {
+  margin-block-start: 0.4rem;
+}
+
+.table thead th {
+  vertical-align: bottom;
+}
+
+.table .is-now th,
+.table .is-now td {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.pick {
+  min-width: 100%;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.pick[aria-pressed="true"] {
+  text-decoration-thickness: 2px;
+}
+
+@container (width > 26rem) {
+  .has-5 td:not(:last-child),
+  .has-8 td {
+    white-space: nowrap;
+  }
+}
+
+/* A narrow sheet leaves out what the charts above already show, and sets the rest tighter. */
+@container (width < 48rem) {
+  .has-8 :is(th, td):is(:nth-child(7), :nth-child(8)) {
+    display: none;
+  }
+}
+
+@container (width < 34rem) {
+  .has-8 :is(th, td):nth-child(5) {
+    display: none;
+  }
+}
+
+@container (width < 26rem) {
+  .table {
+    font-stretch: 62.5%;
+  }
+  .table th,
+  .table td {
+    padding-inline: 0.3rem;
+  }
+}
+
+@container (width < 21rem) {
+  .has-8 :is(th, td):nth-child(6),
+  .has-5 :is(th, td):nth-child(4) {
+    display: none;
+  }
+  /* With enlarged text even one word can be wider than its column. */
+  .table {
+    overflow-wrap: anywhere;
+  }
+}
+
+.sheet .save {
+  margin-block: 0;
 }
 
 .saved li {
   display: flex;
   align-items: center;
-  border-block-end: 1px solid var(--tile-line);
+  border-block-end: var(--hair);
 }
 
 .saved {
@@ -268,16 +453,47 @@
   text-align: start;
 }
 
-@media (min-width: 64em) {
-  .birth-screen > .birth-result {
-    display: grid;
-    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
-    align-items: start;
-    gap: 3.5rem;
+@media (min-width: 40em) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .birth-notes > .panel:first-child {
-    padding-block-start: 0;
-    border-block-start: 0;
+  .sheet > .is-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64em) {
+  .sheet {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .sheet > .panel {
+    grid-column: span 6;
+  }
+  .sheet > .figure {
+    grid-column: span 4;
+  }
+  .sheet > :is(.is-wide, .is-full) {
+    grid-column: 1 / -1;
+  }
+  .birth-screen.is-sheet {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+@media (min-width: 80em) {
+  .sheet > .panel {
+    grid-column: span 4;
+  }
+  .sheet > .is-wide {
+    grid-column: span 8;
+  }
+  .sheet > .is-narrow {
+    grid-row: span 2;
+  }
+  .sheet > .is-dasa {
+    grid-column: span 3;
   }
 }
 
@@ -320,7 +536,7 @@
 }
 
 .credits > li > a:first-child {
-  font-weight: 650;
+  font-weight: 700;
 }
 
 /* Fixed times side by side. The page is as calm as a leaf of an almanac: no colour says "better". */
@@ -341,8 +557,8 @@
   align-items: center;
   justify-self: start;
   min-height: var(--target);
-  color: var(--act);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
   text-underline-offset: 0.25em;
 }
 
@@ -367,7 +583,7 @@
 
 .slot {
   padding-block: 0.75rem 1rem;
-  border-block-start: 1px solid var(--tile-line);
+  border-block-start: var(--hair);
 }
 
 .slot-head {
@@ -408,8 +624,7 @@
   display: grid;
   align-content: start;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--tile-line);
-  border-radius: 6px;
+  border: var(--hair);
   background: var(--paper);
 }
 
@@ -418,12 +633,12 @@
 }
 
 .column-number {
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .part {
   padding-block: 0.6rem;
-  border-block-start: 1px solid var(--tile-line);
+  border-block-start: var(--hair);
 }
 
 .part.is-empty {
@@ -432,7 +647,7 @@
 
 .part h4 {
   margin: 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 400;
 }

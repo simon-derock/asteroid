@@ -131,6 +131,11 @@ function instantOf(cycle: Vimshottari, step: number): UtcMs {
   return utcMs(cycle.birth + Math.ceil((step - cycle.stepsBeforeBirth) * stepMs));
 }
 
+/** The planet that rules a nakshatra, counted from Ashwini as 1. */
+export function nakshatraLord(nakshatra: number): Body {
+  return lordAt(nakshatra - 1)[0];
+}
+
 function lordAt(position: number): (typeof LORDS)[number] {
   const lord = LORDS[position % LORDS.length];
   if (!lord) throw new RangeError(`not a position in the order of lords: ${position}`);

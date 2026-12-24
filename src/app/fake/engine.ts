@@ -460,6 +460,7 @@ export function createFakeEngine(pace = 25, now: () => number = Date.now): Engin
               ? `${Math.floor(inSign)}°${String(Math.floor((inSign % 1) * 60)).padStart(2, "0")}′`
               : "",
           nakshatra: terms().nakshatras[Math.floor((degrees * 27) / 360)] ?? "",
+          starLord: chart === "D1" ? terms().bodies.moon.name : "",
         };
       });
     const charts = Object.fromEntries(VIEW_CHARTS.map((c) => [c, pieces(c)])) as Record<

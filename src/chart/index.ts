@@ -14,6 +14,7 @@ export {
   type DasaLevel,
   type DasaPeriod,
   dasas,
+  nakshatraLord,
   subPeriods,
   type Vimshottari,
   vimshottari,
