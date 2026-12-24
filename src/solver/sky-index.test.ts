@@ -10,7 +10,10 @@ const sky = syntheticSky();
 const FACTS: readonly SkyFact[] = [
   ...BODIES.flatMap((body) => CHARTS.map((chart) => ({ kind: "sign", body, chart }) as const)),
   ...(["moon", "mars", "mercury", "jupiter", "venus", "saturn"] as const).map(
-    (body) => ({ kind: "clearOfSun", body }) as const,
+    (body) => ({ kind: "sunBand", body }) as const,
+  ),
+  ...(["mercury", "venus", "saturn", "moon"] as const).map(
+    (body) => ({ kind: "backward", body }) as const,
   ),
 ];
 

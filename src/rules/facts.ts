@@ -14,8 +14,10 @@ import { ASPECTS, dignitiesIn, SIGN_LORDS, sunLimitOf } from "./tables.ts";
 /** Something about the sky that is a small whole number and stays the same for a while. */
 export type Fact =
   | { readonly kind: "sign"; readonly body: Point; readonly chart: Chart }
-  /** 1 when the body is clear of the Sun, otherwise 0. */
-  | { readonly kind: "clearOfSun"; readonly body: Body }
+  /** How near the Sun, as in `sunBandOf`. */
+  | { readonly kind: "sunBand"; readonly body: Body }
+  /** 1 while the body moves backward through the signs, otherwise 0. */
+  | { readonly kind: "backward"; readonly body: Body }
   | { readonly kind: "limb"; readonly limb: Limb };
 
 /**
@@ -76,11 +78,7 @@ function makeTest(leaf: Leaf): LeafTest {
         accepts: signsWhere((sign) => dignitiesIn(leaf.body, sign).some(isIn(leaf.oneOf))),
       };
     case "clearOfSun":
-      return {
-        facts: [{ kind: "clearOfSun", body: leaf.body }],
-        valueOf: first,
-        accepts: [false, true],
-      };
+      return clearTest(leaf.body);
     case "panchangam":
       return {
         facts: [{ kind: "limb", limb: leaf.limb }],
@@ -88,6 +86,19 @@ function makeTest(leaf: Leaf): LeafTest {
         accepts: accepting(LIMB_VALUES[leaf.limb], leaf.oneOf),
       };
   }
+}
+
+function clearTest(body: Body): LeafTest {
+  const band: Fact = { kind: "sunBand", body };
+  const limit = sunLimitOf(body);
+  if (limit?.forward === limit?.backward) {
+    return { facts: [band], valueOf: first, accepts: [false, false, true] };
+  }
+  return {
+    facts: [band, { kind: "backward", body }],
+    valueOf: (facts) => ((facts[0] as number) + (facts[1] as number) >= 2 ? 1 : 0),
+    accepts: [false, true],
+  };
 }
 
 /** The aspects that count for this condition. */
@@ -103,10 +114,15 @@ export function housesOwned(body: Body, lagnam: Sign): readonly House[] {
   );
 }
 
-/** `ahead` is how far the body is ahead of the Sun, going forward through the signs. */
-export function isClearOfSun(body: Body, ahead: Mas): boolean {
+/**
+ * 2 is clear of the Sun, 1 is clear only while the planet moves backward, and 0 is not clear.
+ * `ahead` is how far the body is ahead of the Sun, going forward through the signs.
+ */
+export function sunBandOf(body: Body, ahead: Mas): 0 | 1 | 2 {
   const limit = sunLimitOf(body);
-  return limit !== undefined && distanceFromSun(ahead) >= limit;
+  const distance = distanceFromSun(ahead);
+  if (limit === undefined || distance < limit.backward) return 0;
+  return distance < limit.forward ? 1 : 2;
 }
 
 /** The shorter way round. */

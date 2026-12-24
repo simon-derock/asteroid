@@ -2,9 +2,9 @@ import type { Body } from "../ephemeris/sky.ts";
 import { DEGREE_MAS, type House, house, houseFrom, type Sign, sign } from "../units/angle.ts";
 import { type Condition, type Dignity, leavesOf } from "./condition.ts";
 
-// Every table here waits for an astrologer's review (OPEN-1). The values are the commonly used
-// ones, but no verse has been checked, so each source says "unknown". A changed value needs a
-// new id, because results record the ids they used.
+// Every table here waits for an astrologer's review (OPEN-1). Texts, verses, links to the scanned
+// pages and open doubts are in rulebook/tables/. A changed value needs a new id once a release
+// has recorded the old one.
 
 export interface ReviewTable<Values> {
   readonly id: string;
@@ -16,7 +16,7 @@ export interface ReviewTable<Values> {
 /** The planet that rules each sign, Mesham first. Rahu and Ketu rule none here. */
 export const SIGN_LORDS: ReviewTable<readonly Body[]> = {
   id: "signLords.v1",
-  source: "unknown",
+  source: "Brihat Jataka 1.6",
   review: "waiting",
   values: [
     "mars",
@@ -37,7 +37,7 @@ export const SIGN_LORDS: ReviewTable<readonly Body[]> = {
 /** The whole sign of exaltation. The opposite sign is the debilitation. */
 export const EXALTATION: ReviewTable<Readonly<Partial<Record<Body, Sign>>>> = {
   id: "exaltation.v1",
-  source: "unknown; traditions differ on Rahu and Ketu, so they have none here",
+  source: "Brihat Jataka 1.13. It names no sign for Rahu and Ketu, so they have none",
   review: "waiting",
   values: {
     sun: sign(1),
@@ -50,18 +50,32 @@ export const EXALTATION: ReviewTable<Readonly<Partial<Record<Body, Sign>>>> = {
   },
 };
 
+export interface SunLimit {
+  readonly forward: number;
+  /** While the planet moves backward. */
+  readonly backward: number;
+}
+const always = (degrees: number): SunLimit => ({ forward: degrees, backward: degrees });
+
 /** Nearer to the Sun than this along the ecliptic, in degrees, is not clear of it. */
-export const SUN_LIMIT_DEGREES: ReviewTable<Readonly<Partial<Record<Body, number>>>> = {
+export const SUN_LIMIT_DEGREES: ReviewTable<Readonly<Partial<Record<Body, SunLimit>>>> = {
   id: "sunLimit.v1",
-  source: "unknown; some texts use smaller limits for Mercury and Venus while they turn back",
+  source: "Brihat Jataka 7.2, translator's note on page 62",
   review: "waiting",
-  values: { moon: 12, mars: 17, mercury: 14, jupiter: 11, venus: 10, saturn: 15 },
+  values: {
+    moon: always(12),
+    mars: always(17),
+    mercury: { forward: 14, backward: 12 },
+    jupiter: always(11),
+    venus: { forward: 10, backward: 8 },
+    saturn: always(15),
+  },
 };
 
 /** The houses each planet aspects, counted from its own sign. */
 export const ASPECTS: ReviewTable<Readonly<Record<Body, readonly House[]>>> = {
   id: "aspects.v1",
-  source: "unknown; some traditions give Rahu and Ketu more than the 7th",
+  source: "Brihat Jataka 2.13, full aspects only. For Rahu and Ketu: unknown",
   review: "waiting",
   values: {
     sun: [house(7)],
@@ -99,9 +113,10 @@ export function dignitiesIn(body: Body, where: Sign): readonly Dignity[] {
 }
 
 /** Whole milliarcseconds, or undefined where no limit applies: the Sun, Rahu and Ketu. */
-export function sunLimitOf(body: Body): number | undefined {
+export function sunLimitOf(body: Body): SunLimit | undefined {
   const degrees = SUN_LIMIT_DEGREES.values[body];
-  return degrees === undefined ? undefined : degrees * DEGREE_MAS;
+  if (degrees === undefined) return undefined;
+  return { forward: degrees.forward * DEGREE_MAS, backward: degrees.backward * DEGREE_MAS };
 }
 
 /** The ids of the tables that decide a condition. Results record them. */

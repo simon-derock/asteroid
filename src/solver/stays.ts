@@ -1,4 +1,5 @@
 import { arcFrom, FULL_CIRCLE_MAS, type Mas, wrapMas } from "../units/angle.ts";
+import { firstInstant, type UtcMs } from "../units/instant.ts";
 
 // Finds how long something in the sky keeps one value, such as the sign of a planet.
 // Between two turns a body moves one way only. So its position at both ends of such a stretch
@@ -83,6 +84,28 @@ export function staysBetween(
     if (driftAt && drift * nextDrift < 0) follow(turnBetween(motion, driftAt, at, next, drift));
     follow(next);
     drift = nextDrift;
+  }
+  return list.finish(end);
+}
+
+/** Stays of a yes or no that changes at most once in a step. */
+export function flipsBetween(
+  valueAt: (at: number) => number,
+  step: number,
+  start: number,
+  end: number,
+): Stays {
+  const list = new StayList();
+  let at = start;
+  list.add(at, valueAt(at));
+  while (at < end - 1) {
+    const next = Math.min(at + step, end - 1);
+    if (valueAt(next) !== list.value) {
+      const before = list.value;
+      const change = firstInstant((t) => valueAt(t) !== before, at as UtcMs, next as UtcMs);
+      list.add(change, valueAt(change));
+    }
+    at = next;
   }
   return list.finish(end);
 }

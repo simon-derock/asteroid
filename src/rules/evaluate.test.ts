@@ -93,6 +93,7 @@ describe("RULE-002 a trace shows every condition, its result and the values used
       kind: "clearOfSun",
       distance: 80 * DEGREE_MAS,
       limit: 17 * DEGREE_MAS,
+      backward: false,
     });
     expect(values({ kind: "panchangam", limb: "tithi", oneOf: [1] })).toEqual({
       kind: "panchangam",
@@ -136,6 +137,22 @@ describe("conditions change exactly at a border", () => {
       expect(holds(clear, sky({ sun, moon: sun + 12 }))).toBe(true);
       expect(holds(clear, sky({ sun, moon: sun - 12 }))).toBe(true);
       expect(holds(clear, sky({ sun, moon: sun - 12 + MAS }))).toBe(false);
+    }
+  });
+
+  it("lets Mercury and Venus come nearer the Sun while they move backward", () => {
+    for (const [body, forward, backward] of [
+      ["mercury", 14, 12],
+      ["venus", 10, 8],
+    ] as const) {
+      const clear = (degrees: number, back: boolean): boolean => {
+        const longitudes = { sun: wrapMas(0), [body]: wrapMas(-degrees * DEGREE_MAS) };
+        const moment = momentOf({ longitudes, backward: back ? [body] : [] }, signIn);
+        return holds({ kind: "clearOfSun", body }, moment);
+      };
+      expect([clear(forward - MAS, false), clear(forward, false)]).toEqual([false, true]);
+      expect([clear(backward - MAS, true), clear(backward, true)]).toEqual([false, true]);
+      expect(clear(backward, false)).toBe(false);
     }
   });
 
@@ -236,7 +253,8 @@ function judgedAgain(condition: Condition, at: Moment): boolean {
     }
     case "clearOfSun": {
       const gap = Math.abs(at.longitude(condition.body) - at.longitude("sun"));
-      const limit = (look(limits, condition.body) ?? 0) * DEGREE_MAS;
+      const back = at.isBackward(condition.body) ? { mercury: 12, venus: 8 } : {};
+      const limit = (look(back, condition.body) ?? look(limits, condition.body) ?? 0) * DEGREE_MAS;
       return Math.min(gap, FULL_CIRCLE_MAS - gap) >= limit;
     }
     case "panchangam":
@@ -248,11 +266,13 @@ const anyMoment: fc.Arbitrary<Moment> = fc
   .record({
     longitudes: fc.tuple(...POINTS.map(() => fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }))),
     limbs: fc.tuple(...LIMBS.map(() => fc.integer({ min: 1, max: 7 }))),
+    backward: fc.subarray([...BODIES]),
   })
-  .map(({ longitudes, limbs }) =>
+  .map(({ longitudes, limbs, backward }) =>
     momentOf(
       {
         longitudes: Object.fromEntries(POINTS.map((b, i) => [b, wrapMas(longitudes[i] as number)])),
+        backward,
         limbs: Object.fromEntries(LIMBS.map((limb, i) => [limb, limbs[i] as number])),
       },
       signIn,

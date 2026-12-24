@@ -30,7 +30,13 @@ export type Values =
     }
   | { readonly kind: "ownsHouse"; readonly lagnamSign: Sign; readonly owned: readonly House[] }
   | { readonly kind: "dignity"; readonly sign: Sign; readonly dignities: readonly Dignity[] }
-  | { readonly kind: "clearOfSun"; readonly distance: number; readonly limit: number }
+  | {
+      readonly kind: "clearOfSun";
+      readonly distance: number;
+      /** The limit for the way it moves now. */
+      readonly limit: number;
+      readonly backward: boolean;
+    }
   /** 0 when the limb has no value, such as a weekday where the Sun does not rise. */
   | { readonly kind: "panchangam"; readonly value: number };
 
@@ -113,12 +119,15 @@ function valuesOf(leaf: Leaf, facts: readonly number[], value: number, moment: M
       };
     case "dignity":
       return { kind: "dignity", sign: one, dignities: dignitiesIn(leaf.body, one) };
-    case "clearOfSun":
+    case "clearOfSun": {
+      const backward = moment.isBackward(leaf.body);
       return {
         kind: "clearOfSun",
         distance: distanceFromSun(moment.aheadOfSun(leaf.body)),
-        limit: sunLimitOf(leaf.body) ?? 0,
+        limit: sunLimitOf(leaf.body)?.[backward ? "backward" : "forward"] ?? 0,
+        backward,
       };
+    }
     case "panchangam":
       return { kind: "panchangam", value: one };
   }

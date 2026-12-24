@@ -189,7 +189,7 @@ function readTexts<Key extends string, Extra extends string = never>(
 }
 
 function readExample(reader: Reader, data: unknown, path: string): Example | undefined {
-  const fields = reader.record(data, path, ["holds", "longitudes"], ["limbs"]);
+  const fields = reader.record(data, path, ["holds", "longitudes"], ["limbs", "backward"]);
   if (fields === undefined) return undefined;
   const { holds } = fields;
   if (typeof holds !== "boolean") reader.reject(join(path, "holds"), "expected true or false");
@@ -207,11 +207,18 @@ function readExample(reader: Reader, data: unknown, path: string): Example | und
       : readNumbers(reader, fields.limbs, join(path, "limbs"), LIMBS, (item, where, limb) =>
           reader.whole(item, where, 1, LIMB_VALUES[limb]),
         );
+  const backward =
+    fields.backward === undefined
+      ? undefined
+      : reader.list(fields.backward, join(path, "backward"), (item, where) =>
+          reader.body(item, where),
+        );
   if (typeof holds !== "boolean" || longitudes === undefined) return undefined;
   return {
     holds,
     longitudes,
     ...(limbs === undefined ? {} : { limbs }),
+    ...(backward === undefined ? {} : { backward }),
   };
 }
 
