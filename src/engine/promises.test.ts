@@ -115,31 +115,36 @@ describe("POS-003 what is said about a window", () => {
   it("is true all the way through it, with every reason given", LONG, async () => {
     await engine.setLanguage("ta");
     let seen = 0;
-    await fc.assert(
-      fc.asyncProperty(anySample({ days: 20, pieces: 4 }), someShare, async ({ board }, share) => {
-        const { windows } = await resultOf(engine, [board]);
-        for (const { startUtc, endUtc, highlights } of windows.slice(0, 12)) {
-          const at = new Date(Math.floor(startUtc + share * (endUtc - 1 - startUtc)));
-          const birth: BirthInput = {
-            place: { ...board.place, zone: "Etc/UTC" },
-            when: { date: at.toISOString().slice(0, 10), time: at.toISOString().slice(11, 19) },
-          };
-          // A birth is typed in whole seconds, which can lie just before a very short window.
-          if (Math.floor(at.getTime() / 1000) * 1000 < startUtc) continue;
-          const there = (await chartOf(engine, birth)).highlights;
-          for (const highlight of highlights) {
-            const same = there.find(({ id }) => id === highlight.id);
-            expect(same?.title).toBe(highlight.title);
-            // At some moments there can be one more reason, but never one less.
-            const facts = factsOf(highlight).filter((fact) => `${fact}.` !== EVERY_CONDITION);
-            expect(same && factsOf(same)).toEqual(expect.arrayContaining(facts));
-            seen++;
-          }
+    // How many boards have a finding is up to chance, so it goes on until enough were seen.
+    const enough = 60;
+    const seed = Date.now();
+    const samples = await fc.sample(fc.tuple(anySample({ days: 20, pieces: 4 }), someShare), {
+      numRuns: 400,
+      seed,
+    });
+    for (const [{ board }, share] of samples) {
+      if (seen >= enough) break;
+      const { windows } = await resultOf(engine, [board]);
+      for (const { startUtc, endUtc, highlights } of windows.slice(0, 12)) {
+        const at = new Date(Math.floor(startUtc + share * (endUtc - 1 - startUtc)));
+        const birth: BirthInput = {
+          place: { ...board.place, zone: "Etc/UTC" },
+          when: { date: at.toISOString().slice(0, 10), time: at.toISOString().slice(11, 19) },
+        };
+        // A birth is typed in whole seconds, which can lie just before a very short window.
+        if (Math.floor(at.getTime() / 1000) * 1000 < startUtc) continue;
+        const there = (await chartOf(engine, birth)).highlights;
+        for (const highlight of highlights) {
+          const same = there.find(({ id }) => id === highlight.id);
+          expect(same?.title, `seed ${seed}`).toBe(highlight.title);
+          // At some moments there can be one more reason, but never one less.
+          const facts = factsOf(highlight).filter((fact) => `${fact}.` !== EVERY_CONDITION);
+          expect(same && factsOf(same)).toEqual(expect.arrayContaining(facts));
+          seen++;
         }
-      }),
-      { numRuns: 60 },
-    );
-    expect(seen).toBeGreaterThan(20);
+      }
+    }
+    expect(seen).toBeGreaterThanOrEqual(enough);
   });
 });
 

@@ -203,7 +203,7 @@ when: { kind: inHouse, body: jupiter, from: moon, houses: [1, 4, 7, 10] }
 - **SOLVE-002 [v1]** Results equal those of a slow, simple search that checks every instant. This is tested on thousands of random boards.
 - **SOLVE-003 [v1]** No window is missed, however short. A fast index may only shortlist, and it must include every slot in which a match is possible.
 - **SOLVE-004 [v1]** Window edges are within 1 second of the exact crossing in the planet data used.
-- **SOLVE-005 [v1]** Conditions that do not depend on place are solved first. The Lagnam and sunrise are computed only inside the windows that remain.
+- **SOLVE-005 [v1]** Conditions that do not depend on place are solved first. The Lagnam and sunrise are computed only in and near the windows that remain: at most 16 days outside one, so that the work can be kept and used again.
 - **SOLVE-006 [v1]** When nothing matches, the search names the smallest changes that produce a match, with the number of windows each one gives.
 - **SOLVE-007 [v1]** "Must" conditions filter. "Prefer" conditions only order the results.
 - **SOLVE-008 [v1]** The same input always gives the same results in the same order.

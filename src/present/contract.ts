@@ -284,6 +284,7 @@ export interface Engine {
   findPlaces(text: string): Promise<readonly PlaceChoice[]>;
   day(place: PlaceChoice, date: string): Promise<DayView>;
   chart(birth: BirthInput): Promise<ChartView | TimeQuestion>;
+  /** Rejects when another board is asked about before the answer is ready. */
   squares(board: Board, body: Placement["body"]): Promise<SquaresView>;
   /** A time fits when it fits any of the boards. They share one place and one date range. */
   search(boards: readonly Board[], signal: AbortSignal): AsyncIterable<SearchEvent>;

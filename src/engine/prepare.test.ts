@@ -66,6 +66,21 @@ describe("SOLVE-009 working ahead", () => {
     }
   });
 
+  it("drops the squares of a board that the user has left", async () => {
+    const engine = createEngine({ ...REAL_DATA, rest });
+    const left = engine.squares(board, "sun");
+    const now = engine.squares({ ...board, to: "2030-12-31" }, "sun");
+    await expect(left).rejects.toThrow("newer board");
+    expect((await now).squares.D1).toHaveLength(12);
+  });
+
+  it("BOARD-002 answers all pieces of one board at the same time", async () => {
+    const engine = createEngine({ ...REAL_DATA, rest });
+    const pieces = ["sun", "moon", "jupiter", "lagnam"] as const;
+    const views = await Promise.all(pieces.map((piece) => engine.squares(board, piece)));
+    expect(views).toHaveLength(pieces.length);
+  });
+
   it("changes no answer, whether it is finished or not", async () => {
     const answers = async (engine: Engine) => [
       await engine.day(CHENNAI, "2026-12-24"),

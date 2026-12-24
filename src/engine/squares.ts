@@ -1,25 +1,29 @@
 import type { Board, Language, Placement, SignNumber, SquaresView } from "../present/contract.ts";
 import { phrasesIn, squaresView } from "../present/index.ts";
 import { CHARTS } from "../rules/index.ts";
-import { type Piece, type Sources, sourcesAt, squaresFor } from "../solver/index.ts";
+import { type Piece, type Sources, sourcesAt, squaresInSteps } from "../solver/index.ts";
 import { sign } from "../units/angle.ts";
 import type { Loaded } from "./data.ts";
 import { openTimes } from "./hours.ts";
 import { siteOf } from "./site.ts";
 
-/** What a piece can do while it is in the hand (BOARD-002, BOARD-003, BOARD-005). */
-export function squaresOf(
+/**
+ * What a piece can do while it is in the hand (BOARD-002, BOARD-003, BOARD-005). Between two steps
+ * there is about a millisecond of work, so the caller can let others go first, or stop.
+ */
+export function* squaresOf(
   { index, zones }: Loaded,
   board: Board,
   body: Placement["body"],
   language: Language,
-): SquaresView {
+): Generator<void, SquaresView> {
   const site = siteOf(zones, board.place);
   const sources = sourcesAt(index, site);
   const pieces = piecesOf(board);
   const needsLagnam = body === "lagnam" || pieces.some(isFixedLagnam);
   if (needsLagnam && sources.lagnamAt === undefined) return withoutLagnam(language);
-  return squaresView(body, squaresFor(body, pieces, openTimes(board, site), sources), language);
+  const squares = yield* squaresInSteps(body, pieces, openTimes(board, site), sources);
+  return squaresView(body, squares, language);
 }
 
 export function piecesOf(board: Board): readonly Piece[] {
