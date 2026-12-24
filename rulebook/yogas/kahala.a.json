@@ -17,277 +17,37 @@
     "en": "The lord of the 4th house is in its exaltation or own sign, and the lord of the 10th joins or aspects it. The text links this with energy and courage."
   },
   "when": {
-    "kind": "any",
+    "kind": "all",
     "of": [
       {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "moon",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "moon",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["moon", "saturn"]
-              },
-              {
-                "kind": "aspects",
-                "from": "saturn",
-                "to": "moon"
-              }
-            ]
-          }
-        ]
+        "kind": "dignity",
+        "body": {
+          "lordOf": 4
+        },
+        "oneOf": ["exalted", "own"]
       },
       {
-        "kind": "all",
+        "kind": "any",
         "of": [
           {
-            "kind": "ownsHouse",
-            "body": "sun",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "sun",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
+            "kind": "together",
+            "bodies": [
               {
-                "kind": "together",
-                "bodies": ["sun", "saturn"]
+                "lordOf": 4
               },
               {
-                "kind": "aspects",
-                "from": "saturn",
-                "to": "sun"
+                "lordOf": 10
               }
             ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [4]
           },
           {
-            "kind": "ownsHouse",
-            "body": "jupiter",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "mercury",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["mercury", "jupiter"]
-              },
-              {
-                "kind": "aspects",
-                "from": "jupiter",
-                "to": "mercury"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "venus",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "mars",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "venus",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["venus", "mars"]
-              },
-              {
-                "kind": "aspects",
-                "from": "mars",
-                "to": "venus"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mars",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "venus",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "mars",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["mars", "venus"]
-              },
-              {
-                "kind": "aspects",
-                "from": "venus",
-                "to": "mars"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "jupiter",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "jupiter",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["jupiter", "mercury"]
-              },
-              {
-                "kind": "aspects",
-                "from": "mercury",
-                "to": "jupiter"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "moon",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "saturn",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["saturn", "moon"]
-              },
-              {
-                "kind": "aspects",
-                "from": "moon",
-                "to": "saturn"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [4]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "sun",
-            "houses": [10]
-          },
-          {
-            "kind": "dignity",
-            "body": "saturn",
-            "oneOf": ["exalted", "own"]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "together",
-                "bodies": ["saturn", "sun"]
-              },
-              {
-                "kind": "aspects",
-                "from": "sun",
-                "to": "saturn"
-              }
-            ]
+            "kind": "aspects",
+            "from": {
+              "lordOf": 10
+            },
+            "to": {
+              "lordOf": 4
+            }
           }
         ]
       }
