@@ -1,5 +1,5 @@
 {
-  "about": "Wikidata numbers of people who are left out of every build (FAME-007). Some asked for it, and some do not suit a cheerful widget. No reason is recorded, so the list says nothing about anyone. Add a number at the end, then build again.",
+  "about": "Wikidata numbers of people who stay out of every build (FAME-007), either on request or because they do not suit a cheerful widget. No reason is recorded for anyone. Add a number at the end, then build again.",
   "removed": [
     "Q352", "Q368", "Q855", "Q1316", "Q1317", "Q5816", "Q10665", "Q11270", "Q13898", "Q19878",
     "Q23559", "Q29179", "Q39464", "Q41117", "Q43067", "Q44329", "Q44819", "Q47906", "Q48231",

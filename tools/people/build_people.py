@@ -41,7 +41,7 @@ from wikidata import ENDPOINT, LICENCE, Store
 
 VERSION = "1.0.0"
 TARGET = Path(__file__).parents[2] / "data" / "people"
-# The Moon has no D9 slot: her pada changes several times in every day.
+# The Moon has no D9 slot: its pada changes several times in every day.
 SLOTS = [("D1", body) for body in BODIES] + [("D9", body) for body in BODIES if body != "moon"]
 SIGN_CHARACTERS = "0123456789abc"
 
