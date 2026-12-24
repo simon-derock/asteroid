@@ -1,0 +1,59 @@
+{
+  "id": "yoga.gajakesari.a",
+  "name": {
+    "ta": "கஜகேசரி யோகம்",
+    "en": "Gajakesari Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.116, first half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n233"
+  },
+  "variant": "Jupiter in the 1st, 4th, 7th or 10th from the Moon",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "குரு, சந்திரன் இருக்கும் ராசியிலோ அதற்கு 4, 7, 10-ஆம் ராசியிலோ இருக்கிறார். பொலிவு, அறிவு, நல்ல குணம் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Jupiter stands in the Moon's sign or in the 4th, 7th or 10th from it. The text links this with presence, intelligence and good qualities."
+  },
+  "when": {
+    "kind": "inHouse",
+    "body": "jupiter",
+    "from": "moon",
+    "houses": [1, 4, 7, 10]
+  },
+  "notes": [
+    "Kalaprakasika 2.104 and Sadhagalankaram 276 say the same. The English part of Kalaprakasika, page 15, leaves out the 1st, but its Sanskrit only says an angle from the Moon. Should Jupiter in the Moon's own sign count?",
+    "The second half of the verse may be a further condition instead of a second definition: see yoga.gajakesari.b."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 144000000,
+        "jupiter": 468000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 144000000,
+        "jupiter": 576000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 108000000,
+        "jupiter": 468000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 216000000,
+        "jupiter": 468000000
+      }
+    }
+  ]
+}

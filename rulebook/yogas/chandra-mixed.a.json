@@ -1,0 +1,534 @@
+{
+  "id": "yoga.chandra-mixed.a",
+  "name": {
+    "ta": "சந்திர யோகங்களின் கலப்புப் பலன்",
+    "en": "Mixed result of the Moon's yogas"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.107",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n231"
+  },
+  "variant": "The Moon with a node, Rahu in the 12th from it, or a neighbour that is debilitated or hidden",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "சுனபா, அனபா, துருதுரா யோகங்களின் பலன் கலந்து வரும் நிலை. அந்த யோகங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "A state in which Sunapha, Anapha and Durudhura give a mixed result. This rule is only used to weigh those yogas."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "together",
+        "bodies": ["moon", "rahu"]
+      },
+      {
+        "kind": "together",
+        "bodies": ["moon", "ketu"]
+      },
+      {
+        "kind": "inHouse",
+        "body": "rahu",
+        "from": "moon",
+        "houses": [12]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "mars",
+                "oneOf": ["debilitated"]
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "clearOfSun",
+                  "body": "mars"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "mercury",
+                "oneOf": ["debilitated"]
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "clearOfSun",
+                  "body": "mercury"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "jupiter",
+                "oneOf": ["debilitated"]
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "clearOfSun",
+                  "body": "jupiter"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "venus",
+                "oneOf": ["debilitated"]
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "clearOfSun",
+                  "body": "venus"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "saturn",
+                "oneOf": ["debilitated"]
+              },
+              {
+                "kind": "not",
+                "of": {
+                  "kind": "clearOfSun",
+                  "body": "saturn"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The verse says mixed, not cancelled. Should a yoga with a mixed result still be shown?",
+    "Never shown to users."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "rahu": 72000000,
+        "ketu": 720000000,
+        "mars": 360000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 468000000,
+        "saturn": 792000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "rahu": 288000000,
+        "ketu": 936000000,
+        "mars": 360000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 468000000,
+        "saturn": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 0,
+        "rahu": 25200000,
+        "ketu": 673200000,
+        "mars": 493200000,
+        "sun": 1285200000,
+        "mercury": 64800000,
+        "jupiter": 1123200000,
+        "venus": 1249200000,
+        "saturn": 115200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 108000000,
+        "rahu": 817200000,
+        "ketu": 169200000,
+        "mars": 223200000,
+        "sun": 10800000,
+        "mercury": 0,
+        "jupiter": 1159200000,
+        "venus": 133200000,
+        "saturn": 925200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 1188000000,
+        "rahu": 511200000,
+        "ketu": 1159200000,
+        "mars": 1051200000,
+        "sun": 327600000,
+        "mercury": 378000000,
+        "jupiter": 1177200000,
+        "venus": 475200000,
+        "saturn": 655200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 864000000,
+        "rahu": 673200000,
+        "ketu": 25200000,
+        "mars": 223200000,
+        "sun": 644400000,
+        "mercury": 601200000,
+        "jupiter": 1231200000,
+        "venus": 655200000,
+        "saturn": 691200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "rahu": 108000000,
+        "ketu": 756000000,
+        "mars": 360000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 468000000,
+        "saturn": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "rahu": 1188000000,
+        "ketu": 540000000,
+        "mars": 360000000,
+        "sun": 576000000,
+        "mercury": 630000000,
+        "jupiter": 900000000,
+        "venus": 468000000,
+        "saturn": 792000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 205200000,
+        "rahu": 1249200000,
+        "ketu": 601200000,
+        "mars": 871200000,
+        "sun": 64800000,
+        "mercury": 1263600000,
+        "jupiter": 223200000,
+        "venus": 28800001,
+        "saturn": 871200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 727200000,
+        "rahu": 421200000,
+        "ketu": 1069200000,
+        "mars": 1105200000,
+        "sun": 543600000,
+        "mercury": 518400000,
+        "jupiter": 1213200000,
+        "venus": 540000000,
+        "saturn": 709200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 727200000,
+        "rahu": 421200000,
+        "ketu": 1069200000,
+        "mars": 1105200000,
+        "sun": 543600000,
+        "mercury": 518400000,
+        "jupiter": 1213200000,
+        "venus": 648000000,
+        "saturn": 709200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 691200000,
+        "rahu": 1141200000,
+        "ketu": 493200000,
+        "mars": 1213200000,
+        "sun": 680400000,
+        "mercury": 730800000,
+        "jupiter": 1087200000,
+        "venus": 536400000,
+        "saturn": 626400001
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 223200000,
+        "rahu": 403200000,
+        "ketu": 1051200000,
+        "mars": 324000000,
+        "sun": 738000000,
+        "mercury": 716400000,
+        "jupiter": 25200000,
+        "venus": 583200000,
+        "saturn": 403200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 223200000,
+        "rahu": 403200000,
+        "ketu": 1051200000,
+        "mars": 432000000,
+        "sun": 738000000,
+        "mercury": 716400000,
+        "jupiter": 25200000,
+        "venus": 583200000,
+        "saturn": 403200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 205200000,
+        "rahu": 979200000,
+        "ketu": 331200000,
+        "mars": 817200000,
+        "sun": 309600000,
+        "mercury": 259200001,
+        "jupiter": 1159200000,
+        "venus": 360000000,
+        "saturn": 763200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 43200000,
+        "rahu": 601200000,
+        "ketu": 1249200000,
+        "mars": 1015200000,
+        "sun": 108000000,
+        "mercury": 68400000,
+        "jupiter": 1285200000,
+        "venus": 180000000,
+        "saturn": 108000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 43200000,
+        "rahu": 601200000,
+        "ketu": 1249200000,
+        "mars": 1015200000,
+        "sun": 108000000,
+        "mercury": 68400000,
+        "jupiter": 1285200000,
+        "venus": 180000000,
+        "saturn": 162000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 943200000,
+        "rahu": 439200000,
+        "ketu": 1087200000,
+        "mars": 673200000,
+        "sun": 536400000,
+        "mercury": 446400000,
+        "jupiter": 972000000,
+        "venus": 486000000,
+        "saturn": 385200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 943200000,
+        "rahu": 439200000,
+        "ketu": 1087200000,
+        "mars": 673200000,
+        "sun": 536400000,
+        "mercury": 446400000,
+        "jupiter": 1080000000,
+        "venus": 486000000,
+        "saturn": 385200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 1033200000,
+        "rahu": 25200000,
+        "ketu": 673200000,
+        "mars": 943200000,
+        "sun": 882000000,
+        "mercury": 946800000,
+        "jupiter": 97200000,
+        "venus": 925200000,
+        "saturn": 1159200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 1033200000,
+        "rahu": 25200000,
+        "ketu": 673200000,
+        "mars": 637200000,
+        "sun": 882000000,
+        "mercury": 946800000,
+        "jupiter": 921600000,
+        "venus": 925200000,
+        "saturn": 1159200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 403200000,
+        "rahu": 601200000,
+        "ketu": 1249200000,
+        "mars": 799200000,
+        "sun": 478800000,
+        "mercury": 421200000,
+        "jupiter": 439200001,
+        "venus": 414000000,
+        "saturn": 925200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 1195200000,
+        "rahu": 475200000,
+        "ketu": 1123200000,
+        "mars": 853200000,
+        "sun": 694800000,
+        "mercury": 788400000,
+        "jupiter": 79200000,
+        "venus": 752400000,
+        "saturn": 0
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 1087200000,
+        "rahu": 331200000,
+        "ketu": 979200000,
+        "mars": 1015200001,
+        "sun": 1076400000,
+        "mercury": 1126800000,
+        "jupiter": 493200000,
+        "venus": 918000000,
+        "saturn": 1285200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 997200000,
+        "rahu": 79200000,
+        "ketu": 727200000,
+        "mars": 277200000,
+        "sun": 1227600000,
+        "mercury": 1188000000,
+        "jupiter": 421200000,
+        "venus": 1180800000,
+        "saturn": 1015200000
+      }
+    }
+  ]
+}
