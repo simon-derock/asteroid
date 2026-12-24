@@ -76,7 +76,12 @@ export function BoardScreen({
   const index = picked.searchKey === searchKey ? picked.index : 0;
   const window = found.windows[index];
   const [beforeAsk, setBeforeAsk] = useState<Game>();
-  const [starMissing, setStarMissing] = useState(false);
+  const starMissing = lacksStar(game);
+  const idle = starMissing
+    ? words.results.starFirst
+    : game.waiting
+      ? words.results.ready
+      : words.results.waiting;
   // A question is about the board as it was before, also when it is answered step by step.
   const asking = game.waiting && beforeAsk ? beforeAsk : game;
 
@@ -299,7 +304,6 @@ export function BoardScreen({
           current={boardOf(arrangementOf(asking), asking.look)}
           onFill={(asked) => {
             setBeforeAsk(asking);
-            setStarMissing(lacksStar(asking, asked));
             setStep({ kind: "start" });
             onGame(withQuestion(asking, asked));
             scrollTo(0, 0);
@@ -309,7 +313,6 @@ export function BoardScreen({
           onStar={
             starMissing
               ? (nakshatra) => {
-                  setStarMissing(false);
                   onGame({ ...game, look: { ...look, purpose: { kind: "opening", nakshatra } } });
                 }
               : undefined
@@ -450,7 +453,7 @@ export function BoardScreen({
         <Results
           key={searchKey}
           found={found}
-          ready={game.waiting}
+          idle={idle}
           index={index}
           panelRef={results}
           onIndex={(to) => {

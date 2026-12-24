@@ -106,9 +106,11 @@ describe("game", () => {
       notUnderstood: [],
       questions: [],
     };
-    expect(lacksStar(empty, opening)).toBe(true);
-    expect(lacksStar(empty, { ...opening, ownerNakshatra: 4 })).toBe(false);
-    expect(lacksStar(withQuestion(empty, { ...opening, ownerNakshatra: 4 }), opening)).toBe(false);
-    expect(lacksStar(empty, { ...opening, purpose: "arrangement" })).toBe(false);
+    expect(lacksStar(withQuestion(empty, opening))).toBe(true);
+    expect(searchOf({ ...withQuestion(empty, opening), waiting: false })).toEqual([]);
+    const known = withQuestion(empty, { ...opening, ownerNakshatra: 4 });
+    expect(lacksStar(known)).toBe(false);
+    expect(lacksStar(withQuestion(known, opening))).toBe(false);
+    expect(lacksStar(withQuestion(empty, { ...opening, purpose: "arrangement" }))).toBe(false);
   });
 });
