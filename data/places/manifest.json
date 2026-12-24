@@ -15,12 +15,13 @@
   },
   "zoneVersion": "2026f",
   "counts": {
-    "places": 87361,
-    "withTamilName": 1587,
+    "places": 87353,
+    "withTamilName": 1591,
     "homePlaces": 40219,
-    "homePlacesWithTamilName": 149
+    "homePlacesWithTamilName": 153
   },
   "checks": {
+    "a remark instead of a name": 8,
     "far from their taluk": 0,
     "listed twice": 157,
     "no longer lived in": 322,
@@ -31,6 +32,6 @@
     "wrong state": 21,
     "zone of another country replaced": 5
   },
-  "bytes": 2277073,
-  "sha256": "b8cf81ecc5049641bf76df7c106a00035c12b7949db0a8c53a366cbffffe28e2"
+  "bytes": 2276392,
+  "sha256": "9cf32876874ed21dd7c0a300f0346742cfb8ebe9ad3487db8a14113501d45bca"
 }

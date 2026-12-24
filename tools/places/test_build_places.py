@@ -19,6 +19,7 @@ from build_places import (
     consonants,
     in_digits,
     is_latin,
+    is_same,
     is_tamil,
     other_names,
     tamil_name,
@@ -56,6 +57,7 @@ INDIA = [
     row(6, "Lost", (12.95, 78.1), "IN.25.623.1"),
     row(7, "Broken", (99, 78.1), "IN.25.623.1"),
     row(8, "No Zone", (9.95, 78.1), "IN.25.623.1", zone="Factory"),
+    row(15, "Pudur DUPLICATE OF https://example.org", (9.95, 78.1), "IN.25.623.1"),
     row(9, "Puducherry", (11.934, 79.83), "IN.22.635.1", 657_209, "PPLA"),
     row(10, "Near Puducherry", (11.95, 79.8), "IN.22"),
     row(11, "Really in Kerala", (12.03, 75.23), "IN.22"),
@@ -64,6 +66,8 @@ INDIA = [
     row(14, "Seat", (9.96, 78.2), "IN.25.600", 5_000_000, "PPLA2"),
     row(20, "Madurai", (9.9, 78.1), "IN.25.623.1", 0, "ADM3"),
     row(21, "Seat", (9.9, 78.1), "IN.25.600", 5_000_000, "ADM2"),
+    row(22, "Melur", (10.03, 78.34), "IN.25.623.2", 0, "ADM3"),
+    row(23, "Only One", (11.9, 79.8), "IN.22.635.1", 0, "ADM3"),
 ]
 WORLD = [
     row(30, "London", (51.50853, -0.12574), "GB.ENG", 8_961_989, "PPLC", "Europe/London"),
@@ -161,13 +165,14 @@ def test_data_004_the_builder_keeps_what_is_right(folder: Path) -> None:
         ("Jaffna", ("Sri Lanka",), "Asia/Colombo"),
     ]
     assert json.loads(built["manifest.json"])["checks"] == {
+        "a remark instead of a name": 1,
         "far from their taluk": 1,
         "impossible coordinates": 1,
         "listed twice": 1,
         "no longer lived in": 1,
         "population of a whole district removed": 1,
         "read elsewhere": 5,
-        "read in India": 13,
+        "read in India": 14,
         "unknown zone": 1,
         "without a known state": 2,
         "wrong state": 1,
@@ -194,7 +199,7 @@ def test_l10n_001_names_in_the_file(folder: Path) -> None:
 
 
 def name(key: int, text: str, language: str = "ta", preferred: bool = False) -> AltName:
-    return AltName(key, language, text, preferred, False)
+    return AltName(key, language, text, preferred, False, False)
 
 
 def test_l10n_001_the_full_tamil_name_is_shown() -> None:
@@ -212,7 +217,20 @@ def test_time_001_old_spellings_are_kept() -> None:
     assert other_names(town, "", names) == ["Madras"]
 
 
+def test_time_001_nicknames_abroad_are_left_out() -> None:
+    """TIME-001 "the" should not find New York."""
+    names = [
+        AltName(1, "en", "The Big Apple", False, True, False),
+        AltName(2, "", "Nueva York", False, False, False),
+        AltName(3, "en", "New Amsterdam", False, False, True),
+    ]
+    town = Town("1", "New York City", 40, -74, "PPL", ("US", "US.NY"), 1, "America/New_York")
+    assert other_names(town, "", names) == ["New Amsterdam"]
+
+
 def test_scripts_and_sounds() -> None:
+    assert is_same("Kancheepuram", "Kānchipuram") and is_same("Thiruvallur", "Tiruvallur")
+    assert not is_same("Karur", "Kuraiyur")
     assert is_latin("Đà Lạt") and is_latin("Xi\u2019an")
     assert not is_latin("Нови Сад") and not is_latin("123")
     assert is_tamil("புது தில்லி") and not is_tamil("Dakahliaa மாகாணம்")
