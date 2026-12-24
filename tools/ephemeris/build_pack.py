@@ -1,6 +1,6 @@
 """Builds data/ephemeris/planets.bin and its manifest from the JPL DE440s kernel.
 
-Run from the repository root: python tools/ephemeris/build_pack.py
+Run from the repository root: PYTHONPATH=tools python tools/ephemeris/build_pack.py
 The same kernel and library versions always give the same bytes.
 """
 
@@ -97,10 +97,11 @@ def pack(fitted: dict[str, Series]) -> tuple[bytes, dict[str, object]]:
         "deltaT": {
             "origin": f"Tables inside Skyfield {version('skyfield')}. From 1973-01-02 to "
             "2027-01-22: IERS finals2000A.all, the last year or so being IERS predictions. "
-            "Before: Table S15.2020 of Morrison, Stephenson, Hohenkerk and Zawilski (2021), "
-            "doi:10.1098/rspa.2020.0776. After: Skyfield's curve from the data to the long-term "
+            "Before: historic_deltat.data of the US Naval Observatory, two values a year, joined "
+            "by straight lines. After: Skyfield's curve from the data to the long-term "
             "parabola of Stephenson, Morrison and Hohenkerk (2016), doi:10.1098/rspa.2016.0404",
-            "licence": "Skyfield: MIT. Terms of the two tables inside it: unknown",
+            "licence": "Public domain",
+            "licenceTerms": "https://maia.usno.navy.mil/",
         },
         "builtWith": {name: version(name) for name in ("numpy", "skyfield")},
         "bytes": len(data),

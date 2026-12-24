@@ -1,16 +1,16 @@
 """UTC milliseconds to and from Skyfield times.
 
 SPEC.md TIME-004 uses UTC as UT1, and deltaT.v1 gives TT = UT1 + deltaT. Leap seconds are never
-used. DeltaT is Skyfield's bundled model: IERS measurements and predictions where they exist, and
-the curves of Stephenson, Morrison and Hohenkerk (2016) before and after them.
+used. DeltaT is measured by the US Naval Observatory and the IERS, with their predictions, and then
+follows Skyfield's curve to the long-term parabola of Stephenson, Morrison and Hohenkerk (2016).
 """
 
 from datetime import UTC, datetime
 from typing import Any
 
 import numpy as np
+from delta_t import timescale
 from numpy.typing import ArrayLike, NDArray
-from skyfield.api import load
 
 type Floats = NDArray[np.float64]
 # Skyfield has no type information, so its times are Any.
@@ -20,7 +20,7 @@ MS_PER_DAY = 86_400_000
 _UNIX_EPOCH_JD = 2_440_587.5
 _SECONDS_PER_DAY = 86_400.0
 
-TIMESCALE = load.timescale(builtin=True)
+TIMESCALE = timescale()
 
 
 def time_at(utc_ms: ArrayLike) -> Time:

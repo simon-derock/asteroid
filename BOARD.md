@@ -33,7 +33,7 @@ Only the lead changes these: `src/units/angle.ts`, `src/units/instant.ts`, `src/
 
 - OPEN-1: astrologer who approves rules.
 - OPEN-2: length of the dasa year.
-- OPEN-6: holiday list terms. PAN-009 waits for this.
+- OPEN-6: holiday list terms. PAN-009 waits for this. The state's [information department](https://advtdipr.tn.gov.in/terms.php) allows reuse free of charge only with written permission. A 2016 order (No. 105) asks departments to publish under CC BY-SA, but nothing found shows that it covers the holiday list.
 
 ## Log
 
@@ -192,3 +192,4 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 17:02 | engine | DONE | MUH-003 end to end at 3f117ff, pushed, integration merged: Engine.compare(slots, board, owner?) in the contract, src/engine/compare.ts, src/present/slot-view.ts, src/app/compare/ with its fake, both languages. npm run check exit 0 with 2027 tests and 5 expected failures; all 114 browser tests passed before the last merge, and the 52 of tests/e2e and compare after it
 - 2026-12-24 17:02 | engine | REQUEST | For places: readPlaceData holds the worker for about 1 s on this laptop, in one piece. It runs once, a moment after the start, and whatever the user asks then has to wait; the first comparison took 0.9 s instead of 0.08 s for this reason. A version in steps, like squaresInSteps, would end that
 - 2026-12-24 17:08 | lead | NOTE | Every stream is on integration. 2033 unit tests, 104 of 105 v1 requirements have a test. Open: PAN-009 (OPEN-6) and the astrologer's review.
+- 2026-12-24 22:09 | lead | NOTE | OPEN-8 is closed. Before 1973 delta T now comes from the US Naval Observatory, not from the 2021 table with unstated terms. It moves times before 1973 by at most 1.2 s and nothing after. Planet longitudes and the people file kept the same bytes.

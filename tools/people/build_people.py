@@ -1,6 +1,7 @@
 """Builds data/people/people.json and its manifest from the stored answers.
 
-Run: .venv/bin/python tools/people/build_people.py <folder with the answers> <de440.bsp> <date>
+Run:
+PYTHONPATH=tools .venv/bin/python tools/people/build_people.py <answers folder> <de440.bsp> <date>
 
 The date is the day on which people are counted as grown up, so the same input always gives the
 same pack. people.json has a version, the occupations as [Tamil, English], and one line for each

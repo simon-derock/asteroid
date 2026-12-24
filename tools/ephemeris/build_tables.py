@@ -1,6 +1,6 @@
 """Writes the constant tables that src/ephemeris needs beside the data pack.
 
-Run from the repository root: python tools/ephemeris/build_tables.py
+Run from the repository root: PYTHONPATH=tools python tools/ephemeris/build_tables.py
 """
 
 from pathlib import Path

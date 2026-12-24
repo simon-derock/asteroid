@@ -7,15 +7,16 @@
   "licence": "Free to use, no fee",
   "licenceTerms": "https://naif.jpl.nasa.gov/naif/rules.html",
   "deltaT": {
-    "origin": "Tables inside Skyfield 1.55. From 1973-01-02 to 2027-01-22: IERS finals2000A.all, the last year or so being IERS predictions. Before: Table S15.2020 of Morrison, Stephenson, Hohenkerk and Zawilski (2021), doi:10.1098/rspa.2020.0776. After: Skyfield's curve from the data to the long-term parabola of Stephenson, Morrison and Hohenkerk (2016), doi:10.1098/rspa.2016.0404",
-    "licence": "Skyfield: MIT. Terms of the two tables inside it: unknown"
+    "origin": "Tables inside Skyfield 1.55. From 1973-01-02 to 2027-01-22: IERS finals2000A.all, the last year or so being IERS predictions. Before: historic_deltat.data of the US Naval Observatory, two values a year, joined by straight lines. After: Skyfield's curve from the data to the long-term parabola of Stephenson, Morrison and Hohenkerk (2016), doi:10.1098/rspa.2016.0404",
+    "licence": "Public domain",
+    "licenceTerms": "https://maia.usno.navy.mil/"
   },
   "builtWith": {
     "numpy": "2.5.5",
     "skyfield": "1.55"
   },
   "bytes": 845820,
-  "sha256": "61d32f54bc1e8fb21746699de10a85665fc13b2554c05f03e19b92fcf33ce4e1",
+  "sha256": "30c2925d7c56a4e6cb46bf1c2d19f3c85ff7d96e867882d231c5aa4057f712a8",
   "range": {
     "start": "1899-11-11T00:00:00Z",
     "end": "2100-02-20T00:00:00Z"

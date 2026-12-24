@@ -9,8 +9,9 @@ import hashlib
 from pathlib import Path
 
 import numpy as np
+from delta_t import timescale
 from numpy.typing import NDArray
-from skyfield.api import load, load_file
+from skyfield.api import load_file
 from skyfield.framelib import ICRS_to_J2000
 from skyfield.nutationlib import mean_obliquity
 from skyfield.precessionlib import compute_precession
@@ -62,7 +63,7 @@ class Positions:
     def __init__(self, kernel: Path) -> None:
         self._kernel = load_file(str(kernel))
         self._earth = self._kernel["earth"]
-        self._times = load.timescale(builtin=True)
+        self._times = timescale()
 
     def longitude(self, body: str, tt: Array) -> Array:
         """Milliarcseconds, not wrapped into any particular turn."""
@@ -78,7 +79,7 @@ class Positions:
         return self._to_mean_ecliptic(offset, tt)
 
     def delta_t(self, ut1: Array) -> Array:
-        """TT minus UT1 in seconds: IERS data, then the model described in the manifest."""
+        """TT minus UT1 in seconds: measured, then the curve described in the manifest."""
         return np.asarray(self._times.ut1_jd(ut1).delta_t, dtype=np.float64)
 
     def _to_mean_ecliptic(self, icrs: Array, tt: Array) -> Array:

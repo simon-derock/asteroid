@@ -57,12 +57,13 @@ In `positions-near-sun.json`, skip `longitude` where `behindSun` is true. The pl
 The engine and this reference must agree on two steps:
 
 1. **UTC to the Earth's rotation.** UTC is taken as UT1. Real UT1 has been up to 0.78 s away from UTC since 1972, which is worth 14″ of Lagnam in Chennai. Both sides ignore it, so it does not appear in a comparison.
-2. **UT1 to TT.** `deltaT.v1`, from Skyfield's bundled data. Leap seconds are not used.
+2. **UT1 to TT.** `deltaT.v1`, from the tables of the US Naval Observatory and the IERS inside Skyfield. Leap seconds are not used.
 
 | A different choice | Moves | By |
 | --- | --- | --- |
 | Leap seconds + 32.184 s instead of `deltaT.v1` | Moon | up to 0.43″ in 1972 to 2026, about 15″ by 2099 |
 | Another model of ΔT after 2027 | Moon | about 2″ in 2050, for a model 3.7 s away |
+| Skyfield's own ΔT before 1973, a different table | Moon | up to 0.7″ in 1899, 0.4″ around 1970 |
 | ΔT wrong by 1 ms | Moon | 0.5 mas |
 | TT used where the kernel wants TDB (1.7 ms at most) | Moon | 1 mas |
 | IAU 2000B nutation instead of 2000A | nutation | 2.3 mas |

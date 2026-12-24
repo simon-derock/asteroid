@@ -40,7 +40,7 @@ Traditions and tools disagree on basic definitions. Each choice is fixed here an
 | `sunrise.v1` | Sunrise and sunset | Centre of the Sun at altitude −50′00″ (34′ refraction + 16′ radius) as seen from the place, so about 8.8″ of solar parallax counts. Sea level, flat horizon |
 | `tamilDay.v1` | Tamil day | From one sunrise to the next at the given place. Where the Sun does not rise that day there is no Tamil day, and the app says so |
 | `tamilMonth.v1` | First day of a Tamil month | The first Tamil day whose sunset, at the given place, finds the Sun in the new sidereal sign |
-| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT, with the ΔT table bundled in Skyfield 1.55: Morrison, Stephenson, Hohenkerk and Zawilski (2021) before 1973, IERS data and predictions to January 2027, then a curve towards the long-term parabola of Stephenson, Morrison and Hohenkerk (2016). Newer data makes a new version |
+| `deltaT.v1` | From the Earth's rotation to Terrestrial Time | TT = UT1 + ΔT, with the tables bundled in Skyfield 1.55: US Naval Observatory values twice a year before 1973, IERS data and predictions to January 2027, then a curve towards the long-term parabola of Stephenson, Morrison and Hohenkerk (2016). Newer data makes a new version |
 | `ayanamsa.lahiri.v1` | Ayanamsa | Mean Lahiri: 23.245524743° at JD 2435553.5 TT, moved by IAU 2006 general precession |
 | `node.mean.v1` | Rahu | Mean longitude of the Moon's ascending node by the IERS polynomial, in arcseconds with T in Julian centuries TT from J2000.0: 450160.398036 − 6962890.5431 T + 7.4722 T² + 0.007702 T³ − 0.00005939 T⁴. Ketu is exactly opposite |
 | `house.wholeSign.v1` | Houses | The Lagnam's sign is house 1; each following sign is the next house |
@@ -291,6 +291,7 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | Source | Use | Licence |
 |---|---|---|
 | NASA JPL DE440 | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
+| US Naval Observatory and IERS | Rotation of the Earth, ΔT | Public domain, [approved for public release](https://maia.usno.navy.mil/) |
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
 | Wikidata | Well-known people, Tamil names of places in India | CC0 |
@@ -345,4 +346,3 @@ Every astronomical time in this table has two independent calculations. The full
 | OPEN-4 | Exact opening-day rules and their source texts | MUH-001 |
 | OPEN-6 | Terms for reusing the government holiday list | PAN-009 |
 | OPEN-7 | Primary source for the last 0.66″ of `ayanamsa.lahiri.v1`, worth 16 seconds on a Sun entry | A later version of the ayanamsa |
-| OPEN-8 | Reuse terms of the two ΔT tables inside Skyfield. The US Naval Observatory marks its data "approved for public release"; the terms of the 2021 table are not confirmed | DATA-001, first release |

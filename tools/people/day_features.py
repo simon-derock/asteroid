@@ -10,8 +10,9 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from delta_t import timescale
 from numpy.typing import NDArray
-from skyfield.api import load, load_file
+from skyfield.api import load_file
 from skyfield.framelib import ICRS_to_J2000
 from skyfield.nutationlib import fundamental_arguments, mean_obliquity
 from skyfield.precessionlib import compute_precession
@@ -89,7 +90,7 @@ class Positions:
     def __init__(self, kernel: Path) -> None:
         self._kernel = load_file(str(kernel))
         self._earth = self._kernel["earth"]
-        self._times = load.timescale(builtin=True)
+        self._times = timescale()
 
     def sidereal(self, body: str, ut1: Floats) -> Floats:
         """Degrees from 0 up to 360, by EPH-004: mean tropical longitude minus mean ayanamsa."""
