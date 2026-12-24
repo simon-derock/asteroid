@@ -1,0 +1,160 @@
+{
+  "id": "opening.shop-planets.a",
+  "name": {
+    "ta": "கடை திறக்கும் நேரத்தின் கிரக நிலை",
+    "en": "Planets for opening a shop"
+  },
+  "source": {
+    "text": "Muhurta Chintamani",
+    "verse": "2.17, second half",
+    "link": "https://archive.org/details/sclk-muhurta-chintamani-marathi-bhashantara-sahita-by-r/page/n28"
+  },
+  "variant": "Planets around the Lagnam for a new shop",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரனும் சுக்கிரனும் லக்னத்தில் இருக்க, புதனும் குருவும் 2, 10, 11-ஆம் வீடுகளில் இருக்கிறார்கள். புதிய கடை திறக்க நூல் சொல்லும் அமைப்பு இது.",
+    "en": "The Moon and Venus stand in the Lagnam, with Mercury and Jupiter in the 2nd, 10th or 11th. This is the arrangement the text gives for opening a new shop."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "moon",
+        "from": "lagnam",
+        "houses": [1]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [1]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "inHouse",
+          "body": "sun",
+          "from": "lagnam",
+          "houses": [8, 12]
+        }
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "inHouse",
+          "body": "mars",
+          "from": "lagnam",
+          "houses": [8, 12]
+        }
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "inHouse",
+          "body": "saturn",
+          "from": "lagnam",
+          "houses": [8, 12]
+        }
+      },
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [2, 10, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [2, 10, 11]
+      }
+    ]
+  },
+  "notes": [
+    "All of it together is rare. It suits a preference that raises a time in the list better than a condition that must hold.",
+    "The verse says benefics in the 2nd, 11th and 10th. With the Moon and Venus in the Lagnam, that leaves Mercury and Jupiter.",
+    "It keeps malefics out of the 8th and 12th; Rahu and Ketu are not tested."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 126000000,
+        "venus": 180000000,
+        "sun": 252000000,
+        "mars": 468000000,
+        "saturn": 1116000000,
+        "mercury": 234000000,
+        "jupiter": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 234000000,
+        "venus": 180000000,
+        "sun": 252000000,
+        "mars": 468000000,
+        "saturn": 1116000000,
+        "mercury": 234000000,
+        "jupiter": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "moon": 7200000,
+        "venus": 46800000,
+        "sun": 61200000,
+        "mars": 709200000,
+        "saturn": 43200000,
+        "mercury": 115200000,
+        "jupiter": 205200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 108000000,
+        "moon": 115200000,
+        "venus": 118800000,
+        "sun": 1260000000,
+        "mars": 1267200000,
+        "saturn": 1087200000,
+        "mercury": 1188000000,
+        "jupiter": 1195200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 126000000,
+        "venus": 180000000,
+        "sun": 252000000,
+        "mars": 0,
+        "saturn": 1116000000,
+        "mercury": 234000000,
+        "jupiter": 1224000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 126000000,
+        "venus": 180000000,
+        "sun": 252000000,
+        "mars": 468000000,
+        "saturn": 108000000,
+        "mercury": 234000000,
+        "jupiter": 1224000000
+      }
+    }
+  ]
+}

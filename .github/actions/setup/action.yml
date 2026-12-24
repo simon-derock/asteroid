@@ -1,0 +1,11 @@
+name: Set up Node
+description: The Node version of .nvmrc and the exact packages of package-lock.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci --no-audit --no-fund
+      shell: bash

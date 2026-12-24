@@ -1,0 +1,70 @@
+{
+  "id": "yoga.bhadra.a",
+  "name": {
+    "ta": "பத்ர யோகம்",
+    "en": "Bhadra Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.59",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n219"
+  },
+  "variant": "Mercury in its own or exaltation sign, in an angle from the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன் தன் சொந்த அல்லது உச்ச ராசியில், லக்னத்திலிருந்து 1, 4, 7, 10-ஆம் வீட்டில் இருக்கிறார். அறிவு, புகழ், உறவினருக்கு உதவுதல் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury stands in its own or exaltation sign, in the 1st, 4th, 7th or 10th from the Lagnam. The text links this with intelligence, fame and help for one's family."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "dignity",
+        "body": "mercury",
+        "oneOf": ["exalted", "own"]
+      },
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      }
+    ]
+  },
+  "notes": [
+    "The verse also calls the planet very strong. Strength cannot be tested yet, so only the house and the sign are. What makes it too weak: being hidden by the Sun, or an aspect?",
+    "The verse names the moolatrikona sign as well. By whole signs it is always the planet's own or exaltation sign, so it is covered.",
+    "Only angles from the Lagnam. Some astrologers count from the Moon too; no verse for that was found."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "mercury": 576000000,
+        "lagnam": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mercury": 576000000,
+        "lagnam": 360000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mercury": 216000000,
+        "lagnam": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mercury": 324000000,
+        "lagnam": 252000000
+      }
+    }
+  ]
+}

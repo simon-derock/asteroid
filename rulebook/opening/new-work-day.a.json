@@ -1,0 +1,106 @@
+{
+  "id": "opening.new-work-day.a",
+  "name": {
+    "ta": "புதிய வேலை தொடங்கும் நாள்",
+    "en": "Day for starting something new"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.15-19",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n424"
+  },
+  "variant": "Nakshatra, tithi, weekday, yoga and karana for any new work",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதிய வேலை தொடங்க நூல் சொல்லும் நட்சத்திரம், திதி, கிழமை, யோகம், கரணம் ஆகிய ஐந்தும் அமைந்துள்ளன.",
+    "en": "The nakshatra, tithi, weekday, yoga and karana that the text allows for new work all agree."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "panchangam",
+        "limb": "nakshatra",
+        "oneOf": [1, 4, 5, 7, 8, 12, 13, 14, 15, 17, 19, 21, 22, 23, 24, 26, 27]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "tithi",
+        "oneOf": [2, 3, 5, 7, 10, 11, 13, 16, 17, 18, 20]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "vaaram",
+        "oneOf": [2, 4, 5, 6]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "yoga",
+        "oneOf": [2, 3, 4, 5, 7, 8, 11, 12, 14, 16, 18, 20, 21, 22, 23, 24, 25, 26]
+      },
+      {
+        "kind": "panchangam",
+        "limb": "karana",
+        "oneOf": [
+          2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28,
+          30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54,
+          55, 56
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The verses list what to leave out. This rule is the rest.",
+    "The Sanskrit leaves out ten nakshatras. The English translation on page 168 lists nine and forgets Visakam.",
+    "The five tithis from the 6th to the 10th of the waning half are called middling and are not counted here. The 4th of the waning half is left out as a rikta tithi.",
+    "The English says that only the daytime of Sunday, Tuesday and Saturday is to be avoided.",
+    "Verse 16 also leaves out the owner's own nakshatra and the 10th and 19th from it. That cannot be tested yet."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 13,
+        "tithi": 5,
+        "vaaram": 5,
+        "yoga": 2,
+        "karana": 10
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 13,
+        "tithi": 4,
+        "vaaram": 5,
+        "yoga": 2,
+        "karana": 9
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 12,
+        "tithi": 13,
+        "vaaram": 2,
+        "yoga": 6,
+        "karana": 5
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 2,
+        "tithi": 7,
+        "vaaram": 3,
+        "yoga": 25,
+        "karana": 50
+      }
+    }
+  ]
+}

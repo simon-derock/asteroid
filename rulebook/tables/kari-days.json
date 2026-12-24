@@ -1,0 +1,29 @@
+{
+  "id": "kariDays.v1",
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 18",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n19"
+  },
+  "status": "draft",
+  "notes": [
+    "For the engine only, to leave days out. Never shown to users (POS-008).",
+    "Days of the Tamil month, Chithirai first. They were not compared with a present-day almanac.",
+    "The text adds the first Monday of Karthigai, the last three days of each month, the last fifteen of the year, and three days before and after an eclipse.",
+    "No rule uses this table yet: see opening/README.md."
+  ],
+  "values": [
+    [6, 15],
+    [7, 16, 17],
+    [1, 6],
+    [2, 10, 20],
+    [2, 9, 28],
+    [16, 29],
+    [6, 20],
+    [1, 10, 17],
+    [6, 9, 11],
+    [1, 2, 3, 11, 17],
+    [15, 16, 17],
+    [6, 15, 19]
+  ]
+}

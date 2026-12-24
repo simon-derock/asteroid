@@ -1,0 +1,58 @@
+{
+  "id": "yoga.budhaditya.a",
+  "name": {
+    "ta": "புதாதித்ய யோகம்",
+    "en": "Budhaditya Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "14.1",
+    "link": "https://archive.org/details/b2488442x/page/n183"
+  },
+  "variant": "The Sun and Mercury in one sign",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியனும் புதனும் ஒரே ராசியில் இருக்கிறார்கள். செயல்திறன், அறிவு, புகழ் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The Sun and Mercury stand in one sign. The text links this with skill, intelligence and fame."
+  },
+  "when": {
+    "kind": "together",
+    "bodies": ["sun", "mercury"]
+  },
+  "notes": [
+    "The stanza gives the result of the two planets together but not the name.",
+    "Mercury is often hidden by the Sun here. The stanza does not say that this matters. Does it?",
+    "About half of all people have it, so it says little on its own."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 252000000,
+        "mercury": 316800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 252000000,
+        "mercury": 342000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 216000000,
+        "mercury": 316800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 324000000,
+        "mercury": 316800000
+      }
+    }
+  ]
+}

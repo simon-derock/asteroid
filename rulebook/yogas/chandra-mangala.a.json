@@ -1,0 +1,72 @@
+{
+  "id": "yoga.chandra-mangala.a",
+  "name": {
+    "ta": "சந்திர மங்கள யோகம்",
+    "en": "Chandra Mangala Yoga"
+  },
+  "source": {
+    "text": "Sadhagalankaram",
+    "verse": "274",
+    "link": "https://archive.org/details/rmrl_06738_1903/page/n60"
+  },
+  "variant": "The Moon and Mars together in the 7th from the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரனும் செவ்வாயும் லக்னத்துக்கு 7-ஆம் வீட்டில் சேர்ந்து இருக்கிறார்கள். உயர்ந்த நிலையை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The Moon and Mars stand together in the 7th from the Lagnam. The text links this with a high position."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "together",
+        "bodies": ["moon", "mars"]
+      },
+      {
+        "kind": "inHouse",
+        "body": "moon",
+        "from": "lagnam",
+        "houses": [7]
+      }
+    ]
+  },
+  "notes": [
+    "Many astrologers accept the two planets together in any house, or facing each other. No verse for that was found in the texts read.",
+    "Brihat Jataka 14.2 gives a mostly unfavourable result for the Moon with Mars in general."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 684000000,
+        "mars": 720000000,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 684000000,
+        "mars": 720000000,
+        "lagnam": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 648000000,
+        "mars": 720000000,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 756000000,
+        "mars": 720000000,
+        "lagnam": 36000000
+      }
+    }
+  ]
+}

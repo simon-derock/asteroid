@@ -1,0 +1,188 @@
+{
+  "id": "yoga.durudhura.a",
+  "name": {
+    "ta": "துருதுரா யோகம்",
+    "en": "Durudhura Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.3",
+    "link": "https://archive.org/details/b2488442x/page/n178"
+  },
+  "variant": "Planets other than the Sun on both sides of the Moon",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரனின் இரு பக்கத்து ராசிகளிலும் சூரியன் அல்லாத கிரகங்கள் இருக்கின்றன. வசதி, வாகனம், தாராள மனம் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Planets other than the Sun stand in the signs on both sides of the Moon. The text links this with comfort, vehicles and generosity."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "moon",
+            "houses": [2]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "moon",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "moon",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "moon",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "moon",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "moon",
+            "houses": [12]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Jataka Parijata 7.107 says the result is mixed when the Moon is with Rahu or Ketu, when Rahu is in the 12th from it, or when the planet forming the yoga is debilitated or hidden by the Sun: see yoga.chandra-mixed.a.",
+    "Jataka Parijata 7.72-73 and Kalaprakasika 2.101 agree."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 144000000,
+        "mercury": 612000000,
+        "jupiter": 1224000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 144000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 756000000,
+        "mars": 853200000,
+        "mercury": 522000000,
+        "jupiter": 565200000,
+        "venus": 756000000,
+        "saturn": 709200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 1080000000,
+        "mars": 1195200000,
+        "mercury": 1051200000,
+        "jupiter": 997200000,
+        "venus": 990000000,
+        "saturn": 637200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 432000000,
+        "mars": 241200000,
+        "mercury": 453600000,
+        "jupiter": 853200000,
+        "venus": 622800000,
+        "saturn": 475200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 756000000,
+        "mars": 691200000,
+        "mercury": 594000000,
+        "jupiter": 187200000,
+        "venus": 604800000,
+        "saturn": 943200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 540000000,
+        "mars": 871200000,
+        "mercury": 752400000,
+        "jupiter": 601200000,
+        "venus": 777600000,
+        "saturn": 367200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 972000000,
+        "mars": 144000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    }
+  ]
+}

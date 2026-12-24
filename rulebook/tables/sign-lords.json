@@ -1,0 +1,27 @@
+{
+  "id": "signLords.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "1.6",
+    "link": "https://archive.org/details/b2488442x/page/n44"
+  },
+  "status": "draft",
+  "notes": [
+    "Jataka Chandrika, notes to stanza 5, gives the same lords.",
+    "Rahu and Ketu are given no sign here."
+  ],
+  "values": [
+    "mars",
+    "venus",
+    "mercury",
+    "moon",
+    "sun",
+    "mercury",
+    "venus",
+    "mars",
+    "jupiter",
+    "saturn",
+    "saturn",
+    "jupiter"
+  ]
+}
