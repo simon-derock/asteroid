@@ -77,13 +77,17 @@ export function checkPython(lock) {
   return problems;
 }
 
-/** One origin and licence for the whole file, or a list called `sources`. */
+/** One origin and licence for the whole file, or a list called `sources`, and any part with its own. */
 export function checkManifest(manifest, content) {
   const problems = [];
   for (const field of ["file", "version", "sha256"]) {
     if (!manifest[field]) problems.push(`no ${field}`);
   }
-  for (const source of Array.isArray(manifest.sources) ? manifest.sources : [manifest]) {
+  const whole = Array.isArray(manifest.sources) ? manifest.sources : [manifest];
+  const parts = Object.entries(manifest)
+    .filter(([, part]) => part?.licence !== undefined)
+    .map(([name, part]) => ({ name, ...part }));
+  for (const source of [...whole, ...parts]) {
     const name = source.name ? `${source.name}: ` : "";
     if (!source.origin) problems.push(`${name}no origin`);
     if (!source.licence) problems.push(`${name}no licence`);

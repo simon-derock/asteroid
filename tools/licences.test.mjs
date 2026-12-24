@@ -73,4 +73,12 @@ describe("data", () => {
       'three: licence "unknown" is not approved',
     ]);
   });
+
+  it("DATA-002 refuses unknown terms in one part of a file", () => {
+    const part = { origin: good.origin, licence: "MIT. Terms of the table inside: unknown" };
+    expect(checkManifest({ ...good, clock: part }, content)).toEqual([
+      'clock: licence "MIT. Terms of the table inside: unknown" is not approved',
+    ]);
+    expect(checkManifest({ ...good, clock: { ...part, licence: "MIT" } }, content)).toEqual([]);
+  });
 });
