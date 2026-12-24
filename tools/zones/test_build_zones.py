@@ -136,12 +136,17 @@ def test_time_001_old_names_lead_to_zones() -> None:
 
 
 def test_no_file_is_left_out() -> None:
-    """Every zone file installed here is in the data, apart from two that copy a local setting."""
+    """Every zone file installed here is in the data, apart from two that copy a local setting.
+
+    Some systems also hold every zone again in posix/, and in right/ with leap seconds counted.
+    """
     root = Path("/usr/share/zoneinfo")
     installed = {
         str(path.relative_to(root))
         for path in root.rglob("*")
-        if path.is_file() and path.read_bytes()[:4] == b"TZif"
+        if path.relative_to(root).parts[0] not in ("posix", "right")
+        and path.is_file()
+        and path.read_bytes()[:4] == b"TZif"
     }
     known = set(DATA["zones"]) | set(DATA["links"])
     assert installed - known <= {"localtime", "posixrules"}
