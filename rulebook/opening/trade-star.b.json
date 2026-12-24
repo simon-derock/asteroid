@@ -1,0 +1,43 @@
+{
+  "id": "opening.trade-star.b",
+  "name": {
+    "ta": "வியாபாரத்துக்கான நட்சத்திரம்",
+    "en": "Nakshatra for trade"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "pages 9-14",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n10"
+  },
+  "variant": "The six nakshatras with trade in their list of works",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "ரோகிணி, புனர்பூசம், அஸ்தம், சுவாதி, அவிட்டம், சதயம் ஆகிய நட்சத்திரங்களில் ஒன்று நடக்கிறது. வியாபாரம் செய்ய நூல் இவற்றைச் சொல்கிறது.",
+    "en": "The Moon is in Rohini, Punarpusam, Hastham, Swathi, Avittam or Sadayam. The text gives these for trade."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "nakshatra",
+    "oneOf": [4, 7, 13, 15, 23, 24]
+  },
+  "notes": [
+    "Read from the page images, one nakshatra at a time. Only Hastham is also in Brihat Samhita 98.9."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 15
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 14
+      }
+    }
+  ]
+}
