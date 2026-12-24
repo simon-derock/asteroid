@@ -31,11 +31,10 @@ interface Way {
 
 const LEFT_OUT = 10;
 const LEFT_OUT_BARE = 4;
-const MOST_WAYS = 4;
 const LONGEST_LIST = 9;
 
-/** Every cheapest way to read the nodes as groups. Usually one. */
-export function waysToGroup(nodes: readonly Node[]): readonly (readonly Group[])[] {
+/** Every cheapest way to read the nodes as groups, but not more than `most`. Usually one. */
+export function waysToGroup(nodes: readonly Node[], most: number): readonly (readonly Group[])[] {
   // From the end to the start, so that the best way to read the rest is always known.
   const best: Way[][] = [[{ cost: 0, groups: [] }]];
   for (let from = nodes.length - 1; from >= 0; from -= 1) {
@@ -49,7 +48,7 @@ export function waysToGroup(nodes: readonly Node[]): readonly (readonly Group[])
       }
     }
     const least = Math.min(...ways.map(({ cost }) => cost));
-    best.push(distinct(ways.filter(({ cost }) => cost === least)).slice(0, MOST_WAYS));
+    best.push(distinct(ways.filter(({ cost }) => cost === least)).slice(0, most));
   }
   return (best[nodes.length] ?? []).map(({ groups }) => groups);
 }

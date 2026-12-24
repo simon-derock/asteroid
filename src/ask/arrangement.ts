@@ -19,25 +19,43 @@ export interface Arrangement {
   readonly either: readonly Together[];
 }
 
-const MOST_READINGS = 4;
+/** Nobody can choose from more. */
+const MOST_READINGS = 8;
+/** Each list gives a board or more, so far fewer than this are ever useful. */
+const MOST_LISTS = 256;
+
+/** The words about the chart when there are too many ways to read them. */
+export interface TooManyReadings {
+  readonly kind: "tooMany";
+  readonly used: readonly number[];
+}
 
 /** Every reading that makes sense, or an empty list when the question places nothing. */
-export function readArrangement(line: Line): readonly Arrangement[] {
+export function readArrangement(line: Line): readonly Arrangement[] | TooManyReadings {
   const nodes = nodesOf(line);
   const readings = new Map<string, Arrangement>();
-  for (const groups of waysToGroup(nodes)) {
+  const tooMany = (): TooManyReadings => ({
+    kind: "tooMany",
+    used: nodes.filter(({ kind }) => kind !== "join").flatMap(({ used }) => used),
+  });
+  const all = waysToGroup(nodes, MOST_READINGS + 1);
+  if (all.length > MOST_READINGS) return tooMany();
+  for (const groups of all) {
     if (groups.length === 0) continue;
-    for (const settings of settingsFor(nodes, groups)) {
+    const ways = settingsFor(nodes, groups);
+    if (!ways) return tooMany();
+    for (const settings of ways) {
       const statements = statementsOf(nodes, groups, settings);
-      for (const either of combined(nodes, groups, statements)) {
-        readings.set(JSON.stringify(either), { statements, either });
-      }
+      const lists = combined(nodes, groups, statements);
+      if (!lists) return tooMany();
+      for (const either of lists) readings.set(JSON.stringify(either), { statements, either });
     }
   }
-  const all = [...readings.values()];
-  if (all.length < 2) return all;
-  const possible = all.filter(({ either }) => placementsFor(either).length > 0);
-  return (possible.length > 0 ? possible : all).slice(0, MOST_READINGS);
+  const found = [...readings.values()];
+  if (found.length < 2) return found;
+  const possible = found.filter(({ either }) => placementsFor(either).length > 0);
+  const left = possible.length > 0 ? possible : found;
+  return left.length > MOST_READINGS ? tooMany() : left;
 }
 
 /** What the changing words say about one group. */
@@ -50,11 +68,11 @@ interface Setting {
   readonly used: readonly number[];
 }
 
-/** Every way to hang the changing words on the groups. One list of settings for each way. */
+/** Every way to hang the changing words on the groups, or undefined when there are too many. */
 function settingsFor(
   nodes: readonly Node[],
   groups: readonly Group[],
-): readonly (readonly Setting[])[] {
+): readonly (readonly Setting[])[] | undefined {
   let ways: readonly (readonly Setting[])[] = [groups.map(() => ({ used: [] }))];
   const changes = nodes.flatMap((node, at) => (node.kind === "change" ? [{ node, at }] : []));
   // What stands inside a group comes first, so that a wider one never replaces it.
@@ -69,6 +87,7 @@ function settingsFor(
     ways = ways.flatMap((settings) =>
       reaches.map((reach) => withChange(settings, reach, node.change, node.used)),
     );
+    if (ways.length > MOST_READINGS) return undefined;
   }
   for (const [index, group] of groups.entries()) {
     if (!canBePaired(group)) continue;
@@ -78,6 +97,7 @@ function settingsFor(
         settings.map((one, other) => (other === index ? { ...one, inOrder } : one)),
       );
     });
+    if (ways.length > MOST_READINGS) return undefined;
   }
   return ways;
 }
@@ -259,6 +279,7 @@ function wishesOf(group: Group, setting: Setting): readonly Together[] {
   const places = merged(wheres);
   // "Not in Kadagam, the 4th house" could deny either of the two.
   if (not && places.length > 1) return [];
+  if (eitherWhere && places.length ** pieces.length > MOST_LISTS) return [];
   const each = (piece: PieceNode): readonly Together[] =>
     eitherWhere
       ? places.map((where) => [want(piece, where)])
@@ -296,22 +317,37 @@ function merged(wheres: readonly WhereNode[]): readonly Where[] {
   return [...lists.values()];
 }
 
+function allCrossed(parts: readonly (readonly Together[])[]): readonly Together[] | undefined {
+  let all: readonly Together[] = [[]];
+  for (const part of parts) {
+    if (all.length * part.length > MOST_LISTS) return undefined;
+    all = crossed(all, part);
+  }
+  return all;
+}
+
 function crossed(all: readonly Together[], more: readonly Together[]): readonly Together[] {
   return all.flatMap((one) => more.map((other) => [...one, ...other]));
 }
 
-/** Joins the statements. With both "and" and "or" there are two ways to put the brackets. */
+/**
+ * Joins the statements. With both "and" and "or" there are two ways to put the brackets.
+ * Undefined when "or" is used so often that the lists get out of hand.
+ */
 function combined(
   nodes: readonly Node[],
   groups: readonly Group[],
   statements: readonly Statement[],
-): readonly (readonly Together[])[] {
+): readonly (readonly Together[])[] | undefined {
   const said = statements.map(({ either }) => either).map((one) => (one.length > 0 ? one : [[]]));
   const orAfter = groups.map((group, index) => {
     const next = groups[index + 1];
     return next !== undefined && joinsBetween(nodes, group.end, next.start).includes("or");
   });
-  if (!orAfter.includes(true)) return [said.reduce(crossed, [[]])];
+  if (!orAfter.includes(true)) {
+    const all = allCrossed(said);
+    return all && [all];
+  }
   const runs = (breakAt: (index: number) => boolean) => {
     const lists: (readonly Together[])[][] = [[]];
     for (const [index, one] of said.entries()) {
@@ -320,11 +356,8 @@ function combined(
     }
     return lists;
   };
-  const orFirst = runs((index) => !orAfter[index])
-    .map((run) => run.flat())
-    .reduce(crossed, [[]]);
-  const andFirst = runs((index) => orAfter[index] === true).flatMap((run) =>
-    run.reduce(crossed, [[]]),
-  );
-  return [orFirst, andFirst];
+  const orFirst = allCrossed(runs((index) => !orAfter[index]).map((run) => run.flat()));
+  const andFirst = runs((index) => orAfter[index] === true).map(allCrossed);
+  if (!orFirst || andFirst.includes(undefined)) return undefined;
+  return [orFirst, andFirst.flatMap((lists) => lists ?? [])];
 }

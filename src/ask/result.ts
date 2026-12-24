@@ -76,7 +76,9 @@ export interface NotUnderstood extends Span {
     /** Cannot be true together with what was said before. */
     | "contradiction"
     | "noSuchDate"
-    | "tooManyBoards";
+    | "tooManyBoards"
+    /** So many planets and places in one sentence that nobody could choose between the readings. */
+    | "tooManyReadings";
   readonly what?: Beyond;
 }
 
