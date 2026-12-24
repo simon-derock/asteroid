@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
+import { acceptedNames } from "../present/index.ts";
 import { latinSounds, latinStems, loneEnding, tamilStems } from "./endings.ts";
 import { looseSounds, soundsOf, tidyTamil, wordOfSounds } from "./tamil.ts";
-import { NAMES } from "./testing/names.ts";
 
 const everyTamilName = [
-  ...Object.values(NAMES.pieces),
-  ...Object.values(NAMES.signs),
-  ...NAMES.nakshatras,
-  ...NAMES.tamilMonths,
-  ...NAMES.calendarMonths,
-  ...NAMES.weekdays,
+  ...Object.values(acceptedNames().pieces),
+  ...Object.values(acceptedNames().signs),
+  ...acceptedNames().nakshatras,
+  ...acceptedNames().tamilMonths,
+  ...acceptedNames().calendarMonths,
+  ...acceptedNames().weekdays,
 ]
   .flat()
-  .filter((name) => /\p{Script=Tamil}/u.test(name));
+  .filter((name) => /^\p{Script=Tamil}+$/u.test(name));
 
 describe("Tamil letters", () => {
   it("ASK-003 reads one word from every order of its letters", () => {

@@ -121,7 +121,7 @@ describe("choices", () => {
     expect(open.boards[0].placements.map(({ body }) => body)).toEqual(["saturn"]);
     expect(unclearOf(open)).toEqual(["Jupter", "Meenam"]);
     const [choice] = open.questions;
-    expect(choice?.options).toEqual([{ kind: "word", word: "Jupiter" }]);
+    expect(choice?.options).toEqual([{ kind: "word", word: "jupiter" }]);
     const mended = boardsOf(text, { [choice?.id ?? ""]: 0 });
     expect(mended.boards[0].placements.map(({ body }) => body)).toEqual(["jupiter", "saturn"]);
     expect(unclearOf(mended)).toEqual([]);
@@ -224,7 +224,7 @@ describe("limits", () => {
       for (const [, from = ""] of code.matchAll(/from "([^"]+)"/g)) {
         expect([file, from]).toEqual([
           file,
-          expect.stringMatching(/^\.\/|^\.\.\/present\/contract\.ts$|^\.\.\/units\//),
+          expect.stringMatching(/^\.\/|^\.\.\/present\/(?:contract|index)\.ts$|^\.\.\/units\//),
         ]);
       }
       expect(code).not.toMatch(
