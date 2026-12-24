@@ -5,7 +5,7 @@ type Language = "ta" | "en";
 
 async function open(page: Page, hash: string, language: Language = "en"): Promise<void> {
   await page.addInitScript((kept) => localStorage.setItem("asteroid.language.v1", kept), language);
-  await page.goto(`/${hash}`);
+  await page.goto(`./${hash}`);
   await expect(page.locator("h1")).toBeVisible();
 }
 
@@ -93,7 +93,7 @@ test("L10N-001 one button changes the whole app to the other language", async ({
   await page.getByRole("button", { name: "தமிழ்" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ta");
   for (const hash of ["#/about", "#/", "#/day", "#/birth"]) {
-    await page.goto(`/${hash}`);
+    await page.goto(`./${hash}`);
     await expect(page.locator("h1")).toHaveText(/\p{Script=Tamil}/u);
     const text = await page.locator("body").innerText();
     expect(text.replace("English", ""), hash).not.toMatch(/[A-Za-z]/);

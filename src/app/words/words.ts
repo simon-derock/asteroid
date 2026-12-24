@@ -36,6 +36,8 @@ export interface Words {
   readonly shortDate: (day: number, month: string, year: number) => string;
   /** Hour of the day from 0 to 23, for people who read a 12-hour clock. */
   readonly hour: (hour: number) => string;
+  /** A clock time such as `09:05`, the way the engine writes it in this language. */
+  readonly clock: (time: string) => string;
 
   readonly field: {
     readonly day: string;

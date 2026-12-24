@@ -2,13 +2,16 @@ import type { Words } from "./words.ts";
 
 const times = (count: number): string => (count === 1 ? "1 முறை" : `${count} முறை`);
 
-/** The part of the day in words, because Tamil has no short form for am and pm. */
+/** The same words for the parts of the day as `tamilPartOfDay` in src/present/terms.ts. */
 function partOfDay(hour: number): string {
-  if (hour < 4) return "இரவு";
+  if (hour < 3) return "நள்ளிரவு";
+  if (hour < 6) return "அதிகாலை";
   if (hour < 12) return "காலை";
-  if (hour < 16) return "மதியம்";
+  if (hour < 16) return "பகல்";
   return hour < 19 ? "மாலை" : "இரவு";
 }
+
+const twelve = (hour: number): string => `${partOfDay(hour)} ${hour % 12 === 0 ? 12 : hour % 12}`;
 
 export const ta: Words = {
   appName: "ஆஸ்டிராய்டு",
@@ -49,7 +52,8 @@ export const ta: Words = {
   weekdays: ["ஞாயிறு", "திங்கள்", "செவ்வாய்", "புதன்", "வியாழன்", "வெள்ளி", "சனி"],
   date: (weekday, day, month, year) => `${day} ${month} ${year}, ${weekday}`,
   shortDate: (day, month, year) => `${day} ${month} ${year}`,
-  hour: (hour) => `${partOfDay(hour)} ${hour % 12 === 0 ? 12 : hour % 12}`,
+  hour: twelve,
+  clock: (time) => `${twelve(Number(time.slice(0, 2)))}${time.slice(2)}`,
 
   field: {
     day: "நாள்",
@@ -86,7 +90,7 @@ export const ta: Words = {
     wish: (piece) => `${piece}: எவ்வளவு முக்கியம்?`,
     must: "கட்டாயம்",
     prefer: "விருப்பம்",
-    free: "வேண்டாம்",
+    free: "எங்கும்",
     wishHint: "கட்டாயம்: பொருந்தும் நேரங்கள் மட்டும். விருப்பம்: அவை முதலில் வரும்.",
     clear: "பலகையைக் காலி செய்",
     cleared: "பலகை காலியாக உள்ளது.",
@@ -142,7 +146,7 @@ export const ta: Words = {
     seeAll: "எல்லாம் பார்",
     more: "மேலும் காட்டு",
     between: (start, end) => `${start} முதல் ${end} வரை`,
-    lasts: (length) => `நீளம்: ${length}`,
+    lasts: (length) => `கால அளவு: ${length}`,
     why: "ஏன் பொருந்துகிறது",
     source: (source) => `ஆதாரம்: ${source}`,
     showOnBoard: "பலகையில் காட்டு",
@@ -191,7 +195,7 @@ export const ta: Words = {
     calendarDay: "ஆங்கில நாள்",
     tamilDay: "தமிழ் நாள்",
     sunrise: "சூரிய உதயம்",
-    sunset: "சூரிய மறைவு",
+    sunset: "சூரிய அஸ்தமனம்",
     beginsAt: (sunrise) => `தமிழ் நாள் சூரிய உதயத்தில் தொடங்குகிறது: ${sunrise}.`,
     stillBefore: (tamil, calendar) =>
       `சூரியன் இன்னும் உதிக்கவில்லை. நாட்காட்டியில் ${calendar} ஆனாலும், தமிழ் நாள் இன்னும் ${tamil}.`,
@@ -264,7 +268,7 @@ export const ta: Words = {
       {
         name: "நாசா ஜேபிஎல் டிஇ440",
         use: "கிரக நிலைகள்",
-        licence: "தடையின்றிப் பயன்படுத்தலாம்",
+        licence: "இலவசமாகப் பயன்படுத்தலாம்",
         url: "https://ssd.jpl.nasa.gov/planets/eph_export.html",
         licenceUrl: "https://naif.jpl.nasa.gov/naif/rules.html",
       },

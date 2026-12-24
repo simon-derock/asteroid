@@ -244,7 +244,9 @@ export function BoardScreen({
       className: matches ? "is-lit" : "is-dim",
       label: names ? `${label}. ${names}` : label,
       mark: matches ? (
-        <span className="square-count">{matches > 999 ? "999+" : matches}</span>
+        <span className="square-count" aria-hidden="true">
+          {matches > 999 ? "999+" : matches}
+        </span>
       ) : null,
       tokens,
     };

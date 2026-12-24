@@ -5,7 +5,8 @@ import { ta } from "./ta.ts";
 /** Every text in a language file. Functions are called with numbers, which belong to neither. */
 function texts(value: unknown, path = ""): readonly (readonly [string, string])[] {
   if (typeof value === "string") return [[path, value]];
-  if (typeof value === "function") return texts(value(7, 12, 5, 2027), path);
+  if (typeof value === "function")
+    return texts(value(path.endsWith("clock") ? "07:12" : 7, 12, 5, 2027), path);
   if (typeof value !== "object" || value === null) return [];
   return Object.entries(value).flatMap(([key, inner]) => texts(inner, `${path}.${key}`));
 }

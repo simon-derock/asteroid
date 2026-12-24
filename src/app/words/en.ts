@@ -43,6 +43,8 @@ export const en: Words = {
   shortDate: (day, month, year) => `${day} ${month} ${year}`,
   hour: (hour) => `${hour % 12 === 0 ? 12 : hour % 12} ${hour < 12 ? "am" : "pm"}`,
 
+  clock: (time) => time,
+
   field: {
     day: "Day",
     month: "Month",
