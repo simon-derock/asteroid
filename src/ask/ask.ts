@@ -402,7 +402,7 @@ function leaveRestOut(line: Line, draft: Draft, lexicon: Lexicon): void {
     if (beyond) draft.leaveOut([at], "boardCannotHold", beyond.what);
     else if (item.senses.some(({ is }) => is === "nakshatra")) {
       draft.leaveOut([at], "boardCannotHold", "nakshatra");
-    } else if (item.senses.some(({ is }) => is === "child" || is === "sex")) {
+    } else if (item.senses.some(({ is }) => ["child", "birth", "sex"].includes(is))) {
       draft.leaveOut([at], "boardCannotHold", "purpose");
     } else draft.leaveOut([at], item.senses.length === 0 ? "unknown" : "incomplete");
     if (item.senses.length === 0) askForSpelling(item, draft, lexicon);
