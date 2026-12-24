@@ -41,7 +41,12 @@ export type Sense =
   | { readonly is: "signWord" }
   | { readonly is: "chart"; readonly chart: BoardChart }
   /** `clock24` marks 09 and 13, which can only be hours of a 24-hour clock. */
-  | { readonly is: "number"; readonly value: number; readonly clock24?: true }
+  | {
+      readonly is: "number";
+      readonly value: number;
+      readonly clock24?: true;
+      readonly ordinal?: true;
+    }
   | {
       readonly is: "clock";
       readonly hour: number;
@@ -63,6 +68,8 @@ export type Sense =
   | { readonly is: "which"; readonly step: -1 | 0 | 1; readonly coming?: true }
   | { readonly is: "dayFromToday"; readonly days: number }
   | { readonly is: "dateWord" }
+  /** "Early March", ஐப்பசி கடைசில. Known, so that it is shown as left out, never overheard. */
+  | { readonly is: "partOfTime" }
   | { readonly is: "dayPart"; readonly part: DayPart }
   | { readonly is: "meridiem"; readonly half: "am" | "pm" }
   | { readonly is: "fixedTime"; readonly hour: number }

@@ -442,7 +442,7 @@ const changesNothing =
       case "unit":
         // "Which month", எந்த வருஷம் and "a good day" ask when, and so does every question.
         return (
-          sense.unit === "day" || /^(?:which|what|any|எந்த)$/.test(line.items[at - 1]?.text ?? "")
+          sense.unit === "day" || /^(?:which|what|any|எந்த)$/i.test(line.items[at - 1]?.text ?? "")
         );
       default:
         return false;

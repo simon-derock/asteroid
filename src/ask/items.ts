@@ -67,7 +67,7 @@ const isUnknown = (slot: Slot): boolean => slot.senses.length === 0;
 function slotsOf(text: string, lexicon: Lexicon, respelled: Respelled): Slot[] {
   const tokens = tokensOf(text)
     .filter((token) => token.kind !== "mark" || token.mark !== "quiet")
-    .flatMap((token) => withoutOrdinal(token, lexicon));
+    .flatMap((token) => withoutEnding(token, lexicon));
   const slots: Slot[] = [];
   let at = 0;
   while (at < tokens.length) {
@@ -86,18 +86,18 @@ function slotsOf(text: string, lexicon: Lexicon, respelled: Respelled): Slot[] {
   return slots;
 }
 
-/** Cuts 11ஆம்வீட்டில் into 11, ஆம் and வீட்டில். */
-function withoutOrdinal(token: Token, lexicon: Lexicon): readonly Token[] {
+/** Cuts 11ஆம்வீட்டில் into 11, ஆம் and வீட்டில், and 11ல்குரு into 11, ல் and குரு. */
+function withoutEnding(token: Token, lexicon: Lexicon): readonly Token[] {
   if (token.kind !== "word" || token.script !== "tamil" || !token.glued) return [token];
-  const ordinal = /^(?:ஆம்|ம்|ஆவது|வது)/.exec(token.word)?.[0] ?? "";
-  const rest = token.word.slice(ordinal.length);
-  if (ordinal === "" || !token.text.endsWith(rest) || !lexicon.exact({ ...token, word: rest })) {
+  const ending = /^(?:ஆம்|ம்|ஆவது|வது|இல்|ல்)/.exec(token.word)?.[0] ?? "";
+  const rest = token.word.slice(ending.length);
+  if (ending === "" || !token.text.endsWith(rest) || !lexicon.exact({ ...token, word: rest })) {
     return [token];
   }
   const cut = token.text.length - rest.length;
   const middle = token.start + cut;
   return [
-    { ...token, word: ordinal, text: token.text.slice(0, cut), end: middle },
+    { ...token, word: ending, text: token.text.slice(0, cut), end: middle },
     { ...token, word: rest, text: token.text.slice(cut), start: middle },
   ];
 }
