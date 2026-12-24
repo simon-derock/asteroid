@@ -1,0 +1,50 @@
+{
+  "id": "opening.tara-left-out.a",
+  "name": {
+    "ta": "விலக்கப்படும் தாரைகள்",
+    "en": "Counted stars left out"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.1-16",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n423"
+  },
+  "variant": "The 1st, 3rd, 5th, 7th, 10th, 19th, 22nd and 27th",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "ஜென்ம நட்சத்திரத்திலிருந்து எண்ணும்போது நூல் விலக்கும் வரிசை. நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "Counted from the birth nakshatra, the day falls on a number that the text leaves out. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "starCount",
+    "oneOf": [1, 3, 5, 7, 10, 19, 22, 27]
+  },
+  "notes": [
+    "Counted from the owner's nakshatra, which is 1, to the Moon's.",
+    "Of the 12th, 14th and 16th only one quarter is left out: the first, the last and the third. The Moon's quarter cannot be tested, so these three are in neither rule.",
+    "For the engine only. Never shown or listed for users (POS-008)."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 6
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 7
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    }
+  ]
+}

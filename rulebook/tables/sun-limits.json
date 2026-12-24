@@ -9,7 +9,7 @@
   "notes": [
     "The verse only names the state. The numbers are in the translator's note, page 62.",
     "Surya Siddhanta 9.6-8 and 10.1 gives the same numbers, but as degrees of time between the two risings or settings, not as distance along the zodiac.",
-    "While retrograde, Mercury has 12 and Venus 8. The condition clearOfSun uses the larger value always, so it never calls a planet clear that the text calls hidden."
+    "While retrograde, Mercury has 12 and Venus 8. The condition clearOfSun uses them while the planet moves backward."
   ],
   "values": {
     "moon": 12,

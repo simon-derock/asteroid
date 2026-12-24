@@ -1,0 +1,51 @@
+{
+  "id": "opening.tara-balam.b",
+  "name": {
+    "ta": "தாரா பலம்",
+    "en": "Tara balam"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 116",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n117"
+  },
+  "variant": "The same nine for every round",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "உங்கள் ஜென்ம நட்சத்திரத்திலிருந்து எண்ணி ஒன்பதால் கழிக்கும்போது, அன்றைய நட்சத்திரம் 2, 4, 6, 8, 9-ஆம் தாரையாக வருகிறது.",
+    "en": "Counted from your birth nakshatra in rounds of nine, the nakshatra of the day is the 2nd, 4th, 6th, 8th or 9th."
+  },
+  "when": {
+    "kind": "starCount",
+    "oneOf": [2, 4, 6, 8, 9, 11, 13, 15, 17, 18, 20, 22, 24, 26, 27]
+  },
+  "notes": [
+    "Counted from the owner's nakshatra, which is 1, to the Moon's.",
+    "The page leaves out the 1st, 3rd, 5th and 7th of each nine, but only for their first 3¾, 7½, 11¼ and 15 nazhigai. That limit cannot be tested yet.",
+    "It differs from Kalaprakasika 33 for the 21st to 23rd, the 25th and the 27th. Which count do you use?",
+    "The page speaks mainly of journeys, and of other work with them."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 5
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 6
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    }
+  ]
+}
