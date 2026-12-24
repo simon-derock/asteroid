@@ -206,6 +206,19 @@ describe("RULE-003 the explanation of a rule", () => {
       "சந்திரனுக்கு 4-ஆம் வீட்டில் குரு. விளக்கம்.",
     );
   });
+
+  it("leaves out its first sentence, which says in general what was seen here", () => {
+    const explanation = {
+      ta: "குரு சந்திரனிலிருந்து 1, 4, 7, 10-ஆம் ராசிகளில் ஒன்றில் இருக்கிறார். நூல் இதை நற்பெயருடன் இணைக்கிறது.",
+      en: "Jupiter stands in the 1st, 4th, 7th or 10th from the Moon. The text links this with a good name.",
+    };
+    const reasons = (language: Language) =>
+      highlight({ ...gajakesari, explanation }, language).reason;
+    expect(reasons("en")).toBe(
+      "Jupiter is in the 4th house from the Moon. The text links this with a good name.",
+    );
+    expect(reasons("ta")).toBe("சந்திரனுக்கு 4-ஆம் வீட்டில் குரு. நூல் இதை நற்பெயருடன் இணைக்கிறது.");
+  });
 });
 
 describe("RULE-006 a name that two texts use differently", () => {
