@@ -17,207 +17,26 @@
     "en": "The lords of the 2nd and 12th houses stand together in the 1st, 4th, 7th or 10th from the Lagnam. The text links this with happiness, fame and leadership."
   },
   "when": {
-    "kind": "any",
+    "kind": "all",
     "of": [
       {
-        "kind": "all",
-        "of": [
+        "kind": "together",
+        "bodies": [
           {
-            "kind": "ownsHouse",
-            "body": "venus",
-            "houses": [2, 12]
+            "lordOf": 2
           },
           {
-            "kind": "ownsHouse",
-            "body": "jupiter",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["venus", "jupiter"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "venus",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
+            "lordOf": 12
           }
         ]
       },
       {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "mars",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["mercury", "mars"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "mercury",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "moon",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "venus",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["moon", "venus"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "moon",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "sun",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["sun", "mercury"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "sun",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "moon",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["mercury", "moon"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "mercury",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "venus",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "sun",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["venus", "sun"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "venus",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "mars",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["saturn", "mars"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "saturn",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
-      },
-      {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "ownsHouse",
-            "body": "jupiter",
-            "houses": [2, 12]
-          },
-          {
-            "kind": "together",
-            "bodies": ["saturn", "jupiter"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "saturn",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          }
-        ]
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 2
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
       }
     ]
   },
