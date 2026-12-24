@@ -16,6 +16,9 @@ import type {
   SearchEvent,
   SharedView,
   SignNumber,
+  Slot,
+  SlotPart,
+  SlotView,
   SquaresView,
   SquareView,
   Suggestion,
@@ -347,6 +350,57 @@ export function createFakeEngine(pace = 25, now: () => number = Date.now): Engin
     };
   };
 
+  /** Looks at each minute of a slot. Slow and simple. */
+  const slotView = ({ date, from, to }: Slot, board: Board): SlotView => {
+    const { zone, longitude: east } = board.place;
+    const noon = Date.parse(`${date}T12:00:00Z`);
+    const offset =
+      Date.parse(`${wallClock(noon, zone).date}T${wallClock(noon, zone).time}Z`) - noon;
+    const start = Date.parse(`${date}T${from}:00Z`) - offset;
+    const day = 86_400_000;
+    const end = Date.parse(`${date}T${to}:00Z`) - offset + (to < from ? day : 0);
+    const clock = (at: number): string => words().clock(wallClock(at, zone).time);
+    const parts = (nameAt: (at: number) => string): readonly SlotPart[] => {
+      const found: { name: string; from: number; to: number }[] = [];
+      for (let at = start; at < end; at += 60_000) {
+        const name = nameAt(at);
+        const last = found.at(-1);
+        if (last?.name === name) last.to = at + 60_000;
+        else found.push({ name, from: at, to: at + 60_000 });
+      }
+      return found
+        .filter(({ name }) => name !== "")
+        .map((one) => ({
+          name: one.name,
+          span:
+            one.from === start && one.to === end
+              ? say(["முழு நேரமும்", "all the time"])
+              : words().search.hoursText(clock(one.from), clock(one.to)),
+        }));
+    };
+    const moon = (at: number): number => longitude("moon", at, east);
+    const apart = (at: number): number => (moon(at) - longitude("sun", at, east) + 360) % 360;
+    const view = dayView(board.place, date);
+    return {
+      day: longDate(date),
+      date,
+      start: clock(start),
+      end: to < from ? `${shortDate(end, zone)}, ${clock(end)}` : clock(end),
+      length: length({ start, end }),
+      tamilDays: parts(() => `${view.tamilWeekday}, ${view.tamilDate}`),
+      lagnam: parts((at) => signName(signIn("D1", longitude("lagnam", at, east)))),
+      nakshatra: parts((at) => terms().nakshatras[Math.floor((moon(at) * 27) / 360)] ?? ""),
+      tithi: parts((at) => say(TITHIS[Math.floor(apart(at) / 12) % 15] ?? ["", ""])),
+      pieces: board.placements.flatMap(({ body, chart, sign }) =>
+        parts((at) =>
+          signIn(chart, longitude(body, at, east)) === sign ? placed(body, sign) : "",
+        ),
+      ),
+      highlights: [],
+      facts: [],
+    };
+  };
+
   const dasas = (birth: number, zone: string): readonly DasaView[] => {
     const lords: readonly (readonly [Point, number])[] = [
       ["ketu", 7],
@@ -551,6 +605,20 @@ export function createFakeEngine(pace = 25, now: () => number = Date.now): Engin
         sent++;
       }
       yield { kind: "finished", total: sent, suggestions: [] };
+    },
+    compare: async (slots, board, owner) => {
+      await wait();
+      return {
+        slots: slots.map((slot) => slotView(slot, board)),
+        facts: [
+          {
+            id: "invented",
+            text: owner
+              ? say(["திறப்புக்கான விதிகள் இன்னும் இல்லை.", "There is no rule for openings yet."])
+              : say(["விதிகள் இன்னும் இல்லை.", "There is no rule yet."]),
+          },
+        ],
+      };
     },
     sharedWith: async (): Promise<readonly SharedView[]> => {
       await wait();

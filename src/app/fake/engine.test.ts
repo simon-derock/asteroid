@@ -86,6 +86,22 @@ describe("fake engine", () => {
     expect(chosen).toMatchObject({ kind: "boards", purpose: "opening", questions: [] });
   });
 
+  it("MUH-003 fills every part of each slot without a gap, in the order given", async () => {
+    const { engine, empty } = await start();
+    const slots = [
+      { date: "2027-02-03", from: "22:00", to: "01:00" },
+      { date: "2027-01-15", from: "09:00", to: "13:00" },
+    ];
+    const view = await engine.compare(slots, empty);
+    expect(view.slots.map(({ date }) => date)).toEqual(["2027-02-03", "2027-01-15"]);
+    for (const { lagnam, nakshatra, tithi, tamilDays, pieces } of view.slots) {
+      for (const parts of [lagnam, nakshatra, tithi, tamilDays]) {
+        expect(parts.length).toBeGreaterThan(0);
+      }
+      expect(pieces).toEqual([]);
+    }
+  });
+
   it("asks which of two times is meant when the clocks went back", async () => {
     const { engine } = await start();
     const [place] = await engine.findPlaces("London");

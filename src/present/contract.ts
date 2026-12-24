@@ -221,6 +221,49 @@ export interface SharedView {
   readonly source: string;
 }
 
+/** A time that was offered, such as by a hall (MUH-003). Clock times at the place of the board. */
+export interface Slot {
+  /** `YYYY-MM-DD` */
+  readonly date: string;
+  /** `HH:MM` */
+  readonly from: string;
+  /** `HH:MM`, not included. When it is earlier than `from`, the slot ends on the next day. */
+  readonly to: string;
+}
+
+/** Something that is there for all of a slot or for a part of it. */
+export interface SlotPart {
+  readonly name: string;
+  /** Such as "all the time" or "until 10:12 am". */
+  readonly span: string;
+}
+
+/** What a slot has. There is no place here for what it lacks, nor for a score or a rank. */
+export interface SlotView {
+  readonly day: string;
+  /** The local date of the start, `YYYY-MM-DD`. */
+  readonly date: string;
+  readonly start: string;
+  readonly end: string;
+  readonly length: string;
+  /** Two when the Sun rises during the slot. */
+  readonly tamilDays: readonly SlotPart[];
+  readonly lagnam: readonly SlotPart[];
+  readonly nakshatra: readonly SlotPart[];
+  readonly tithi: readonly SlotPart[];
+  /** The pieces of the board that stand in their square at some time in the slot. */
+  readonly pieces: readonly SlotPart[];
+  readonly highlights: readonly (Highlight & { readonly span: string })[];
+  readonly facts: readonly PlainFact[];
+}
+
+export interface CompareView {
+  /** In the order in which they were given. */
+  readonly slots: readonly SlotView[];
+  /** About all of them. */
+  readonly facts: readonly PlainFact[];
+}
+
 /** What became of a question, for the user to check before anything runs (ASK-001, ASK-004). */
 export type AskView = AskBoards | AskMessage;
 
@@ -294,6 +337,15 @@ export interface Engine {
     owner: { readonly nakshatra: number },
     signal: AbortSignal,
   ): AsyncIterable<SearchEvent>;
+  /**
+   * Fixed times side by side, at the place of the board and with its pieces (MUH-003). Give
+   * `owner` for an opening, also when the nakshatra is not known: then the rules for openings count.
+   */
+  compare(
+    slots: readonly Slot[],
+    board: Board,
+    owner?: { readonly nakshatra?: number },
+  ): Promise<CompareView>;
   sharedWith(subject: BirthInput | Board): Promise<readonly SharedView[]>;
   /** `current` is the board before the question, also when `answers` are given. */
   ask(text: string, current: Board, answers?: AskAnswers): Promise<AskView>;

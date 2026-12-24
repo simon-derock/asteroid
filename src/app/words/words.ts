@@ -157,6 +157,26 @@ export interface Words {
     readonly chooseStar: string;
   };
 
+  /** Fixed times that the user was given (MUH-003). */
+  readonly compare: {
+    readonly link: string;
+    readonly back: string;
+    readonly title: string;
+    readonly intro: string;
+    readonly slot: (number: number) => string;
+    readonly date: string;
+    readonly nextDay: string;
+    readonly add: string;
+    readonly remove: string;
+    readonly removeSlot: (number: number) => string;
+    readonly show: string;
+    readonly needAll: string;
+    readonly needLength: string;
+    readonly result: string;
+    readonly pieces: string;
+    readonly highlights: string;
+  };
+
   readonly share: {
     readonly button: string;
     readonly hint: string;

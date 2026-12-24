@@ -4,6 +4,7 @@ import { Choice, DateField, TimeField } from "../parts/controls.tsx";
 import { PlaceField } from "../parts/place-field.tsx";
 import { partsOf } from "../state/dates.ts";
 import { type Look, type SpanName, spanFrom } from "../state/look.ts";
+import { ADDRESS } from "../state/route.ts";
 import { useUi } from "../ui.tsx";
 import type { PurposeName } from "../words/index.ts";
 
@@ -64,7 +65,14 @@ export function LookPanel({
     place: <PlaceTopic look={look} onChange={onChange} onDone={() => setOpen(undefined)} />,
     dates: <DatesTopic look={look} today={today} onChange={onChange} />,
     hours: <HoursTopic look={look} onChange={onChange} />,
-    purpose: <PurposeTopic look={look} onChange={onChange} />,
+    purpose: (
+      <>
+        <PurposeTopic look={look} onChange={onChange} hideLabel />
+        <a className="quiet" href={ADDRESS.compare} onClick={() => scrollTo(0, 0)}>
+          {words.compare.link}
+        </a>
+      </>
+    ),
   };
 
   return (
@@ -207,7 +215,11 @@ function HoursTopic({ look, onChange }: TopicProps) {
   );
 }
 
-function PurposeTopic({ look, onChange }: TopicProps) {
+export function PurposeTopic({
+  look,
+  onChange,
+  hideLabel = false,
+}: TopicProps & { readonly hideLabel?: boolean }) {
   const { words, terms } = useUi();
   const id = useId();
   const { purpose } = look;
@@ -215,7 +227,7 @@ function PurposeTopic({ look, onChange }: TopicProps) {
     <>
       <Choice<PurposeName>
         label={words.search.purpose}
-        hideLabel
+        hideLabel={hideLabel}
         value={purpose.kind}
         options={[
           { id: "any", label: words.search.purposes.any },

@@ -2,6 +2,7 @@ import { readPeople } from "../fame/index.ts";
 import { readPlaceData } from "../places/index.ts";
 import type { Engine, Language, SearchEvent } from "../present/contract.ts";
 import { chartOf } from "./birth.ts";
+import { compareSlots } from "./compare.ts";
 import { type EngineData, type Loaded, load } from "./data.ts";
 import { dayOn } from "./day.ts";
 import { openingsOn } from "./openings.ts";
@@ -103,6 +104,10 @@ export function createEngine(data: EngineData): Engine {
     openingTimes(boards, owner, signal) {
       const spoken = language;
       return until(signal, (loaded) => openingsOn(loaded, boards, owner.nakshatra, spoken));
+    },
+    async compare(slots, board, owner) {
+      const spoken = language;
+      return compareSlots(await loading, slots, board, owner, spoken);
     },
     async findPlaces(text) {
       const spoken = language;

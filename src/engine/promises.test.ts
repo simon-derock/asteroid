@@ -10,6 +10,7 @@ import type {
   Placement,
   SearchEvent,
   SignNumber,
+  Slot,
 } from "../present/contract.ts";
 import { phrasesIn, textProblems } from "../present/index.ts";
 import { createEngine } from "./index.ts";
@@ -152,6 +153,11 @@ describe("L10N-001 POS-007 every text of every method", () => {
   const engine = withRules(RULE_FILES.map(approved));
   const drafts = withRules(RULE_FILES.map((rule) => ({ ...rule, status: "draft" })));
 
+  const slotsOn = ({ from }: Board): readonly Slot[] => [
+    { date: from, from: "04:00", to: "10:30" },
+    { date: from, from: "20:00", to: "02:00" },
+  ];
+
   const openingsOf = async (by: Engine, board: Board) => {
     const events: SearchEvent[] = [];
     const { signal } = new AbortController();
@@ -177,6 +183,8 @@ describe("L10N-001 POS-007 every text of every method", () => {
       windows: found.windows.slice(0, 20),
       people: await engine.sharedWith(birth),
       born: await engine.sharedWith(board),
+      compared: await engine.compare(slotsOn(board), board),
+      opened: await drafts.compare(slotsOn(board), board, {}),
       openings: (await openingsOf(engine, board)).slice(0, 20),
       without: await openingsOf(drafts, board),
       suggestions: (await resultOf(engine, [{ ...board, placements: turned }])).suggestions.map(

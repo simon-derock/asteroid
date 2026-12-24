@@ -3,6 +3,7 @@ import type { BirthInput, Language, PlaceChoice } from "../present/contract.ts";
 import { AboutScreen } from "./about/about-screen.tsx";
 import { BirthScreen } from "./birth/birth-screen.tsx";
 import { BoardScreen } from "./board/board-screen.tsx";
+import { CompareScreen } from "./compare/compare-screen.tsx";
 import { DayScreen } from "./day/day-screen.tsx";
 import { source } from "./engine.ts";
 import { Choice } from "./parts/controls.tsx";
@@ -19,7 +20,8 @@ import {
   readPlace,
   readTheme,
 } from "./state/preferences.ts";
-import { ADDRESS, type Route, type Screen, useRoute } from "./state/route.ts";
+import { ADDRESS, type Route, type Screen, type Tab, useRoute } from "./state/route.ts";
+import { type Comparing, NOTHING_TYPED } from "./state/slots.ts";
 import { deviceStore } from "./state/storage.ts";
 import { UiProvider, useAnswer, useUi } from "./ui.tsx";
 import { type ThemeChoice, type Words, wordsIn } from "./words/index.ts";
@@ -137,6 +139,7 @@ function Screens({
   const [lastVisit, setLastVisit] = useState<Route>();
   const [date, setDate] = useState(today);
   const [birth, setBirth] = useState<BirthInput>();
+  const [comparing, setComparing] = useState<Comparing>(NOTHING_TYPED);
 
   // A link was opened, or pasted while the app was running.
   if (route !== lastVisit) {
@@ -165,6 +168,12 @@ function Screens({
     if (next.look.place.id !== place.id) onPlace(next.look.place);
   };
 
+  const openDay = (next: string): void => {
+    setDate(next);
+    location.hash = ADDRESS.day;
+    scrollTo(0, 0);
+  };
+
   const screens: Readonly<Record<Screen, () => ReactNode>> = {
     board: () => (
       <BoardScreen
@@ -172,11 +181,7 @@ function Screens({
         today={today}
         linkBroken={linkBroken}
         onGame={onGame}
-        onOpenDay={(window) => {
-          setDate(window.date);
-          location.hash = ADDRESS.day;
-          scrollTo(0, 0);
-        }}
+        onOpenDay={(window) => openDay(window.date)}
       />
     ),
     day: () => (
@@ -184,6 +189,15 @@ function Screens({
     ),
     birth: () => <BirthScreen birth={birth} onBirth={setBirth} />,
     about: () => <AboutScreen />,
+    compare: () => (
+      <CompareScreen
+        game={game}
+        comparing={comparing}
+        onGame={onGame}
+        onComparing={setComparing}
+        onOpenDay={openDay}
+      />
+    ),
   };
 
   return (
@@ -205,7 +219,7 @@ function skipToContent(): void {
   document.querySelector<HTMLElement>("#content")?.focus();
 }
 
-const TABS: readonly Screen[] = ["board", "day", "birth", "about"];
+const TABS: readonly Tab[] = ["board", "day", "birth", "about"];
 
 function Header({
   screen,
@@ -219,6 +233,7 @@ function Header({
   onLanguage(): void;
 }) {
   const { words, language, engine } = useUi();
+  const current: Tab = screen === "compare" ? "board" : screen;
   const { value: day } = useAnswer(`${place.id} ${today}`, () => engine.day(place, today));
   return (
     <header className="top">
@@ -233,7 +248,7 @@ function Header({
             <a
               key={tab}
               href={ADDRESS[tab]}
-              aria-current={tab === screen ? "page" : undefined}
+              aria-current={tab === current ? "page" : undefined}
               onClick={() => scrollTo(0, 0)}
             >
               <NavIcon screen={tab} />
@@ -304,14 +319,14 @@ function Mark() {
   );
 }
 
-const ICONS: Readonly<Record<Screen, string>> = {
+const ICONS: Readonly<Record<Tab, string>> = {
   board: "M3 3h18v18H3zM8 8h8v8H8zM8 3v5M16 3v5M8 16v5M16 16v5M3 8h5M3 16h5M16 8h5M16 16h5",
   day: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15h6",
   birth: "M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
   about: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8v.01",
 };
 
-function NavIcon({ screen }: { readonly screen: Screen }) {
+function NavIcon({ screen }: { readonly screen: Tab }) {
   return (
     <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path
