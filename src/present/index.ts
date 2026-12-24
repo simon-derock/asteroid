@@ -12,6 +12,7 @@ export {
   type RuleFinding,
   type Shown,
 } from "./door.ts";
+export { type SharedFeature, type SharedInput, sharedView } from "./people-view.ts";
 export type {
   BoardChange,
   CalendarDate,
@@ -23,14 +24,13 @@ export { phrasesIn } from "./phrases.ts";
 export type { JudgedCondition } from "./reasons.ts";
 export { strayWords } from "./script.ts";
 export {
+  type BoardMiss,
   goodWindows,
+  type JudgedSquares,
   type JudgedWindow,
   placementText,
-  type SharedFeature,
-  type SharedInput,
-  sharedView,
-  squareView,
-  suggestion,
+  squaresView,
+  suggestions,
 } from "./search-view.ts";
 export type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 export { type AcceptedNames, acceptedNames } from "./spellings.ts";

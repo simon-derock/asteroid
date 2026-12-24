@@ -1,6 +1,13 @@
+import { sign } from "../../units/angle.ts";
 import { citation } from "../citation.ts";
 import type { BoardChart, BodyId, Language, SignNumber } from "../contract.ts";
-import type { BoardChange, Phrasebook, PracticalLimit, SquareReason } from "../phrasebook.ts";
+import type {
+  BoardChange,
+  Phrasebook,
+  Placed,
+  PracticalLimit,
+  SquareReason,
+} from "../phrasebook.ts";
 import { phrasesIn } from "../phrases.ts";
 import type { SkyFact } from "../sky-facts.ts";
 import {
@@ -148,27 +155,33 @@ const CHANGES: Samples<BoardChange> = {
 };
 
 const REASONS: Samples<SquareReason> = {
-  staysNearSun: [
-    { kind: "staysNearSun", body: "mercury", degrees: 28 },
-    { kind: "staysNearSun", body: "venus", degrees: 47 },
+  linkedChart: [
+    { kind: "linkedChart", charts: ["D1"] },
+    { kind: "linkedChart", charts: ["D9", "D10"] },
   ],
-  notOnTheseDates: every(
-    pieces.flatMap((piece) =>
-      signs.map((sign) => ({ kind: "notOnTheseDates" as const, piece, sign })),
-    ),
-  ),
-  linkedCharts: every(
-    pieces.flatMap((piece) =>
-      (["D9", "D10"] as const).map((chart) => ({
-        kind: "linkedCharts" as const,
-        piece,
-        signInD1: 1 as const,
-        chart,
-      })),
-    ),
-  ),
-  withOtherPieces: [{ kind: "withOtherPieces" }],
+  staysNear: every(pieces.map((body) => ({ kind: "staysNear", body, degrees: 28 }))),
+  notInRange: [
+    { kind: "notInRange", visits: [] },
+    { kind: "notInRange", visits: [sign(12)] },
+    { kind: "notInRange", visits: [sign(12), sign(1)] },
+    { kind: "notInRange", visits: [1, 2, 3, 4, 5].map(sign) },
+  ],
+  othersNeverMeet: [{ kind: "othersNeverMeet" }],
+  neverWith: [
+    { kind: "neverWith", pieces: [{ body: "mars", chart: "D1", sign: sign(5) }] },
+    {
+      kind: "neverWith",
+      pieces: [
+        { body: "lagnam", chart: "D1", sign: sign(5) },
+        { body: "venus", chart: "D9", sign: sign(6) },
+      ],
+    },
+  ],
+  neverWithAll: [{ kind: "neverWithAll" }],
 };
+const SQUARES = pieces.flatMap((body) =>
+  charts.map((chart): Placed => ({ body, chart, sign: sign(5) })),
+);
 
 const CITATIONS = [
   "274",
@@ -240,7 +253,9 @@ function phraseSamples(book: Phrasebook, language: Language) {
           [[change, change], 1234],
         ] as const,
     ),
-    whyUnavailable: allOf<SquareReason>(REASONS).map((reason) => [reason] as const),
+    whyUnavailable: SQUARES.flatMap((square) =>
+      allOf<SquareReason>(REASONS).map((reason) => [square, reason] as const),
+    ),
     placement: charts.flatMap(
       (chart) =>
         [

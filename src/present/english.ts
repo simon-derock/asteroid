@@ -6,6 +6,7 @@ import { grouped, lengthParts } from "./numbers.ts";
 import type {
   BoardChange,
   Phrasebook,
+  Placed,
   PracticalLimit,
   SquareReason,
   TamilDayName,
@@ -16,7 +17,7 @@ import {
   nakshatraTerm,
   PIECES,
   type PieceId,
-  SIGNS,
+  signTerm,
   tamilMonthTerm,
   weekdayTerm,
 } from "./terms.ts";
@@ -33,6 +34,7 @@ const WISHES: Readonly<Record<Wish, string>> = { must: "must", prefer: "prefer" 
 
 const month = (number: number): string => nth(CALENDAR_MONTHS, number, "month").en;
 const two = (value: number): string => String(value).padStart(2, "0");
+const signName = (sign: number): string => signTerm(sign).en;
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const inChart = (chart: BoardChart): string => (chart === "D1" ? "" : ` in ${chart}`);
 
@@ -92,15 +94,15 @@ function limb(value: LimbName): string {
 function fact(value: SkyFact): string {
   switch (value.kind) {
     case "inSign":
-      return `${piece(value.piece)} is in ${SIGNS[value.sign].en}${inChart(value.chart)}`;
+      return `${piece(value.piece)} is in ${signName(value.sign)}${inChart(value.chart)}`;
     case "inHouse":
       return value.house === 1 && value.from !== "lagnam"
         ? `${piece(value.body)} is with ${piece(value.from)}`
         : `${piece(value.body)} is ${houseFrom(value.house, value.from)}`;
     case "together":
-      return `${list(value.bodies.map(piece))} are together in ${SIGNS[value.sign].en}${inChart(value.chart)}`;
+      return `${list(value.bodies.map(piece))} are together in ${signName(value.sign)}${inChart(value.chart)}`;
     case "vargottama":
-      return `${piece(value.body)} is in ${SIGNS[value.sign].en} in both D1 and D9 (Vargottama)`;
+      return `${piece(value.body)} is in ${signName(value.sign)} in both D1 and D9 (Vargottama)`;
     case "aspectsBody":
       return `${piece(value.from)} aspects ${piece(value.to)}`;
     case "aspectsHouse":
@@ -110,7 +112,7 @@ function fact(value: SkyFact): string {
       return `${piece(value.body)} rules the ${houses}`;
     }
     case "dignity": {
-      const sign = SIGNS[value.sign].en;
+      const sign = signName(value.sign);
       const how = value.dignity === "exalted" ? `exalted in ${sign}` : `in its own sign, ${sign}`;
       return `${piece(value.body)} is ${how}`;
     }
@@ -155,7 +157,7 @@ function limit(value: PracticalLimit): string {
 function change(value: BoardChange): string {
   switch (value.kind) {
     case "move":
-      return `move ${piece(value.piece)} to ${SIGNS[value.to].en}${inChart(value.chart)}`;
+      return `move ${piece(value.piece)} to ${signName(value.to)}${inChart(value.chart)}`;
     case "takeOff":
       return `take ${piece(value.piece)} off the board${inChart(value.chart)}`;
     case "makePrefer":
@@ -167,16 +169,29 @@ function change(value: BoardChange): string {
   }
 }
 
-function whyUnavailable(reason: SquareReason): string {
+/** A list of more signs than this would say less than one short sentence. */
+const MOST_VISITS = 4;
+
+function whyUnavailable({ body, chart, sign }: Placed, reason: SquareReason): string {
   switch (reason.kind) {
-    case "staysNearSun":
-      return `${PIECES[reason.body].en} is never more than about ${reason.degrees}° from the Sun.`;
-    case "notOnTheseDates":
-      return `${capital(piece(reason.piece))} does not come to ${SIGNS[reason.sign].en} on these dates.`;
-    case "linkedCharts":
-      return `With ${piece(reason.piece)} in ${SIGNS[reason.signInD1].en}, other squares fit in ${reason.chart}.`;
-    case "withOtherPieces":
-      return "On these dates this square and the other pieces do not come together.";
+    case "linkedChart":
+      return `With ${piece(body)} where it is in ${list(reason.charts)}, other squares fit in ${chart}.`;
+    case "staysNear":
+      return `${capital(piece(body))} is never more than about ${reason.degrees}° from ${piece(reason.body)}.`;
+    case "notInRange":
+      return reason.visits.length > MOST_VISITS || reason.visits.length === 0
+        ? `${capital(piece(body))} does not come to ${signName(sign)}${inChart(chart)} on these dates.`
+        : `On these dates ${piece(body)} is in ${list(reason.visits.map(signName), "or")}${inChart(chart)}.`;
+    case "othersNeverMeet":
+      return "On these dates the other pieces do not come together, wherever this one goes.";
+    case "neverWith": {
+      const others = reason.pieces.map(
+        (one) => `${piece(one.body)} in ${signName(one.sign)}${inChart(one.chart)}`,
+      );
+      return `On these dates this square does not come together with ${list(others, "or")}.`;
+    }
+    case "neverWithAll":
+      return "On these dates this square meets each of the other pieces, but not all at once.";
   }
 }
 
@@ -231,7 +246,7 @@ export const ENGLISH: Phrasebook = {
     `${capital(list(changes.map(change)))}: ${counted(count, "good time")}`,
   whyUnavailable,
   placement: (id, chart, sign, wish) =>
-    `${PIECES[id].en} in ${SIGNS[sign].en}${inChart(chart)} (${WISHES[wish]})`,
+    `${PIECES[id].en} in ${signName(sign)}${inChart(chart)} (${WISHES[wish]})`,
 
   inBothCharts: (facts) => `In both charts, ${list(facts)}`,
   onBoardAndInChart: (facts) => `On your board and in this person's chart, ${list(facts)}`,

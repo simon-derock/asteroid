@@ -6,6 +6,7 @@ import { grouped, lengthParts } from "./numbers.ts";
 import type {
   BoardChange,
   Phrasebook,
+  Placed,
   PracticalLimit,
   SquareReason,
   TamilDayName,
@@ -17,6 +18,7 @@ import {
   nakshatraTerm,
   PIECES,
   type PieceId,
+  signTerm,
   tamilMonthTerm,
   tamilPartOfDay,
   weekdayTerm,
@@ -49,32 +51,32 @@ const SIGN_FORMS: Readonly<Record<SignNumber, SignForms>> = {
   12: { in: "மீனத்தில்", to: "மீனத்திற்கு", of: "மீன" },
 };
 
-/** "Mars" as the object of a verb (செவ்வாயை மாற்று) and "of Mars" (செவ்வாயின் ராசி). */
+/** "Mars" as an object (செவ்வாயை மாற்று), "of Mars" (செவ்வாயின் ராசி) and "to Mars" (செவ்வாய்க்கு). */
 interface PieceForms {
   readonly object: string;
   readonly of: string;
+  readonly to: string;
 }
 
 const PIECE_FORMS: Readonly<Record<PieceId, PieceForms>> = {
-  sun: { object: "சூரியனை", of: "சூரியனின்" },
-  moon: { object: "சந்திரனை", of: "சந்திரனின்" },
-  mars: { object: "செவ்வாயை", of: "செவ்வாயின்" },
-  mercury: { object: "புதனை", of: "புதனின்" },
-  jupiter: { object: "குருவை", of: "குருவின்" },
-  venus: { object: "சுக்கிரனை", of: "சுக்கிரனின்" },
-  saturn: { object: "சனியை", of: "சனியின்" },
-  rahu: { object: "ராகுவை", of: "ராகுவின்" },
-  ketu: { object: "கேதுவை", of: "கேதுவின்" },
-  lagnam: { object: "லக்னத்தை", of: "லக்னத்தின்" },
+  sun: { object: "சூரியனை", of: "சூரியனின்", to: "சூரியனுக்கு" },
+  moon: { object: "சந்திரனை", of: "சந்திரனின்", to: "சந்திரனுக்கு" },
+  mars: { object: "செவ்வாயை", of: "செவ்வாயின்", to: "செவ்வாய்க்கு" },
+  mercury: { object: "புதனை", of: "புதனின்", to: "புதனுக்கு" },
+  jupiter: { object: "குருவை", of: "குருவின்", to: "குருவுக்கு" },
+  venus: { object: "சுக்கிரனை", of: "சுக்கிரனின்", to: "சுக்கிரனுக்கு" },
+  saturn: { object: "சனியை", of: "சனியின்", to: "சனிக்கு" },
+  rahu: { object: "ராகுவை", of: "ராகுவின்", to: "ராகுவுக்கு" },
+  ketu: { object: "கேதுவை", of: "கேதுவின்", to: "கேதுவுக்கு" },
+  lagnam: { object: "லக்னத்தை", of: "லக்னத்தின்", to: "லக்னத்திற்கு" },
 };
 
-/** `to` counts houses (சந்திரனுக்கு 4-ஆம் வீடு). `with` is for house 1, the origin's own sign. */
-const ORIGIN_FORMS: Readonly<Record<HouseOrigin, { readonly to: string; readonly with: string }>> =
-  {
-    lagnam: { to: "லக்னத்திற்கு", with: "லக்னத்தில்" },
-    moon: { to: "சந்திரனுக்கு", with: "சந்திரனுடன்" },
-    sun: { to: "சூரியனுக்கு", with: "சூரியனுடன்" },
-  };
+/** For house 1 counted from one of these, which is its own sign. */
+const WITH_ORIGIN: Readonly<Record<HouseOrigin, string>> = {
+  lagnam: "லக்னத்தில்",
+  moon: "சந்திரனுடன்",
+  sun: "சூரியனுடன்",
+};
 
 const IN_CHART: Readonly<Record<BoardChart, string>> = {
   D1: "",
@@ -92,6 +94,7 @@ const CITED_PARTS: Readonly<Record<CitedPart, string>> = {
 
 const WISHES: Readonly<Record<Wish, string>> = { must: "கட்டாயம்", prefer: "விருப்பம்" };
 
+const signForms = (sign: number): SignForms => nth(Object.values(SIGN_FORMS), sign, "sign");
 const month = (number: number): string => nth(CALENDAR_MONTHS, number, "month").ta;
 const name = (id: PieceId): string => PIECES[id].ta;
 const nthOf = (number: number): string => `${number}-ஆம்`;
@@ -138,26 +141,24 @@ function limb(value: LimbName): string {
   }
 }
 
-function inSign(piece: PieceId, chart: BoardChart, sign: SignNumber): string {
-  if (chart !== "D1") return `${IN_CHART[chart]}${name(piece)} ${SIGN_FORMS[sign].in}`;
-  if (piece === "lagnam") return `${SIGN_FORMS[sign].of} லக்னம்`;
-  return `${SIGN_FORMS[sign].in} ${name(piece)}`;
+function inSign(piece: PieceId, chart: BoardChart, sign: number): string {
+  if (chart !== "D1") return `${IN_CHART[chart]}${name(piece)} ${signForms(sign).in}`;
+  if (piece === "lagnam") return `${signForms(sign).of} லக்னம்`;
+  return `${signForms(sign).in} ${name(piece)}`;
 }
 
 function fact(value: SkyFact): string {
   switch (value.kind) {
     case "inSign":
       return inSign(value.piece, value.chart, value.sign);
-    case "inHouse": {
-      const from = ORIGIN_FORMS[value.from];
+    case "inHouse":
       return value.house === 1
-        ? `${from.with} ${name(value.body)}`
-        : `${from.to} ${nthOf(value.house)} வீட்டில் ${name(value.body)}`;
-    }
+        ? `${WITH_ORIGIN[value.from]} ${name(value.body)}`
+        : `${PIECE_FORMS[value.from].to} ${nthOf(value.house)} வீட்டில் ${name(value.body)}`;
     case "together":
-      return `${IN_CHART[value.chart]}${SIGN_FORMS[value.sign].in} ${value.bodies.map(name).join(", ")} சேர்க்கை`;
+      return `${IN_CHART[value.chart]}${signForms(value.sign).in} ${value.bodies.map(name).join(", ")} சேர்க்கை`;
     case "vargottama":
-      return `ராசி, நவாம்சம் இரண்டிலும் ${SIGN_FORMS[value.sign].in} ${name(value.body)} (வர்கோத்தமம்)`;
+      return `ராசி, நவாம்சம் இரண்டிலும் ${signForms(value.sign).in} ${name(value.body)} (வர்கோத்தமம்)`;
     case "aspectsBody":
       return `${name(value.to)} மீது ${name(value.from)} பார்வை`;
     case "aspectsHouse":
@@ -168,7 +169,7 @@ function fact(value: SkyFact): string {
     }
     case "dignity": {
       const how = value.dignity === "exalted" ? "உச்சம்" : "ஆட்சி";
-      return `${SIGN_FORMS[value.sign].in} ${name(value.body)} ${how}`;
+      return `${signForms(value.sign).in} ${name(value.body)} ${how}`;
     }
     case "clearOfSun":
       return `சூரியனிடமிருந்து விலகி நிற்கும் ${name(value.body)}`;
@@ -213,7 +214,7 @@ function change(value: BoardChange): string {
   switch (value.kind) {
     case "move": {
       const { object } = PIECE_FORMS[value.piece];
-      return `${IN_CHART[value.chart]}${joined(object, SIGN_FORMS[value.to].to)}`;
+      return `${IN_CHART[value.chart]}${joined(object, signForms(value.to).to)}`;
     }
     case "takeOff":
       return `${IN_CHART[value.chart]}${PIECE_FORMS[value.piece].object}`;
@@ -244,16 +245,33 @@ function suggestion(changes: readonly BoardChange[], count: number): string {
   return `${steps.join(", ")} ${times} உண்டு`;
 }
 
-function whyUnavailable(reason: SquareReason): string {
+/** A list of more signs than this would say less than one short sentence. */
+const MOST_VISITS = 4;
+
+function whyUnavailable({ body, chart, sign }: Placed, reason: SquareReason): string {
   switch (reason.kind) {
-    case "staysNearSun":
-      return `${name(reason.body)} எப்போதும் சூரியனிலிருந்து சுமார் ${reason.degrees}° தொலைவுக்குள்ளேயே இருக்கும்.`;
-    case "notOnTheseDates":
-      return `இந்தத் தேதிகளில் ${name(reason.piece)} ${SIGN_FORMS[reason.sign].to} வருவதில்லை.`;
-    case "linkedCharts":
-      return `${inSign(reason.piece, "D1", reason.signInD1)} என்றால், ${IN_CHART[reason.chart]}வேறு கட்டங்கள் பொருந்தும்.`;
-    case "withOtherPieces":
-      return "இந்தத் தேதிகளில் இந்தக் கட்டமும் மற்ற கிரகங்களின் அமைப்பும் ஒன்றாக அமைவதில்லை.";
+    case "linkedChart": {
+      const charts = reason.charts.map((one) => IN_CHART[one] || "ராசிக் கட்டத்தில் ").join("");
+      return `${charts}${name(body)} இருக்கும் இடத்தின்படி, ${IN_CHART[chart] || "ராசிக் கட்டத்தில் "}வேறு கட்டங்கள் பொருந்தும்.`;
+    }
+    case "staysNear":
+      return `${PIECE_FORMS[body].to}ம் ${PIECE_FORMS[reason.body].to}ம் இடைப்பட்ட தொலைவு எப்போதும் சுமார் ${reason.degrees}° வரை மட்டுமே.`;
+    case "notInRange": {
+      const { visits } = reason;
+      if (visits.length > MOST_VISITS || visits.length === 0) {
+        return `இந்தத் தேதிகளில் ${IN_CHART[chart]}${name(body)} ${signForms(sign).to} வருவதில்லை.`;
+      }
+      const signs = visits.map((visited) => signTerm(visited).ta).join(", ");
+      return `இந்தத் தேதிகளில் ${IN_CHART[chart]}${name(body)} இருக்கும் ${visits.length === 1 ? "ராசி" : "ராசிகள்"}: ${signs}.`;
+    }
+    case "othersNeverMeet":
+      return "இதை எங்கே வைத்தாலும், இந்தத் தேதிகளில் மற்ற கிரகங்களின் அமைப்பு ஒன்றாக அமைவதில்லை.";
+    case "neverWith": {
+      const others = reason.pieces.map((one) => inSign(one.body, one.chart, one.sign));
+      return `இந்தத் தேதிகளில் இந்தக் கட்டத்துடன் சேர்ந்து அமையாதவை: ${others.join("; ")}.`;
+    }
+    case "neverWithAll":
+      return "இந்தத் தேதிகளில் இந்தக் கட்டம் மற்ற கிரகங்கள் ஒவ்வொன்றுடனும் சேரும், ஆனால் எல்லாவற்றுடனும் ஒரே நேரத்தில் சேர்வதில்லை.";
   }
 }
 

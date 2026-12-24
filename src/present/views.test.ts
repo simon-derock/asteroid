@@ -15,18 +15,19 @@ import { sign } from "../units/angle.ts";
 import { interval, type UtcMs, utcMs } from "../units/instant.ts";
 import { type Place, place } from "../units/place.ts";
 import { chartView, dasaViews, type Hold } from "./chart-view.ts";
-import type { Board, DasaView, DayView, Language, ViewChart } from "./contract.ts";
+import type { Board, DasaView, DayView, Language, Placement, ViewChart } from "./contract.ts";
 import { dayView, timeQuestion } from "./day-view.ts";
 import type { RuleFinding } from "./door.ts";
 import { lengthText, readingAt, spanText } from "./local-time.ts";
+import { sharedView } from "./people-view.ts";
 import { phrasesIn } from "./phrases.ts";
 import {
+  type BoardMiss,
   goodWindows,
   type JudgedWindow,
   placementText,
-  sharedView,
-  squareView,
-  suggestion,
+  squaresView,
+  suggestions,
 } from "./search-view.ts";
 import { textProblems } from "./text-check.ts";
 
@@ -398,24 +399,78 @@ describe("POS-008 the app shows the good windows only", () => {
 
 describe("board texts", () => {
   it("BOARD-003 explains only a square without a match", () => {
-    const reason = { kind: "staysNearSun", body: "mercury", degrees: 28 } as const;
-    expect(squareView(5, 0, reason, "en")).toEqual({
-      sign: 5,
-      matches: 0,
-      why: "Mercury is never more than about 28° from the Sun.",
+    const blocked = { kind: "staysNear", body: "sun", degrees: 28 } as const;
+    const charts = {
+      D1: [
+        { sign: sign(5), windows: 2, blocked },
+        { sign: sign(7), windows: 0, blocked },
+      ],
+      D9: [{ sign: sign(1), windows: 0 }],
+      D10: [],
+    };
+    expect(squaresView("mercury", { locked: false, charts }, "en")).toEqual({
+      locked: false,
+      squares: {
+        D1: [
+          { sign: 5, matches: 2 },
+          {
+            sign: 7,
+            matches: 0,
+            why: "Mercury is never more than about 28° from the Sun.",
+          },
+        ],
+        D9: [{ sign: 1, matches: 0 }],
+        D10: [],
+      },
     });
-    expect(squareView(5, 2, reason, "en")).toEqual({ sign: 5, matches: 2 });
-    expect(squareView(5, 0, undefined, "en")).toEqual({ sign: 5, matches: 0 });
   });
 
-  it("SOLVE-006 names a change with the number of times it gives", () => {
-    const board = {} as Board;
-    const change = { kind: "move", piece: "mars", chart: "D1", to: 5 } as const;
-    expect(suggestion("s1", [change], 3, board, "en")).toEqual({
-      id: "s1",
-      text: "Move Mars to Simmam: 3 good times",
-      matches: 3,
-      board,
+  describe("SOLVE-006 suggestions from the pieces in the way", () => {
+    const placements: readonly Placement[] = [
+      { body: "moon", chart: "D1", sign: 1, wish: "prefer" },
+      { body: "mars", chart: "D1", sign: 2, wish: "must" },
+      { body: "venus", chart: "D9", sign: 3, wish: "must" },
+    ];
+    const board = { placements } as Board;
+    const to = (...signs: number[]) => signs.map((one) => ({ kind: "inSign", signs: [sign(one)] }));
+
+    it("names each change with its number of times, moves first and most times first", () => {
+      const misses: readonly BoardMiss[] = [
+        { board: 0, relax: [0], windows: 40, changes: [{ to: to(5), windows: 3 }] },
+        { board: 0, relax: [1], windows: 50, changes: [{ to: to(6), windows: 7 }] },
+      ];
+      expect(suggestions([board], misses, "en").map(({ text }) => text)).toEqual([
+        "Move Venus to Kanni in D9: 7 good times",
+        "Move Mars to Simmam: 3 good times",
+        "Set Venus in D9 to prefer: 50 good times",
+        "Set Mars to prefer: 40 good times",
+      ]);
+    });
+
+    it("offers the changed board and leaves every other piece alone", () => {
+      const changes = [{ to: to(5, 6), windows: 1 }];
+      const [moved, relaxed] = suggestions(
+        [board],
+        [{ board: 0, relax: [0, 1], windows: 9, changes }],
+        "en",
+      );
+      expect(moved?.text).toBe("Move Mars to Simmam and move Venus to Kanni in D9: 1 good time");
+      expect(moved?.board.placements).toEqual([
+        placements[0],
+        { body: "mars", chart: "D1", sign: 5, wish: "must" },
+        { body: "venus", chart: "D9", sign: 6, wish: "must" },
+      ]);
+      expect(relaxed?.board.placements.map(({ wish }) => wish)).toEqual([
+        "prefer",
+        "prefer",
+        "prefer",
+      ]);
+      expect(moved?.id).not.toBe(relaxed?.id);
+    });
+
+    it("skips what is not a piece on the board", () => {
+      const other: BoardMiss = { board: 0, relax: [2], windows: 9, changes: [] };
+      expect(suggestions([board], [other, { ...other, board: 1, relax: [0] }], "en")).toEqual([]);
     });
   });
 

@@ -1,3 +1,4 @@
+import type { Sign } from "../units/angle.ts";
 import type { Citation } from "./citation.ts";
 import type { BoardChart, SignNumber, ViewChart, Wish } from "./contract.ts";
 import type { SkyFact } from "./sky-facts.ts";
@@ -52,21 +53,30 @@ export type PracticalLimit =
   /** MUH-004. */
   | { readonly kind: "doctorsRange" };
 
-/** Why a piece cannot go to a square with the current pieces and dates (BOARD-003). */
+/** A piece in a square. */
+export interface Placed {
+  readonly body: PieceId;
+  readonly chart: BoardChart;
+  readonly sign: Sign;
+}
+
+/**
+ * Why a piece cannot go to a square with the current pieces and dates (BOARD-003). `Blocked` of
+ * `src/solver` fits.
+ */
 export type SquareReason =
-  | {
-      readonly kind: "staysNearSun";
-      readonly body: "mercury" | "venus";
-      readonly degrees: number;
-    }
-  | { readonly kind: "notOnTheseDates"; readonly piece: PieceId; readonly sign: SignNumber }
-  | {
-      readonly kind: "linkedCharts";
-      readonly piece: PieceId;
-      readonly signInD1: SignNumber;
-      readonly chart: "D9" | "D10";
-    }
-  | { readonly kind: "withOtherPieces" };
+  /** Where the piece stands in these charts leaves other squares for it in this one. */
+  | { readonly kind: "linkedChart"; readonly charts: readonly BoardChart[] }
+  /** The two are never further apart than this. */
+  | { readonly kind: "staysNear"; readonly body: PieceId; readonly degrees: number }
+  /** `visits` are the signs it does reach. */
+  | { readonly kind: "notInRange"; readonly visits: readonly Sign[] }
+  /** The other pieces have no match among themselves, wherever this one goes. */
+  | { readonly kind: "othersNeverMeet" }
+  /** Each of these alone never meets this square. */
+  | { readonly kind: "neverWith"; readonly pieces: readonly Placed[] }
+  /** Each other piece meets this square at some time, but never all at once. */
+  | { readonly kind: "neverWithAll" };
 
 /** A small change to a board that opens up times (SOLVE-006). */
 export type BoardChange =
@@ -133,7 +143,7 @@ export interface Phrasebook {
   // Board and search
   /** All the changes are made together. */
   suggestion(changes: readonly BoardChange[], count: number): string;
-  whyUnavailable(reason: SquareReason): string;
+  whyUnavailable(square: Placed, reason: SquareReason): string;
   placement(piece: PieceId, chart: BoardChart, sign: SignNumber, wish: Wish): string;
 
   // Well-known people
