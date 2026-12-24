@@ -117,7 +117,7 @@ function roomInside(sky: Sky, body: Body, arc: Arc, at: UtcMs): number {
 }
 
 /** The most a body can stray outside the longitudes at the two ends of a step, in mas. */
-function largestStray(stepMs: number): number {
+export function largestStray(stepMs: number): number {
   if (stepMs <= 1) return 0; // There is no instant in between.
   const curve = (MAX_ACCELERATION * (stepMs / DAY_MS) ** 2) / 8;
   return stepMs <= FINE_STEP_MS ? curve : curve + ROUGHNESS_MAS;
