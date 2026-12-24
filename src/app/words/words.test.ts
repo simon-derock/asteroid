@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { type AllowedText, textProblems } from "../../present/index.ts";
 import { en } from "./en.ts";
 import { ta } from "./ta.ts";
 
 /** Every text in a language file. Functions are called with numbers, which belong to neither. */
 function texts(value: unknown, path = ""): readonly (readonly [string, string])[] {
-  if (typeof value === "string") return [[path, value]];
+  if (typeof value === "string" || typeof value === "number") return [[path, String(value)]];
   if (typeof value === "function")
     return texts(value(path.endsWith("clock") ? "07:12" : 7, 12, 5, 2027), path);
   if (typeof value !== "object" || value === null) return [];
@@ -19,6 +20,28 @@ describe("words", () => {
   it("L10N-001 has no Latin letters in Tamil and no Tamil letters in English", () => {
     for (const [path, text] of own(texts(ta))) expect(text, path).not.toMatch(/[A-Za-z]/);
     for (const [path, text] of own(texts(en))) expect(text, path).not.toMatch(/\p{Script=Tamil}/u);
+  });
+
+  it("POS-007 holds no negative and no guaranteeing word in either language", () => {
+    const allowed: readonly AllowedText[] = [
+      {
+        language: "en",
+        text: "it promises nothing",
+        reason: "About says that the app gives no promise.",
+      },
+      {
+        language: "ta",
+        text: "எதற்கும் வாக்குறுதி தருவதில்லை",
+        reason: "About says that the app gives no promise.",
+      },
+    ];
+    for (const [language, words] of Object.entries({ en, ta })) {
+      for (const [path, text] of own(texts(words))) {
+        expect(textProblems(text, language as "en" | "ta", allowed), `${language}${path}`).toEqual(
+          [],
+        );
+      }
+    }
   });
 
   it("L10N-001 names the other language in its own letters, so people can find it", () => {

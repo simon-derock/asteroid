@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Board, Engine, SearchEvent } from "../../present/contract.ts";
+import { termsIn } from "../../present/terms.ts";
 import { createFakeEngine } from "./engine.ts";
-import { fakeTerms } from "./terms.ts";
 
 const WHEN = { from: "2027-01-01", to: "2027-12-31" };
 
@@ -83,6 +83,7 @@ describe("fake engine", () => {
     const { engine } = await start();
     const [place] = await engine.findPlaces("London");
     if (!place) throw new Error("the fake has no London");
+    // An invented birth, on a night when the clocks went back.
     const birth = { place, when: { date: "2001-10-28", time: "01:30" } };
     const question = await engine.chart(birth);
     if (question.kind !== "timeQuestion") throw new Error("no question");
@@ -94,7 +95,7 @@ describe("fake engine", () => {
 
   it("the stand-in glossary fills the shape of the real one", () => {
     for (const language of ["ta", "en"] as const) {
-      const { signs, nakshatras } = fakeTerms(language);
+      const { signs, nakshatras } = termsIn(language);
       expect(signs).toHaveLength(12);
       expect(new Set(signs.map((s) => s.short)).size).toBe(12);
       expect(nakshatras).toHaveLength(27);

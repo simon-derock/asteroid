@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import type { Engine, Language } from "../present/contract.ts";
+import type { Terms } from "../present/terms.ts";
 import { source } from "./engine.ts";
-import type { Terms } from "./terms.ts";
 import { type Words, wordsIn } from "./words/index.ts";
 
 export interface Ui {

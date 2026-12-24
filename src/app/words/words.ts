@@ -56,6 +56,8 @@ export interface Words {
   readonly board: {
     readonly title: string;
     readonly charts: string;
+    /** In a list of charts, where many readers of English look for the number. */
+    readonly chartOption: (name: string, code: string) => string;
     readonly chart: (name: string) => string;
     readonly tray: string;
     /** In the middle of an empty board, where the date will be. */

@@ -1,17 +1,10 @@
+import { tamilPartOfDay } from "../../present/terms.ts";
 import type { Words } from "./words.ts";
 
 const times = (count: number): string => (count === 1 ? "1 முறை" : `${count} முறை`);
 
-/** The same words for the parts of the day as `tamilPartOfDay` in src/present/terms.ts. */
-function partOfDay(hour: number): string {
-  if (hour < 3) return "நள்ளிரவு";
-  if (hour < 6) return "அதிகாலை";
-  if (hour < 12) return "காலை";
-  if (hour < 16) return "பகல்";
-  return hour < 19 ? "மாலை" : "இரவு";
-}
-
-const twelve = (hour: number): string => `${partOfDay(hour)} ${hour % 12 === 0 ? 12 : hour % 12}`;
+const twelve = (hour: number): string =>
+  `${tamilPartOfDay(hour)} ${hour % 12 === 0 ? 12 : hour % 12}`;
 
 export const ta: Words = {
   appName: "ஆஸ்டிராய்டு",
@@ -72,6 +65,7 @@ export const ta: Words = {
   board: {
     title: "கிரகங்களை வையுங்கள். நாளைக் காணுங்கள்.",
     charts: "கட்டங்கள்",
+    chartOption: (name) => name,
     chart: (name) => `${name} கட்டம்`,
     tray: "கிரகங்கள்",
     courtyard: "நாள் இங்கே தோன்றும்",

@@ -62,6 +62,7 @@ export const en: Words = {
   board: {
     title: "Place the planets. Find the date.",
     charts: "Charts",
+    chartOption: (name, code) => `${name} (${code})`,
     chart: (name) => `${name} chart`,
     tray: "Planets",
     courtyard: "Your date appears here",

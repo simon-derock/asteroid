@@ -47,7 +47,7 @@ export function ChartFigure({
         <select id={id} value={chart} onChange={(e) => setChart(e.target.value as ViewChart)}>
           {CHARTS.map((one) => (
             <option key={one} value={one}>
-              {terms.charts[one]}
+              {words.board.chartOption(terms.charts[one], one)}
             </option>
           ))}
         </select>
