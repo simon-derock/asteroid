@@ -8,15 +8,30 @@ const EFFECTS = ["supports", "weakens", "neutral"] as const;
 /** What a match means. Only support may be shown to users (POS-001); the rest orders results. */
 export type Effect = (typeof EFFECTS)[number];
 
+/** Text in Tamil and in English. */
+interface InBoth {
+  readonly ta: string;
+  readonly en: string;
+}
+
 interface RuleBase {
   /** Permanent, such as `yoga.gajakesari.a`. */
   readonly id: string;
-  readonly name: { readonly ta: string; readonly en: string };
-  readonly source: { readonly text: string; readonly verse: string };
+  readonly name: InBoth;
+  readonly source: {
+    readonly text: string;
+    readonly verse: string;
+    /** The scanned page. */
+    readonly link?: string;
+  };
   /** Which reading this is. Sources that disagree become separate rules (RULE-006). */
   readonly variant: string;
   readonly effect: Effect;
+  /** What it says, in our own words. */
+  readonly explanation?: InBoth;
   readonly when: Condition;
+  /** Doubts for the reviewer, and what the verse asks for that a condition cannot test. */
+  readonly notes: readonly string[];
   readonly examples: readonly Example[];
 }
 
@@ -28,6 +43,7 @@ export interface ApprovedRule extends RuleBase {
   readonly status: "approved";
   /** The astrologer who approved it. */
   readonly approvedBy: string;
+  readonly explanation: InBoth;
 }
 
 export type Rule = DraftRule | ApprovedRule;
@@ -90,57 +106,86 @@ function claim(
 
 function readRule(reader: Reader, data: unknown, path: string): Rule | undefined {
   const at = (key: string): string => join(path, key);
-  const fields = reader.record(data, path, RULE_KEYS, ["approvedBy"]);
+  const fields = reader.record(data, path, RULE_KEYS, ["approvedBy", "explanation", "notes"]);
   if (fields === undefined) return undefined;
   const id = reader.text(fields.id, at("id"));
   if (id !== undefined && !ID.test(id)) {
     reader.reject(at("id"), "expected lower-case parts joined by dots, such as yoga.gajakesari.a");
   }
   const name = readTexts(reader, fields.name, at("name"), ["ta", "en"]);
-  const source = readTexts(reader, fields.source, at("source"), ["text", "verse"]);
+  const source = readTexts(reader, fields.source, at("source"), ["text", "verse"], ["link"]);
+  if (source?.link !== undefined && !source.link.startsWith("https://")) {
+    reader.reject(at("source.link"), "expected an https address");
+  }
   const variant = reader.text(fields.variant, at("variant"));
   const effect = reader.oneOf(fields.effect, at("effect"), EFFECTS);
+  const explanation =
+    fields.explanation === undefined
+      ? undefined
+      : readTexts(reader, fields.explanation, at("explanation"), ["ta", "en"]);
   const when = readCondition(reader, fields.when, at("when"));
+  const notes = reader.list(
+    fields.notes ?? [],
+    at("notes"),
+    (item, where) => reader.text(item, where),
+    0,
+  );
   const examples = reader.list(fields.examples, at("examples"), (item, where) =>
     readExample(reader, item, where),
   );
   const status = reader.oneOf(fields.status, at("status"), ["draft", "approved"]);
-  const approval = readApproval(reader, status, fields.approvedBy, source?.verse, at);
-  if (!id || !name || !source || !variant || !effect || !when || !examples || !approval)
+  if (!id || !name || !source || !variant || !effect || !when || !notes || !examples || !status) {
     return undefined;
-  return { id, name, source, variant, effect, when, examples, ...approval };
+  }
+  const draft: DraftRule = {
+    id,
+    name,
+    source,
+    variant,
+    effect,
+    ...(explanation === undefined ? {} : { explanation }),
+    when,
+    notes,
+    examples,
+    status: "draft",
+  };
+  if (status === "approved") return approve(reader, draft, fields.approvedBy, at);
+  if (fields.approvedBy === undefined) return draft;
+  return reader.reject(at("approvedBy"), "a draft has no approver");
 }
 
-function readApproval(
+/** What a draft may still leave open, an approved rule may not (RULE-005). */
+function approve(
   reader: Reader,
-  status: Rule["status"] | undefined,
+  draft: DraftRule,
   approvedBy: unknown,
-  verse: string | undefined,
   at: (key: string) => string,
-): Pick<DraftRule, "status"> | Pick<ApprovedRule, "status" | "approvedBy"> | undefined {
-  if (status === undefined) return undefined;
-  if (status === "draft") {
-    if (approvedBy === undefined) return { status };
-    return reader.reject(at("approvedBy"), "a draft has no approver");
-  }
-  if (verse !== undefined && UNSETTLED_VERSE.test(verse)) {
+): ApprovedRule | undefined {
+  const approver = reader.text(approvedBy, at("approvedBy"));
+  const { explanation, notes, source } = draft;
+  if (UNSETTLED_VERSE.test(source.verse)) {
     reader.reject(at("source.verse"), "an approved rule needs its verse");
   }
-  const approver = reader.text(approvedBy, at("approvedBy"));
-  return approver === undefined ? undefined : { status, approvedBy: approver };
+  if (notes.length > 0) reader.reject(at("notes"), "an approved rule has no open notes");
+  if (explanation === undefined) {
+    return reader.reject(at("explanation"), "an approved rule needs one");
+  }
+  return approver ? { ...draft, explanation, status: "approved", approvedBy: approver } : undefined;
 }
 
-function readTexts<Key extends string>(
+function readTexts<Key extends string, Extra extends string = never>(
   reader: Reader,
   data: unknown,
   path: string,
   keys: readonly Key[],
-): Readonly<Record<Key, string>> | undefined {
-  const fields = reader.record(data, path, keys);
+  optional: readonly Extra[] = [],
+): Readonly<Record<Key, string> & Partial<Record<Extra, string>>> | undefined {
+  const fields = reader.record(data, path, keys, optional);
   if (fields === undefined) return undefined;
-  const texts = keys.map((key) => [key, reader.text(fields[key], join(path, key))] as const);
+  const given = [...keys, ...optional.filter((key) => fields[key] !== undefined)];
+  const texts = given.map((key) => [key, reader.text(fields[key], join(path, key))] as const);
   if (texts.some(([, text]) => text === undefined)) return undefined;
-  return Object.fromEntries(texts) as Record<Key, string>;
+  return Object.fromEntries(texts) as Record<Key, string> & Partial<Record<Extra, string>>;
 }
 
 function readExample(reader: Reader, data: unknown, path: string): Example | undefined {
