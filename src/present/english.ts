@@ -59,7 +59,8 @@ function ordinal(value: number): string {
 }
 
 function clock(minute: number): string {
-  return `${two(Math.floor(minute / 60))}:${two(minute % 60)}`;
+  const hour = Math.floor(minute / 60);
+  return `${hour % 12 || 12}:${two(minute % 60)} ${hour < 12 ? "am" : "pm"}`;
 }
 
 const date: Phrasebook["date"] = ({ year, month: number, day }) =>

@@ -100,12 +100,12 @@ describe("PAN-006 limbs with the time they last", () => {
     };
     const view = dayView(input, INDIA, "en");
     // SPEC.md section 20: Pournami ends at 06:58:14 and Thiruvathirai at 01:47:17 the next day.
-    expect(view.tithi[0]).toMatchObject({ name: "Pournami", span: "until 06:58" });
+    expect(view.tithi[0]).toMatchObject({ name: "Pournami", span: "until 6:58 am" });
     expect(view.tithi[1]).toMatchObject({ name: "Theipirai Prathamai" });
-    expect(view.tithi[1]?.span).toMatch(/^from 06:58 to 25 December, \d\d:\d\d$/);
+    expect(view.tithi[1]?.span).toMatch(/^from 6:58 am to 25 December, \d+:\d\d [ap]m$/);
     expect(view.nakshatra[0]).toMatchObject({
       name: "Thiruvathirai",
-      span: "until 25 December, 01:47",
+      span: "until 25 December, 1:47 am",
     });
     expect([view.yoga[0]?.name, view.karana[0]?.name]).toEqual(["Shukla", "Bava"]);
     expect(dayView(input, INDIA, "ta").nakshatra[0]).toMatchObject({
@@ -117,14 +117,16 @@ describe("PAN-006 limbs with the time they last", () => {
   it("changes its words exactly when a limb begins", () => {
     const span = interval(utcMs(10 * HOUR), utcMs(12 * HOUR));
     const at = (now: number) => spanText(span, utcMs(now), () => 0, phrasesIn("en"));
-    expect(at(10 * HOUR - 1)).toBe("from 10:00 to 12:00");
-    expect(at(10 * HOUR)).toBe("until 12:00");
-    expect(at(10 * HOUR + 1)).toBe("until 12:00");
+    expect(at(10 * HOUR - 1)).toBe("from 10:00 am to 12:00 pm");
+    expect(at(10 * HOUR)).toBe("until 12:00 pm");
+    expect(at(10 * HOUR + 1)).toBe("until 12:00 pm");
   });
 
   it("adds the year only when it is another one", () => {
     const span = interval(india("2026-12-31T23:00"), india("2027-01-01T01:30"));
-    expect(spanText(span, span.start, INDIA, phrasesIn("en"))).toBe("until 1 January 2027, 01:30");
+    expect(spanText(span, span.start, INDIA, phrasesIn("en"))).toBe(
+      "until 1 January 2027, 1:30 am",
+    );
   });
 });
 
@@ -171,7 +173,7 @@ describe("limits that a day always shows", () => {
     const [fact] = birthDay(india("2026-12-24T06:25"), "en").facts;
     expect(fact).toEqual({
       id: "nearSunrise",
-      text: "This time is within 5 minutes of sunrise (06:27), so both possible Tamil days are shown: Wednesday, Margazhi 8 or Thursday, Margazhi 9.",
+      text: "This time is within 5 minutes of sunrise (6:27 am), so both possible Tamil days are shown: Wednesday, Margazhi 8 or Thursday, Margazhi 9.",
     });
     const after = birthDay(india("2026-12-24T06:31"), "en").facts[0];
     expect(after?.text).toBe(fact?.text);
@@ -225,10 +227,10 @@ describe("TIME-002 a time that a clock change repeated or skipped", () => {
   it("asks, and names its answers as InstantMatch does", () => {
     expect(timeQuestion("repeated", 90, "en")).toEqual({
       kind: "timeQuestion",
-      text: "Clocks were moved back on this date, so 01:30 came twice. Which one is it?",
+      text: "Clocks were moved back on this date, so 1:30 am came twice. Which one is it?",
       choices: [
-        { id: "first", label: "The first 01:30, before clocks were moved back" },
-        { id: "second", label: "The second 01:30, after clocks were moved back" },
+        { id: "first", label: "The first 1:30 am, before clocks were moved back" },
+        { id: "second", label: "The second 1:30 am, after clocks were moved back" },
       ],
     });
     const { choices } = timeQuestion("skipped", 150, "ta");
@@ -277,8 +279,12 @@ describe("the chart", () => {
 
   it("CHART-004 says how long the Lagnam holds", () => {
     expect(view.holds.map(({ id }) => id)).toEqual(["holds.D1.lagnam", "holds.D9.lagnam"]);
-    expect(view.holds[0]?.text).toMatch(/^The Lagnam holds from \d\d:\d\d to \d\d:\d\d\.$/);
-    expect(view.holds[1]?.text).toMatch(/^The D9 Lagnam holds from \d\d:\d\d to \d\d:\d\d\.$/);
+    expect(view.holds[0]?.text).toMatch(
+      /^The Lagnam holds from \d+:\d\d [ap]m to \d+:\d\d [ap]m\.$/,
+    );
+    expect(view.holds[1]?.text).toMatch(
+      /^The D9 Lagnam holds from \d+:\d\d [ap]m to \d+:\d\d [ap]m\.$/,
+    );
   });
 
   it("VARGA-003 and CHART-005 always note how fast D60 and the dasa dates move", () => {
@@ -388,8 +394,8 @@ describe("POS-008 the app shows the good windows only", () => {
     };
     expect(goodWindows([window], INDIA, "en")[0]).toMatchObject({
       day: "Thursday, 24 December 2026",
-      start: "22:30",
-      end: "25 December, 01:05",
+      start: "10:30 pm",
+      end: "25 December, 1:05 am",
       length: "2 hours 35 minutes",
       highlights: [],
       facts: [],
