@@ -35,8 +35,7 @@ describe("SOLVE-009 working ahead", () => {
 
   it("BUD-004 takes the years around now first", () => {
     const { asked, index } = watched();
-    const steps = preparing(index, utcMs(NOW));
-    for (let i = 0; i < 300; i++) steps.next();
+    for (const _ of preparing(index, utcMs(NOW)).near);
     // A block of the index can begin some years before the first one that is wanted.
     const isNear = (at: number) => at > Date.UTC(2020, 0, 1) && at < Date.UTC(2046, 0, 1);
     expect(asked.length).toBeGreaterThan(1000);
@@ -45,7 +44,7 @@ describe("SOLVE-009 working ahead", () => {
 
   it("BUD-003 BUD-004 leaves no planet to calculate for squares and searches", () => {
     const { asked, index } = watched();
-    for (const _ of preparing(index, utcMs(NOW)));
+    for (const _ of preparing(index, utcMs(NOW)).far);
     asked.length = 0;
     const sources = sourcesAt(index);
     const within = windowsOf([sky.range]);
@@ -63,7 +62,7 @@ describe("SOLVE-009 working ahead", () => {
 
   it("starts from any clock, also one that is decades off", () => {
     for (const now of [0, Date.UTC(1890, 0, 1), Date.UTC(2150, 0, 1)]) {
-      expect(preparing(openIndex(sky), utcMs(now)).next().done).toBe(false);
+      expect(preparing(openIndex(sky), utcMs(now)).near.next().done).toBe(false);
     }
   });
 

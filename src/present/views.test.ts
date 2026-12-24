@@ -393,6 +393,7 @@ describe("POS-008 the app shows the good windows only", () => {
       findings: [],
     };
     expect(goodWindows([window], INDIA, "en")[0]).toMatchObject({
+      date: "2026-12-24",
       day: "Thursday, 24 December 2026",
       start: "10:30 pm",
       end: "25 December, 1:05 am",
@@ -495,6 +496,7 @@ describe("FAME-005 what is shared with a well-known person", () => {
       { ta: "கவிஞர்", en: "poet" },
       { ta: "நடிகர்", en: "actor" },
     ],
+    born: "1901-02-03",
   };
   const source = { ta: "விக்கித்தரவு", en: "Wikidata" };
   const rarity = { have: 1, known: 100 };
@@ -505,6 +507,7 @@ describe("FAME-005 what is shared with a well-known person", () => {
     expect(sharedView(input, "en")).toEqual({
       id: "Q1",
       person: "Someone",
+      born: "3 February 1901",
       known: "poet, actor",
       shared: "In both charts, Jupiter is in Kadagam",
       rarity: "1 in 100 people in this collection",

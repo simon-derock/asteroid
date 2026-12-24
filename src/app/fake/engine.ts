@@ -195,6 +195,7 @@ export function createFakeEngine(pace = 25): Engine {
       endUtc: span.end,
       day: longDate(start.date),
       start: words().clock(start.time),
+      date: start.date,
       end:
         end.date === start.date
           ? words().clock(end.time)
@@ -558,7 +559,8 @@ export function createFakeEngine(pace = 25): Engine {
     },
     squares: async (board, body) => squaresOf(board, body),
     search,
-    async *openingTimes(board, owner, signal) {
+    async *openingTimes([board], owner, signal) {
+      if (!board) return;
       // An invented rule: morning hours on every ninth day, moved by the owner's nakshatra.
       let sent = 0;
       for (let day = owner.nakshatra % 9; sent < 12; day += 9) {
@@ -588,6 +590,7 @@ export function createFakeEngine(pace = 25): Engine {
       return PEOPLE.map((p, index) => ({
         id: `invented-${index}`,
         person: say(p.person),
+        born: say(SOURCE),
         known: say(p.known),
         shared: say(p.shared),
         rarity: say(p.rarity),

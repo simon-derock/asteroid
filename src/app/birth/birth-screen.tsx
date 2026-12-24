@@ -68,7 +68,12 @@ export function BirthScreen({
             <ChartFigure
               view={value}
               title={shortDate(words, birth.when.date)}
-              text={`${words.clock(birth.when.time)}, ${birth.place.name}`}
+              text={
+                <>
+                  {`${words.clock(birth.when.time)}, `}
+                  <span lang={birth.place.nameLanguage}>{birth.place.name}</span>
+                </>
+              }
             />
             <SaveBox birth={birth} />
           </div>

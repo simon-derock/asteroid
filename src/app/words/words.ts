@@ -167,6 +167,8 @@ export interface Words {
     readonly boardTitle: string;
     readonly next: string;
     readonly position: (index: number, count: number) => string;
+    /** `date` is written by the engine. */
+    readonly born: (date: string) => string;
   };
 
   readonly day: {

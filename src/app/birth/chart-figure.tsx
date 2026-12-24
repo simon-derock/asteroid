@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import type { ChartView, PieceView, ViewChart } from "../../present/contract.ts";
 import { Ring } from "../board/ring.tsx";
 import { Token } from "../board/token.tsx";
@@ -32,7 +32,7 @@ export function ChartFigure({
 }: {
   readonly view: ChartView;
   readonly title: string;
-  readonly text: string;
+  readonly text: ReactNode;
 }) {
   const { words, terms } = useUi();
   const id = useId();

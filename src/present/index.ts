@@ -9,6 +9,7 @@ export {
   type Finding,
   type LimitFinding,
   letThrough,
+  plainFact,
   type RuleFinding,
   type Shown,
 } from "./door.ts";

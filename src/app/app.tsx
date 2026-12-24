@@ -162,7 +162,7 @@ function Screens({
         linkBroken={linkBroken}
         onGame={onGame}
         onOpenDay={(window) => {
-          setDate(wallClock(window.startUtc, place.zone).date);
+          setDate(window.date);
           location.hash = ADDRESS.day;
           scrollTo(0, 0);
         }}

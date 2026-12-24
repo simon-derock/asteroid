@@ -215,6 +215,8 @@ function limit(value: PracticalLimit): string {
       return `சென்னையில் தமிழ்த் தேதி ${tamilDate(value.month, value.day)}.`;
     case "noLagnam":
       return "வட, தென் துருவங்களுக்கு இவ்வளவு அருகில் உள்ள ஊர்களுக்கு லக்னம் காட்டப்படுவதில்லை.";
+    case "noOpeningRule":
+      return "கடை திறப்பதற்கான விதி எதையும் ஜோதிடர் எவரும் இன்னும் அங்கீகரிக்கவில்லை. எனவே இங்கே எந்த விதியும் பயன்படுத்தப்படவில்லை.";
     case "d60Lagnam":
       return `${beforeNoun("D60")} லக்னம் சுமார் 2 நிமிடங்களுக்கு ஒருமுறை மாறும்.`;
     case "dasaDates":

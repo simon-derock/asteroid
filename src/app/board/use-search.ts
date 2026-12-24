@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type {
   Board,
+  PlainFact,
   SearchEvent,
   SquaresView,
   Suggestion,
@@ -16,9 +17,11 @@ export interface Found {
   /** From 0 to 1. */
   readonly done: number;
   readonly suggestions: readonly Suggestion[];
+  /** About the whole result, also when it is empty. */
+  readonly facts: readonly PlainFact[];
 }
 
-const NOTHING: Found = { windows: [], state: "idle", done: 0, suggestions: [] };
+const NOTHING: Found = { windows: [], state: "idle", done: 0, suggestions: [], facts: [] };
 /** Lets a drag or a quick second tap settle before the old search is thrown away. */
 const SETTLE_MS = 80;
 
@@ -54,7 +57,7 @@ export function useSearch(boards: readonly Board[], purpose: Purpose): Found & {
     const run = async (): Promise<void> => {
       const events: AsyncIterable<SearchEvent> =
         purpose.kind === "opening"
-          ? engine.openingTimes(first, { nakshatra: purpose.nakshatra }, control.signal)
+          ? engine.openingTimes(boards, { nakshatra: purpose.nakshatra }, control.signal)
           : engine.search(boards, control.signal);
       try {
         for await (const event of events) {
@@ -63,7 +66,10 @@ export function useSearch(boards: readonly Board[], purpose: Purpose): Found & {
             windows.push(event.window);
             show({});
           } else if (event.kind === "progress") show({ done: event.done });
-          else show({ state: "finished", done: 1, suggestions: event.suggestions });
+          else {
+            const { suggestions, facts = [] } = event;
+            show({ state: "finished", done: 1, suggestions, facts });
+          }
         }
       } catch {
         if (!control.signal.aborted) show({ state: "failed" });

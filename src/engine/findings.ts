@@ -1,4 +1,4 @@
-import type { Finding } from "../present/index.ts";
+import type { Finding, JudgedCondition } from "../present/index.ts";
 import {
   type ApprovedRule,
   type Condition,
@@ -25,8 +25,9 @@ export function findingsAt({ index, rules }: Loaded, site: Site, at: UtcMs): rea
 }
 
 /**
- * What can be said about a whole window. A rule is left out when it, or a reason that would be
- * given for it, stops being true before the window ends (POS-003).
+ * What can be said about a whole window. A rule is left out when it stops holding before the end.
+ * If it holds but one of its reasons does not last, such as the first of two nakshatras that it
+ * allows, only the other reasons are given (POS-003).
  */
 export function findingsDuring(
   { rules }: Loaded,
@@ -35,13 +36,28 @@ export function findingsDuring(
   sources: Sources,
 ): readonly Finding[] {
   const whole = windowsOf([window]);
-  const lasts = (trace: Trace): boolean => {
-    const [only] = windowsWhere(asSeen(trace), whole, sources);
+  const lasts = (condition: Condition): boolean => {
+    const [only] = windowsWhere(condition, whole, sources);
     return only?.start === window.start && only.end === window.end;
   };
   return judgedAt(inGroup(rules, group, sources), sources, window.start)
-    .filter(({ trace }) => trace.holds && lasts(trace))
-    .map(asFinding);
+    .filter(({ rule, trace }) => trace.holds && lasts(rule.when))
+    .map(({ rule, trace }) => ({ kind: "rule", ...rule, trace: withLasting(trace, lasts) }));
+}
+
+/** The same trace, in which a leaf holds only if what was seen stays the same all the time. */
+function withLasting(trace: Trace, lasts: (seen: Condition) => boolean): JudgedCondition {
+  const part = (one: Trace): JudgedCondition => {
+    if (one.of.length > 0) return { ...one, of: one.of.map(part) };
+    return one.holds && lasts(asSeen(one)) ? one : { ...one, holds: false };
+  };
+  // The rule itself holds, also when it is a single leaf whose reason does not last.
+  return {
+    condition: { kind: "all" },
+    values: { kind: "parts" },
+    holds: trace.holds,
+    of: [part(trace)],
+  };
 }
 
 interface Judged {
@@ -50,7 +66,7 @@ interface Judged {
 }
 
 /** Without what a rule asks for, such as a Lagnam near the poles, it cannot be judged. */
-function inGroup(
+export function inGroup(
   rules: readonly ApprovedRule[],
   group: RuleGroup,
   sources: Sources,
@@ -69,24 +85,21 @@ function judgedAt(rules: readonly ApprovedRule[], sources: Sources, at: UtcMs): 
 const asFinding = ({ rule, trace }: Judged): Finding => ({ kind: "rule", ...rule, trace });
 
 /**
- * The condition with everything fixed that a reason names: where the rule allows four houses, only
- * the one that was seen. While it holds, the rule holds, and so does every reason given for it.
+ * A leaf with everything fixed that its reason names: where it allows four houses, only the one
+ * that was seen, and the planets that were lords. While it holds, the reason is true.
  */
 function asSeen(trace: Trace): Condition {
-  const { lords = [] } = trace;
-  if (lords.length === 0) return partAsSeen(trace);
-  const rules = lords.map(
+  const rules = (trace.lords ?? []).map(
     ({ house, planet }): Condition => ({ kind: "ownsHouse", body: planet, houses: [house] }),
   );
-  return and(partAsSeen(trace), ...rules);
+  return and(valueAsSeen(trace), ...rules);
 }
 
-function partAsSeen({ condition, values, of }: Trace): Condition {
+function valueAsSeen({ condition, values }: Trace): Condition {
   switch (condition.kind) {
     case "all":
     case "any":
     case "atLeast":
-      return { kind: "all", of: of.filter(({ holds }) => holds).map(asSeen) };
     case "not":
     case "clearOfSun":
     case "aspects":

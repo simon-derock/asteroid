@@ -12,8 +12,8 @@ function skyAt(hour: number): "night" | "dawn" | "day" | "dusk" {
 /** The date in the middle of the board, like a page of a tear-off calendar. */
 export function DatePage({ window, zone }: { readonly window: WindowView; readonly zone: string }) {
   const { words } = useUi();
-  const { date, hour } = wallClock(window.startUtc, zone);
-  const { year, month, day, weekday } = partsOf(date);
+  const { hour } = wallClock(window.startUtc, zone);
+  const { year, month, day, weekday } = partsOf(window.date);
   return (
     <div className={`page sky-${skyAt(hour)}`} key={window.id}>
       <span className="page-weekday">{words.weekdays[weekday]}</span>

@@ -49,6 +49,8 @@ export interface PlainFact {
 export interface PlaceChoice {
   readonly id: string;
   readonly name: string;
+  /** Set only when no name is recorded in the chosen language, so `name` is in another one. */
+  readonly nameLanguage?: Language;
   /** District, state and country, to tell two places with one name apart. */
   readonly detail: string;
   readonly latitude: number;
@@ -178,6 +180,9 @@ export interface WindowView {
   readonly start: string;
   readonly end: string;
   readonly length: string;
+  /** The local date of the start, `YYYY-MM-DD`. */
+  readonly date: string;
+  /** The same date, written for the reader. */
   readonly day: string;
   readonly highlights: readonly Highlight[];
   readonly facts: readonly PlainFact[];
@@ -199,12 +204,16 @@ export type SearchEvent =
       readonly kind: "finished";
       readonly total: number;
       readonly suggestions: readonly Suggestion[];
+      /** What the reader should know about the whole result, also when it is empty (POS-005). */
+      readonly facts?: readonly PlainFact[];
     };
 
 /** One thing shared with one well-known person (FAME-001, FAME-005). */
 export interface SharedView {
   readonly id: string;
   readonly person: string;
+  /** The recorded date of birth, written for the reader. Some records are uncertain. */
+  readonly born: string;
   readonly known: string;
   readonly shared: string;
   /** Such as "1 in 100 people in this collection". */
@@ -229,9 +238,9 @@ export interface Engine {
   squares(board: Board, body: Placement["body"]): Promise<SquaresView>;
   /** A time fits when it fits any of the boards. They share one place and one date range. */
   search(boards: readonly Board[], signal: AbortSignal): AsyncIterable<SearchEvent>;
-  /** Good times for opening a shop or business (MUH-001). */
+  /** Good times for opening a shop or business (MUH-001). The boards are as in `search`. */
   openingTimes(
-    board: Board,
+    boards: readonly Board[],
     owner: { readonly nakshatra: number },
     signal: AbortSignal,
   ): AsyncIterable<SearchEvent>;
