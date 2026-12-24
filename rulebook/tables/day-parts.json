@@ -1,0 +1,23 @@
+{
+  "id": "dayParts.v1",
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.62-65",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n429"
+  },
+  "status": "draft",
+  "notes": [
+    "For the engine only, to leave times out. Never shown to users (POS-008).",
+    "Daytime is cut into 8 equal parts; the number is the part, Sunday first. The English part prints clock times for a day from 6 to 6.",
+    "Rahu Kalam is not in the verses. It comes from the translator's footnote on page 176, which calls it harmful for all good business.",
+    "The verse calls Gulika a serious fault. The translator's footnote says it does no harm, and page 192 of the English part names buying and selling as suitable for it.",
+    "Ardhapraharam and Kalan are in the verses but hardly appear in present-day almanacs."
+  ],
+  "values": {
+    "rahuKalam": [8, 2, 7, 5, 6, 4, 3],
+    "yamagandam": [5, 4, 3, 2, 1, 7, 6],
+    "gulika": [7, 6, 5, 4, 3, 2, 1],
+    "ardhapraharam": [4, 3, 2, 1, 7, 6, 5],
+    "kalan": [1, 7, 6, 5, 4, 3, 2]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "nature.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "2.5",
+    "link": "https://archive.org/details/b2488442x/page/n55"
+  },
+  "status": "draft",
+  "notes": [
+    "The waning Moon is malefic, and so is Mercury while with a malefic. The rules here take Mercury, Jupiter and Venus as benefic, as the notes to 13.2 and 13.9 do, and say so when it matters.",
+    "Rahu and Ketu are not in this stanza."
+  ],
+  "values": {
+    "benefic": ["mercury", "jupiter", "venus"],
+    "malefic": ["sun", "mars", "saturn"],
+    "changing": ["moon"]
+  }
+}
