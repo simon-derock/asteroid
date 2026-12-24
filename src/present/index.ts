@@ -13,3 +13,5 @@ export { strayWords } from "./script.ts";
 export type { HouseOrigin, LimbName, SkyFact, WithheldFact } from "./sky-facts.ts";
 export { type AcceptedNames, acceptedNames } from "./spellings.ts";
 export { type PieceId, type Terms, termsIn } from "./terms.ts";
+export { type TextProblem, textProblems } from "./text-check.ts";
+export { ALLOWED_TEXTS, type AllowedText } from "./word-list.ts";
