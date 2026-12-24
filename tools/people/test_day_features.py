@@ -7,12 +7,12 @@ import numpy as np
 import pytest
 from day_features import (
     BODIES,
-    D9_PART,
     GUARD,
     NAKSHATRA,
     SIGN,
     Positions,
     Span,
+    check,
     features,
     julian_day,
     steady_part,
@@ -55,35 +55,26 @@ def test_fame_003_a_part_counts_only_with_room_at_both_borders(
     assert steady_part(np.array([samples]), SIGN).tolist() == [expected]
 
 
-def test_fame_003_every_reported_sign_holds_at_every_moment_of_the_day(
-    positions: Positions,
-) -> None:
-    """FAME-003 compared with a slow check of the exact definitions every ten minutes."""
+def test_fame_003_every_reported_sign_holds_during_the_whole_day(positions: Positions) -> None:
+    """FAME-003"""
     pick = random.Random(20261224)
     first, last = date(1850, 1, 1).toordinal(), date(2008, 12, 31).toordinal()
-    starts = [julian_day(date.fromordinal(pick.randint(first, last))) for _ in range(150)]
-    spans = [
-        Span(start - pick.uniform(0, 0.6), start + 1 + pick.uniform(0, 0.6)) for start in starts
-    ]
+    starts = [julian_day(date.fromordinal(pick.randint(first, last))) for _ in range(200)]
+    spans = [Span(s - pick.uniform(0, 0.6), s + 1 + pick.uniform(0, 0.6)) for s in starts]
     found = features(positions, spans)
-    known = 0
-    for row, span in enumerate(spans):
-        moments = np.arange(span.start, span.end, 1 / 144)
-        for column, body in enumerate(BODIES):
-            longitude = positions.sidereal(body, moments)
-            signs = set((longitude // SIGN + 1).astype(int))
-            # SPEC.md section 7.1: movable signs start at themselves, fixed at the 9th, dual at the
-            # 5th. This is written out here instead of the shortcut that the builder uses.
-            sign, part = longitude // SIGN, longitude % SIGN // D9_PART
-            begin = (sign + np.choose((sign % 3).astype(int), [0, 8, 4])) % 12
-            d9_signs = set(((begin + part) % 12 + 1).astype(int))
-            for value, truth in (
-                (found.d1[row, column], signs),
-                (found.d9[row, column], d9_signs),
-            ):
-                assert value == 0 or truth == {value}, (body, span)
-                known += value > 0
-    assert known > 1500  # Otherwise "unknown" everywhere would pass.
+    # If most signs were called unknown, there would be fewer.
+    assert check(positions, spans, found) > 2000
+
+
+@pytest.mark.parametrize("chart", ["d1", "d9"])
+def test_the_check_notices_a_wrong_sign(positions: Positions, chart: str) -> None:
+    day = julian_day(date(2000, 6, 15))
+    found = features(positions, [Span(day, day + 1)])
+    signs, saturn = getattr(found, chart), BODIES.index("saturn")
+    assert signs[0, saturn] > 0
+    signs[0, saturn] = signs[0, saturn] % 12 + 1
+    with pytest.raises(ValueError, match="saturn"):
+        check(positions, [Span(day, day + 1)], found)
 
 
 def test_fame_003_a_day_is_too_long_for_the_moons_pada_and_almost_always_for_its_nakshatra(

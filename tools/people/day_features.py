@@ -51,6 +51,7 @@ PRECESSION = (5028.796195, 1.1054348, 0.00007964, -0.000023857, -0.0000000383)
 GUARD = 1 / 60
 SAMPLES = 5
 BLOCK = 400
+CHECK_BLOCK = 40
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,32 @@ def features(positions: Positions, spans: list[Span]) -> Features:
     return Features(
         *(np.concatenate([getattr(p, f) for p in parts]) for f in ("d1", "d9", "nakshatra"))
     )
+
+
+def check(positions: Positions, spans: list[Span], found: Features) -> int:
+    """Recomputes every reported sign from samples at most half an hour apart, the slow way.
+
+    Returns how many signs were checked, and raises when one of them does not hold.
+    """
+    checked = 0
+    for first in range(0, len(spans), CHECK_BLOCK):
+        some = spans[first : first + CHECK_BLOCK]
+        count = int(np.ceil(max(span.end - span.start for span in some) * 48)) + 1
+        moments = np.array([np.linspace(span.start, span.end, count) for span in some])
+        for column, body in enumerate(BODIES):
+            longitude = positions.sidereal(body, moments.ravel()).reshape(moments.shape)
+            sign = longitude // SIGN
+            # SPEC.md section 7.1: a movable sign starts at itself, a fixed one at the 9th from it
+            # and a dual one at the 5th. The fast way above uses a shortcut instead.
+            start = sign + np.choose((sign % 3).astype(np.int64), [0, 8, 4])
+            d9 = (start + longitude % SIGN // D9_PART) % 12
+            for reported, true in ((found.d1, sign), (found.d9, d9)):
+                told = reported[first : first + CHECK_BLOCK, column]
+                holds = (told == 0) | (true + 1 == told[:, None]).all(axis=1)
+                if not holds.all():
+                    raise ValueError(f"{body} changes sign during {some[int(np.argmin(holds))]}")
+                checked += int((told > 0).sum())
+    return checked
 
 
 def _block(positions: Positions, spans: list[Span]) -> Features:

@@ -1,0 +1,78 @@
+{
+  "id": "people",
+  "version": "1.0.0",
+  "file": "people.json",
+  "bytes": 437163,
+  "gzipBytes": 156864,
+  "sha256": "baf2b66bc60731b2b9ae0edc08ef72b8b62f411f8677c05c2980d53febc8f831",
+  "date": "2026-12-24",
+  "people": {
+    "total": 3703,
+    "tamil": 545,
+    "indian": 1558,
+    "world": 1600
+  },
+  "fewestLanguageEditions": {
+    "tamil": 8,
+    "indian": 15,
+    "world": 70
+  },
+  "certain": {
+    "D1 sun": 0.953,
+    "D1 moon": 0.461,
+    "D1 mars": 0.973,
+    "D1 mercury": 0.946,
+    "D1 jupiter": 0.994,
+    "D1 venus": 0.955,
+    "D1 saturn": 0.996,
+    "D1 rahu": 0.997,
+    "D9 sun": 0.628,
+    "D9 mars": 0.769,
+    "D9 mercury": 0.538,
+    "D9 jupiter": 0.931,
+    "D9 venus": 0.611,
+    "D9 saturn": 0.962,
+    "D9 rahu": 0.972
+  },
+  "signsCheckedEveryHalfHour": 46972,
+  "leftOut": {
+    "not known widely enough": 16639,
+    "no name in one of the languages": 1673,
+    "no exact date of birth": 472,
+    "a disputed date of birth": 232,
+    "a date of birth of unknown origin": 159,
+    "born before the positions begin": 96,
+    "removed": 50,
+    "crime, violence or pornography": 31,
+    "1 January, which often stands for an unknown day": 28,
+    "no occupation from the list": 23,
+    "a child": 7,
+    "a Tamil name in Latin letters": 3
+  },
+  "definitions": [
+    "ayanamsa.lahiri.v1",
+    "node.mean.v1",
+    "deltaT.v1"
+  ],
+  "sources": [
+    {
+      "name": "Wikidata",
+      "origin": "https://query.wikidata.org/sparql",
+      "licence": "CC0-1.0",
+      "terms": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "retrieved": "2026-12-24",
+      "answersSha256": "1a93eed3fe194e8d092efbc4252fdaf26d7ecaae836037eab3de9113f752c350"
+    },
+    {
+      "name": "NASA JPL DE440",
+      "origin": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440.bsp",
+      "sha256": "a4ce9bf9b3282becc9f4b2ac3cebe03a2ae7599981aabd7265fd8482fff7c4b5",
+      "licence": "Free to use, no fee",
+      "terms": "https://naif.jpl.nasa.gov/naif/rules.html"
+    }
+  ],
+  "builtWith": {
+    "skyfield": "1.55",
+    "numpy": "2.5.5"
+  }
+}
