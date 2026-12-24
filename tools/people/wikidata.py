@@ -110,6 +110,11 @@ def item(uri: str) -> str:
     return uri.rsplit("/", 1)[-1]
 
 
+def items(text: str) -> frozenset[str]:
+    """Q-numbers written with spaces between them."""
+    return frozenset(text.split())
+
+
 def batches(items: Sequence[str], size: int) -> Iterator[Sequence[str]]:
     for start in range(0, len(items), size):
         yield items[start : start + size]
