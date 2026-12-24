@@ -64,3 +64,12 @@ function isSavedChart(value: unknown): value is SavedChart {
     typeof chart.birth.place?.zone === "string"
   );
 }
+
+/** This device's storage, or an empty one that forgets when the browser blocks it. */
+export function deviceStore(): Store {
+  try {
+    return localStorage;
+  } catch {
+    return { getItem: () => null, setItem: () => undefined, removeItem: () => undefined };
+  }
+}
