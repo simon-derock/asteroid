@@ -270,6 +270,9 @@ export const weekdayTerm = (number: number): Bilingual => nth(WEEKDAYS, number, 
 export const tamilMonthTerm = (number: number): Bilingual =>
   nth(TAMIL_MONTHS, number, "Tamil month");
 
+/** Rules, by English name, that two source texts define the other way round (RULE-006). */
+export const NAMES_TEXTS_DISAGREE_ON: readonly string[] = ["Vesi Yoga", "Vasi Yoga"];
+
 export function sourceTitle(text: string): Bilingual {
   const title = Object.hasOwn(SOURCE_TITLES, text) ? SOURCE_TITLES[text] : undefined;
   if (title === undefined) throw new RangeError(`the glossary has no title for: ${text}`);

@@ -196,6 +196,26 @@ describe("POS-003 positive never means untrue", () => {
   });
 });
 
+describe("RULE-003 the explanation of a rule", () => {
+  it("follows what was seen in this chart", () => {
+    const explanation = { ta: "விளக்கம்.", en: "The text links this with a good name." };
+    expect(highlight({ ...gajakesari, explanation }, "en").reason).toBe(
+      "Jupiter is in the 4th house from the Moon. The text links this with a good name.",
+    );
+    expect(highlight({ ...gajakesari, explanation }, "ta").reason).toBe(
+      "சந்திரனுக்கு 4-ஆம் வீட்டில் குரு. விளக்கம்.",
+    );
+  });
+});
+
+describe("RULE-006 a name that two texts use differently", () => {
+  it("is shown with its text, in both languages", () => {
+    const vesi = { ...gajakesari, name: { ta: "வேசி யோகம்", en: "Vesi Yoga" } };
+    expect(highlight(vesi, "en").title).toBe("Vesi Yoga (Jataka Parijata)");
+    expect(highlight(vesi, "ta").title).toBe("வேசி யோகம் (ஜாதக பாரிஜாதம்)");
+  });
+});
+
 describe("RULE-003 a source in the words of each language", () => {
   const cited = (verse: string, language: Language) =>
     highlight({ ...gajakesari, source: { text: "Brihat Jataka", verse } }, language).source;
