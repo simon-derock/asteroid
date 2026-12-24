@@ -7,6 +7,7 @@ import { DayScreen } from "./day/day-screen.tsx";
 import { source } from "./engine.ts";
 import { Choice } from "./parts/controls.tsx";
 import { wallClock } from "./state/dates.ts";
+import { FIRST_PLACE } from "./state/first-place.ts";
 import type { Game } from "./state/game.ts";
 import { fromLink, toLink } from "./state/link.ts";
 import { spanFrom } from "./state/look.ts";
@@ -23,7 +24,6 @@ import { deviceStore } from "./state/storage.ts";
 import { UiProvider, useAnswer, useUi } from "./ui.tsx";
 import { type ThemeChoice, type Words, wordsIn } from "./words/index.ts";
 
-const FIRST_PLACE = "Chennai";
 const store = deviceStore();
 
 /** Tells the app that a newer release is stored and waiting. */
@@ -34,31 +34,48 @@ export type KeepOffline = (news: {
 
 export function App({ keepOffline }: { readonly keepOffline?: KeepOffline }) {
   const [language, setLanguage] = useState(() => readLanguage(store, navigator.languages));
-  const [place, setPlace] = useState<PlaceChoice>();
+  const [place, setPlace] = useState(() => readPlace(store) ?? FIRST_PLACE[language]);
   const [failed, setFailed] = useState(false);
   const [release, setRelease] = useState<() => void>();
   const words = wordsIn(language);
 
-  /** The engine writes in one language at a time, so it changes first and the screen after it. */
-  const start = useCallback(async (next: Language, known: PlaceChoice | undefined) => {
-    setFailed(false);
-    try {
-      await source.engine.setLanguage(next);
-      const wanted = known ?? readPlace(store);
-      const found = await source.engine.findPlaces(wanted?.name ?? FIRST_PLACE);
-      setPlace(found.find((one) => one.id === wanted?.id) ?? wanted ?? found[0]);
-      setLanguage(next);
-      keepLanguage(store, next);
-    } catch {
-      setFailed(true);
-    }
+  const choosePlace = (next: PlaceChoice): void => {
+    setPlace(next);
+    keepPlace(store, next);
+  };
+
+  // The engine takes calls in order, so the screen can change at once and ask in the new language.
+  const speak = useCallback((next: Language) => {
+    source.engine.setLanguage(next).catch(() => setFailed(true));
   }, []);
 
+  const changeLanguage = (): void => {
+    const next = language === "ta" ? "en" : "ta";
+    speak(next);
+    setLanguage(next);
+    keepLanguage(store, next);
+    if (place.id === FIRST_PLACE[next].id) {
+      choosePlace(FIRST_PLACE[next]);
+      return;
+    }
+    // Only the engine knows the name in the other language. Until it answers, the old one stays.
+    source.engine.findPlaces(place.name).then(
+      (found) => {
+        const same = found.find((one) => one.id === place.id);
+        if (!same) return;
+        setPlace((now) => (now.id === same.id ? same : now));
+        if (readPlace(store)?.id === same.id) keepPlace(store, same);
+      },
+      () => undefined,
+    );
+  };
+
   const begun = useRef(false);
-  useEffect(() => {
+  // A layout effect, because it runs before the screens below ask their first questions.
+  useLayoutEffect(() => {
     if (begun.current) return;
     begun.current = true;
-    void start(language, undefined);
+    speak(language);
     void keepOffline?.({ ready: () => undefined, newRelease: (use) => setRelease(() => use) });
   });
 
@@ -67,15 +84,13 @@ export function App({ keepOffline }: { readonly keepOffline?: KeepOffline }) {
     document.title = words.appName;
   }, [language, words]);
 
-  if (failed || !place) {
+  if (failed) {
     return (
       <main className="opening" lang={language}>
-        <p role="status">{failed ? words.notLoaded : words.loading}</p>
-        {failed && (
-          <button type="button" className="button" onClick={() => void start(language, place)}>
-            {words.tryAgain}
-          </button>
-        )}
+        <p role="status">{words.notLoaded}</p>
+        <button type="button" className="button" onClick={() => location.reload()}>
+          {words.tryAgain}
+        </button>
       </main>
     );
   }
@@ -89,14 +104,7 @@ export function App({ keepOffline }: { readonly keepOffline?: KeepOffline }) {
           </button>
         </p>
       )}
-      <Screens
-        place={place}
-        onPlace={(next) => {
-          setPlace(next);
-          keepPlace(store, next);
-        }}
-        onLanguage={() => void start(language === "ta" ? "en" : "ta", place)}
-      />
+      <Screens place={place} onPlace={choosePlace} onLanguage={changeLanguage} />
     </UiProvider>
   );
 }

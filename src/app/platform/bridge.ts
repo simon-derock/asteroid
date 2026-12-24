@@ -191,7 +191,7 @@ export function serveEngine(engine: Engine | Promise<Engine>, port: Port): void 
 }
 
 /** Lets waiting messages in. A timer would do the same, but browsers slow repeated timers down. */
-function nextTurn(): Promise<void> {
+export function nextTurn(): Promise<void> {
   return new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();
     port1.onmessage = () => {

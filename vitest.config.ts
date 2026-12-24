@@ -1,6 +1,9 @@
 import { defineConfig } from "vitest/config";
+import { fakeEngine } from "./vite.config.ts";
 
 export default defineConfig({
+  // Node has no Worker, which the real engine runs in.
+  plugins: [fakeEngine()],
   test: {
     include: ["**/*.test.{ts,tsx,mjs}"],
     // Playwright runs the tests in tests/e2e.

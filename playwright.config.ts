@@ -1,12 +1,21 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// The built site from dist/, in the Chrome that is installed on this machine.
-const PORT = 4173;
-const site = process.env.ASTEROID_SITE ?? "dist";
-const chrome = { channel: "chrome" };
+// The built sites, in the Chrome that is installed on this machine. The interface's own tests
+// need known answers, so they run on a build with the fake engine. All others use the real one.
+const REAL = { folder: process.env.ASTEROID_SITE ?? "dist", port: 4173 };
+const FAKE = { folder: ".cache/fake-site", port: 4174 };
+
+const address = (port: number) => `http://localhost:${port}/asteroid/`;
+const phone = { ...devices["Pixel 7"], channel: "chrome" };
+const desktop = {
+  ...devices["Desktop Chrome"],
+  channel: "chrome",
+  viewport: { width: 1440, height: 900 },
+};
+const real = { testMatch: "tests/e2e/**/*.test.ts" };
+const fake = { testMatch: "src/app/browser/**/*.spec.ts" };
 
 export default defineConfig({
-  testMatch: ["tests/e2e/**/*.test.ts", "src/app/browser/**/*.spec.ts"],
   outputDir: ".cache/browser",
   fullyParallel: true,
   // Several agents share one machine, so each run stays small.
@@ -15,20 +24,16 @@ export default defineConfig({
   // A flaky test is a bug, so nothing runs twice.
   retries: 0,
   reporter: "line",
-  use: {
-    baseURL: `http://localhost:${PORT}/asteroid/`,
-    trace: "retain-on-failure",
-  },
+  use: { trace: "retain-on-failure" },
   projects: [
-    { name: "phone", use: { ...devices["Pixel 7"], ...chrome } },
-    {
-      name: "desktop",
-      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
-    },
+    { name: "phone", ...real, use: { ...phone, baseURL: address(REAL.port) } },
+    { name: "desktop", ...real, use: { ...desktop, baseURL: address(REAL.port) } },
+    { name: "phone-fake", ...fake, use: { ...phone, baseURL: address(FAKE.port) } },
+    { name: "desktop-fake", ...fake, use: { ...desktop, baseURL: address(FAKE.port) } },
   ],
-  webServer: {
-    command: `node tests/e2e/support/host.ts ${site} ${PORT}`,
-    url: `http://localhost:${PORT}/asteroid/`,
+  webServer: [REAL, FAKE].map(({ folder, port }) => ({
+    command: `node tests/e2e/support/host.ts ${folder} ${port}`,
+    url: address(port),
     reuseExistingServer: false,
-  },
+  })),
 });
