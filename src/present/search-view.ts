@@ -15,7 +15,7 @@ import type {
 } from "./contract.ts";
 import { type Finding, letThrough } from "./door.ts";
 import { lengthText, readingAt, timeText } from "./local-time.ts";
-import type { BoardChange, SquareReason } from "./phrasebook.ts";
+import type { BoardChange, CalendarDate, SquareReason } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
 
 /** A window the engine judged. Those that do not fit stay behind the door (POS-008). */
@@ -35,6 +35,10 @@ export function goodWindows(
     .map((window) => windowView(window, clock, language));
 }
 
+/** `YYYY-MM-DD` */
+export const isoDate = ({ year, month, day }: CalendarDate): string =>
+  [year, two(month), two(day)].join("-");
+
 const two = (value: number): string => String(value).padStart(2, "0");
 
 function windowView(window: JudgedWindow, clock: LocalClock, language: Language): WindowView {
@@ -47,7 +51,7 @@ function windowView(window: JudgedWindow, clock: LocalClock, language: Language)
     start: phrases.clock(minute),
     end: timeText(window.end, date, clock, phrases),
     length: lengthText(window, clock, phrases),
-    date: [date.year, two(date.month), two(date.day)].join("-"),
+    date: isoDate(date),
     day: phrases.weekdayAndDate(weekday, phrases.date(date)),
     ...letThrough(window.findings, language),
   };

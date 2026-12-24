@@ -47,6 +47,10 @@ export type PracticalLimit =
   | { readonly kind: "noLagnam" }
   /** RULE-005. Every rule for openings is still a draft. */
   | { readonly kind: "noOpeningRule" }
+  /** RULE-005. The same for every rule. */
+  | { readonly kind: "noRule" }
+  /** TIME-002, for a slot whose start or end was repeated or skipped. */
+  | { readonly kind: "clocksMove" }
   /** VARGA-003. */
   | { readonly kind: "d60Lagnam" }
   /** CHART-005. How far one minute of birth time can move the dates. */
@@ -146,6 +150,8 @@ export interface Phrasebook {
   until(end: string): string;
   since(start: string): string;
   fromTo(start: string, end: string): string;
+  /** Said of what lasts from the start of a slot to its end. */
+  allTheTime(): string;
   length(minutes: number): string;
 
   // Charts
@@ -180,6 +186,8 @@ export interface Phrasebook {
   suggestion(changes: readonly BoardChange[], count: number): string;
   whyUnavailable(square: Placed, reason: SquareReason): string;
   placement(piece: PieceId, chart: BoardChart, sign: SignNumber, wish: Wish): string;
+  /** The same without the wish. */
+  placed(piece: PieceId, chart: BoardChart, sign: SignNumber): string;
 
   // Questions in words
   wanted(piece: WantedPiece): string;

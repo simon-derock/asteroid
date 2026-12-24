@@ -92,7 +92,7 @@ test("L10N-001 one button changes the whole app to the other language", async ({
   await open(page, "#/about");
   await page.getByRole("button", { name: "தமிழ்" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ta");
-  for (const hash of ["#/about", "#/", "#/day", "#/birth"]) {
+  for (const hash of ["#/about", "#/", "#/day", "#/birth", "#/compare"]) {
     await page.goto(`./${hash}`);
     await expect(page.locator("h1")).toHaveText(/\p{Script=Tamil}/u);
     const text = await page.locator("body").innerText();
@@ -104,7 +104,7 @@ for (const language of ["ta", "en"] as const) {
   for (const scheme of ["light", "dark"] as const) {
     test(`no screen has an accessibility problem in ${language}, ${scheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
-      for (const hash of ["#/day", "#/birth", "#/about"]) {
+      for (const hash of ["#/day", "#/birth", "#/about", "#/compare"]) {
         await open(page, hash, language);
         if (hash === "#/day") await expect(page.locator(".limb").first()).toBeVisible();
         const { violations } = await new AxeBuilder({ page }).analyze();

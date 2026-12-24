@@ -35,14 +35,35 @@ export function findingsDuring(
   group: RuleGroup,
   sources: Sources,
 ): readonly Finding[] {
-  const whole = windowsOf([window]);
-  const lasts = (condition: Condition): boolean => {
-    const [only] = windowsWhere(condition, whole, sources);
-    return only?.start === window.start && only.end === window.end;
-  };
+  const lasts = lastsFor(window, sources);
   return judgedAt(inGroup(rules, group, sources), sources, window.start)
     .filter(({ rule, trace }) => trace.holds && lasts(rule.when))
     .map(({ rule, trace }) => ({ kind: "rule", ...rule, trace: withLasting(trace, lasts) }));
+}
+
+/** Every stretch of a longer time in which a rule holds, with what can be said about it. */
+export function findingsWithin(
+  { rules }: Loaded,
+  during: Interval,
+  group: RuleGroup,
+  sources: Sources,
+): readonly (Interval & { readonly value: Finding })[] {
+  return inGroup(rules, group, sources).flatMap((rule) =>
+    windowsWhere(rule.when, windowsOf([during]), sources).map((window) => {
+      const trace = evaluate(rule.when, momentAt(sources, window.start));
+      const said = withLasting(trace, lastsFor(window, sources));
+      return { ...window, value: { kind: "rule", ...rule, trace: said } };
+    }),
+  );
+}
+
+/** Whether a condition holds from the start of a window to its end. */
+function lastsFor(window: Interval, sources: Sources): (condition: Condition) => boolean {
+  const whole = windowsOf([window]);
+  return (condition) => {
+    const [only] = windowsWhere(condition, whole, sources);
+    return only?.start === window.start && only.end === window.end;
+  };
 }
 
 /** The same trace, in which a leaf holds only if what was seen stays the same all the time. */

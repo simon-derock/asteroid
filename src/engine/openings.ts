@@ -52,7 +52,7 @@ const NO_RULES: Aim = { group: "opening", must: [], prefer: [], show: "window", 
 const conditionsOf = (rules: readonly ApprovedRule[], effect: ApprovedRule["effect"]) =>
   rules.filter((rule) => rule.effect === effect).map(({ when }) => when);
 
-function starOf(number: number): Nakshatra {
+export function starOf(number: number): Nakshatra {
   if (!Number.isInteger(number) || number < 1 || number > 27) {
     throw new RangeError(`not a nakshatra: ${number}`);
   }

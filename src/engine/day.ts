@@ -70,7 +70,7 @@ export function dayOfBirth(sky: Sky, at: UtcMs, site: Site, language: Language):
 }
 
 /** `none` says that no Tamil day begins on the date, even if one from before is still running. */
-function viewAt(
+export function viewAt(
   sky: Sky,
   at: UtcMs,
   limbs: DayLimbs,

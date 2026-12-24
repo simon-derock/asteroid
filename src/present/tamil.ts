@@ -221,6 +221,10 @@ function limit(value: PracticalLimit): string {
       return "வட, தென் துருவங்களுக்கு இவ்வளவு அருகில் உள்ள ஊர்களுக்கு லக்னம் காட்டப்படுவதில்லை.";
     case "noOpeningRule":
       return "கடை திறப்பதற்கான விதி எதையும் ஜோதிடர் எவரும் இன்னும் அங்கீகரிக்கவில்லை. எனவே இங்கே எந்த விதியும் பயன்படுத்தப்படவில்லை.";
+    case "noRule":
+      return "விதி எதையும் ஜோதிடர் எவரும் இன்னும் அங்கீகரிக்கவில்லை. எனவே தகவல்கள் மட்டுமே காட்டப்படுகின்றன.";
+    case "clocksMove":
+      return "அன்று கடிகாரங்கள் மாற்றப்படுகின்றன. இரண்டு முறை வரும் நேரத்தில் முதலாவதும், வராத நேரத்திற்குக் கடிகாரம் மாற்றப்படும் நொடியும் எடுத்துக்கொள்ளப்படுகின்றன.";
     case "d60Lagnam":
       return `${beforeNoun("D60")} லக்னம் சுமார் 2 நிமிடங்களுக்கு ஒருமுறை மாறும்.`;
     case "dasaDates":
@@ -355,6 +359,7 @@ export const TAMIL: Phrasebook = {
   until: (end) => `${end} வரை`,
   since: (start) => `${start} முதல்`,
   fromTo: (start, end) => `${start} முதல் ${end} வரை`,
+  allTheTime: () => "முழு நேரமும்",
   length: (total) => {
     const { days, hours, minutes } = lengthParts(total);
     const parts = [
@@ -398,6 +403,7 @@ export const TAMIL: Phrasebook = {
 
   suggestion,
   whyUnavailable,
+  placed: inSign,
   placement: (id, chart, sign, wish) => `${inSign(id, chart, sign)} (${WISHES[wish]})`,
 
   wanted,

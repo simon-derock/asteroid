@@ -88,7 +88,7 @@ function limitsOf({ at, days, inChennai }: DayInput, clock: LocalClock): Practic
   return limits;
 }
 
-function tamilDayName({ vaaram, date }: DatedTamilDay): TamilDayName {
+export function tamilDayName({ vaaram, date }: DatedTamilDay): TamilDayName {
   return date.kind === "tamilDate"
     ? { weekday: vaaram, date: monthAndDay(date) }
     : { weekday: vaaram };

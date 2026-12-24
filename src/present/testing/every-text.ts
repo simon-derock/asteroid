@@ -139,6 +139,8 @@ const LIMITS: Samples<PracticalLimit> = {
   dateInChennai: [{ kind: "dateInChennai", month: 9, day: 9 }],
   noLagnam: [{ kind: "noLagnam" }],
   noOpeningRule: [{ kind: "noOpeningRule" }],
+  noRule: [{ kind: "noRule" }],
+  clocksMove: [{ kind: "clocksMove" }],
   d60Lagnam: [{ kind: "d60Lagnam" }],
   dasaDates: [
     { kind: "dasaDates", days: 1 },
@@ -272,6 +274,7 @@ function phraseSamples(book: Phrasebook, language: Language) {
     until: [[time], [later]],
     since: withTime,
     fromTo: [[time, later]],
+    allTheTime: [[]],
     length: [[0], [1], [60], [128], [1440], [4560], [2_000_000]],
     nakshatraAndPada: range(27).map((nakshatra) => [nakshatra, 4] as const),
     holds: pieces.flatMap((piece) =>
@@ -307,6 +310,7 @@ function phraseSamples(book: Phrasebook, language: Language) {
     whyUnavailable: SQUARES.flatMap((square) =>
       allOf<SquareReason>(REASONS).map((reason) => [square, reason] as const),
     ),
+    placed: pieces.flatMap((piece) => charts.map((chart) => [piece, chart, 4] as const)),
     placement: charts.flatMap(
       (chart) =>
         [

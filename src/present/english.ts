@@ -160,6 +160,10 @@ function limit(value: PracticalLimit): string {
       return "The Lagnam is not shown for places this far north or south.";
     case "noOpeningRule":
       return "No astrologer has approved a rule for openings yet, so none is used here.";
+    case "noRule":
+      return "No astrologer has approved a rule yet, so only the facts are shown.";
+    case "clocksMove":
+      return "Clocks are moved on this date. A time that comes twice is taken the first time, and a skipped one from the moment the clocks move.";
     case "d60Lagnam":
       return "The D60 Lagnam changes about every 2 minutes.";
     case "dasaDates":
@@ -256,6 +260,9 @@ const BOARD_PARTS: Readonly<Record<BoardPart, string>> = {
 const OFFER =
   "It can find dates for a planetary arrangement, or good times to open a shop or business.";
 
+const placed: Phrasebook["placed"] = (id, chart, sign) =>
+  `${PIECES[id].en} in ${signName(sign)}${inChart(chart)}`;
+
 export const ENGLISH: Phrasebook = {
   clock,
   date,
@@ -267,6 +274,7 @@ export const ENGLISH: Phrasebook = {
   until: (end) => `until ${end}`,
   since: (start) => `from ${start}`,
   fromTo: (start, end) => `from ${start} to ${end}`,
+  allTheTime: () => "all the time",
   length: (total) => {
     const { days, hours, minutes } = lengthParts(total);
     const parts = [
@@ -306,8 +314,8 @@ export const ENGLISH: Phrasebook = {
   suggestion: (changes, count) =>
     `${capital(list(changes.map(change)))}: ${counted(count, "good time")}`,
   whyUnavailable,
-  placement: (id, chart, sign, wish) =>
-    `${PIECES[id].en} in ${signName(sign)}${inChart(chart)} (${WISHES[wish]})`,
+  placement: (id, chart, sign, wish) => `${placed(id, chart, sign)} (${WISHES[wish]})`,
+  placed,
 
   wanted,
   allOf: (texts) => list(texts),

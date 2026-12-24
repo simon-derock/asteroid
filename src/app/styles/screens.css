@@ -322,3 +322,153 @@
 .credits > li > a:first-child {
   font-weight: 650;
 }
+
+/* Fixed times side by side. The page is as calm as a leaf of an almanac: no colour says "better". */
+
+.compare-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.compare-intro,
+.compare-screen form > .pair {
+  max-width: 60rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target);
+  color: var(--act);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.look-panel > a.quiet {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0;
+}
+
+.compare-purpose {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 0 2.5rem;
+  margin-block-start: 1rem;
+}
+
+.slot {
+  padding-block: 0.75rem 1rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--target);
+}
+
+.slot-head .quiet {
+  padding-inline: 0;
+}
+
+.slot-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.5rem 1rem;
+}
+
+.compared {
+  scroll-margin-block-start: 0.5rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-block-start: 0.75rem;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--tile-line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.column-head {
+  padding-block-end: 0.6rem;
+}
+
+.column-number {
+  color: var(--ink-soft);
+}
+
+.part {
+  padding-block: 0.6rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.part.is-empty {
+  display: none;
+}
+
+.part h4 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.part .quiet {
+  padding-inline: 0;
+  text-align: start;
+}
+
+/* Each row starts at the same height in every column, so the eye can go across. */
+@media (min-width: 48em) {
+  .columns:is(.of-2, .of-3) {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0 0.75rem;
+  }
+  .columns:is(.of-2, .of-3) .column {
+    grid-template-rows: subgrid;
+  }
+  .columns:is(.of-2, .of-3) .part.is-empty {
+    display: block;
+  }
+}
+
+@media (min-width: 64em) {
+  .columns {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0 0.75rem;
+  }
+  .column {
+    grid-template-rows: subgrid;
+  }
+  .part.is-empty {
+    display: block;
+  }
+}

@@ -167,6 +167,25 @@ export const en: Words = {
     chooseStar: "Choose one",
   },
 
+  compare: {
+    link: "Compare times you were given",
+    back: "Back to the board",
+    title: "Compare your times",
+    intro: "Enter two to five times, such as the hours a hall is free. You see what each one has.",
+    slot: (number) => `Time ${number}`,
+    date: "Date",
+    nextDay: "This time ends on the next day.",
+    add: "Add another time",
+    remove: "Remove",
+    removeSlot: (number) => `Remove time ${number}`,
+    show: "Compare",
+    needAll: "Enter the date, the start and the end.",
+    needLength: "Choose an end that differs from the start.",
+    result: "What each time has",
+    pieces: "From your board",
+    highlights: "What the texts support",
+  },
+
   share: {
     button: "Share this board",
     hint: "The link holds only where the planets are. No dates, no place, no birth details.",

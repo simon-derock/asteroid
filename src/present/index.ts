@@ -39,6 +39,7 @@ export {
   suggestions,
 } from "./search-view.ts";
 export type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
+export { type JudgedSlot, type Lasting, slotView } from "./slot-view.ts";
 export { type AcceptedNames, acceptedNames } from "./spellings.ts";
 export { type PieceId, type Terms, termsIn } from "./terms.ts";
 export { type TextProblem, textProblems } from "./text-check.ts";
