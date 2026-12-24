@@ -122,7 +122,7 @@ export function engineOver(port: Port): Engine {
     sharedWith: (subject) => ask("sharedWith", subject),
     ask: (text, current) => ask("ask", text, current),
     search: (boards, signal) => start("search", [boards], signal),
-    openingTimes: (board, owner, signal) => start("openingTimes", [board, owner], signal),
+    openingTimes: (boards, owner, signal) => start("openingTimes", [boards, owner], signal),
   };
 }
 

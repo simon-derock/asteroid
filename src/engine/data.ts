@@ -13,6 +13,10 @@ export interface EngineData {
   readonly zones: unknown;
   /** Every rule file, parsed. Drafts may be among them: they are dropped here (RULE-005). */
   readonly rulebook: readonly unknown[];
+  /** `data/places/places.json`, parsed. Asked for once, when it is first needed. */
+  readonly places: () => Promise<unknown>;
+  /** `data/people/people.json`, parsed. Asked for once, when it is first needed. */
+  readonly people: () => Promise<unknown>;
   /** The present moment, in milliseconds since 1970, such as `Date.now`. */
   readonly now: () => number;
   /**

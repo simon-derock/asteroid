@@ -135,6 +135,7 @@ const LIMITS: Samples<PracticalLimit> = {
   ],
   dateInChennai: [{ kind: "dateInChennai", month: 9, day: 9 }],
   noLagnam: [{ kind: "noLagnam" }],
+  noOpeningRule: [{ kind: "noOpeningRule" }],
   d60Lagnam: [{ kind: "d60Lagnam" }],
   dasaDates: [
     { kind: "dasaDates", days: 1 },

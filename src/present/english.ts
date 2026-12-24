@@ -154,6 +154,8 @@ function limit(value: PracticalLimit): string {
       return `In Chennai the Tamil date is ${tamilDate(value.month, value.day)}.`;
     case "noLagnam":
       return "The Lagnam is not shown for places this far north or south.";
+    case "noOpeningRule":
+      return "No astrologer has approved a rule for openings yet, so none is used here.";
     case "d60Lagnam":
       return "The D60 Lagnam changes about every 2 minutes.";
     case "dasaDates":

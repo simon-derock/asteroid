@@ -27,8 +27,13 @@ export function LookPanel({
     return words.shortDate(day, words.months[month - 1] ?? "", year);
   };
   const { purpose } = look;
-  const facts: readonly { topic: Topic; label: string; value: string }[] = [
-    { topic: "place", label: words.field.place, value: look.place.name },
+  const facts: readonly { topic: Topic; label: string; value: string; lang?: string }[] = [
+    {
+      topic: "place",
+      label: words.field.place,
+      value: look.place.name,
+      ...(look.place.nameLanguage ? { lang: look.place.nameLanguage } : {}),
+    },
     {
       topic: "dates",
       label: words.search.dates,
@@ -63,7 +68,7 @@ export function LookPanel({
   return (
     <section className="look" aria-label={words.search.label}>
       <div className="look-facts">
-        {facts.map(({ topic, label, value }) => (
+        {facts.map(({ topic, label, value, lang }) => (
           <button
             key={topic}
             type="button"
@@ -73,7 +78,9 @@ export function LookPanel({
             onClick={() => setOpen(open === topic ? undefined : topic)}
           >
             <span className="look-label">{label}</span>
-            <span className="look-value">{value}</span>
+            <span className="look-value" lang={lang}>
+              {value}
+            </span>
           </button>
         ))}
       </div>

@@ -45,6 +45,8 @@ export type PracticalLimit =
   /** PAN-011. */
   | { readonly kind: "dateInChennai"; readonly month: number; readonly day: number }
   | { readonly kind: "noLagnam" }
+  /** RULE-005. Every rule for openings is still a draft. */
+  | { readonly kind: "noOpeningRule" }
   /** VARGA-003. */
   | { readonly kind: "d60Lagnam" }
   /** CHART-005. How far one minute of birth time can move the dates. */

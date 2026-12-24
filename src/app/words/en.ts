@@ -175,6 +175,7 @@ export const en: Words = {
     boardTitle: "Born under this arrangement",
     next: "Next person",
     position: (index, count) => `${index} of ${count}`,
+    born: (date) => `Recorded date of birth: ${date}`,
   },
 
   day: {

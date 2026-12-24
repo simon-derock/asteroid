@@ -177,6 +177,7 @@ export const ta: Words = {
     boardTitle: "இந்த அமைப்பில் பிறந்தவர்",
     next: "அடுத்தவர்",
     position: (index, count) => `${count}-இல் ${index}`,
+    born: (date) => `பதிவான பிறந்த தேதி: ${date}`,
   },
 
   day: {
