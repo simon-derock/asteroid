@@ -80,7 +80,7 @@ export function staysBetween(
   while (at < last) {
     const next = Math.min(at + motion.step, last);
     const nextDrift = driftAt?.(next) ?? 0;
-    if (driftAt && drift * nextDrift < 0) follow(turnBetween(driftAt, at, next, drift));
+    if (driftAt && drift * nextDrift < 0) follow(turnBetween(motion, driftAt, at, next, drift));
     follow(next);
     drift = nextDrift;
   }
@@ -159,8 +159,9 @@ function firstReaching(
 /** After this many guesses plain halving takes over, so the search always ends. */
 const MAX_GUESSES = 24;
 
-/** The millisecond at which the drift has changed its sign. */
+/** The millisecond at which the body is furthest along before it goes the other way. */
 function turnBetween(
+  { longitudeAt }: Motion,
   driftAt: (at: number) => number,
   before: number,
   after: number,
@@ -173,7 +174,8 @@ function turnBetween(
     if (driftAt(middle) * drift > 0) low = middle;
     else high = middle;
   }
-  return low;
+  // The turn lies between these two. Only the further one may touch the next border.
+  return shortestArc(longitudeAt(low), longitudeAt(high)) * drift > 0 ? high : low;
 }
 
 function neighbour({ borders }: Division, part: number, forward: boolean): number {
@@ -181,7 +183,7 @@ function neighbour({ borders }: Division, part: number, forward: boolean): numbe
   return part === 0 ? borders.length - 1 : part - 1;
 }
 
-function partAt({ borders }: Division, longitude: Mas): number {
+export function partAt({ borders }: Division, longitude: Mas): number {
   let low = 0;
   let high = borders.length;
   while (low < high) {

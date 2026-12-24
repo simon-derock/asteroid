@@ -4,6 +4,7 @@ import { signIn } from "../rules/testing/stand-ins.ts";
 import { DEGREE_MAS, SIGN_MAS, wrapMas } from "../units/angle.ts";
 import { chartDivision } from "./sky-index.ts";
 import { type Division, divisionOf, type Motion, type Stays, staysBetween } from "./stays.ts";
+import { BOARDS, LONG, SEED } from "./testing/boards.ts";
 
 /** What a point has at every single millisecond, one after the other. */
 function scan(motion: Motion, division: Division, start: number, end: number): number[] {
@@ -65,7 +66,7 @@ const anyMotion: fc.Arbitrary<Motion> = fc
   });
 
 describe("SOLVE-003 no stay is missed, however short", () => {
-  it("agrees with a look at every millisecond, for any motion and any division", async () => {
+  it("agrees with a look at every millisecond, for any motion and any division", LONG, async () => {
     await fc.assert(
       fc.property(anyMotion, anyDivision, fc.nat({ max: 5000 }), (motion, division, start) => {
         const found = spread(staysBetween(motion, division, start, start + 1500));
@@ -73,8 +74,23 @@ describe("SOLVE-003 no stay is missed, however short", () => {
         expect(found.length).toBe(1500);
         expect(found.findIndex((value, i) => value !== truth[i])).toBe(-1);
       }),
-      { numRuns: 1500, endOnFailure: true },
+      { numRuns: BOARDS, seed: SEED, endOnFailure: true },
     );
+  });
+
+  it("finds a visit of the single millisecond in which the body turns", () => {
+    // Found by the random test above, seed 384042074. The turn at 1127 ms dips just below 324°.
+    const longitudeAt = (at: number): number =>
+      (360 - 1e-12 + 36 * Math.sin((2 * Math.PI * at) / 644)) * DEGREE_MAS;
+    const motion: Motion = {
+      longitudeAt,
+      step: 128,
+      driftAt: (at) => longitudeAt(at + 0.5) - longitudeAt(at - 0.5),
+    };
+    const division = chartDivision(signIn, "D10");
+    const stays = staysBetween(motion, division, 1027, 1227);
+    expect(spread(stays)).toEqual(scan(motion, division, 1027, 1227));
+    expect(spread(stays).slice(99, 102)).toEqual([7, 6, 7]);
   });
 
   it.each([1, 3, 50, 1000, 60_000, 3_600_000])(
