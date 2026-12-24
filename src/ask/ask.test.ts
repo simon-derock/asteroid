@@ -199,6 +199,23 @@ describe("limits", () => {
     expect(ask(`${text}x`, CONTEXT)).toEqual({ kind: "tooLong", limit: LONGEST_QUESTION });
   });
 
+  it("ASK-004 gives back a tangle with too many readings instead of picking some", () => {
+    const pair = "Jupiter and Venus in 1 and 11, Sun and Moon in 2 and 3, ";
+    const two = ask(pair, CONTEXT);
+    expect("questions" in two && two.questions[0]?.options).toHaveLength(4);
+    const tangles = [
+      `${pair}Mars and Mercury in 4 and 5, Saturn and Rahu in 6 and 7`,
+      "Sun in 1 or Moon in 2 and ".repeat(20),
+      "Jupiter in 1 in D9 and Venus in 2 and ".repeat(15),
+      "avoid Mars in 7 and Sun in 8, ".repeat(10),
+    ];
+    for (const text of tangles) {
+      const asked = ask(text, CONTEXT);
+      const why = "notUnderstood" in asked ? asked.notUnderstood.map((one) => one.why) : [];
+      expect([text, why]).toEqual([text, expect.arrayContaining(["tooManyReadings"])]);
+    }
+  });
+
   it("ASK-002 and ASK-003 have no way to calculate, look at a clock or reach a network", () => {
     const files = globSync("src/ask/*.ts").filter((file) => !file.endsWith(".test.ts"));
     expect(files.length).toBeGreaterThan(10);

@@ -277,6 +277,10 @@ const shownHours = ({ from, to }: Hours) => ({ from: clockText(from), to: clockT
 /** The pieces for each board. Undefined when the question places nothing. */
 function piecesOf(line: Line, draft: Draft): readonly (readonly Placement[])[] | undefined {
   const readings = readArrangement(line);
+  if ("kind" in readings) {
+    draft.leaveOut(readings.used, "tooManyReadings");
+    return undefined;
+  }
   const [only] = readings;
   if (!only) return undefined;
   const used = [
