@@ -22,6 +22,19 @@ describe("RULE-003 and RULE-004 every rule file is well formed and proved by its
   });
 });
 
+it("DATA-003 every rule cites its verse and quotes nothing from it", () => {
+  for (const { source, explanation, notes = [] } of rules) {
+    expect(source.text).not.toBe("");
+    expect(source.verse).toMatch(/\d/);
+    // A quoted word or name is fine. A quoted sentence would be somebody's translation.
+    for (const text of [explanation.ta, explanation.en, ...notes]) {
+      for (const [, quoted = ""] of text.matchAll(/[“"]([^”"]+)[”"]/gu)) {
+        expect(quoted.split(/\s+/).length, text).toBeLessThan(8);
+      }
+    }
+  }
+});
+
 it("RULE-006 rules with the same name follow different variants", () => {
   const variants = rules.map((rule) => `${rule.name.en}: ${rule.variant}`);
   expect(new Set(variants).size).toBe(rules.length);
