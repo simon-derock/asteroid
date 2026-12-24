@@ -7,7 +7,6 @@ export {
   type Answer,
   answerAbout,
   type Finding,
-  type JudgedFact,
   type LimitFinding,
   letThrough,
   type RuleFinding,
@@ -21,6 +20,7 @@ export type {
   TamilDayName,
 } from "./phrasebook.ts";
 export { phrasesIn } from "./phrases.ts";
+export type { JudgedCondition } from "./reasons.ts";
 export { strayWords } from "./script.ts";
 export {
   goodWindows,
@@ -32,7 +32,7 @@ export {
   squareView,
   suggestion,
 } from "./search-view.ts";
-export type { HouseOrigin, LimbName, SkyFact, WithheldFact } from "./sky-facts.ts";
+export type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 export { type AcceptedNames, acceptedNames } from "./spellings.ts";
 export { type PieceId, type Terms, termsIn } from "./terms.ts";
 export { type TextProblem, textProblems } from "./text-check.ts";

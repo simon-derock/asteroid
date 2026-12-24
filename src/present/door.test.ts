@@ -5,21 +5,27 @@ import {
   answerAbout,
   type Finding,
   highlight,
-  type JudgedFact,
   letThrough,
   type RuleFinding,
   type Strength,
 } from "./door.ts";
 import type { PracticalLimit } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
-import type { SkyFact, WithheldFact } from "./sky-facts.ts";
-import { EVERY_FACT, EVERY_LIMIT } from "./testing/every-text.ts";
+import { type JudgedCondition, reasonsOf } from "./reasons.ts";
+import type { SkyFact } from "./sky-facts.ts";
+import { EVERY_LIMIT } from "./testing/every-text.ts";
+import { judged, LEAVES, someTrace } from "./testing/some-traces.ts";
 import { textProblems } from "./text-check.ts";
 
 const LANGUAGES: readonly Language[] = ["ta", "en"];
 const MOON_IN_ROHINI: SkyFact = { kind: "limb", value: { limb: "nakshatra", number: 4 } };
-const JUPITER_FROM_MOON: SkyFact = { kind: "inHouse", body: "jupiter", from: "moon", house: 4 };
-const FALLEN: WithheldFact = { kind: "dignity", body: "saturn", sign: 1, dignity: "debilitated" };
+const HOLDS: JudgedCondition & { readonly holds: true } = {
+  condition: { kind: "inHouse", body: "jupiter", from: "moon" },
+  values: { kind: "inHouse", house: 4 },
+  holds: true,
+  of: [],
+};
+const UNMET: JudgedCondition = { ...HOLDS, values: { kind: "inHouse", house: 5 }, holds: false };
 
 const gajakesari: Strength = {
   kind: "rule",
@@ -28,8 +34,7 @@ const gajakesari: Strength = {
   source: { text: "Jataka Parijata", verse: "7.116" },
   status: "approved",
   effect: "supports",
-  holds: true,
-  facts: [{ holds: true, fact: JUPITER_FROM_MOON }],
+  trace: HOLDS,
 };
 
 /** Every combination of status, effect and result, each with a name of its own. */
@@ -38,14 +43,7 @@ const someRules = fc
     fc.record({
       status: fc.constantFrom("draft" as const, "approved" as const),
       effect: fc.constantFrom("supports" as const, "weakens" as const, "neutral" as const),
-      holds: fc.boolean(),
-      facts: fc.array(
-        fc.record({
-          holds: fc.boolean(),
-          fact: fc.oneof(fc.constantFrom(...EVERY_FACT), fc.constant(FALLEN)),
-        }),
-        { maxLength: 4 },
-      ),
+      trace: someTrace,
     }),
     { maxLength: 12 },
   )
@@ -71,7 +69,7 @@ const someLanguage = fc.constantFrom(...LANGUAGES);
 /** Written apart from the door, by the words of POS-001 in SPEC.md. */
 const mayLeave = (finding: Finding): boolean =>
   finding.kind === "rule" &&
-  [finding.status, finding.effect, String(finding.holds)].join() === "approved,supports,true";
+  [finding.status, finding.effect, String(finding.trace.holds)].join() === "approved,supports,true";
 
 describe("POS-001 only approved, supportive findings that hold leave the engine", () => {
   it("lets every one of them out, in order, and no other", async () => {
@@ -98,7 +96,7 @@ describe("POS-002 a weakness cannot be passed", () => {
   it("does not compile", () => {
     const weak: RuleFinding = { ...gajakesari, effect: "weakens" };
     const draft: RuleFinding = { ...gajakesari, status: "draft" };
-    const unmet: RuleFinding = { ...gajakesari, holds: false };
+    const unmet: RuleFinding = { ...gajakesari, trace: UNMET };
     const attempts = () => [
       // @ts-expect-error a finding of unknown effect is not a strength
       highlight(weak, "en"),
@@ -113,28 +111,67 @@ describe("POS-002 a weakness cannot be passed", () => {
 
     // @ts-expect-error a highlight has no field for a weakness
     const shown: Highlight = { id: "", title: "", reason: "", source: "", weakness: "" };
-    // @ts-expect-error a fact that may be shown cannot be a debilitation
-    const fact: SkyFact = FALLEN;
+    const fact: SkyFact = {
+      kind: "dignity",
+      body: "saturn",
+      sign: 1,
+      // @ts-expect-error a fact that may be shown cannot be a debilitation
+      dignity: "debilitated",
+    };
     expect([shown, fact]).toHaveLength(2);
   });
 });
 
 describe("POS-003 positive never means untrue", () => {
-  it("names only conditions that hold, and only those of the rule itself", async () => {
+  /** Written apart from `reasonsOf`: every leaf with the parts above it, outermost first. */
+  function leavesWithParents(
+    trace: JudgedCondition,
+    parents: readonly JudgedCondition[] = [],
+  ): readonly (readonly JudgedCondition[])[] {
+    const path = [...parents, trace];
+    return trace.of.length === 0
+      ? [path]
+      : trace.of.flatMap((part) => leavesWithParents(part, path));
+  }
+
+  it("names only conditions that hold, and only where all around them holds", async () => {
+    await fc.assert(
+      fc.property(someTrace, (trace) => {
+        const expected = leavesWithParents(trace)
+          .filter((path) => path.every(({ holds, condition }) => holds && condition.kind !== "not"))
+          .flatMap((path) => {
+            const { condition } = path.at(-1) as JudgedCondition;
+            return LEAVES.find((leaf) => leaf.condition === condition)?.tells ?? [];
+          });
+        expect(reasonsOf(trace)).toEqual(expected);
+      }),
+    );
+  });
+
+  it("says each of them once, and nothing else", async () => {
     const ta = phrasesIn("ta");
     await fc.assert(
       fc.property(someRules, (rules) => {
         for (const { id, title, reason, source } of letThrough(rules, "ta").highlights) {
-          const rule = rules.find((one) => one.id === id);
-          const held = (rule?.facts ?? []).filter(({ holds }) => holds).map(({ fact }) => fact);
-          const true_ = held.filter((fact): fact is SkyFact => fact !== FALLEN).map(ta.fact);
-          expect(title).toBe(rule?.name.ta);
-          expect(source).toBe(`பிருகத் ஜாதகம், சுலோகம் ${rule?.source.verse}`);
+          const rule = rules.find((one) => one.id === id) as RuleFinding;
+          const true_ = new Set(reasonsOf(rule.trace).map(ta.fact));
+          expect(title).toBe(rule.name.ta);
+          expect(source).toBe(`பிருகத் ஜாதகம், சுலோகம் ${rule.source.verse}`);
           const said = reason === ta.everyConditionMet() ? [] : reason.slice(0, -1).split("; ");
-          expect(said).toEqual(true_);
+          expect(said).toEqual([...true_]);
         }
       }),
     );
+  });
+
+  it.each(LEAVES.map((leaf) => [leaf.condition, leaf] as const))("reads %o", (_, leaf) => {
+    expect(reasonsOf(judged(leaf, true))).toEqual(leaf.tells ? [leaf.tells] : []);
+    expect(reasonsOf(judged(leaf, false))).toEqual([]);
+  });
+
+  it("refuses values that belong to another condition", () => {
+    const mixed: JudgedCondition = { ...HOLDS, values: { kind: "inSign", sign: 4 } };
+    expect(() => reasonsOf(mixed)).toThrow(TypeError);
   });
 
   it("explains a yoga by the facts behind it", () => {
@@ -153,20 +190,16 @@ describe("POS-003 positive never means untrue", () => {
   });
 
   it("still says why when nothing in the rule can be named", () => {
-    const facts: readonly JudgedFact[] = [
-      { holds: true, fact: FALLEN },
-      { holds: false, fact: MOON_IN_ROHINI },
-    ];
-    expect(highlight({ ...gajakesari, facts }, "en").reason).toBe(
-      "Every condition of this rule is met.",
-    );
+    const trace = { ...HOLDS, condition: { kind: "not" }, values: { kind: "parts" }, of: [UNMET] };
+    const rule = { ...gajakesari, trace: trace as typeof HOLDS };
+    expect(highlight(rule, "en").reason).toBe("Every condition of this rule is met.");
   });
 });
 
 describe("POS-004 asking about something the chart does not have", () => {
   const always: readonly [SkyFact] = [MOON_IN_ROHINI];
   const other: Strength = { ...gajakesari, id: "yoga.other", name: { ta: "வேறு", en: "Other" } };
-  const unmet: RuleFinding = { ...gajakesari, holds: false };
+  const unmet: RuleFinding = { ...gajakesari, trace: UNMET };
 
   it("says so briefly and goes on with what the chart has", () => {
     expect(answerAbout(unmet, [unmet, other], always, "en")).toEqual({
@@ -198,7 +231,7 @@ describe("POS-004 asking about something the chart does not have", () => {
         for (const rule of rules) {
           if (rule.status === "approved" && rule.effect === "supports") continue;
           const ask = (holds: boolean) => {
-            const asked = { ...rule, holds };
+            const asked = { ...rule, trace: { ...rule.trace, holds } };
             const findings = rules.map((one) => (one === rule ? asked : one));
             return answerAbout(asked, findings, always, language);
           };

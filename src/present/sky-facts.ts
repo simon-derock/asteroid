@@ -46,11 +46,3 @@ export type SkyFact =
     }
   | { readonly kind: "clearOfSun"; readonly body: BodyId }
   | { readonly kind: "limb"; readonly value: LimbName };
-
-/** What a rule may have looked at but the interface never hears about. */
-export type WithheldFact = {
-  readonly kind: "dignity";
-  readonly body: BodyId;
-  readonly sign: SignNumber;
-  readonly dignity: "debilitated";
-};
