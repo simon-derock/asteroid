@@ -9,10 +9,12 @@ const release = new Map(
 for (const [, id] of spec.matchAll(/^\| \*\*(BUD-\d{3})\*\*/gm)) release.set(id, "v1");
 
 const tests = [
-  ...globSync("src/**/*.test.{ts,tsx}"),
-  ...globSync("tests/**/*.test.ts"),
-  ...globSync("tools/**/test_*.py"),
-];
+  "{src,tests,rulebook}/**/*.test.{ts,tsx}",
+  "src/app/browser/*.spec.ts",
+  "tests/e2e/**/*.spec.ts",
+  "tools/**/*.test.mjs",
+  "tools/**/test_*.py",
+].flatMap((pattern) => globSync(pattern));
 const named = new Set();
 const unknown = [];
 for (const file of tests) {
