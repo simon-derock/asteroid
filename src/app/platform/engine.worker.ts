@@ -24,6 +24,8 @@ async function start(): Promise<Engine> {
     sha256,
     zones: await zones.json(),
     rulebook: Object.values(RULES),
+    places: () => readJson(new URL("../../../data/places/places.json", import.meta.url)),
+    people: () => readJson(new URL("../../../data/people/people.json", import.meta.url)),
     now: Date.now,
     rest: nextTurn,
   });
@@ -33,6 +35,10 @@ async function read(address: URL): Promise<Response> {
   const response = await fetch(address);
   if (!response.ok) throw new Error(`${response.status} for ${address}`);
   return response;
+}
+
+async function readJson(address: URL): Promise<unknown> {
+  return (await read(address)).json();
 }
 
 async function sha256(bytes: Uint8Array): Promise<string> {
