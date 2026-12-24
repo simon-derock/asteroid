@@ -11,6 +11,7 @@ const gajakesari = {
   source: { text: "Brihat Parashara Hora Shastra", verse: "to be confirmed" },
   variant: "Counted from the Moon alone",
   effect: "supports",
+  notes: ["The verse has not been checked."],
   status: "draft",
   when: { kind: "inHouse", body: "jupiter", from: "moon", houses: [1, 4, 7, 10] },
   examples: [
@@ -21,7 +22,9 @@ const gajakesari = {
 };
 const approved = {
   ...gajakesari,
-  source: { text: "An invented text", verse: "1.2" },
+  source: { text: "An invented text", verse: "1.2", link: "https://example.org/page/9" },
+  explanation: { ta: "விளக்கம்", en: "An explanation" },
+  notes: [],
   status: "approved",
   approvedBy: "An invented reviewer",
 };
@@ -58,6 +61,17 @@ describe("RULE-003 a rule names itself and its source", () => {
     expect(problems({ ...gajakesari, source: { text: "A text" } })).toEqual([
       "source.verse: missing",
     ]);
+  });
+
+  it("may link to the scanned page, and leaves out what is not given", () => {
+    const linked = (link: string) => ({ ...approved, source: { ...approved.source, link } });
+    expect(problems(linked("http://example.org/9"))).toEqual([
+      "source.link: expected an https address",
+    ]);
+    const { notes: _, ...short } = gajakesari;
+    expect(read(short).notes).toEqual([]);
+    expect(read(short)).not.toHaveProperty("explanation");
+    expect(read(short).source).not.toHaveProperty("link");
   });
 
   it("refuses an id that is not stable, lower-case and dotted", () => {
@@ -146,6 +160,12 @@ describe("RULE-005 draft rules never reach users", () => {
     expect(problems(unnamed)).toEqual(["approvedBy: expected text, got undefined"]);
     expect(problems({ ...approved, source: gajakesari.source })).toEqual([
       "source.verse: an approved rule needs its verse",
+    ]);
+    expect(problems({ ...approved, notes: ["Which edition?"] })).toEqual([
+      "notes: an approved rule has no open notes",
+    ]);
+    expect(problems({ ...approved, explanation: undefined })).toEqual([
+      "explanation: an approved rule needs one",
     ]);
     expect(problems({ ...gajakesari, approvedBy: "Someone" })).toEqual([
       "approvedBy: a draft has no approver",
