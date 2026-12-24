@@ -9,13 +9,17 @@ const release = new Map(
 for (const [, id] of spec.matchAll(/^\| \*\*(BUD-\d{3})\*\*/gm)) release.set(id, "v1");
 
 const tests = [
-  ...globSync("src/**/*.test.ts"),
+  ...globSync("src/**/*.test.{ts,tsx}"),
   ...globSync("tests/**/*.test.ts"),
   ...globSync("tools/**/test_*.py"),
 ];
 const named = new Set();
 const unknown = [];
 for (const file of tests) {
+  // fast-check returns a promise. Without await, a failing property still counts as passed.
+  if (/(?<!await |return )\bfc\.assert\(/.test(readFileSync(file, "utf8"))) {
+    unknown.push(`${file}: fc.assert needs await`);
+  }
   for (const [id] of readFileSync(file, "utf8").matchAll(/\b[A-Z][A-Z0-9]+-\d{3}\b/g)) {
     if (release.has(id)) named.add(id);
     else unknown.push(`${file}: ${id} is not in SPEC.md`);

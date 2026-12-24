@@ -150,7 +150,10 @@ export interface Board {
   readonly from: string;
   readonly to: string;
   readonly place: PlaceChoice;
-  /** Only times inside these hours, such as opening hours. Local `HH:MM`. */
+  /**
+   * Only times inside these hours, such as opening hours. Local `HH:MM`; `to` is not included.
+   * When `to` is earlier than `from`, the hours run past midnight. `00:00` as `to` ends the day.
+   */
   readonly hours?: { readonly from: string; readonly to: string };
 }
 
@@ -211,7 +214,8 @@ export interface SharedView {
 
 /** What was understood from a question, for the user to check before it runs (ASK-001, ASK-004). */
 export interface AskView {
-  readonly board: Board;
+  /** One or more. "Jupiter in the 1st house" with a free Lagnam gives one board per Lagnam sign. */
+  readonly boards: readonly Board[];
   readonly understood: readonly string[];
   readonly notUnderstood: readonly string[];
 }
@@ -223,7 +227,8 @@ export interface Engine {
   day(place: PlaceChoice, date: string): Promise<DayView>;
   chart(birth: BirthInput): Promise<ChartView | TimeQuestion>;
   squares(board: Board, body: Placement["body"]): Promise<SquaresView>;
-  search(board: Board, signal: AbortSignal): AsyncIterable<SearchEvent>;
+  /** A time fits when it fits any of the boards. They share one place and one date range. */
+  search(boards: readonly Board[], signal: AbortSignal): AsyncIterable<SearchEvent>;
   /** Good times for opening a shop or business (MUH-001). */
   openingTimes(
     board: Board,
