@@ -119,7 +119,7 @@ The panchangam is the base layer. The board, the search and the rules all use it
 - **CHART-002 [v1]** The chart is drawn in the South Indian style: signs stay fixed and planets move. No other style is offered.
 - **CHART-003 [v1]** Each planet shows sign, degree, nakshatra, pada and house.
 - **CHART-004 [v1]** The app shows how long each part of the chart stays the same around the given time. Example: "The Lagnam holds from 05:12 to 07:20; the D9 Lagnam holds from 05:58 to 06:11."
-- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 5 days.
+- **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 6 days.
 
 ### 7.1 Divisional charts
 
@@ -250,7 +250,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 14. Asking in words
 
-- **ASK-001 [v1]** A question in Tamil or English becomes a board and a search, which the user sees and can change before it runs.
+- **ASK-001 [v1]** A question in Tamil or English becomes one or more boards and a search, which the user sees and can change before it runs. A house without a known Lagnam gives one board for each Lagnam sign.
 - **ASK-002 [v1]** The language layer only fills in the board. It never calculates a position, a date or a yoga.
 - **ASK-003 [v1]** Version 1 uses a fixed grammar and word lists, with no download and no network.
 - **ASK-004 [v1]** Words that are not understood are shown to the user, not guessed.
