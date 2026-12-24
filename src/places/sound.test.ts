@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { lettersOf, soundOf, soundsTyped, tidyTamil, withoutEnding } from "./sound.ts";
+import { soundByRules } from "./testing/sound-rules.ts";
 
 const sound = (name: string): string => soundOf(lettersOf(name));
 
@@ -94,6 +96,9 @@ describe("L10N-001 a name is never lost while it is being typed", () => {
     "New York",
     "Tiruchchirappalli",
     "Xi’an",
+    "Wellington",
+    "Wrocław",
+    "Whitehorse",
     "Hyderabad",
     "சென்னை",
     "திருச்சிராப்பள்ளி",
@@ -132,5 +137,28 @@ describe("L10N-001 a name is never lost while it is being typed", () => {
   it("knows that a first H is silent", () => {
     expect(soundsTyped("H")).toEqual([""]);
     expect(soundsTyped("ஹ")).toEqual([""]);
+  });
+});
+
+describe("the fast sound and the written rules agree", () => {
+  it("on every name in the data", () => {
+    const file: unknown = JSON.parse(readFileSync("data/places/places.json", "utf8"));
+    const { names } = file as { names: readonly string[] };
+    const different = names
+      .flatMap((line) => line.split("|"))
+      .map(lettersOf)
+      .filter((letters) => soundOf(letters) !== soundByRules(letters));
+    expect(different).toEqual([]);
+  });
+
+  it("on any letters", async () => {
+    const letter = fc.constantFrom(..."abcdefghijklmnopqrstuvwxyz hhhcczyytdsnpgw 07");
+    await fc.assert(
+      fc.property(fc.string({ unit: letter, maxLength: 14 }), (text) => {
+        const letters = lettersOf(text);
+        expect(soundOf(letters)).toBe(soundByRules(letters));
+      }),
+      { numRuns: 20_000 },
+    );
   });
 });
