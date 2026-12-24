@@ -13,11 +13,10 @@ import { ask, CONTEXT } from "./testing/world.ts";
 const DATA = readPlaceData(JSON.parse(readFileSync("data/places/places.json", "utf8")));
 const real = { ...CONTEXT, findPlaces: placeFinder(DATA, "en") };
 
-/** Karur is only in the real data and Trichy in Tamil only in the small one. Run and Green exist. */
+/** Karur is only in the real data. Towns called Run and Green exist. */
 const HAVE_OTHER_TOWNS = [
   "shop opening in Karur",
   "I run a bakery and want a second shop, sometime in summer",
-  "மாசி மாசம் திருச்சில கடை தொடங்க",
   "blue 7 green",
 ];
 
@@ -41,6 +40,8 @@ describe("places in a question, with the real place data", () => {
     ["கடை சேலம்", "Salem, Salem, Tamil Nadu, India"],
     ["கடை புதுக்கோட்டையில்", "Pudukkottai, Pudukkottai, Tamil Nadu, India"],
     ["கடை கும்பகோணத்தில்", "Kumbakonam, Thanjavur, Tamil Nadu, India"],
+    ["shop in New York", "New York, New York, United States"],
+    ["கடை திருச்சில", "Tiruchirappalli, Tiruchirappalli, Tamil Nadu, India"],
     ["shop in Trichy", "Tiruchirappalli, Tiruchirappalli, Tamil Nadu, India"],
     ["shop in London, Ontario", "London, Ontario, Canada"],
     ["shop in Salem, Tamil Nadu", "Salem, Salem, Tamil Nadu, India"],
