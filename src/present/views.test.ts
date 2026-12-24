@@ -301,8 +301,12 @@ describe("the chart", () => {
       source: { text: "Brihat Jataka", verse: "1.1" },
       status: "approved",
       effect: "weakens",
-      holds: true,
-      facts: [],
+      trace: {
+        condition: { kind: "clearOfSun", body: "venus" },
+        values: { kind: "clearOfSun", limit: 1 },
+        holds: true,
+        of: [],
+      },
     };
     expect(chartOf(at, "en", CHENNAI, [weak])).toEqual(view);
   });

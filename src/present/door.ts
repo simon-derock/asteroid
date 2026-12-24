@@ -4,16 +4,11 @@ import type { Bilingual } from "./bilingual.ts";
 import type { Highlight, Language, PlainFact } from "./contract.ts";
 import type { PracticalLimit } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
-import type { SkyFact, WithheldFact } from "./sky-facts.ts";
+import { type JudgedCondition, reasonsOf } from "./reasons.ts";
+import type { SkyFact } from "./sky-facts.ts";
 import { sourceTitle } from "./terms.ts";
 
-/** One condition of a rule, as it was judged. */
-export interface JudgedFact {
-  readonly holds: boolean;
-  readonly fact: SkyFact | WithheldFact;
-}
-
-/** A rule of `src/rules` with its result. The field names are those of the rule file. */
+/** A rule of `src/rules` with its trace. The field names are those of the rule file. */
 export interface RuleFinding {
   readonly kind: "rule";
   readonly id: string;
@@ -21,8 +16,7 @@ export interface RuleFinding {
   readonly source: { readonly text: string; readonly verse: string };
   readonly status: "draft" | "approved";
   readonly effect: "supports" | "weakens" | "neutral";
-  readonly holds: boolean;
-  readonly facts: readonly JudgedFact[];
+  readonly trace: JudgedCondition;
 }
 
 export interface LimitFinding {
@@ -37,7 +31,7 @@ export type Finding = RuleFinding | LimitFinding;
 export interface Strength extends RuleFinding {
   readonly status: "approved";
   readonly effect: "supports";
-  readonly holds: true;
+  readonly trace: JudgedCondition & { readonly holds: true };
 }
 
 export interface Shown {
@@ -56,15 +50,15 @@ export function letThrough(findings: readonly Finding[], language: Language): Sh
 }
 
 function isStrength(finding: RuleFinding): finding is Strength {
-  return finding.status === "approved" && finding.effect === "supports" && finding.holds === true;
+  return (
+    finding.status === "approved" && finding.effect === "supports" && finding.trace.holds === true
+  );
 }
 
 /** Takes nothing but a strength, so passing any other finding does not compile (POS-002). */
 export function highlight(strength: Strength, language: Language): Highlight {
   const phrases = phrasesIn(language);
-  const reasons = strength.facts.flatMap(({ holds, fact }) =>
-    holds && mayBeShown(fact) ? [phrases.fact(fact)] : [],
-  );
+  const reasons = [...new Set(reasonsOf(strength.trace).map(phrases.fact))];
   return {
     id: strength.id,
     title: strength.name[language],
@@ -72,10 +66,6 @@ export function highlight(strength: Strength, language: Language): Highlight {
     reason: reasons.length > 0 ? phrases.reason(reasons) : phrases.everyConditionMet(),
     source: phrases.source(sourceTitle(strength.source.text)[language], strength.source.verse),
   };
-}
-
-function mayBeShown(fact: SkyFact | WithheldFact): fact is SkyFact {
-  return !(fact.kind === "dignity" && fact.dignity === "debilitated");
 }
 
 export function plainFact(limit: PracticalLimit, language: Language): PlainFact {
