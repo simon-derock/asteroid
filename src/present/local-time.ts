@@ -44,7 +44,7 @@ export function timeText(
   return phrases.dateAndClock(phrases.dateWithoutYear(date), time);
 }
 
-/** "until 06:58" for what has begun by `now`, and "from 06:58 to 05:12" for what comes later. */
+/** "until 6:58 am" for what has begun by `now`, and "from 6:58 am to 5:12 am" for what comes later. */
 export function spanText(
   { start, end }: Interval,
   now: UtcMs,

@@ -10,25 +10,25 @@ const ta = phrasesIn("ta");
 
 describe("NUM-003 clock times", () => {
   it.each([
-    [0, "00:00", "நள்ளிரவு 12:00"],
-    [179, "02:59", "நள்ளிரவு 2:59"],
-    [180, "03:00", "அதிகாலை 3:00"],
-    [359, "05:59", "அதிகாலை 5:59"],
-    [360, "06:00", "காலை 6:00"],
-    [719, "11:59", "காலை 11:59"],
-    [720, "12:00", "பகல் 12:00"],
-    [959, "15:59", "பகல் 3:59"],
-    [960, "16:00", "மாலை 4:00"],
-    [1139, "18:59", "மாலை 6:59"],
-    [1140, "19:00", "இரவு 7:00"],
-    [1439, "23:59", "இரவு 11:59"],
+    [0, "12:00 am", "நள்ளிரவு 12:00"],
+    [179, "2:59 am", "நள்ளிரவு 2:59"],
+    [180, "3:00 am", "அதிகாலை 3:00"],
+    [359, "5:59 am", "அதிகாலை 5:59"],
+    [360, "6:00 am", "காலை 6:00"],
+    [719, "11:59 am", "காலை 11:59"],
+    [720, "12:00 pm", "பகல் 12:00"],
+    [959, "3:59 pm", "பகல் 3:59"],
+    [960, "4:00 pm", "மாலை 4:00"],
+    [1139, "6:59 pm", "மாலை 6:59"],
+    [1140, "7:00 pm", "இரவு 7:00"],
+    [1439, "11:59 pm", "இரவு 11:59"],
   ])("minute %i reads %s and %s", (minute, english, tamil) => {
     expect(en.clock(minute)).toBe(english);
     expect(ta.clock(minute)).toBe(tamil);
   });
 
-  it("never gives two minutes of a day the same Tamil time", () => {
-    const all = Array.from({ length: 1440 }, (_, minute) => ta.clock(minute));
+  it.each([en, ta])("never gives two minutes of a day the same time", (phrases) => {
+    const all = Array.from({ length: 1440 }, (_, minute) => phrases.clock(minute));
     expect(new Set(all).size).toBe(1440);
   });
 });
@@ -45,9 +45,9 @@ describe("dates, spans and lengths", () => {
   });
 
   it("writes spans", () => {
-    expect(en.until("06:58")).toBe("until 06:58");
+    expect(en.until("6:58 am")).toBe("until 6:58 am");
     expect(ta.until("காலை 6:58")).toBe("காலை 6:58 வரை");
-    expect(en.fromTo("05:12", "07:20")).toBe("from 05:12 to 07:20");
+    expect(en.fromTo("5:12 am", "7:20 am")).toBe("from 5:12 am to 7:20 am");
     expect(ta.fromTo("அதிகாலை 5:12", "காலை 7:20")).toBe("அதிகாலை 5:12 முதல் காலை 7:20 வரை");
   });
 
@@ -80,11 +80,11 @@ describe("dates, spans and lengths", () => {
 
 describe("CHART-004 and VARGA-003 say how long a part of the chart holds", () => {
   it("writes the example of the spec", () => {
-    expect(en.holds("lagnam", "D1", "from 05:12 to 07:20")).toBe(
-      "The Lagnam holds from 05:12 to 07:20.",
+    expect(en.holds("lagnam", "D1", "from 5:12 am to 7:20 am")).toBe(
+      "The Lagnam holds from 5:12 am to 7:20 am.",
     );
-    expect(en.holds("lagnam", "D9", "from 05:58 to 06:11")).toBe(
-      "The D9 Lagnam holds from 05:58 to 06:11.",
+    expect(en.holds("lagnam", "D9", "from 5:58 am to 6:11 am")).toBe(
+      "The D9 Lagnam holds from 5:58 am to 6:11 am.",
     );
     expect(ta.holds("lagnam", "D9", "அதிகாலை 5:58 முதல் காலை 6:11 வரை")).toBe(
       "நவாம்சக் கட்டத்தில் லக்னம் அதிகாலை 5:58 முதல் காலை 6:11 வரை மாறாது.",
