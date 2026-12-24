@@ -1,0 +1,67 @@
+{
+  "id": "opening.chandra-balam.a",
+  "name": {
+    "ta": "சந்திர பலம்",
+    "en": "Chandra balam"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 139",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n140"
+  },
+  "variant": "The Moon in the 1st, 3rd, 6th, 7th, 10th or 11th from the birth sign",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரன் உங்கள் ஜென்ம ராசியிலிருந்து 1, 3, 6, 7, 10 அல்லது 11-ஆம் ராசியில் இருக்கிறார். நூல் இவற்றைச் சாதகமாகச் சொல்கிறது.",
+    "en": "The Moon is in the 1st, 3rd, 6th, 7th, 10th or 11th sign from your birth sign. The text calls these favourable."
+  },
+  "when": {
+    "kind": "inHouse",
+    "body": "moon",
+    "from": "birthMoon",
+    "houses": [1, 3, 6, 7, 10, 11]
+  },
+  "notes": [
+    "The page adds what some say: the 2nd, 5th and 9th are best in the waxing half, and the 4th, 8th and 12th in the waning half. Do you follow that?",
+    "The birth sign must be known. A nakshatra alone is not enough when it lies in two signs."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 576000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 792000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 0
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 108000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    }
+  ]
+}

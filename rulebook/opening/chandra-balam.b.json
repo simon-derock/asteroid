@@ -1,0 +1,101 @@
+{
+  "id": "opening.chandra-balam.b",
+  "name": {
+    "ta": "சந்திர பலம்",
+    "en": "Chandra balam"
+  },
+  "source": {
+    "text": "Muhurta Chintamani",
+    "verse": "4.1-5",
+    "link": "https://archive.org/details/sclk-muhurta-chintamani-marathi-bhashantara-sahita-by-r/page/n43"
+  },
+  "variant": "As variant a, and in the waxing half also the 2nd, 5th and 9th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரன் உங்கள் ஜென்ம ராசியிலிருந்து 1, 3, 6, 7, 10 அல்லது 11-ஆம் ராசியில் இருக்கிறார்; வளர்பிறையில் 2, 5, 9-ஆம் ராசிகளும் சேரும். நூல் இவற்றைச் சாதகமாகச் சொல்கிறது.",
+    "en": "The Moon is in the 1st, 3rd, 6th, 7th, 10th or 11th sign from your birth sign, or in the waxing half in the 2nd, 5th or 9th. The text calls these favourable."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "moon",
+        "from": "birthMoon",
+        "houses": [1, 3, 6, 7, 10, 11]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "moon",
+            "from": "birthMoon",
+            "houses": [2, 5, 9]
+          },
+          {
+            "kind": "panchangam",
+            "limb": "tithi",
+            "oneOf": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Verses 1 to 4 also let a planet in a second place cancel a good one (vedha). Verse 5 reports that this counts only between the Himalaya and the Vindhya, so it is left out here. Is that right for the Tamil country?",
+    "The verse says the bright half. Full Moon is counted in it.",
+    "The birth sign must be known."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 468000000
+      },
+      "limbs": {
+        "tithi": 5
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 468000000
+      },
+      "limbs": {
+        "tithi": 20
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 216000000
+      },
+      "limbs": {
+        "tithi": 1
+      },
+      "owner": {
+        "moonSign": 2
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 216000000
+      },
+      "limbs": {
+        "tithi": 16
+      },
+      "owner": {
+        "moonSign": 6
+      }
+    }
+  ]
+}
