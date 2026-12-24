@@ -10,7 +10,7 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | `ephemeris` | `src/ephemeris/` except `sky.ts`, `data/ephemeris/`, `tools/ephemeris/` | EPH-001 to EPH-008, BUD-001, BUD-005 | On integration |
 | `panchangam` | `src/panchangam/` | PAN-001 to PAN-008, PAN-010, TIME-005, TIME-006 | On integration |
 | `chart` | `src/chart/` | CHART-001, CHART-003 to CHART-005, VARGA-001, VARGA-003 | On integration |
-| `search` | `src/rules/`, `src/solver/` | RULE-001 to RULE-007, SOLVE-001 to SOLVE-008, BOARD-002 to BOARD-007 logic | On integration; more condition kinds in work |
+| `search` | `src/rules/`, `src/solver/` | RULE-001 to RULE-007, SOLVE-001 to SOLVE-008, BOARD-002 to BOARD-007 logic | On integration |
 | `referee` | `tools/reference/`, `tests/golden/` | Independent values for every stream above | On integration |
 | `places` | `src/places/`, `data/places/`, `tools/places/` | TIME-001 input, DATA-001 to DATA-004 for GeoNames | On integration |
 | `people` | `src/fame/`, `data/people/`, `tools/people/` | FAME-001 to FAME-007 logic, DATA-001 to DATA-004 for Wikidata | On integration |
@@ -168,3 +168,5 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 11:21 | ask | START | Second round: AskView as a union, answers in Engine.ask, the texts for each case in src/present, and the words box in src/app
 - 2026-12-24 11:22 | lead | NOTE | places and ask are on integration. L10N-001 now allows an English place name where no Tamil one is recorded, marked with lang=en. Reading the place data takes 0.6 s or more, so engine should read it in the worker after the first screen is up.
 - 2026-12-24 11:24 | search | DONE | Second round pushed on agent/search (18c8309, 05c55ce), integration of 11:04 merged: lordOf, starCount, dayPart, tamilDate, birthMoon, and the owner as third argument of sourcesAt. Eight rules use lordOf; all 56 are parsed and proved by a permanent test. npm run check exit 0, 1047 tests. Landing it needs two small changes in src/engine/findings.ts and src/present/reasons.ts, see my note of 11:16. For rulebook: unverified.md and opening/README.md still say that no rule uses these conditions yet, and rulebook/testing knows lordOf but not the other new kinds
+- 2026-12-24 11:25 | ask | REQUEST | For places: three names people really type find nothing with findPlaces: திருச்சி, New York and தஞ்சை (please check the last). Short names of the large Tamil Nadu cities in Tamil would help most
+- 2026-12-24 11:26 | lead | NOTE | The second round of search is on integration: lordOf, starCount, dayPart, tamilDate, birthMoon and missingInputs. 1745 tests. For engine: merge, and extend findings.ts and src/present as search describes at 11:16.
