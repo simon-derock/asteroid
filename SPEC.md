@@ -158,9 +158,9 @@ One language describes yogas, good times, board positions and searches. A yoga i
 
 - **RULE-001 [v1]** Rules are data, not code. Adding a rule needs no change to the engine.
 - **RULE-002 [v1]** Evaluating a rule returns a trace: each condition, its result, and the values used.
-- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, and its effect: `supports`, `weakens` or `neutral`.
+- **RULE-003 [v1]** Every rule names its source text and verse, the variant it follows, its Tamil and English names, a short explanation in both languages, a link to the page, and its effect: `supports`, `weakens` or `neutral`.
 - **RULE-004 [v1]** Every rule carries at least one example that matches, one that does not, and one at each boundary.
-- **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Draft rules never reach users.
+- **RULE-005 [v1]** A rule is `draft` until a named astrologer approves it. Notes list what the verse says but the rule cannot test, and an approved rule has none left. Draft rules never reach users.
 - **RULE-006 [v1]** When sources disagree, each version is its own rule. They are never merged silently.
 - **RULE-007 [v1]** The same rule gives the same answer in the chart, on the board and in the search.
 
@@ -176,9 +176,14 @@ type Condition =
   | { kind: "ownsHouse"; body: Body; houses: House[] }
   | { kind: "dignity"; body: Body; oneOf: Dignity[] }
   | { kind: "clearOfSun"; body: Body }
-  | { kind: "panchangam"; limb: Limb; oneOf: number[] };
+  | { kind: "panchangam"; limb: Limb; oneOf: number[] }
+  | { kind: "starCount"; oneOf: number[] } // From the owner's nakshatra to the Moon's, 1 to 27.
+  | { kind: "dayPart"; oneOf: number[] } // Eighths of the daylight, 1 to 8. Used inside the engine only.
+  | { kind: "tamilDate"; month: number; days: number[] };
 
-type Reference = "lagnam" | "moon" | "sun";
+// Wherever a condition takes a Body, it may also name a planet by the house it rules.
+type Body = Planet | { lordOf: House };
+type Reference = "lagnam" | "moon" | "sun" | "birthMoon";
 ```
 
 Example:
