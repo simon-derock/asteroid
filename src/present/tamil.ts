@@ -4,12 +4,16 @@ import type { BoardChart, SignNumber, ViewChart, Wish } from "./contract.ts";
 import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
 import type {
+  AskTopic,
   BoardChange,
+  BoardPart,
+  LeftOutReason,
   Phrasebook,
   Placed,
   PracticalLimit,
   SquareReason,
   TamilDayName,
+  WantedPiece,
 } from "./phrasebook.ts";
 import type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 import {
@@ -294,6 +298,52 @@ function whyUnavailable({ body, chart, sign }: Placed, reason: SquareReason): st
   }
 }
 
+function wanted({ piece, chart, where, wish, not }: WantedPiece): string {
+  const place =
+    where.kind === "signs"
+      ? where.signs.map((sign) => signForms(sign).in).join(" அல்லது ")
+      : where.from === "lagnam" && where.houses.join() === "1"
+        ? WITH_ORIGIN.lagnam
+        : `${PIECE_FORMS[where.from].to} ${where.houses.map(nthOf).join(" அல்லது ")} வீட்டில்`;
+  const absent = not ? " இல்லாதது" : "";
+  const preferred = wish === "prefer" ? ` (${WISHES.prefer})` : "";
+  return `${IN_CHART[chart]}${place} ${name(piece)}${absent}${preferred}`;
+}
+
+const ASK_WHICH: Readonly<Record<AskTopic, string>> = {
+  pieces: "எந்த அமைப்பைக் குறிப்பிடுகிறீர்கள்?",
+  dates: "எந்தத் தேதிகளைக் குறிப்பிடுகிறீர்கள்?",
+  hours: "எந்த நேரத்தைக் குறிப்பிடுகிறீர்கள்?",
+  place: "எந்த ஊரைக் குறிப்பிடுகிறீர்கள்?",
+  word: "இது எதைக் குறிக்கிறது?",
+  spelling: "இதையா குறிப்பிட்டீர்கள்?",
+};
+
+const LEFT_OUT: Readonly<Record<LeftOutReason, string>> = {
+  unknown: "பலகைக்குத் தெரியாத சொல்",
+  incomplete: "இதனுடன் வர வேண்டிய சொல் இல்லை",
+  contradiction: "மற்றவற்றுடன் சேர்ந்து அமையாது",
+  noSuchDate: "1900 முதல் 2099 வரை உள்ள தேதி இல்லை",
+  tooManyBoards: "மிகப் பல அமைப்புகள் வருகின்றன. லக்னத்தைச் சொன்னால் குறையும்",
+  tooManyReadings: "பல விதமாகப் பொருள் கொள்ளலாம். ஒவ்வொரு வரியாகக் கேளுங்கள்",
+  noRoom: "புரிந்தது, ஆனால் பலகையில் இதற்கு இன்னும் இடம் இல்லை",
+  singleMoment: "தொடக்கமும் முடிவும் சொல்லுங்கள். எடுத்துக்காட்டு: 10 முதல் 11 வரை",
+  feastDate: "இந்தப் பண்டிகையின் தேதியைச் சொல்லுங்கள்",
+  otherPurpose: "இப்போது கடை அல்லது தொழில் திறப்புக்கு மட்டுமே நேரம் பார்க்கலாம்",
+  weekday: "கிழமையைத் தேர்ந்தெடுக்கும் வசதி பலகையில் இன்னும் இல்லை",
+  timeToSkip: "இந்தச் செயலி நல்ல நேரங்களையே காட்டும்",
+};
+
+const BOARD_PARTS: Readonly<Record<BoardPart, string>> = {
+  pieces: "கிரகங்கள்",
+  dates: "தேதிகள்",
+  to: "கடைசி நாள்",
+  place: "ஊர்",
+  hours: "நேரம்",
+};
+
+const OFFER = "கிரக அமைப்பு அமையும் நாட்களையும், கடை அல்லது தொழில் திறக்க நல்ல நேரத்தையும் இதில் தேடலாம்.";
+
 export const TAMIL: Phrasebook = {
   clock,
   date,
@@ -349,6 +399,30 @@ export const TAMIL: Phrasebook = {
   suggestion,
   whyUnavailable,
   placement: (id, chart, sign, wish) => `${inSign(id, chart, sign)} (${WISHES[wish]})`,
+
+  wanted,
+  allOf: (texts) => texts.join("; "),
+  anyOf: (texts) => texts.join(" அல்லது "),
+  opening: () => "கடை அல்லது தொழில் திறப்பு",
+  ownerNakshatra: (nakshatra) => `உரிமையாளரின் நட்சத்திரம் ${nakshatraTerm(nakshatra).ta}`,
+  everyWeek: () => "ஒவ்வொரு வாரமும் இந்தக் கிழமை",
+  aNakshatra: () => "நட்சத்திரம்",
+  askWhich: (topic) => ASK_WHICH[topic],
+  leftOut: (reason) => LEFT_OUT[reason],
+  keptAsBefore: (parts) =>
+    `கேள்வியில் இல்லாததால் முன்பு போலவே உள்ளவை: ${parts.map((part) => BOARD_PARTS[part]).join(", ")}.`,
+  notAnswered: () => `இதைப் பற்றிய கேள்விகளுக்கு இந்தச் செயலி பதில் தருவதில்லை. ${OFFER}`,
+  notAnsweredHealth: () =>
+    `உடல்நலம் பற்றிய கேள்விகளுக்கு இந்தச் செயலி பதில் தருவதில்லை. மருத்துவரிடம் கேட்பதே சரியானது. ${OFFER}`,
+  doctorFirst: () =>
+    "திட்டமிட்ட பிரசவத்திற்கு மருத்துவர் குறிக்கும் நேர எல்லையே முதன்மையானது. அந்த எல்லைக்குள் நேரம் தேடும் வசதி அடுத்த பதிப்புகளில் வரும்.",
+  questionTooLong: (limit) =>
+    `இது ${grouped(limit)} எழுத்துகளை விட நீளமாக உள்ளது. ஓரிரு வரிகளில் கேளுங்கள்.`,
+  nothingUnderstood: () =>
+    "இதிலிருந்து எதுவும் இன்னும் பலகைக்கு வரவில்லை. எடுத்துக்காட்டைப் போல ஒரு கிரகமும் ராசியும் எழுதுங்கள்.",
+  reachOut: () =>
+    "இதை எழுதியதற்கு நன்றி. நீங்கள் முக்கியமானவர். இதை நீங்கள் தனியாகச் சுமக்க வேண்டியதில்லை. நம்பிக்கையான ஒருவரிடம் இப்போதே பேசுங்கள், அவருடன் இருங்கள். உங்கள் பாதுகாப்பு குறித்துச் சிறிது ஐயம் இருந்தாலும், உள்ளூர் அவசர உதவி எண்ணை உடனே அழையுங்கள்.",
+  callForSupport: (number) => `இந்தியாவில் டெலி மனஸ் எண் ${number}: இரவும் பகலும் இலவசம்`,
 
   inBothCharts: (facts) => `இரண்டு ஜாதகங்களிலும் ${facts.join("; ")}`,
   onBoardAndInChart: (facts) => `உங்கள் பலகையிலும் இவரது ஜாதகத்திலும் ${facts.join("; ")}`,

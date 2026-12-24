@@ -1,0 +1,428 @@
+{
+  "id": "yoga.parvata.c",
+  "name": {
+    "ta": "பர்வத யோகம்",
+    "en": "Parvata Yoga"
+  },
+  "source": {
+    "text": "Sadhagalankaram",
+    "verse": "344",
+    "link": "https://archive.org/details/rmrl_06738_1903/page/n71"
+  },
+  "variant": "The lord of the sign that holds the lord of the Lagnam, in its exaltation or moolatrikona sign and in an angle or trine",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "லக்ன அதிபதி இருக்கும் ராசியின் அதிபதி, உச்ச அல்லது மூலத்திரிகோண ராசியில், லக்னத்திலிருந்து 1, 4, 5, 7, 9, 10-ஆம் வீடுகளில் ஒன்றில் இருக்கிறார். பொறுப்பான பதவியை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lord of the sign in which the lord of the Lagnam stands is in its exaltation or moolatrikona sign, and in the 1st, 4th, 5th, 7th, 9th or 10th house. The text links this with a responsible post."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [5]
+          },
+          {
+            "kind": "inSign",
+            "body": "sun",
+            "chart": "D1",
+            "signs": [1, 5]
+          },
+          {
+            "kind": "inHouse",
+            "body": "sun",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [4]
+          },
+          {
+            "kind": "inSign",
+            "body": "moon",
+            "chart": "D1",
+            "signs": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "moon",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [1, 8]
+          },
+          {
+            "kind": "inSign",
+            "body": "mars",
+            "chart": "D1",
+            "signs": [1, 10]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [3, 6]
+          },
+          {
+            "kind": "inSign",
+            "body": "mercury",
+            "chart": "D1",
+            "signs": [6]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [9, 12]
+          },
+          {
+            "kind": "inSign",
+            "body": "jupiter",
+            "chart": "D1",
+            "signs": [4, 9]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [2, 7]
+          },
+          {
+            "kind": "inSign",
+            "body": "venus",
+            "chart": "D1",
+            "signs": [7, 12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "inSign",
+            "body": {
+              "lordOf": 1
+            },
+            "chart": "D1",
+            "signs": [10, 11]
+          },
+          {
+            "kind": "inSign",
+            "body": "saturn",
+            "chart": "D1",
+            "signs": [7, 11]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "lagnam",
+            "houses": [1, 4, 5, 7, 9, 10]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The verse names an angle or trine, the moolatrikona sign and exaltation one after the other. They are read as: a good sign and a good house together. They could also be meant as three ways, each enough alone.",
+    "Verse 303 of the same poem has a like form, with exaltation, one's own house and an angle.",
+    "The moolatrikona signs are those of Brihat Jataka 1.14.",
+    "The lord of the Lagnam may stand in its own sign; it is then its own host."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 900000000,
+        "mercury": 306000000,
+        "jupiter": 936000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 900000000,
+        "mercury": 306000000,
+        "jupiter": 990000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 432000000,
+        "sun": 540000000,
+        "moon": 691200000,
+        "mars": 925200000,
+        "mercury": 489600000,
+        "jupiter": 475200000,
+        "venus": 666000000,
+        "saturn": 367200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 324000000,
+        "sun": 1040400000,
+        "moon": 151200000,
+        "mars": 313200000,
+        "mercury": 1083600000,
+        "jupiter": 205200000,
+        "venus": 1188000000,
+        "saturn": 853200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 900000000,
+        "mercury": 306000000,
+        "jupiter": 936000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 925200000,
+        "sun": 543600000,
+        "moon": 835200000,
+        "mars": 997200000,
+        "mercury": 594000000,
+        "jupiter": 864000000,
+        "venus": 550800000,
+        "saturn": 1231200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 457200000,
+        "sun": 432000000,
+        "moon": 529200000,
+        "mars": 475200000,
+        "mercury": 363600000,
+        "jupiter": 727200000,
+        "venus": 385200000,
+        "saturn": 925200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 972000000,
+        "mercury": 306000000,
+        "jupiter": 936000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 655200000,
+        "sun": 586800000,
+        "moon": 835200000,
+        "mars": 403200000,
+        "mercury": 532800000,
+        "jupiter": 1051200000,
+        "venus": 756000000,
+        "saturn": 277200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 313200000,
+        "sun": 590400000,
+        "moon": 673200000,
+        "mars": 1051200000,
+        "mercury": 648000000,
+        "jupiter": 133200000,
+        "venus": 586800000,
+        "saturn": 673200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 108000000,
+        "mercury": 306000000,
+        "jupiter": 936000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 252000000,
+        "moon": 792000000,
+        "mars": 900000000,
+        "mercury": 306000000,
+        "jupiter": 432000000,
+        "venus": 360000000,
+        "saturn": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 925200000,
+        "sun": 543600000,
+        "moon": 835200000,
+        "mars": 997200000,
+        "mercury": 540000000,
+        "jupiter": 565200000,
+        "venus": 550800000,
+        "saturn": 1231200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 349200000,
+        "sun": 777600000,
+        "moon": 108000000,
+        "mars": 979200000,
+        "mercury": 759600000,
+        "jupiter": 1249200000,
+        "venus": 792000000,
+        "saturn": 115200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1123200000,
+        "sun": 529200000,
+        "moon": 1249200000,
+        "mars": 565200000,
+        "mercury": 446400000,
+        "jupiter": 619200000,
+        "venus": 532800000,
+        "saturn": 1080000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1123200000,
+        "sun": 529200000,
+        "moon": 1249200000,
+        "mars": 565200000,
+        "mercury": 446400000,
+        "jupiter": 619200000,
+        "venus": 532800000,
+        "saturn": 1188000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 547200000,
+        "sun": 403200000,
+        "moon": 216000000,
+        "mars": 961200000,
+        "mercury": 349200000,
+        "jupiter": 1249200000,
+        "venus": 450000000,
+        "saturn": 1051200000
+      }
+    }
+  ]
+}

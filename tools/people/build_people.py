@@ -110,6 +110,10 @@ def build(selection: Selection, positions: Positions, origin: dict[str, Any], to
         "signsCheckedEveryHalfHour": checked,
         "leftOut": dict(selection.left_out.most_common()),
         "definitions": ["ayanamsa.lahiri.v1", "node.mean.v1", "deltaT.v1"],
+        "removed": {
+            "file": "removed.json",
+            "use": "Wikidata numbers that every build leaves out (FAME-007)",
+        },
         "sources": [origin["people"], origin["positions"]],
         "builtWith": {"skyfield": skyfield.__version__, "numpy": np.__version__},
     }

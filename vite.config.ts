@@ -66,15 +66,35 @@ function offlineRelease(): Plugin {
   };
 }
 
-export default defineConfig({
+/** Runs the interface on invented answers: in unit tests and in `vite build --mode fake` only. */
+export function fakeEngine(): Plugin {
+  const file = (path: string) => join(import.meta.dirname, "src/app", path);
+  return {
+    name: "asteroid:fake-engine",
+    enforce: "pre",
+    async resolveId(source, importer) {
+      if (!importer || !source.endsWith("/engine.ts")) return null;
+      const found = await this.resolve(source, importer, { skipSelf: true });
+      return found?.id === file("engine.ts") ? file("fake/source.ts") : null;
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
   // Relative, so one build works at /, at /asteroid/ and at any other path.
   base: "./",
-  plugins: [react(), contentSecurityPolicy(), offlineRelease()],
+  plugins: [
+    react(),
+    contentSecurityPolicy(),
+    offlineRelease(),
+    ...(mode === "fake" ? [fakeEngine()] : []),
+  ],
   worker: { format: "es" },
   build: {
+    outDir: mode === "fake" ? ".cache/fake-site" : "dist",
     // Every asset stays a file: the policy allows no data: addresses, and each file name holds
     // a hash of its content.
     assetsInlineLimit: 0,
     license: { fileName: "third-party-licences.md" },
   },
-});
+}));

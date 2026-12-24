@@ -221,13 +221,62 @@ export interface SharedView {
   readonly source: string;
 }
 
-/** What was understood from a question, for the user to check before it runs (ASK-001, ASK-004). */
-export interface AskView {
-  /** One or more. "Jupiter in the 1st house" with a free Lagnam gives one board per Lagnam sign. */
+/** What became of a question, for the user to check before anything runs (ASK-001, ASK-004). */
+export type AskView = AskBoards | AskMessage;
+
+export interface AskBoards extends AskOpen {
+  readonly kind: "boards";
+  /**
+   * One or more. "Jupiter in the 1st house" with a free Lagnam gives one board per Lagnam sign.
+   * They differ only in their placements.
+   */
   readonly boards: readonly Board[];
+  /** Missing when the question is about neither, such as "in Madurai", and changes only a part. */
+  readonly purpose?: "arrangement" | "opening";
+  /** The owner's nakshatra for an opening, from 1 to 27, when the question names it. */
+  readonly ownerNakshatra?: number;
+  /** What is on the board now because of the question, in the language of the app. */
   readonly understood: readonly string[];
-  readonly notUnderstood: readonly string[];
+  /** Says which parts of the board were not in the question and stayed as they were. */
+  readonly kept?: string;
 }
+
+/** An answer without a board, so there is nothing to search. */
+export interface AskMessage extends AskOpen {
+  readonly kind:
+    | "empty"
+    | "tooLong"
+    | "nothingUnderstood"
+    /** Something Asteroid does not answer, such as a question about death or illness. */
+    | "notAnswered"
+    /** A planned birth: the time range set by the doctor comes first (MUH-004). */
+    | "doctorFirst"
+    /** Someone may be thinking of harming themselves. Shown on its own, before anything else. */
+    | "reachOut";
+  readonly text: string;
+  /** Someone to call now. */
+  readonly call?: { readonly text: string; readonly number: string };
+}
+
+/** What is still open after a question. */
+export interface AskOpen {
+  /** The user's own words that did not make it onto the board, with the reason (ASK-004). */
+  readonly notUnderstood: readonly { readonly words: readonly string[]; readonly why: string }[];
+  readonly questions: readonly AskQuestion[];
+}
+
+/** Something that can be read in more than one way. The user chooses; nothing is guessed. */
+export interface AskQuestion {
+  readonly id: string;
+  /** The user's own words that it is about. */
+  readonly words: string;
+  readonly text: string;
+  /** Give the position of the chosen one back in `answers`. */
+  readonly options: readonly string[];
+}
+
+/** Chosen options by question. They belong to one text. */
+export type AskAnswers = Readonly<Record<string, number>>;
 
 /** The engine as the interface sees it. Everything runs off the main thread (SOLVE-009). */
 export interface Engine {
@@ -235,6 +284,7 @@ export interface Engine {
   findPlaces(text: string): Promise<readonly PlaceChoice[]>;
   day(place: PlaceChoice, date: string): Promise<DayView>;
   chart(birth: BirthInput): Promise<ChartView | TimeQuestion>;
+  /** Rejects when another board is asked about before the answer is ready. */
   squares(board: Board, body: Placement["body"]): Promise<SquaresView>;
   /** A time fits when it fits any of the boards. They share one place and one date range. */
   search(boards: readonly Board[], signal: AbortSignal): AsyncIterable<SearchEvent>;
@@ -245,5 +295,6 @@ export interface Engine {
     signal: AbortSignal,
   ): AsyncIterable<SearchEvent>;
   sharedWith(subject: BirthInput | Board): Promise<readonly SharedView[]>;
-  ask(text: string, current: Board): Promise<AskView>;
+  /** `current` is the board before the question, also when `answers` are given. */
+  ask(text: string, current: Board, answers?: AskAnswers): Promise<AskView>;
 }

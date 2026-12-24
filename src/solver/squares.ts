@@ -1,11 +1,12 @@
 import { CHARTS, type Chart, type Condition, type Point, type SignIn } from "../rules/index.ts";
-import { FULL_CIRCLE_MAS, houseFrom, type Mas, type Sign, sign } from "../units/angle.ts";
-import type { SearchSources } from "./readers.ts";
+import { FULL_CIRCLE_MAS, houseFrom, type Mas, type Sign, sign, wrapMas } from "../units/angle.ts";
+import type { UtcMs } from "../units/instant.ts";
+import { readerOf, type SearchSources } from "./readers.ts";
 import type { Wishes } from "./search.ts";
 import { slicesOf } from "./slices.ts";
 import { costOf, windowsWhere } from "./solve.ts";
 import { countVisits } from "./visits.ts";
-import { type Windows, windowsOf } from "./windows.ts";
+import type { Windows } from "./windows.ts";
 
 // What the board knows while a piece is in the hand. It returns facts, never sentences.
 
@@ -62,25 +63,116 @@ export function squaresFor(
   within: Windows,
   sources: SearchSources,
 ): Squares {
-  if (body === "ketu") return turnedAround(squaresFor("rahu", pieces, within, sources));
+  const steps = squaresInSteps(body, pieces, within, sources);
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
+}
+
+/** The same in steps of a few milliseconds. Stop asking for steps to cancel. */
+export function* squaresInSteps(
+  body: Point,
+  pieces: readonly Piece[],
+  within: Windows,
+  sources: SearchSources,
+): Generator<void, Squares> {
+  if (body === "ketu") {
+    return turnedAround(yield* squaresInSteps("rahu", pieces, within, sources));
+  }
   const placed = pieces.filter(({ wish }) => wish === "must").map(withRahuForKetu);
-  const own = countVisits(body, "D1", spanOf(within), sources);
-  const squaresIn = (chart: Chart): readonly Square[] => {
+  const tallies = CHARTS.map((chart) => {
     const others = placed.filter((piece) => piece.body !== body || piece.chart !== chart);
-    const windows = windowsWhere({ kind: "all", of: others.map(conditionOf) }, within, sources);
-    const counts = countVisits(body, chart, windows, sources);
-    const why = new Reasons(body, chart, others, within, windows.length > 0, sources);
-    return SIGNS.map((sign): Square => {
-      const matches = counts[sign] as number;
-      if (matches > 0) return { sign, windows: matches };
-      return { sign, windows: 0, blocked: why.blocked(sign) };
-    });
-  };
-  return {
-    // One stay in all, from the first instant searched to the last.
-    locked: own.reduce((sum, count) => sum + count, 0) === 1,
-    charts: { D1: squaresIn("D1"), D9: squaresIn("D9"), D10: squaresIn("D10") },
-  };
+    return { chart, others, tally: new Tally(body, chart, sources) };
+  });
+  for (const { windows } of slicesOf(within, stepFor(placed, sources))) {
+    let shared: Windows | undefined;
+    for (const { others, tally } of tallies) {
+      // Without the piece in the hand on the board, all three charts ask about the same times.
+      const all: Condition = { kind: "all", of: others.map(conditionOf) };
+      const isShared = others.length === placed.length;
+      const matches = (isShared ? shared : undefined) ?? windowsWhere(all, windows, sources);
+      if (isShared) shared = matches;
+      tally.add(matches);
+      yield;
+    }
+  }
+  const charts: Partial<Record<Chart, readonly Square[]>> = {};
+  for (const { chart, others, tally } of tallies) {
+    const why = new Reasons(body, chart, others, within, tally.any, sources);
+    const squares: Square[] = [];
+    for (const sign of SIGNS) {
+      const windows = tally.counts[sign] as number;
+      if (windows > 0) squares.push({ sign, windows });
+      else squares.push({ sign, windows: 0, blocked: yield* why.blocked(sign) });
+    }
+    charts[chart] = squares;
+  }
+  return { locked: isLocked(body, within, sources), charts: charts as Squares["charts"] };
+}
+
+/** Whether one D1 sign lasts from the first instant searched to the last. Stops at a change. */
+function isLocked(body: Point, within: Windows, sources: SearchSources): boolean {
+  const [first] = within;
+  const last = within[within.length - 1];
+  if (first === undefined || last === undefined) return false;
+  const reader = readerOf({ kind: "sign", body, chart: "D1" }, sources);
+  reader.seek(first.start, last.end);
+  const sign = reader.value;
+  while (reader.until < last.end) {
+    // A block of the index can end here without a change of sign.
+    reader.seek(reader.until, last.end);
+    if (reader.value !== sign) return false;
+  }
+  return true;
+}
+
+/** With the Lagnam on the board a step is as long as one block of its index. */
+function stepFor(placed: readonly Piece[], { index }: SearchSources): number {
+  const days = placed.some((piece) => piece.body === "lagnam") ? 16 : 64;
+  return Math.max(1, Math.round((days * DAY) / index.pace));
+}
+
+/** Adds up visits from one stretch of time to the next. A visit cut in two counts once. */
+class Tally {
+  readonly counts = new Array<number>(13).fill(0);
+  any = false;
+  private readonly body: Point;
+  private readonly chart: Chart;
+  private readonly sources: SearchSources;
+  private end = Number.NEGATIVE_INFINITY;
+
+  constructor(body: Point, chart: Chart, sources: SearchSources) {
+    this.body = body;
+    this.chart = chart;
+    this.sources = sources;
+  }
+
+  add(windows: Windows): void {
+    const [first] = windows;
+    const last = windows[windows.length - 1];
+    if (first === undefined || last === undefined) return;
+    this.any = true;
+    const found = countVisits(this.body, this.chart, windows, this.sources);
+    for (let sign = 1; sign <= 12; sign++) {
+      this.counts[sign] = (this.counts[sign] as number) + (found[sign] as number);
+    }
+    if (first.start === this.end) {
+      const sign = this.signAt(first.start);
+      if (sign === this.signAt(first.start - 1)) {
+        this.counts[sign] = (this.counts[sign] as number) - 1;
+      }
+    }
+    this.end = last.end;
+  }
+
+  private signAt(at: number): Sign {
+    const { index, lagnamAt } = this.sources;
+    const longitude =
+      this.body === "lagnam"
+        ? (lagnamAt as NonNullable<typeof lagnamAt>)(at as UtcMs)
+        : wrapMas(index.sky.exactSiderealLongitude(this.body, at as UtcMs));
+    return index.signIn(this.chart, longitude);
+  }
 }
 
 /** The signs a body can still have in every chart, given its signs in some of them (BOARD-006). */
@@ -121,8 +213,8 @@ class Reasons {
   private readonly othersMeet: boolean;
   private readonly sources: SearchSources;
   private linked: readonly Sign[] | undefined;
-  private visits: readonly Sign[] | undefined;
-  private readonly beside = new Map<Piece, readonly number[]>();
+  private visits: ReadonlySet<Sign> | undefined;
+  private readonly beside = new Map<Piece, ReadonlySet<Sign>>();
 
   constructor(
     body: Point,
@@ -140,24 +232,24 @@ class Reasons {
     this.sources = sources;
   }
 
-  blocked(sign: Sign): Blocked {
-    const { body, chart, others, within, sources } = this;
+  *blocked(sign: Sign): Generator<void, Blocked> {
+    const { body, others, sources } = this;
     const same = others.filter((piece) => piece.body === body);
     if (same.length > 0) {
-      this.linked ??= linkedSigns(sources.index.signIn, same)[chart];
+      this.linked ??= linkedSigns(sources.index.signIn, same)[this.chart];
       if (!this.linked.includes(sign)) {
         return { kind: "linkedChart", charts: same.map((piece) => piece.chart) };
       }
     }
     const near = this.nearLimit(sign);
     if (near) return near;
-    if (this.visits === undefined) {
-      const counts = countVisits(body, chart, within, sources);
-      this.visits = SIGNS.filter((visited) => (counts[visited] as number) > 0);
+    this.visits ??= yield* this.signsWhile([]);
+    if (!this.visits.has(sign)) {
+      return { kind: "notInRange", visits: SIGNS.filter((one) => this.visits?.has(one)) };
     }
-    if (!this.visits.includes(sign)) return { kind: "notInRange", visits: this.visits };
     if (!this.othersMeet) return { kind: "othersNeverMeet" };
-    const never = others.filter((piece) => !this.everMeets(sign, piece));
+    const never: Piece[] = [];
+    for (const piece of others) if (!(yield* this.everMeets(sign, piece))) never.push(piece);
     return never.length > 0 ? { kind: "neverWith", pieces: never } : { kind: "neverWithAll" };
   }
 
@@ -178,26 +270,41 @@ class Reasons {
     return undefined;
   }
 
+  /** The signs the body visits while these pieces are in place. Stops once it has seen all. */
+  private *signsWhile(pieces: readonly Piece[]): Generator<void, ReadonlySet<Sign>> {
+    const { body, chart, within, sources } = this;
+    const condition: Condition = { kind: "all", of: pieces.map(conditionOf) };
+    const found = new Set<Sign>();
+    for (const { windows } of slicesOf(within, stepFor(pieces, sources))) {
+      const counts = countVisits(body, chart, windowsWhere(condition, windows, sources), sources);
+      for (const sign of SIGNS) if ((counts[sign] as number) > 0) found.add(sign);
+      if (found.size === SIGNS.length) break;
+      yield;
+    }
+    return found;
+  }
+
   /** Looks through the times of the slower of the two, and stops at the first meeting. */
-  private everMeets(sign: Sign, piece: Piece): boolean {
+  private *everMeets(sign: Sign, piece: Piece): Generator<void, boolean> {
     const { body, chart, within, sources } = this;
     const square = conditionOf({ body, chart, sign, wish: "must" });
     const condition = conditionOf(piece);
     if (costOf(condition) <= costOf(square)) {
-      let counts = this.beside.get(piece);
-      if (counts === undefined) {
-        counts = countVisits(body, chart, windowsWhere(condition, within, sources), sources);
-        this.beside.set(piece, counts);
+      let signs = this.beside.get(piece);
+      if (signs === undefined) {
+        signs = yield* this.signsWhile([piece]);
+        this.beside.set(piece, signs);
       }
-      return (counts[sign] as number) > 0;
+      return signs.has(sign);
     }
     // Short stretches first, since most pairs meet soon.
     const day = Math.max(1, Math.round(DAY / sources.index.pace));
-    for (const outer of slicesOf(within, 64 * day, 2)) {
+    for (const outer of slicesOf(within, 64 * day)) {
       const there = windowsWhere(square, outer.windows, sources);
       for (const inner of slicesOf(there, day, 2)) {
         if (windowsWhere(condition, inner.windows, sources).length > 0) return true;
       }
+      yield;
     }
     return false;
   }
@@ -229,12 +336,4 @@ function turnedAround({ locked, charts }: Squares): Squares {
 
 function opposite(from: Sign): Sign {
   return sign(((from + 5) % 12) + 1);
-}
-
-/** From the first instant to the last, gaps included. */
-function spanOf(within: Windows): Windows {
-  const [first] = within;
-  const last = within[within.length - 1];
-  if (first === undefined || last === undefined) return within;
-  return windowsOf([{ start: first.start, end: last.end }]);
 }

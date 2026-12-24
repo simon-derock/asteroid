@@ -37,7 +37,7 @@ describe("TIME-001 the place people mean comes first", () => {
     ["bombay", "Mumbai | Maharashtra, India"],
     ["lon", "London | England, United Kingdom"],
     ["sin", "Singapore | Singapore"],
-    ["New York", "New York City | New York, United States"],
+    ["New York", "New York | New York, United States"],
     ["zurich", "Zürich | Zurich, Switzerland"],
     ["h", "Hosur | Krishnagiri, Tamil Nadu, India"],
   ])("%j", (text, expected) => {
@@ -158,6 +158,10 @@ describe("the fast search equals looking at every name", () => {
 
   it("for the shortest texts", () => {
     for (const text of ["a", "c", "h", "k", "w", "z", "th", "க", "ஹ", "மு"]) same(text);
+  });
+
+  it("for a text that is one name of a place and the beginning of another", () => {
+    same("Vishāk");
   });
 
   it("for beginnings of real names, some with a wrong letter", async () => {

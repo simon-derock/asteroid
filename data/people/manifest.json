@@ -2,15 +2,15 @@
   "id": "people",
   "version": "1.0.0",
   "file": "people.json",
-  "bytes": 437163,
-  "gzipBytes": 156864,
-  "sha256": "baf2b66bc60731b2b9ae0edc08ef72b8b62f411f8677c05c2980d53febc8f831",
+  "bytes": 437068,
+  "gzipBytes": 156825,
+  "sha256": "01573ff9abf06f2a2c42fb53b8ffa9ff9eb3edc486dd8d65521f54cafb578507",
   "date": "2026-12-24",
   "people": {
-    "total": 3703,
+    "total": 3702,
     "tamil": 545,
     "indian": 1558,
-    "world": 1600
+    "world": 1599
   },
   "fewestLanguageEditions": {
     "tamil": 8,
@@ -34,7 +34,7 @@
     "D9 saturn": 0.962,
     "D9 rahu": 0.972
   },
-  "signsCheckedEveryHalfHour": 46972,
+  "signsCheckedEveryHalfHour": 46958,
   "leftOut": {
     "not known widely enough": 16639,
     "no name in one of the languages": 1673,
@@ -42,7 +42,7 @@
     "a disputed date of birth": 232,
     "a date of birth of unknown origin": 159,
     "born before the positions begin": 96,
-    "removed": 50,
+    "removed": 51,
     "crime, violence or pornography": 31,
     "1 January, which often stands for an unknown day": 28,
     "no occupation from the list": 23,
@@ -54,6 +54,10 @@
     "node.mean.v1",
     "deltaT.v1"
   ],
+  "removed": {
+    "file": "removed.json",
+    "use": "Wikidata numbers that every build leaves out (FAME-007)"
+  },
   "sources": [
     {
       "name": "Wikidata",
@@ -74,9 +78,5 @@
   "builtWith": {
     "skyfield": "1.55",
     "numpy": "2.5.5"
-  },
-  "removed": {
-    "file": "removed.json",
-    "use": "Wikidata numbers that every build leaves out (FAME-007)"
   }
 }

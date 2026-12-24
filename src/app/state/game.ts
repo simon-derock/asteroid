@@ -1,6 +1,6 @@
-import type { Board } from "../../present/contract.ts";
+import type { AskBoards, Board } from "../../present/contract.ts";
 import type { Arrangement } from "./arrangement.ts";
-import { boardOf, type Look } from "./look.ts";
+import { boardOf, type Look, type Purpose } from "./look.ts";
 
 /** Everything on the board screen that is worth keeping when the user looks at another screen. */
 export interface Game {
@@ -20,6 +20,25 @@ export function arrangementOf(game: Game): Arrangement {
 /** Changes the arrangement that is drawn and leaves the others alone. */
 export function withArrangement(game: Game, arrangement: Arrangement): Game {
   return { ...game, boards: game.boards.with(game.shown, arrangement) };
+}
+
+/** What a question put on the board, and what it wants to know (ASK-001). It waits for a check. */
+export function withQuestion(game: Game, asked: AskBoards): Game {
+  const filled = withBoards(game, asked.boards, true);
+  const before = game.look.purpose;
+  const star = asked.ownerNakshatra ?? (before.kind === "opening" ? before.nakshatra : undefined);
+  const purpose: Purpose =
+    asked.purpose === undefined
+      ? before
+      : asked.purpose === "opening"
+        ? { kind: "opening", ...(star === undefined ? {} : { nakshatra: star }) }
+        : { kind: "any" };
+  return { ...filled, look: { ...filled.look, purpose } };
+}
+
+/** An opening needs the owner's nakshatra, and nobody has given it yet. */
+export function lacksStar({ look: { purpose } }: Game): boolean {
+  return purpose.kind === "opening" && purpose.nakshatra === undefined;
 }
 
 /** Takes over boards from the engine, together with their dates, hours and place. */
@@ -48,7 +67,7 @@ export function withBoards(game: Game, boards: readonly Board[], waiting: boolea
  * looks for a day to open a shop: that needs no planet on the board.
  */
 export function searchOf(game: Game): readonly Board[] {
-  if (game.waiting) return [];
+  if (game.waiting || lacksStar(game)) return [];
   if (game.look.purpose.kind === "opening") return [boardOf(arrangementOf(game), game.look)];
   const filled = game.boards.filter((board) => board.length > 0);
   return filled.length === game.boards.length ? filled.map((b) => boardOf(b, game.look)) : [];

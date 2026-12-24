@@ -8,6 +8,7 @@ import { openingsOn } from "./openings.ts";
 import { peopleLike } from "./people.ts";
 import { placesFor } from "./places.ts";
 import { preparing } from "./prepare.ts";
+import { questionReader } from "./questions.ts";
 import { searchBoards } from "./search.ts";
 import { squaresOf } from "./squares.ts";
 
@@ -24,7 +25,10 @@ export function createEngine(data: EngineData): Engine {
   loading.catch(() => undefined);
   const places = once(async () => readPlaceData(await data.places()));
   const people = once(async () => readPeople(await data.people()));
-  let searches = 0;
+  let questions: ReturnType<typeof questionReader> | undefined;
+  /** Answers being worked on now. Preparing waits for them. */
+  let busy = 0;
+  let newestBoard = "";
   if (data.rest) void prepare(data.rest).catch(() => undefined);
 
   /** Works ahead while nobody waits for an answer. */
@@ -34,7 +38,7 @@ export function createEngine(data: EngineData): Engine {
     const work = async (steps: Iterator<void>): Promise<void> => {
       for (;;) {
         await rest();
-        if (searches === 0 && steps.next().done) return;
+        if (busy === 0 && steps.next().done) return;
       }
     };
     await work(near);
@@ -51,14 +55,14 @@ export function createEngine(data: EngineData): Engine {
   ): AsyncGenerator<SearchEvent, void> {
     const loaded = await loading;
     if (signal.aborted) return;
-    searches += 1;
+    busy += 1;
     try {
       for (const event of events(loaded)) {
         yield event;
         if (signal.aborted) return;
       }
     } finally {
-      searches -= 1;
+      busy -= 1;
     }
   }
 
@@ -76,7 +80,21 @@ export function createEngine(data: EngineData): Engine {
     },
     async squares(board, body) {
       const spoken = language;
-      return squaresOf(await loading, board, body, spoken);
+      const asked = JSON.stringify(board);
+      newestBoard = asked;
+      const steps = squaresOf(await loading, board, body, spoken);
+      busy += 1;
+      try {
+        for (;;) {
+          const step = steps.next();
+          if (step.done) return step.value;
+          await data.rest?.();
+          // The user has moved on, and the answer about the old board would be thrown away.
+          if (newestBoard !== asked) throw new Error("a newer board was asked about");
+        }
+      } finally {
+        busy -= 1;
+      }
     },
     search(boards, signal) {
       const spoken = language;
@@ -94,7 +112,13 @@ export function createEngine(data: EngineData): Engine {
       const spoken = language;
       return peopleLike(await loading, await people(), subject, spoken);
     },
-    ask: () => notYet("the questions"),
+    async ask(text, current, answers = {}) {
+      const spoken = language;
+      const loaded = await loading;
+      const towns = await places().catch(() => undefined);
+      questions ??= questionReader();
+      return questions(loaded, towns, text, current, answers, spoken);
+    },
   };
 }
 
@@ -108,9 +132,4 @@ function once<T>(make: () => Promise<T>): () => Promise<T> {
     });
     return made;
   };
-}
-
-/** A clear failure is better than an empty answer, which would look like a result. */
-async function notYet(what: string): Promise<never> {
-  throw new Error(`${what} are not connected yet`);
 }

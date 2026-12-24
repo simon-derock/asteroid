@@ -1,0 +1,381 @@
+{
+  "id": "opening.kari-days.a",
+  "name": {
+    "ta": "கரி நாள்",
+    "en": "Kari days"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 18",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n19"
+  },
+  "variant": "The listed days of the twelve Tamil months, and the first Monday of Karthigai",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "தமிழ் மாதங்களில் நூல் குறிப்பிடும் நாள்களில் ஒன்று. நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "One of the days of the Tamil months that the text lists. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "tamilDate",
+        "month": 1,
+        "days": [6, 15]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 2,
+        "days": [7, 16, 17]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 3,
+        "days": [1, 6]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 4,
+        "days": [2, 10, 20]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 5,
+        "days": [2, 9, 28]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 6,
+        "days": [16, 29]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 7,
+        "days": [6, 20]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 8,
+        "days": [1, 10, 17]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 9,
+        "days": [6, 9, 11]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 10,
+        "days": [1, 2, 3, 11, 17]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 11,
+        "days": [15, 16, 17]
+      },
+      {
+        "kind": "tamilDate",
+        "month": 12,
+        "days": [6, 15, 19]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "tamilDate",
+            "month": 8,
+            "days": [1, 2, 3, 4, 5, 6, 7]
+          },
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [2]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The page also leaves out the last three days of each month, the last fifteen of the year, and three days before and after an eclipse. These are not in the rule.",
+    "The list was not compared with a present-day almanac. Is it the one in use?",
+    "For the engine only. Never shown or listed for users (POS-008)."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 1,
+        "day": 6
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 1,
+        "day": 7
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 3
+      },
+      "tamilDate": {
+        "month": 8,
+        "day": 2
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 2
+      },
+      "tamilDate": {
+        "month": 8,
+        "day": 1
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 2,
+        "day": 7
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 2,
+        "day": 8
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 3,
+        "day": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 3,
+        "day": 2
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 4,
+        "day": 2
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 4,
+        "day": 3
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 5,
+        "day": 2
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 5,
+        "day": 3
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 6,
+        "day": 16
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 6,
+        "day": 17
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 7,
+        "day": 6
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 7,
+        "day": 7
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 8,
+        "day": 8
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 9,
+        "day": 6
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 9,
+        "day": 7
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 10,
+        "day": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 10,
+        "day": 4
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 11,
+        "day": 15
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 11,
+        "day": 18
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 12,
+        "day": 6
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "tamilDate": {
+        "month": 12,
+        "day": 7
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { problemsIn, type RuleFile } from "./testing/form.ts";
-import { table } from "./testing/judge.ts";
+import { type Condition, holds, leavesOf, table } from "./testing/judge.ts";
 
 const FOLDERS = { yoga: "yogas", opening: "opening" } as const;
 const files = Object.entries(FOLDERS).flatMap(([group, folder]) => {
@@ -63,6 +63,111 @@ describe("RULE-004 the check itself notices mistakes", () => {
   ])("notices %s", (_, change) => {
     expect(changed(change)).not.toEqual([]);
   });
+});
+
+describe("RULE-004 the check understands the owner, the part of the day and the Tamil date", () => {
+  const chart = { holds: true, longitudes: { moon: 0 } };
+  const at = (when: Condition, given: object): boolean => holds(when, { ...chart, ...given });
+
+  it("counts stars from the owner's to the Moon's, both included, past Revathi", () => {
+    const count = (nakshatra: number, moon: number, steps: number): boolean =>
+      at(
+        { kind: "starCount", oneOf: [steps] },
+        { owner: { nakshatra }, limbs: { nakshatra: moon } },
+      );
+    expect(count(5, 5, 1)).toBe(true);
+    expect(count(5, 6, 2)).toBe(true);
+    expect(count(27, 1, 2)).toBe(true);
+    expect(count(5, 4, 27)).toBe(true);
+    expect(count(5, 4, 26)).toBe(false);
+  });
+
+  it("counts signs from the birth sign, which is the 1st", () => {
+    const eighth: Condition = { kind: "inHouse", body: "moon", from: "birthMoon", houses: [8] };
+    expect(at(eighth, { owner: { moonSign: 6 } })).toBe(true);
+    expect(at(eighth, { owner: { moonSign: 7 } })).toBe(false);
+  });
+
+  it("never finds a part of the day at night, nor a listed day in another month", () => {
+    expect(at({ kind: "dayPart", oneOf: [1, 2, 3, 4, 5, 6, 7, 8] }, { dayPart: 0 })).toBe(false);
+    const kari: Condition = { kind: "tamilDate", month: 1, days: [6, 15] };
+    expect(at(kari, { tamilDate: { month: 1, day: 6 } })).toBe(true);
+    expect(at(kari, { tamilDate: { month: 2, day: 6 } })).toBe(false);
+  });
+
+  it("uses the smaller limit from the Sun while Mercury moves backward", () => {
+    const clear: Condition = { kind: "clearOfSun", body: "mercury" };
+    const longitudes = { sun: 0, mercury: 13 * 3_600_000 };
+    expect(at(clear, { longitudes })).toBe(false);
+    expect(at(clear, { longitudes, backward: ["mercury"] })).toBe(true);
+  });
+});
+
+describe("RULE-003 the rules for the owner and the day say what their tables say", () => {
+  const conditionOf = (id: string): Condition => {
+    const rule = rules.find((one) => one.id === id);
+    if (rule === undefined) throw new Error(`no rule ${id}`);
+    return rule.when;
+  };
+  const range = (first: number, last: number): number[] =>
+    Array.from({ length: last - first + 1 }, (_, i) => first + i);
+
+  it.each([
+    ["rahu-kalam", "rahuKalam"],
+    ["yamagandam", "yamagandam"],
+    ["gulikai", "gulika"],
+    ["ardhapraharam", "ardhapraharam"],
+    ["kalan", "kalan"],
+  ])("gives %s one eighth of each day", (id, name) => {
+    const parts = table<Record<string, number[]>>("day-parts")[name];
+    for (const vaaram of range(1, 7)) {
+      const found = range(0, 8).filter((dayPart) =>
+        holds(conditionOf(`opening.${id}.a`), {
+          holds: true,
+          longitudes: {},
+          limbs: { vaaram },
+          dayPart,
+        }),
+      );
+      expect(found).toEqual([parts?.[vaaram - 1]]);
+    }
+  });
+
+  it("accepts and leaves out the counted stars of the table", () => {
+    const stars = table<{ good: number[]; leftOut: number[] }>("star-count");
+    expect(conditionOf("opening.tara-balam.a")).toEqual({ kind: "starCount", oneOf: stars.good });
+    expect(conditionOf("opening.tara-left-out.a")).toEqual({
+      kind: "starCount",
+      oneOf: stars.leftOut,
+    });
+  });
+
+  it("lists the kari days of the table, and Mondays only at the start of Karthigai", () => {
+    const listed = table<number[][]>("kari-days");
+    for (const month of range(1, 12)) {
+      for (const day of range(1, 32)) {
+        for (const vaaram of [2, 3]) {
+          const firstMonday = month === 8 && day <= 7 && vaaram === 2;
+          expect(
+            holds(conditionOf("opening.kari-days.a"), {
+              holds: true,
+              longitudes: {},
+              limbs: { vaaram },
+              tamilDate: { month, day },
+            }),
+          ).toBe(firstMonday || listed[month - 1]?.includes(day) === true);
+        }
+      }
+    }
+  });
+});
+
+it("POS-008 no rule about times to avoid can be shown to users", () => {
+  const kinds = ["dayPart", "tamilDate"];
+  for (const rule of rules) {
+    if (!leavesOf(rule.when).some(({ kind }) => kinds.includes(kind))) continue;
+    expect(rule.effect, rule.id).toBe("weakens");
+  }
 });
 
 // The texts state rules from which some tables follow. Working them out again catches slips.

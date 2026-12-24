@@ -15,13 +15,18 @@ export {
 } from "./door.ts";
 export { type SharedFeature, type SharedInput, sharedView } from "./people-view.ts";
 export type {
+  AskTopic,
   BoardChange,
+  BoardPart,
   CalendarDate,
+  LeftOutReason,
   PracticalLimit,
   SquareReason,
   TamilDayName,
+  WantedPiece,
 } from "./phrasebook.ts";
 export { phrasesIn } from "./phrases.ts";
+export { areaOf, placeText } from "./place-text.ts";
 export type { JudgedCondition } from "./reasons.ts";
 export { strayWords } from "./script.ts";
 export {

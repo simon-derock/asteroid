@@ -1,5 +1,5 @@
+import { askView, createAsk, type PlaceMatch } from "../../ask/index.ts";
 import type {
-  AskView,
   BirthInput,
   Board,
   BoardChart,
@@ -23,11 +23,12 @@ import type {
   ViewChart,
   WindowView,
 } from "../../present/contract.ts";
+import { acceptedNames } from "../../present/index.ts";
 import type { Terms } from "../../present/terms.ts";
 import { termsIn } from "../../present/terms.ts";
 import { addDays, partsOf, wallClock } from "../state/dates.ts";
 import { type Words, wordsIn } from "../words/index.ts";
-import { fakePlaces, pick } from "./places.ts";
+import { fakePlaces, isWholeName, pick } from "./places.ts";
 import { countSquares, prefersMet, type Span, windowsOf } from "./search.ts";
 import { longitude, type Point, signIn } from "./sky.ts";
 
@@ -132,8 +133,16 @@ const PEOPLE: readonly { person: Both; known: Both; shared: Both; rarity: Both }
   },
 ];
 
+/** About when each Tamil month begins, Chithirai first. Good enough for a preview only. */
+const MONTH_STARTS =
+  "04-14 05-15 06-15 07-17 08-17 09-17 10-18 11-17 12-16 01-15 02-13 03-15".split(" ");
+const tamilMonthStart = (month: number, year: number): string | undefined => {
+  const start = MONTH_STARTS[month - 1];
+  return start && `${year}-${start}`;
+};
+
 /** `pace` is the pause in milliseconds before each answer and between two results. */
-export function createFakeEngine(pace = 25): Engine {
+export function createFakeEngine(pace = 25, now: () => number = Date.now): Engine {
   let language: Language = "en";
   const words = (): Words => wordsIn(language);
   const terms = (): Terms => termsIn(language);
@@ -491,55 +500,13 @@ export function createFakeEngine(pace = 25): Engine {
     };
   };
 
-  const ask = (text: string, current: Board): AskView => {
-    const both = [termsIn("ta"), termsIn("en")];
-    const tokens = text.split(/[\s,.]+/).filter(Boolean);
-    const understood: string[] = [];
-    const notUnderstood: string[] = [];
-    const placements: Placement[] = [];
-    let body: Placement["body"] | undefined;
-    let sign: SignNumber | undefined;
-    const either: SignNumber[] = [];
-    let { from, to } = current;
-    const starts = (token: string, name: string): boolean => {
-      const stem = name.toLocaleLowerCase().replace(/(ம்|்)$/u, "");
-      return token.toLocaleLowerCase().startsWith(stem);
-    };
-    for (const [index, token] of tokens.entries()) {
-      const foundBody = POINTS.find((p) => both.some((t) => starts(token, t.bodies[p].name)));
-      const foundSign = both
-        .map((t) => t.signs.findIndex((s) => starts(token, s.name)) + 1)
-        .find((n) => n > 0) as SignNumber | undefined;
-      const again = foundSign && tokens[index - 1]?.match(/^(or|அல்லது)$/i);
-      if (again) {
-        either.push(foundSign);
-        understood.push(signName(foundSign));
-      } else if (foundBody) body = foundBody === "ketu" ? "rahu" : foundBody;
-      else if (foundSign) sign = foundSign;
-      else if (/^(next|அடுத்த)$/i.test(token)) {
-        const year = partsOf(current.from).year + 1;
-        from = `${year}-01-01`;
-        to = `${year}-12-31`;
-        understood.push(say([`${year} ஆண்டு`, `the year ${year}`]));
-      } else if (!/^(in|the|year|a|and|for|or|அல்லது|ஆண்டு|வருடம்|இல்|உள்ள)$/i.test(token)) {
-        notUnderstood.push(token);
-      }
-      if (body && sign) {
-        placements.push({ body, sign, chart: "D1", wish: "must" });
-        understood.unshift(placed(body, sign));
-        body = undefined;
-        sign = undefined;
-      }
-    }
-    const used = placements.length ? placements : current.placements;
-    const board = { ...current, from, to, placements: used };
-    const last = used.at(-1);
-    // "Kadagam or Simmam" is two boards, and a time fits when it fits either.
-    const others = last
-      ? either.map((s) => ({ ...board, placements: [...used.slice(0, -1), { ...last, sign: s }] }))
-      : [];
-    return { boards: [board, ...others], understood, notUnderstood };
-  };
+  // Reading a question is real already: it calculates nothing. Only the towns, the start of the
+  // Tamil months and today come from the fake.
+  const ask = createAsk(acceptedNames());
+  const findPlaces = (name: string): readonly PlaceMatch[] =>
+    fakePlaces(name, language)
+      .filter((place) => isWholeName(name, place.id))
+      .map((place) => ({ place, written: true, worth: 7 }));
 
   return {
     setLanguage: async (next) => {
@@ -597,9 +564,11 @@ export function createFakeEngine(pace = 25): Engine {
         source: say(SOURCE),
       }));
     },
-    ask: async (text, current) => {
+    ask: async (text, current, answers = {}) => {
       await wait();
-      return ask(text, current);
+      const today = wallClock(now(), current.place.zone).date;
+      const context = { today, current, findPlaces, tamilMonthStart, answers };
+      return askView(ask(text, context), language);
     },
   };
 }

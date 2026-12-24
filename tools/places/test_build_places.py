@@ -256,7 +256,7 @@ def test_time_001_nicknames_abroad_are_left_out() -> None:
         AltName(2, "", "Nueva York", False, False, False),
         AltName(3, "en", "New Amsterdam", False, False, True),
     ]
-    town = Town("1", "New York City", 40, -74, "PPL", ("US", "US.NY"), 1, "America/New_York")
+    town = Town("1", "New York", 40, -74, "PPL", ("US", "US.NY"), 1, "America/New_York")
     assert other_names(town, "", names) == ["New Amsterdam"]
 
 
@@ -314,7 +314,7 @@ def test_data_004_the_stored_file_has_no_impossible_data() -> None:
         ("London", 51.51, -0.13),
         ("Singapore", 1.29, 103.85),
         ("Sydney", -33.87, 151.21),
-        ("New York City", 40.71, -74.01),
+        ("New York", 40.71, -74.01),
     ],
 )
 def test_data_004_known_towns_are_where_they_should_be(

@@ -42,10 +42,9 @@ export function searchPlaces(
 ): readonly FoundPlace[] {
   const typed = typedText(text);
   const matches = beginningWith(data, typed, limit);
-  const isWhole = ({ entry }: Match): boolean =>
-    typed.sounds.some((sound) => completeness(data, entry, sound, typed.written) !== "no");
+  const isNamed = matches.some(({ whole }) => whole);
   if (matches.length < limit) addNew(matches, withAreaTyped(data, text, limit), limit);
-  if (matches.length < limit && !matches.some(isWhole)) {
+  if (matches.length < limit && !isNamed) {
     addNew(matches, slippedFrom(data, typed, limit), limit);
   }
   return describeMatches(data, matches, language);
@@ -160,7 +159,7 @@ function matchOf(data: PlaceData, entry: number, sound: string, written: string)
   const asTyped = startsAsWritten(data, entry, written);
   const complete = completeness(data, entry, sound, written);
   const fit = closeness(index.kinds[entry] ?? 0, asTyped, complete);
-  return { place, entry, points: (worth[place] ?? 0) + fit };
+  return { place, entry, points: (worth[place] ?? 0) + fit, whole: complete !== "no" };
 }
 
 function completeness(data: PlaceData, entry: number, sound: string, written: string): Complete {

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { Board, PlaceChoice, Placement } from "../../present/contract.ts";
-import { arrangementOf, type Game, searchOf, withArrangement, withBoards } from "./game.ts";
+import type { AskBoards, Board, PlaceChoice, Placement } from "../../present/contract.ts";
+import {
+  arrangementOf,
+  type Game,
+  lacksStar,
+  searchOf,
+  withArrangement,
+  withBoards,
+  withQuestion,
+} from "./game.ts";
 import { boardOf } from "./look.ts";
 
 const place: PlaceChoice = {
@@ -71,5 +79,38 @@ describe("game", () => {
       look: { ...empty.look, hours: { from: "20:00", to: "04:00" } },
     };
     expect(withBoards(night, [boardOf([jupiter], empty.look)], false).look.hours).toBeUndefined();
+  });
+
+  it("ASK-001 takes the purpose from a question, and keeps it when the question has none", () => {
+    const asked = (more: Partial<AskBoards>): AskBoards => ({
+      kind: "boards",
+      boards: [boardOf([], empty.look)],
+      understood: [],
+      notUnderstood: [],
+      questions: [],
+      ...more,
+    });
+    const opening = withQuestion(empty, asked({ purpose: "opening", ownerNakshatra: 4 }));
+    expect(opening.look.purpose).toEqual({ kind: "opening", nakshatra: 4 });
+    expect(opening.waiting).toBe(true);
+    expect(withQuestion(opening, asked({})).look.purpose).toEqual(opening.look.purpose);
+    expect(withQuestion(opening, asked({ purpose: "arrangement" })).look.purpose.kind).toBe("any");
+  });
+
+  it("MUH-001 asks for the owner's nakshatra only while nobody has given it", () => {
+    const opening: AskBoards = {
+      kind: "boards",
+      purpose: "opening",
+      boards: [boardOf([], empty.look)],
+      understood: [],
+      notUnderstood: [],
+      questions: [],
+    };
+    expect(lacksStar(withQuestion(empty, opening))).toBe(true);
+    expect(searchOf({ ...withQuestion(empty, opening), waiting: false })).toEqual([]);
+    const known = withQuestion(empty, { ...opening, ownerNakshatra: 4 });
+    expect(lacksStar(known)).toBe(false);
+    expect(lacksStar(withQuestion(known, opening))).toBe(false);
+    expect(lacksStar(withQuestion(empty, { ...opening, purpose: "arrangement" }))).toBe(false);
   });
 });

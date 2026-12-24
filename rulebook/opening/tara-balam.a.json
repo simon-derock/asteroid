@@ -1,0 +1,51 @@
+{
+  "id": "opening.tara-balam.a",
+  "name": {
+    "ta": "தாரா பலம்",
+    "en": "Tara balam"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.1-16",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n423"
+  },
+  "variant": "Counted through all 27 nakshatras, with the exceptions of the second and third nine",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "உங்கள் ஜென்ம நட்சத்திரத்திலிருந்து எண்ணும்போது, அன்றைய நட்சத்திரம் நூல் ஏற்கும் வரிசையில் வருகிறது.",
+    "en": "Counted from your birth nakshatra, the nakshatra of the day falls on a number that the text accepts."
+  },
+  "when": {
+    "kind": "starCount",
+    "oneOf": [2, 4, 6, 8, 9, 11, 13, 15, 17, 18, 20, 21, 23, 24, 25, 26]
+  },
+  "notes": [
+    "Counted from the owner's nakshatra, which is 1, to the Moon's.",
+    "Of the 12th, 14th and 16th only one quarter is left out: the first, the last and the third. The Moon's quarter cannot be tested, so these three are in neither rule.",
+    "In the third nine the text calls all good. Verses 10, 14 and 16 still leave out the 19th, 22nd and 27th.",
+    "Page 190 of the English part calls the 27th good for most work. The verse does not."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 5
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "nakshatra": 6
+      },
+      "owner": {
+        "nakshatra": 4
+      }
+    }
+  ]
+}

@@ -4,12 +4,16 @@ import type { BoardChart, ViewChart, Wish } from "./contract.ts";
 import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
 import type {
+  AskTopic,
   BoardChange,
+  BoardPart,
+  LeftOutReason,
   Phrasebook,
   Placed,
   PracticalLimit,
   SquareReason,
   TamilDayName,
+  WantedPiece,
 } from "./phrasebook.ts";
 import type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 import {
@@ -208,6 +212,50 @@ function whyUnavailable({ body, chart, sign }: Placed, reason: SquareReason): st
   }
 }
 
+function wanted({ piece: id, chart, where, wish, not }: WantedPiece): string {
+  const place =
+    where.kind === "signs"
+      ? list(where.signs.map(signName), "or")
+      : `the ${list(where.houses.map(ordinal), "or")} house${where.from === "lagnam" ? "" : ` from ${piece(where.from)}`}`;
+  const preferred = wish === "prefer" ? ` (${WISHES.prefer})` : "";
+  return `${PIECES[id].en} ${not ? "not " : ""}in ${place}${inChart(chart)}${preferred}`;
+}
+
+const ASK_WHICH: Readonly<Record<AskTopic, string>> = {
+  pieces: "Which arrangement do you mean?",
+  dates: "Which dates do you mean?",
+  hours: "Which hours do you mean?",
+  place: "Which place do you mean?",
+  word: "What does this stand for?",
+  spelling: "Did you mean this?",
+};
+
+const LEFT_OUT: Readonly<Record<LeftOutReason, string>> = {
+  unknown: "Not a word the board knows",
+  incomplete: "Something is missing beside it",
+  contradiction: "Does not fit together with the rest",
+  noSuchDate: "Not a date from 1900 to 2099",
+  tooManyBoards: "Leaves very many arrangements. Naming the Lagnam narrows it down",
+  tooManyReadings: "Can be read in many ways. One sentence at a time works best",
+  noRoom: "Understood, but the board has no place for it yet",
+  singleMoment: "Please give a start and an end, such as 10 to 11",
+  feastDate: "Please give the date of this festival",
+  otherPurpose: "For now there are times for opening a shop or business only",
+  weekday: "The board cannot choose days of the week yet",
+  timeToSkip: "Asteroid shows the good times instead",
+};
+
+const BOARD_PARTS: Readonly<Record<BoardPart, string>> = {
+  pieces: "planets",
+  dates: "dates",
+  to: "last day",
+  place: "place",
+  hours: "hours",
+};
+
+const OFFER =
+  "It can find dates for a planetary arrangement, or good times to open a shop or business.";
+
 export const ENGLISH: Phrasebook = {
   clock,
   date,
@@ -260,6 +308,30 @@ export const ENGLISH: Phrasebook = {
   whyUnavailable,
   placement: (id, chart, sign, wish) =>
     `${PIECES[id].en} in ${signName(sign)}${inChart(chart)} (${WISHES[wish]})`,
+
+  wanted,
+  allOf: (texts) => list(texts),
+  anyOf: (texts) => list(texts, "or"),
+  opening: () => "Opening a shop or business",
+  ownerNakshatra: (nakshatra) => `The owner's nakshatra is ${nakshatraTerm(nakshatra).en}`,
+  everyWeek: () => "This day in any week",
+  aNakshatra: () => "The nakshatra",
+  askWhich: (topic) => ASK_WHICH[topic],
+  leftOut: (reason) => LEFT_OUT[reason],
+  keptAsBefore: (parts) =>
+    `Not in your question, so as before: ${list(parts.map((part) => BOARD_PARTS[part]))}.`,
+  notAnswered: () => `Asteroid does not answer questions about this. ${OFFER}`,
+  notAnsweredHealth: () =>
+    `Asteroid does not answer questions about health. A doctor is the right person to ask. ${OFFER}`,
+  doctorFirst: () =>
+    "For a planned birth, the time range set by the doctor comes first. Looking inside that range will come in a later version.",
+  questionTooLong: (limit) =>
+    `This is longer than ${grouped(limit)} letters. Please ask in one or two sentences.`,
+  nothingUnderstood: () =>
+    "Nothing from this is on the board yet. Try a planet and a sign, such as the example.",
+  reachOut: () =>
+    "Thank you for writing this. You matter, and you do not have to carry this alone. Please talk to someone you trust now, and stay near them. If you may not be safe, call your local emergency number right away.",
+  callForSupport: (number) => `In India, call Tele-MANAS on ${number}: free, day and night`,
 
   inBothCharts: (facts) => `In both charts, ${list(facts)}`,
   onBoardAndInChart: (facts) => `On your board and in this person's chart, ${list(facts)}`,

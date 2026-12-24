@@ -1,6 +1,7 @@
 import type { Board, PlaceChoice } from "../../present/contract.ts";
 import { acceptedNames } from "../../present/index.ts";
 import { type Ask, type AskContext, createAsk } from "../ask.ts";
+import type { FindPlaces } from "../places.ts";
 
 // A small world for tests: a fixed day, a few towns and the month starts of two years.
 
@@ -47,9 +48,11 @@ const TOWNS: readonly (readonly [spellings: string, place: PlaceChoice])[] = [
   ["london", place("london-on", "London", "Ontario, Canada", "America/Toronto")],
 ];
 
-export const findPlaces = (name: string): readonly PlaceChoice[] => {
+export const findPlaces: FindPlaces = (name) => {
   const key = name.toLowerCase().replace(/ /g, "_");
-  return TOWNS.flatMap(([spellings, town]) => (spellings.split(" ").includes(key) ? [town] : []));
+  return TOWNS.flatMap(([spellings, town]) =>
+    spellings.split(" ").includes(key) ? [{ place: town, written: true, worth: 7 }] : [],
+  );
 };
 
 /** Chennai, by tamilMonth.v1, from tests/golden/tamil-dates-2026-2027.json. Chithirai first. */

@@ -3,6 +3,7 @@ import { syntheticSky } from "../../tests/support/synthetic-sky.ts";
 import type { Sky } from "../ephemeris/sky.ts";
 import { POINTS } from "../rules/index.ts";
 import { sign } from "../units/angle.ts";
+import { interval, type UtcMs, utcMs } from "../units/instant.ts";
 import { type Piece, search, squaresFor, windowsOf, wishesOf } from "./index.ts";
 import { sourcesFor } from "./testing/fast-sky.ts";
 
@@ -51,6 +52,30 @@ describe("work over 200 years", () => {
       squaresFor(body, three, within, sources);
       expect(looks, body).toBeLessThan(600);
     }
+  });
+
+  it("BUD-003 a Lagnam on the board is worked out once for all nine pieces", () => {
+    const { search: sources } = sourcesFor(counted);
+    const { lagnamAt } = sources;
+    let risings = 0;
+    const watched = {
+      ...sources,
+      lagnamAt: (at: UtcMs) => {
+        risings += 1;
+        return (lagnamAt as NonNullable<typeof lagnamAt>)(at);
+      },
+    };
+    const year = windowsOf([interval(utcMs(Date.UTC(2026, 0, 1)), utcMs(Date.UTC(2027, 0, 1)))]);
+    const lagnam: Piece = { body: "lagnam", chart: "D9", sign: sign(4), wish: "must" };
+    const nine = POINTS.filter((body) => body !== "ketu");
+    for (const body of nine) squaresFor(body, [lagnam], year, watched);
+    // 18 changes a day, at three to four looks each.
+    expect(risings).toBeLessThan(366 * 18 * 4.5);
+    [looks, risings] = [0, 0];
+    for (const body of nine) squaresFor(body, [lagnam], year, watched);
+    // Only the parts of a block at both ends of the year are looked at again.
+    expect(risings).toBeLessThan(9 * 500);
+    expect(looks).toBeLessThan(9 * 500);
   });
 
   it("the whole index stays small", () => {

@@ -1,13 +1,18 @@
 import { type Chart, type Fact, type Limb, type Owner, starsFrom } from "../rules/index.ts";
 import type { Mas } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
+import { LAGNAM_STEP } from "./lagnam-index.ts";
 import type { SkyIndex } from "./sky-index.ts";
 import { type Stays, staysBetween } from "./stays.ts";
+import { NO_WINDOWS, type Windows } from "./windows.ts";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
-/** In an hour the Lagnam moves less than half a circle anywhere between 60°S and 60°N. */
-const LAGNAM_STEP = HOUR;
+/**
+ * Where the windows fill a quarter of a block or more, the whole block is worked out and kept for
+ * the next question. Where less remains, only what is inside the windows is (SOLVE-005).
+ */
+const WORTH_KEEPING = 0.25;
 /** How much of a window is worked out at once, so that a long one is not done in vain. */
 const LAGNAM_CHUNK = DAY;
 const LIMB_CHUNK = 30 * DAY;
@@ -101,11 +106,16 @@ const NOTHING_YET: Stays = {
   end: Number.NEGATIVE_INFINITY,
 };
 
-export function readerOf(fact: Fact, sources: SearchSources): FactReader {
+/** `within` is the time that will be read. It decides whether the Lagnam is worth keeping. */
+export function readerOf(
+  fact: Fact,
+  sources: SearchSources,
+  within: Windows = NO_WINDOWS,
+): FactReader {
   const { index, limbStays, owner } = sources;
   switch (fact.kind) {
     case "sign": {
-      if (fact.body === "lagnam") return new FactReader(lagnamLoader(fact.chart, sources));
+      if (fact.body === "lagnam") return lagnamReader(fact.chart, sources, within);
       const { kind, body, chart } = fact;
       return new FactReader((at) => index.staysAt({ kind, body, chart }, at));
     }
@@ -145,16 +155,31 @@ function known<T>(value: T | undefined, what: string): T {
   return value;
 }
 
-function lagnamLoader(
+/** The Lagnam in one chart, or only whether its sign is an accepted one. */
+export function lagnamReader(
   chart: Chart,
-  { index, lagnamAt }: SearchSources,
-): (at: number, limit: number) => Stays {
-  if (lagnamAt === undefined) throw new Error("the Lagnam needs a place");
-  const longitudeAt = (at: number): number => lagnamAt(at as UtcMs);
+  sources: SearchSources,
+  within: Windows,
+  accepts?: readonly boolean[],
+): FactReader {
+  const { index } = sources;
+  const lagnamAt = known(sources.lagnamAt, "a place");
+  const signs = index.division(chart);
+  const division =
+    accepts === undefined
+      ? signs
+      : { ...signs, values: signs.values.map((sign) => (accepts[sign] === true ? 1 : 0)) };
+  const key = accepts === undefined ? chart : `${chart} ${accepts.map(Number).join("")}`;
+  const kept = index.lagnam(lagnamAt);
+  const coverage = kept.coverage(within);
   const step = Math.max(1, Math.round(LAGNAM_STEP / index.pace));
   const chunk = Math.max(1, Math.round(LAGNAM_CHUNK / index.pace));
-  return (at, limit) =>
-    staysBetween({ longitudeAt, step }, index.division(chart), at, Math.min(limit, at + chunk));
+  const longitudeAt = (at: number): number => lagnamAt(at as UtcMs);
+  return new FactReader((at, limit) =>
+    (coverage.get(kept.blockOf(at)) ?? 0) >= WORTH_KEEPING
+      ? kept.staysAt(key, division, at)
+      : staysBetween({ longitudeAt, step }, division, at, Math.min(limit, at + chunk)),
+  );
 }
 
 /** Fills the gaps between stays with 0, which no condition accepts. */

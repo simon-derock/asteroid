@@ -1,4 +1,5 @@
-import type { BoardChart, BodyId, PlaceChoice, SignNumber, Wish } from "../present/contract.ts";
+import type { BoardChart, BodyId, SignNumber, Wish } from "../present/contract.ts";
+import type { PlaceMatch } from "./places.ts";
 
 /** What a board can hold a sign for. Ketu is asked for by name and becomes Rahu on the board. */
 export type Piece = BodyId | "lagnam";
@@ -56,7 +57,12 @@ export type Sense =
   | { readonly is: "writtenDate"; readonly parts: readonly number[]; readonly yearFirst: boolean }
   /** A country with one time zone, which tells places with one name apart. */
   | { readonly is: "region"; readonly zone: string }
-  | { readonly is: "places"; readonly places: readonly PlaceChoice[] }
+  | {
+      readonly is: "places";
+      readonly matches: readonly PlaceMatch[];
+      /** Stands after "in" or has a case ending, so it is a place for sure. */
+      readonly named: boolean;
+    }
   | { readonly is: "month"; readonly month: number }
   | { readonly is: "tamilMonth"; readonly month: number }
   | { readonly is: "nakshatra"; readonly nakshatra: number }

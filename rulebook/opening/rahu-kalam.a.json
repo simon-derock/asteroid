@@ -1,0 +1,202 @@
+{
+  "id": "opening.rahu-kalam.a",
+  "name": {
+    "ta": "ராகு காலம்",
+    "en": "Rahu Kalam"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "page 176",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n212"
+  },
+  "variant": "Parts 8, 2, 7, 5, 6, 4, 3 from Sunday to Saturday",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "பகலை எட்டாகப் பிரித்ததில் கிழமைக்கு உரிய ஒரு பகுதி. நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "One of the eight parts of the daylight, set by the weekday. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [1]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [8]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [2]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [2]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [3]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [7]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [4]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [5]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [5]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [6]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [6]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [4]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "panchangam",
+            "limb": "vaaram",
+            "oneOf": [7]
+          },
+          {
+            "kind": "dayPart",
+            "oneOf": [3]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The time from sunrise to sunset is cut into 8 equal parts. The English part prints clock times for a day from 6 to 6; the rule uses the real day.",
+    "The parts are only in the translator's footnote, which calls them harmful for all good business. They were not found in the verses read.",
+    "Pachai Segaram, page 121, names Rahu Kalam among what every muhurtham rejects, without giving the times.",
+    "For the engine only. Never shown or listed for users (POS-008)."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 1
+      },
+      "dayPart": 8
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 1
+      },
+      "dayPart": 2
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 4
+      },
+      "dayPart": 5
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 6
+      },
+      "dayPart": 4
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 3
+      },
+      "dayPart": 7
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 5
+      },
+      "dayPart": 6
+    },
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 7
+      },
+      "dayPart": 3
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 2
+      },
+      "dayPart": 8
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "vaaram": 1
+      },
+      "dayPart": 0
+    }
+  ]
+}

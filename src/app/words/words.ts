@@ -122,6 +122,9 @@ export interface Words {
   readonly results: {
     readonly title: string;
     readonly waiting: string;
+    /** Pieces from a question are on the board, and nothing has been searched yet. */
+    readonly ready: string;
+    readonly starFirst: string;
     readonly searching: string;
     readonly count: (count: number) => string;
     readonly position: (index: number, count: number) => string;
@@ -151,7 +154,7 @@ export interface Words {
     readonly check: string;
     readonly confirm: string;
     readonly undo: string;
-    readonly nothing: string;
+    readonly chooseStar: string;
   };
 
   readonly share: {

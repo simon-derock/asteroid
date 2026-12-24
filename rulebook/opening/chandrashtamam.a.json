@@ -1,0 +1,67 @@
+{
+  "id": "opening.chandrashtamam.a",
+  "name": {
+    "ta": "சந்திராஷ்டமம்",
+    "en": "Chandrashtamam"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.12-13",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n424"
+  },
+  "variant": "The Moon in the 8th sign from the birth sign",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரன் ஜென்ம ராசிக்கு 8-ஆம் ராசியில் இருக்கிறார். நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "The Moon is in the 8th sign from the birth sign. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "inHouse",
+    "body": "moon",
+    "from": "birthMoon",
+    "houses": [8]
+  },
+  "notes": [
+    "Page 191 of the English part lifts it for a well-placed waxing Moon, and when the lords of the two signs are friends. These exceptions are not tested. Are they used today?",
+    "For the engine only. Never shown or listed for users (POS-008)."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 792000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 900000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 756000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 864000000
+      },
+      "owner": {
+        "moonSign": 1
+      }
+    }
+  ]
+}
