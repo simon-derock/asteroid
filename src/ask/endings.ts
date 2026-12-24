@@ -72,7 +72,10 @@ function oneEndingLess({ stem, endings }: Stem): Stem[] {
   };
   const unlinked = withoutLink(stem);
   if (unlinked !== stem) shorter.push({ stem: unlinked, endings });
+  // A noun has one case. Without this, புதுக்கோட்டை would be புது with three of them.
+  const hasCase = endings.some(isCase);
   for (const [ending, meaning] of LONGEST_FIRST) {
+    if (hasCase && meaning.some(isCase)) continue;
     if (stem.length > ending.length + 1 && stem.endsWith(ending)) {
       add(stem.slice(0, -ending.length), meaning);
     }
@@ -80,6 +83,8 @@ function oneEndingLess({ stem, endings }: Stem): Stem[] {
   if (/aTTu?$/.test(stem)) add(stem, []);
   return shorter;
 }
+
+const isCase = (ending: Ending): boolean => ending !== "and" && ending !== "ordinal";
 
 /** What the noun looks like alone, when `base` is what is left before an ending. */
 function nominatives(base: string): readonly string[] {

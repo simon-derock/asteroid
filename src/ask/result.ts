@@ -40,6 +40,11 @@ export interface Unclear {
   readonly notUnderstood: readonly NotUnderstood[];
   /** What the user has to choose. The boards leave that part out until then. */
   readonly questions: readonly Question[];
+  /**
+   * Words that change nothing, such as "please" and எனக்கு. With the words above and those in
+   * `understood` this is the whole question, so no word can get lost.
+   */
+  readonly passedOver: readonly string[];
 }
 
 /** `to` alone means that the range has a start but no end: "after Pongal". */
@@ -86,6 +91,6 @@ export interface Question extends Span {
   /** Stays the same while the text does. Give it back in `answers` with the number of an option. */
   readonly id: string;
   readonly about: "pieces" | "dates" | "hours" | "place" | "word" | "spelling";
-  /** Two or more, except for `spelling`, where one means "did you mean this?". */
+  /** Two or more, except that a spelling or a place may have one: "did you mean this?". */
   readonly options: readonly Meaning[];
 }

@@ -4,8 +4,8 @@
 
 export { type Ask, type AskContext, createAsk, LONGEST_QUESTION } from "./ask.ts";
 export { MOST_BOARDS, type Together, type Wanted, type Where } from "./boards.ts";
-export type { FindPlaces } from "./items.ts";
 export type { Names, Spellings } from "./names.ts";
+export { type FindPlaces, type PlaceMatch, placeFinder } from "./places.ts";
 export type {
   Asked,
   AskedBoards,

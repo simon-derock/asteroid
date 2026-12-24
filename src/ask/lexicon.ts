@@ -9,8 +9,6 @@ import { WORDS } from "./words.ts";
 export interface Meaning {
   readonly senses: readonly Sense[];
   readonly endings: readonly Ending[];
-  /** How much of the word is left without its endings. Set when some were taken off. */
-  readonly stemLength?: number;
 }
 
 /** One word of a question, already tidied. */
@@ -126,7 +124,7 @@ export function lexiconOf(names: Names): Lexicon {
   const first = (word: Word, sensesOf: (stem: Stem) => readonly Sense[] | undefined) => {
     for (const stem of stemsOf(word)) {
       const senses = sensesOf(stem);
-      if (senses) return { senses, endings: stem.endings, stemLength: stem.stem.length };
+      if (senses) return { senses, endings: stem.endings };
     }
     return undefined;
   };

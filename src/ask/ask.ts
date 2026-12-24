@@ -12,11 +12,12 @@ import {
 } from "./dates.ts";
 import { type Answers, Draft } from "./draft.ts";
 import { clockText, type Hours, readHours } from "./hours.ts";
-import { type FindPlaces, type Item, itemsOf } from "./items.ts";
+import { type Item, itemsOf } from "./items.ts";
 import { type Lexicon, lexiconOf, type Near } from "./lexicon.ts";
 import { Line } from "./line.ts";
 import type { Names } from "./names.ts";
 import { readPlace } from "./place.ts";
+import type { FindPlaces } from "./places.ts";
 import { refusalOf } from "./refusal.ts";
 import type { Asked, AskedBoards, BoardPart, Meaning, Question } from "./result.ts";
 import type { Sense } from "./sense.ts";
@@ -392,10 +393,9 @@ function rangeOf(
 /** Whatever nobody took is shown to the user, unless it changes nothing (ASK-004). */
 function leaveRestOut(line: Line, draft: Draft, lexicon: Lexicon): void {
   for (const [at, item] of line.items.entries()) {
-    if (
-      line.isTaken(at) ||
-      (item.senses.length > 0 && item.senses.some(changesNothing(line, at)))
-    ) {
+    if (line.isTaken(at)) continue;
+    if (item.senses.some(changesNothing(line, at))) {
+      draft.passOver(item);
       continue;
     }
     const beyond = item.senses.find((sense) => sense.is === "beyond");

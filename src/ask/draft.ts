@@ -1,3 +1,4 @@
+import type { Item } from "./items.ts";
 import type { Line } from "./line.ts";
 import type { Meaning, NotUnderstood, Question, Unclear, Understood } from "./result.ts";
 import type { Beyond, Sense } from "./sense.ts";
@@ -10,6 +11,7 @@ export class Draft {
   readonly understood: Understood[] = [];
   readonly #unclear: { at: number; entry: NotUnderstood }[] = [];
   readonly #questions: Question[] = [];
+  readonly #passedOver: string[] = [];
   readonly #line: Line;
   readonly #answers: Answers;
 
@@ -41,8 +43,11 @@ export class Draft {
     about: Question["about"],
     used: readonly number[],
     options: readonly Meaning[],
+    /** False when even a single option is only a guess. */
+    certain = true,
   ): number | undefined {
-    if (options.length === 1) return 0;
+    if (options.length === 0) return undefined;
+    if (options.length === 1 && certain) return 0;
     const start = Math.min(...used.map((at) => this.#line.items[at]?.start ?? 0));
     const id = `${about}@${start}`;
     const answer = this.#answers[id];
@@ -50,6 +55,11 @@ export class Draft {
     this.ask({ id, about, options, ...this.#wholeOf(used) });
     this.#line.take(used);
     return undefined;
+  }
+
+  /** Notes a word that changes nothing, so that every word is accounted for. */
+  passOver({ text, word }: Item): void {
+    if (word) this.#passedOver.push(text);
   }
 
   ask(question: Question): void {
@@ -64,7 +74,8 @@ export class Draft {
       const key = `${start}-${end}`;
       return !seen.has(key) && seen.add(key);
     });
-    return { notUnderstood, questions: [...this.#questions].sort((a, b) => a.start - b.start) };
+    const questions = [...this.#questions].sort((a, b) => a.start - b.start);
+    return { notUnderstood, questions, passedOver: this.#passedOver };
   }
 
   #textOf(used: readonly number[]): string {
