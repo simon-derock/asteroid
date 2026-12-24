@@ -123,7 +123,7 @@ function rangeAt(line: Line, at: number, context: DateContext): Expression | und
   const first = lead ? line.after(at) : at;
   const start = operandAt(line, first, context) ?? bareDayAt(line, first);
   if (!start) return undefined;
-  const joint = jointAfter(line, start.end, between);
+  const joint = jointAfter(line, start.end, between) ?? bothAnd(line, start, context);
   if (!joint) return undefined;
   const end = operandAt(line, joint.next, context) ?? bareDayAt(line, joint.next);
   if (!end) return undefined;
@@ -133,6 +133,14 @@ function rangeAt(line: Line, at: number, context: DateContext): Expression | und
   const until = line.after(end.end);
   if (line.link(until, "until", "post") || line.link(until, "between", "post")) used.push(until);
   return { used, relation: "during", start: shared.start, end: shared.end };
+}
+
+/** மார்ச்சுக்கும் மேக்கும் இடையில்: each end has its own "and", and "between" stands last. */
+function bothAnd(line: Line, start: Operand, context: DateContext) {
+  const next = line.after(start.end);
+  const end = line.ends(start.end, "and") ? operandAt(line, next, context) : undefined;
+  if (!end || !line.ends(end.end, "and")) return undefined;
+  return line.link(line.after(end.end), "between", "post") ? { used: [], next } : undefined;
 }
 
 /** What joins the two ends of a range, and where the second end starts. */
