@@ -1,0 +1,36 @@
+# Publishes the site to GitHub Pages. It only starts by hand: Actions, Publish, Run workflow.
+# To go back to an older release, run it on the tag of that release.
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
+    with:
+      keep-site: true
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      # The very files that were built and tested in the job above.
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: publish
