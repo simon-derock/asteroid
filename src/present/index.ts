@@ -1,6 +1,16 @@
 // The only door from the engine to the interface. The interface itself imports `contract.ts` for
 // its types and `terms.ts` for names; everything else in this folder is internal.
 export { type Bilingual, nth } from "./bilingual.ts";
+export {
+  type Answer,
+  answerAbout,
+  type Finding,
+  type JudgedFact,
+  type LimitFinding,
+  letThrough,
+  type RuleFinding,
+  type Shown,
+} from "./door.ts";
 export type {
   BoardChange,
   CalendarDate,
