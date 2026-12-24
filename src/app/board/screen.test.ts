@@ -2,8 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { Board, Language, SquaresView, SquareView } from "../../present/contract.ts";
+import { termsIn } from "../../present/terms.ts";
 import { createFakeEngine } from "../fake/engine.ts";
-import { fakeTerms } from "../fake/terms.ts";
 import type { Arrangement } from "../state/arrangement.ts";
 import { UiProvider } from "../ui.tsx";
 import { wordsIn } from "../words/index.ts";
@@ -51,7 +51,7 @@ describe("board on screen", () => {
       });
       expect(html.match(/data-square=/g)).toHaveLength(12);
       expect(html.match(/class="courtyard"/g)).toHaveLength(1);
-      for (const { name } of fakeTerms(language).signs) expect(html).toContain(name);
+      for (const { name } of termsIn(language).signs) expect(html).toContain(name);
     }
   });
 
@@ -76,7 +76,7 @@ describe("board on screen", () => {
       { body: "moon", chart: "D1", sign: 2, wish: "must" },
       { body: "moon", chart: "D9", sign: 7, wish: "must" },
     ];
-    expect(tray("en", {}, placed)).toContain("Moon, in Rasi (D1) Rishabam, Navamsam (D9) Thulam");
+    expect(tray("en", {}, placed)).toContain("Moon, in Rasi Rishabam, Navamsa Thulam");
   });
 
   it("BOARD-003 always has a reason to show, even when the engine gives none", () => {

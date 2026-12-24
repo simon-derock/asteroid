@@ -1,7 +1,7 @@
 import type { Engine, Language } from "../present/contract.ts";
+import type { Terms } from "../present/terms.ts";
+import { termsIn } from "../present/terms.ts";
 import { createFakeEngine } from "./fake/engine.ts";
-import { fakeTerms } from "./fake/terms.ts";
-import type { Terms } from "./terms.ts";
 
 /** What the interface runs on. */
 export interface Source {
@@ -12,4 +12,4 @@ export interface Source {
 }
 
 // The one line to change when the real engine is connected. No other file names the fake.
-export const source: Source = { engine: createFakeEngine(), terms: fakeTerms, preview: true };
+export const source: Source = { engine: createFakeEngine(), terms: termsIn, preview: true };

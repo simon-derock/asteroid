@@ -23,13 +23,13 @@ import type {
   ViewChart,
   WindowView,
 } from "../../present/contract.ts";
+import type { Terms } from "../../present/terms.ts";
+import { termsIn } from "../../present/terms.ts";
 import { addDays, partsOf, wallClock } from "../state/dates.ts";
-import type { Terms } from "../terms.ts";
 import { type Words, wordsIn } from "../words/index.ts";
 import { fakePlaces, pick } from "./places.ts";
 import { countSquares, prefersMet, type Span, windowsOf } from "./search.ts";
 import { longitude, type Point, signIn } from "./sky.ts";
-import { fakeTerms } from "./terms.ts";
 
 // Invented data in the shape of the contract, so the interface works before the real engine is
 // connected. Nothing here is true, and nothing here is a real person. Delete the folder when
@@ -136,7 +136,7 @@ const PEOPLE: readonly { person: Both; known: Both; shared: Both; rarity: Both }
 export function createFakeEngine(pace = 25): Engine {
   let language: Language = "en";
   const words = (): Words => wordsIn(language);
-  const terms = (): Terms => fakeTerms(language);
+  const terms = (): Terms => termsIn(language);
   const say = (both: Both): string => pick(both, language);
   const wait = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, pace));
 
@@ -491,7 +491,7 @@ export function createFakeEngine(pace = 25): Engine {
   };
 
   const ask = (text: string, current: Board): AskView => {
-    const both = [fakeTerms("ta"), fakeTerms("en")];
+    const both = [termsIn("ta"), termsIn("en")];
     const tokens = text.split(/[\s,.]+/).filter(Boolean);
     const understood: string[] = [];
     const notUnderstood: string[] = [];
