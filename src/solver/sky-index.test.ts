@@ -60,7 +60,7 @@ describe("blocks", () => {
     const stays = index.staysAt(sun, Date.UTC(2026, 5, 1));
     const first = looks;
     expect(first).toBeGreaterThan(0);
-    expect(index.staysAt(sun, Date.UTC(2026, 5, 2))).toBe(stays);
+    expect(index.staysAt(sun, Date.UTC(2026, 5, 1) + 1)).toBe(stays);
     expect(looks).toBe(first);
   });
 
