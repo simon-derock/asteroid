@@ -1,15 +1,16 @@
 import type { BoardChart, BodyId, SignNumber } from "./contract.ts";
-import type { KaranaId, PieceId } from "./terms.ts";
+import type { PieceId } from "./terms.ts";
 
 // What the engine found out about a moment, as plain values that can be put into words.
 
 /** Where houses are counted from. */
 export type HouseOrigin = "lagnam" | "moon" | "sun";
 
-/** One limb of the panchangam. Numbers count from 1, and vaaram 1 is Sunday. */
-export type LimbName =
-  | { readonly limb: "vaaram" | "tithi" | "nakshatra" | "yoga"; readonly number: number }
-  | { readonly limb: "karana"; readonly name: KaranaId };
+/** One limb of the panchangam. Numbers count from 1 as in the engine, and vaaram 1 is Sunday. */
+export interface LimbName {
+  readonly limb: "vaaram" | "tithi" | "nakshatra" | "yoga" | "karana";
+  readonly number: number;
+}
 
 /** A fact that may be shown. There is no way to write down a weakness here (POS-002). */
 export type SkyFact =
@@ -25,7 +26,14 @@ export type SkyFact =
       readonly from: HouseOrigin;
       readonly house: number;
     }
-  | { readonly kind: "together"; readonly bodies: readonly BodyId[]; readonly sign: SignNumber }
+  | {
+      readonly kind: "together";
+      readonly bodies: readonly BodyId[];
+      readonly chart: BoardChart;
+      readonly sign: SignNumber;
+    }
+  /** In one sign in both D1 and D9. */
+  | { readonly kind: "vargottama"; readonly body: BodyId; readonly sign: SignNumber }
   | { readonly kind: "aspectsBody"; readonly from: BodyId; readonly to: BodyId }
   /** The house is counted from the Lagnam. */
   | { readonly kind: "aspectsHouse"; readonly from: BodyId; readonly house: number }

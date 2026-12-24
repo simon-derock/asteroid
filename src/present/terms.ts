@@ -1,6 +1,7 @@
 // The one approved Tamil and English form of every astrological term (L10N-003).
 // `docs/glossary.md` is generated from this file. Tamil forms are those of Tamil Nadu almanacs;
 // English forms spell the Tamil word where SPEC.md does, and the Sanskrit one for yogas and karanas.
+import type { KaranaName } from "../panchangam/index.ts";
 import { type Bilingual, type Exactly, mapped, nth } from "./bilingual.ts";
 import type { BodyId, Language, SignNumber, ViewChart } from "./contract.ts";
 
@@ -132,7 +133,7 @@ export const YOGAS: Exactly<27, Bilingual> = [
   { ta: "வைதிருதி", en: "Vaidhriti" },
 ];
 
-/** Keyed by the tags of `karanaNameOf` in `src/panchangam`, which knows the order (PAN-005). */
+/** `karanaTerm` in `limb-terms.ts` finds the name of a half-tithi from 1 to 60 (PAN-005). */
 export const KARANAS = {
   bava: { ta: "பவம்", en: "Bava" },
   balava: { ta: "பாலவம்", en: "Balava" },
@@ -145,8 +146,7 @@ export const KARANAS = {
   chatushpada: { ta: "சதுஷ்பாதம்", en: "Chatushpada" },
   naga: { ta: "நாகவம்", en: "Naga" },
   kimstughna: { ta: "கிம்ஸ்துக்னம்", en: "Kimstughna" },
-} as const satisfies Record<string, Bilingual>;
-export type KaranaId = keyof typeof KARANAS;
+} as const satisfies Record<KaranaName, Bilingual>;
 
 /** Number 1 is Sunday, as in `Vaaram` of `src/panchangam`. */
 export const WEEKDAYS: Exactly<7, Bilingual> = [
@@ -217,12 +217,21 @@ export const DASA_LEVELS: Exactly<4, Bilingual> = [
   { ta: "சூட்சுமம்", en: "Sookshmam" },
 ];
 
-/** Texts that rules cite, by the key that a rule gives in `source.text` (RULE-003). */
+/** Texts that rules cite (`docs/sources.md`), by the key a rule gives in `source.text`. */
 export const SOURCE_TITLES: Readonly<Record<string, Bilingual>> = {
+  "Brihat Jataka": { ta: "பிருகத் ஜாதகம்", en: "Brihat Jataka" },
   "Brihat Parashara Hora Shastra": {
     ta: "பிருகத் பராசர ஹோரா சாஸ்திரம்",
     en: "Brihat Parashara Hora Shastra",
   },
+  "Brihat Samhita": { ta: "பிருகத் சம்கிதை", en: "Brihat Samhita" },
+  "Jataka Chandrika": { ta: "ஜாதக சந்திரிகை", en: "Jataka Chandrika" },
+  "Jataka Parijata": { ta: "ஜாதக பாரிஜாதம்", en: "Jataka Parijata" },
+  Kalaprakasika: { ta: "காலப்பிரகாசிகை", en: "Kalaprakasika" },
+  "Muhurta Chintamani": { ta: "முகூர்த்த சிந்தாமணி", en: "Muhurta Chintamani" },
+  "Pachai Segaram": { ta: "பச்சைய சேகரம்", en: "Pachai Segaram" },
+  Sadhagalankaram: { ta: "சாதகாலங்காரம்", en: "Sadhagalankaram" },
+  Sundarasekaram: { ta: "சுந்தரசேகரம்", en: "Sundarasekaram" },
 };
 
 /** Words for the parts of the panchangam and the chart themselves. */
@@ -249,6 +258,7 @@ export const CONCEPTS = {
   conjunction: { ta: "சேர்க்கை", en: "Together" },
   exalted: { ta: "உச்சம்", en: "Exalted" },
   ownSign: { ta: "ஆட்சி", en: "Own sign" },
+  vargottama: { ta: "வர்கோத்தமம்", en: "Vargottama" },
   houseLord: { ta: "அதிபதி", en: "House lord" },
 } as const satisfies Record<string, Bilingual>;
 
@@ -263,6 +273,16 @@ export function sourceTitle(text: string): Bilingual {
   const title = Object.hasOwn(SOURCE_TITLES, text) ? SOURCE_TITLES[text] : undefined;
   if (title === undefined) throw new RangeError(`the glossary has no title for: ${text}`);
   return title;
+}
+
+/** What Tamil says before a 12-hour time, where English writes 24 hours. `hour` is 0 to 23. */
+export function tamilPartOfDay(hour: number): string {
+  if (hour < 3) return "நள்ளிரவு";
+  if (hour < 6) return "அதிகாலை";
+  if (hour < 12) return "காலை";
+  if (hour < 16) return "பகல்";
+  if (hour < 19) return "மாலை";
+  return "இரவு";
 }
 
 function together(first: Bilingual, second: Bilingual): Bilingual {

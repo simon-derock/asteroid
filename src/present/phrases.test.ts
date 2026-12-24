@@ -36,7 +36,7 @@ describe("dates, spans and lengths", () => {
 
   it("writes dates in the order of each language", () => {
     expect(en.weekdayAndDate(5, en.date(date))).toBe("Thursday, 24 December 2026");
-    expect(ta.weekdayAndDate(5, ta.date(date))).toBe("வியாழக்கிழமை, டிசம்பர் 24, 2026");
+    expect(ta.weekdayAndDate(5, ta.date(date))).toBe("24 டிசம்பர் 2026, வியாழக்கிழமை");
     expect(en.tamilDate(9, 9)).toBe("Margazhi 9");
     expect(ta.tamilDate(9, 9)).toBe("மார்கழி 9");
     expect(() => en.date({ ...date, month: 13 })).toThrow(RangeError);
@@ -85,8 +85,9 @@ describe("CHART-004 and VARGA-003 say how long a part of the chart holds", () =>
       "The D9 Lagnam holds from 05:58 to 06:11.",
     );
     expect(ta.holds("lagnam", "D9", "அதிகாலை 5:58 முதல் காலை 6:11 வரை")).toBe(
-      "நவாம்ச லக்னம் அதிகாலை 5:58 முதல் காலை 6:11 வரை மாறாது.",
+      "நவாம்சக் கட்டத்தில் லக்னம் அதிகாலை 5:58 முதல் காலை 6:11 வரை மாறாது.",
     );
+    expect(ta.holds("moon", "D1", "காலை 6:11 முதல்")).toBe("சந்திரனின் ராசி காலை 6:11 முதல் மாறாது.");
   });
 
   it("names the 2 minutes of the D60 Lagnam", () => {
@@ -123,7 +124,7 @@ describe("facts read naturally in both languages", () => {
       "நவாம்சத்தில் செவ்வாய் சிம்மத்தில்",
     ],
     [
-      { kind: "together", bodies: ["sun", "moon", "mars"], sign: 1 },
+      { kind: "together", bodies: ["sun", "moon", "mars"], chart: "D1", sign: 1 },
       "the Sun, the Moon, and Mars are together in Mesham",
       "மேஷத்தில் சூரியன், சந்திரன், செவ்வாய் சேர்க்கை",
     ],
@@ -156,17 +157,30 @@ describe("facts read naturally in both languages", () => {
 describe("SOLVE-006 and BOARD-003 suggestions and reasons", () => {
   it("doubles the consonant after an object in Tamil only before க, ச, த and ப", () => {
     const move = (to: 5 | 9 | 10) =>
-      ta.suggestion({ kind: "move", piece: "mars", chart: "D1", to }, 3);
+      ta.suggestion([{ kind: "move", piece: "mars", chart: "D1", to }], 3);
     expect(move(5)).toBe("செவ்வாயைச் சிம்மத்திற்கு மாற்றினால் 3 நல்ல நேரங்கள் உண்டு");
     expect(move(9)).toBe("செவ்வாயைத் தனுசுக்கு மாற்றினால் 3 நல்ல நேரங்கள் உண்டு");
     expect(move(10)).toBe("செவ்வாயை மகரத்திற்கு மாற்றினால் 3 நல்ல நேரங்கள் உண்டு");
   });
 
+  it("names two changes that are made together", () => {
+    const changes = [
+      { kind: "move", piece: "mars", chart: "D1", to: 5 },
+      { kind: "takeOff", piece: "venus", chart: "D1" },
+    ] as const;
+    expect(en.suggestion(changes, 2)).toBe(
+      "Move Mars to Simmam and take Venus off the board: 2 good times",
+    );
+    expect(ta.suggestion(changes, 2)).toBe(
+      "செவ்வாயைச் சிம்மத்திற்கு மாற்றி, சுக்கிரனை எடுத்துவிட்டால் 2 நல்ல நேரங்கள் உண்டு",
+    );
+  });
+
   it("writes the examples of the spec and the contract", () => {
-    expect(en.suggestion({ kind: "move", piece: "mars", chart: "D1", to: 5 }, 3)).toBe(
+    expect(en.suggestion([{ kind: "move", piece: "mars", chart: "D1", to: 5 }], 3)).toBe(
       "Move Mars to Simmam: 3 good times",
     );
-    expect(en.suggestion({ kind: "takeOff", piece: "moon", chart: "D9" }, 1)).toBe(
+    expect(en.suggestion([{ kind: "takeOff", piece: "moon", chart: "D9" }], 1)).toBe(
       "Take the Moon off the board in D9: 1 good time",
     );
     expect(en.whyUnavailable({ kind: "staysNearSun", body: "mercury", degrees: 28 })).toBe(

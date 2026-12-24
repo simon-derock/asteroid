@@ -1,5 +1,6 @@
 import { nth } from "./bilingual.ts";
 import type { BoardChart, ViewChart, Wish } from "./contract.ts";
+import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
 import type {
   BoardChange,
@@ -11,15 +12,12 @@ import type {
 import type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 import {
   CALENDAR_MONTHS,
-  KARANAS,
   nakshatraTerm,
   PIECES,
   type PieceId,
   SIGNS,
   tamilMonthTerm,
-  tithiTerm,
   weekdayTerm,
-  yogaTerm,
 } from "./terms.ts";
 
 const WISHES: Readonly<Record<Wish, string>> = { must: "must", prefer: "prefer" };
@@ -72,13 +70,13 @@ function limb(value: LimbName): string {
     case "vaaram":
       return `the day is ${weekdayTerm(value.number).en}`;
     case "tithi":
-      return `the tithi is ${tithiTerm(value.number).en}`;
+      return `the tithi is ${limbTerm("tithi", value.number).en}`;
     case "nakshatra":
-      return `the Moon is in ${nakshatraTerm(value.number).en}`;
+      return `the Moon is in ${limbTerm("nakshatra", value.number).en}`;
     case "yoga":
-      return `the yoga is ${yogaTerm(value.number).en}`;
+      return `the yoga is ${limbTerm("yoga", value.number).en}`;
     case "karana":
-      return `the karana is ${KARANAS[value.name].en}`;
+      return `the karana is ${limbTerm("karana", value.number).en}`;
   }
 }
 
@@ -91,7 +89,9 @@ function fact(value: SkyFact): string {
         ? `${piece(value.body)} is with ${piece(value.from)}`
         : `${piece(value.body)} is ${houseFrom(value.house, value.from)}`;
     case "together":
-      return `${list(value.bodies.map(piece))} are together in ${SIGNS[value.sign].en}`;
+      return `${list(value.bodies.map(piece))} are together in ${SIGNS[value.sign].en}${inChart(value.chart)}`;
+    case "vargottama":
+      return `${piece(value.body)} is in ${SIGNS[value.sign].en} in both D1 and D9 (Vargottama)`;
     case "aspectsBody":
       return `${piece(value.from)} aspects ${piece(value.to)}`;
     case "aspectsHouse":
@@ -127,7 +127,7 @@ function limit(value: PracticalLimit): string {
     case "oldZoneRecords":
       return "For dates before 1970, clock records are certain only for the main city of each time zone.";
     case "monthNearSunset":
-      return "The Sun enters the new sign within a minute of sunset, so this Tamil month could also begin a day earlier or later.";
+      return `The Sun enters the new sign within a minute of sunset, so ${tamilMonthTerm(value.month).en} could also begin a day ${value.couldBegin}.`;
     case "dateInChennai":
       return `In Chennai the Tamil date is ${tamilDate(value.month, value.day)}.`;
     case "noLagnam":
@@ -146,15 +146,15 @@ function limit(value: PracticalLimit): string {
 function change(value: BoardChange): string {
   switch (value.kind) {
     case "move":
-      return `Move ${piece(value.piece)} to ${SIGNS[value.to].en}${inChart(value.chart)}`;
+      return `move ${piece(value.piece)} to ${SIGNS[value.to].en}${inChart(value.chart)}`;
     case "takeOff":
-      return `Take ${piece(value.piece)} off the board${inChart(value.chart)}`;
+      return `take ${piece(value.piece)} off the board${inChart(value.chart)}`;
     case "makePrefer":
-      return `Set ${piece(value.piece)}${inChart(value.chart)} to ${WISHES.prefer}`;
+      return `set ${piece(value.piece)}${inChart(value.chart)} to ${WISHES.prefer}`;
     case "widenDates":
-      return `Look from ${date(value.from)} to ${date(value.to)}`;
+      return `look from ${date(value.from)} to ${date(value.to)}`;
     case "anyHour":
-      return "Look at any hour of the day";
+      return "look at any hour of the day";
   }
 }
 
@@ -217,13 +217,14 @@ export const ENGLISH: Phrasebook = {
   clockNotYetMoved: (time) => `${time} on a clock that had not been moved yet`,
   clockAlreadyMoved: (time) => `${time} on a clock that had already been moved forward`,
 
-  suggestion: (value, count) => `${change(value)}: ${counted(count, "good time")}`,
+  suggestion: (changes, count) =>
+    `${capital(list(changes.map(change)))}: ${counted(count, "good time")}`,
   whyUnavailable,
   placement: (id, chart, sign, wish) =>
     `${PIECES[id].en} in ${SIGNS[sign].en}${inChart(chart)} (${WISHES[wish]})`,
 
-  inBothCharts: (value) => `In both charts, ${fact(value)}`,
-  onBoardAndInChart: (value) => `On your board and in this person's chart, ${fact(value)}`,
+  inBothCharts: (facts) => `In both charts, ${list(facts)}`,
+  onBoardAndInChart: (facts) => `On your board and in this person's chart, ${list(facts)}`,
   rarity: ({ having, among, exact }) => {
     if (among === 1) return "Everyone in this collection";
     if (having === among) return "Nearly everyone in this collection";

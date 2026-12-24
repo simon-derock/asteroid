@@ -2,7 +2,7 @@
 
 The one approved Tamil and English form of every astrological term (L10N-003).
 
-This file is generated from `src/present/terms.ts` and `src/present/spellings.ts`. Change those, then run `npx vitest run -u src/present/glossary.test.ts`.
+This file is generated from `src/present/terms.ts` and `src/present/spellings.ts`. Change those, then run `npx vitest run src/present/glossary.test.ts -u`.
 
 ## Planets and Lagnam
 
@@ -260,10 +260,20 @@ This file is generated from `src/present/terms.ts` and `src/present/spellings.ts
 | சேர்க்கை | Together |
 | உச்சம் | Exalted |
 | ஆட்சி | Own sign |
+| வர்கோத்தமம் | Vargottama |
 | அதிபதி | House lord |
 
 ## Source texts
 
 | Tamil | English |
 | --- | --- |
+| பிருகத் ஜாதகம் | Brihat Jataka |
 | பிருகத் பராசர ஹோரா சாஸ்திரம் | Brihat Parashara Hora Shastra |
+| பிருகத் சம்கிதை | Brihat Samhita |
+| ஜாதக சந்திரிகை | Jataka Chandrika |
+| ஜாதக பாரிஜாதம் | Jataka Parijata |
+| காலப்பிரகாசிகை | Kalaprakasika |
+| முகூர்த்த சிந்தாமணி | Muhurta Chintamani |
+| பச்சைய சேகரம் | Pachai Segaram |
+| சாதகாலங்காரம் | Sadhagalankaram |
+| சுந்தரசேகரம் | Sundarasekaram |

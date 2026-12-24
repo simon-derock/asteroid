@@ -1,5 +1,6 @@
 import { nth } from "./bilingual.ts";
 import type { BoardChart, SignNumber, ViewChart, Wish } from "./contract.ts";
+import { limbTerm } from "./limb-terms.ts";
 import { grouped, lengthParts } from "./numbers.ts";
 import type {
   BoardChange,
@@ -12,14 +13,12 @@ import type { HouseOrigin, LimbName, SkyFact } from "./sky-facts.ts";
 import {
   CALENDAR_MONTHS,
   CHART_NAMES,
-  KARANAS,
   nakshatraTerm,
   PIECES,
   type PieceId,
   tamilMonthTerm,
-  tithiTerm,
+  tamilPartOfDay,
   weekdayTerm,
-  yogaTerm,
 } from "./terms.ts";
 
 // Tamil changes the end of a noun where English puts a preposition, so the forms that sentences
@@ -49,18 +48,23 @@ const SIGN_FORMS: Readonly<Record<SignNumber, SignForms>> = {
   12: { in: "மீனத்தில்", to: "மீனத்திற்கு", of: "மீன" },
 };
 
-/** As the object of a verb: "move Mars" is செவ்வாயை மாற்று. */
-const PIECE_AS_OBJECT: Readonly<Record<PieceId, string>> = {
-  sun: "சூரியனை",
-  moon: "சந்திரனை",
-  mars: "செவ்வாயை",
-  mercury: "புதனை",
-  jupiter: "குருவை",
-  venus: "சுக்கிரனை",
-  saturn: "சனியை",
-  rahu: "ராகுவை",
-  ketu: "கேதுவை",
-  lagnam: "லக்னத்தை",
+/** "Mars" as the object of a verb (செவ்வாயை மாற்று) and "of Mars" (செவ்வாயின் ராசி). */
+interface PieceForms {
+  readonly object: string;
+  readonly of: string;
+}
+
+const PIECE_FORMS: Readonly<Record<PieceId, PieceForms>> = {
+  sun: { object: "சூரியனை", of: "சூரியனின்" },
+  moon: { object: "சந்திரனை", of: "சந்திரனின்" },
+  mars: { object: "செவ்வாயை", of: "செவ்வாயின்" },
+  mercury: { object: "புதனை", of: "புதனின்" },
+  jupiter: { object: "குருவை", of: "குருவின்" },
+  venus: { object: "சுக்கிரனை", of: "சுக்கிரனின்" },
+  saturn: { object: "சனியை", of: "சனியின்" },
+  rahu: { object: "ராகுவை", of: "ராகுவின்" },
+  ketu: { object: "கேதுவை", of: "கேதுவின்" },
+  lagnam: { object: "லக்னத்தை", of: "லக்னத்தின்" },
 };
 
 /** `to` counts houses (சந்திரனுக்கு 4-ஆம் வீடு). `with` is for house 1, the origin's own sign. */
@@ -77,7 +81,7 @@ const IN_CHART: Readonly<Record<BoardChart, string>> = {
   D10: "தசாம்சத்தில் ",
 };
 
-const WISHES: Readonly<Record<Wish, string>> = { must: "அவசியம்", prefer: "விருப்பம்" };
+const WISHES: Readonly<Record<Wish, string>> = { must: "கட்டாயம்", prefer: "விருப்பம்" };
 
 const month = (number: number): string => nth(CALENDAR_MONTHS, number, "month").ta;
 const name = (id: PieceId): string => PIECES[id].ta;
@@ -95,23 +99,13 @@ function joined(first: string, second: string): string {
   return hard === null ? `${first} ${second}` : `${first}${hard[0]}் ${second}`;
 }
 
-/** The part of the day that people say with a 12-hour time. */
-function partOfDay(hour: number): string {
-  if (hour < 3) return "நள்ளிரவு";
-  if (hour < 6) return "அதிகாலை";
-  if (hour < 12) return "காலை";
-  if (hour < 16) return "பகல்";
-  if (hour < 19) return "மாலை";
-  return "இரவு";
-}
-
 function clock(minute: number): string {
   const hour = Math.floor(minute / 60);
-  return `${partOfDay(hour)} ${hour % 12 || 12}:${String(minute % 60).padStart(2, "0")}`;
+  return `${tamilPartOfDay(hour)} ${hour % 12 || 12}:${String(minute % 60).padStart(2, "0")}`;
 }
 
 const date: Phrasebook["date"] = ({ year, month: number, day }) =>
-  `${month(number)} ${day}, ${year}`;
+  `${day} ${month(number)} ${year}`;
 
 const tamilDate: Phrasebook["tamilDate"] = (number, day) => `${tamilMonthTerm(number).ta} ${day}`;
 
@@ -125,13 +119,13 @@ function limb(value: LimbName): string {
     case "vaaram":
       return weekdayTerm(value.number).ta;
     case "tithi":
-      return `${tithiTerm(value.number).ta} திதி`;
+      return `${limbTerm("tithi", value.number).ta} திதி`;
     case "nakshatra":
-      return `${nakshatraTerm(value.number).ta} நட்சத்திரம்`;
+      return `${limbTerm("nakshatra", value.number).ta} நட்சத்திரம்`;
     case "yoga":
-      return `${yogaTerm(value.number).ta} எனும் யோகம்`;
+      return `${limbTerm("yoga", value.number).ta} எனும் யோகம்`;
     case "karana":
-      return `${KARANAS[value.name].ta} எனும் கரணம்`;
+      return `${limbTerm("karana", value.number).ta} எனும் கரணம்`;
   }
 }
 
@@ -152,7 +146,9 @@ function fact(value: SkyFact): string {
         : `${from.to} ${nthOf(value.house)} வீட்டில் ${name(value.body)}`;
     }
     case "together":
-      return `${SIGN_FORMS[value.sign].in} ${value.bodies.map(name).join(", ")} சேர்க்கை`;
+      return `${IN_CHART[value.chart]}${SIGN_FORMS[value.sign].in} ${value.bodies.map(name).join(", ")} சேர்க்கை`;
+    case "vargottama":
+      return `ராசி, நவாம்சம் இரண்டிலும் ${SIGN_FORMS[value.sign].in} ${name(value.body)} (வர்கோத்தமம்)`;
     case "aspectsBody":
       return `${name(value.to)} மீது ${name(value.from)} பார்வை`;
     case "aspectsHouse":
@@ -187,7 +183,7 @@ function limit(value: PracticalLimit): string {
     case "oldZoneRecords":
       return "1970-க்கு முந்தைய தேதிகளுக்கு, ஒவ்வொரு நேர மண்டலத்தின் முதன்மை நகரத்தின் கடிகாரப் பதிவுகள் மட்டுமே உறுதிசெய்யப்பட்டவை.";
     case "monthNearSunset":
-      return "சூரியன் புதிய ராசிக்குள் நுழையும் நேரமும் சூரிய அஸ்தமனமும் ஒரு நிமிட இடைவெளிக்குள் உள்ளன. எனவே இந்தத் தமிழ் மாதம் ஒரு நாள் முன்போ பின்போ தொடங்கியதாகவும் கொள்ளலாம்.";
+      return `சூரியன் புதிய ராசிக்குள் நுழையும் நேரமும் சூரிய அஸ்தமனமும் ஒரு நிமிட இடைவெளிக்குள் உள்ளன. எனவே ${tamilMonthTerm(value.month).ta} மாதம் ஒரு நாள் ${value.couldBegin === "earlier" ? "முன்னதாகத்" : "பின்னதாகத்"} தொடங்குவதாகவும் கொள்ளலாம்.`;
     case "dateInChennai":
       return `சென்னையில் தமிழ்த் தேதி ${tamilDate(value.month, value.day)}.`;
     case "noLagnam":
@@ -203,19 +199,40 @@ function limit(value: PracticalLimit): string {
   }
 }
 
+/** Without its verb. `CHANGE_VERBS` has the verb for "and then" and for "if". */
 function change(value: BoardChange): string {
   switch (value.kind) {
-    case "move":
-      return `${IN_CHART[value.chart]}${joined(PIECE_AS_OBJECT[value.piece], SIGN_FORMS[value.to].to)} மாற்றினால்`;
+    case "move": {
+      const { object } = PIECE_FORMS[value.piece];
+      return `${IN_CHART[value.chart]}${joined(object, SIGN_FORMS[value.to].to)}`;
+    }
     case "takeOff":
-      return `${IN_CHART[value.chart]}${PIECE_AS_OBJECT[value.piece]} எடுத்துவிட்டால்`;
+      return `${IN_CHART[value.chart]}${PIECE_FORMS[value.piece].object}`;
     case "makePrefer":
-      return `${IN_CHART[value.chart]}${PIECE_AS_OBJECT[value.piece]} ‘${WISHES.prefer}’ என மாற்றினால்`;
+      return `${IN_CHART[value.chart]}${PIECE_FORMS[value.piece].object} ‘${WISHES.prefer}’ என`;
     case "widenDates":
-      return `${date(value.from)} முதல் ${date(value.to)} வரை தேடினால்`;
+      return `${date(value.from)} முதல் ${date(value.to)} வரை`;
     case "anyHour":
-      return "நாளின் எல்லா நேரத்திலும் தேடினால்";
+      return "நாளின் எல்லா நேரத்திலும்";
   }
+}
+
+const CHANGE_VERBS: Readonly<Record<BoardChange["kind"], readonly [then: string, if_: string]>> = {
+  move: ["மாற்றி", "மாற்றினால்"],
+  takeOff: ["எடுத்துவிட்டு", "எடுத்துவிட்டால்"],
+  makePrefer: ["மாற்றி", "மாற்றினால்"],
+  widenDates: ["தேடி", "தேடினால்"],
+  anyHour: ["தேடி", "தேடினால்"],
+};
+
+/** "Move A, move B and …" is one long "if" in Tamil: A-ஐ மாற்றி, B-ஐ மாற்றினால். */
+function suggestion(changes: readonly BoardChange[], count: number): string {
+  const steps = changes.map((value, index) => {
+    const [then, if_] = CHANGE_VERBS[value.kind];
+    return `${change(value)} ${index === changes.length - 1 ? if_ : then}`;
+  });
+  const times = count === 1 ? "ஒரு நல்ல நேரம்" : `${grouped(count)} நல்ல நேரங்கள்`;
+  return `${steps.join(", ")} ${times} உண்டு`;
 }
 
 function whyUnavailable(reason: SquareReason): string {
@@ -234,9 +251,9 @@ function whyUnavailable(reason: SquareReason): string {
 export const TAMIL: Phrasebook = {
   clock,
   date,
-  dateWithoutYear: ({ month: number, day }) => `${month(number)} ${day}`,
-  dateAndClock: (day, time) => `${day} ${time}`,
-  weekdayAndDate: (weekday, day) => `${weekdayTerm(weekday).ta}, ${day}`,
+  dateWithoutYear: ({ month: number, day }) => `${day} ${month(number)}`,
+  dateAndClock: (day, time) => `${day}, ${time}`,
+  weekdayAndDate: (weekday, day) => `${day}, ${weekdayTerm(weekday).ta}`,
   tamilDate,
   at: (time) => `${time} மணிக்கு`,
   until: (end) => `${end} வரை`,
@@ -254,9 +271,9 @@ export const TAMIL: Phrasebook = {
 
   nakshatraAndPada: (nakshatra, pada) => `${nakshatraTerm(nakshatra).ta} ${nthOf(pada)} பாதம்`,
   holds: (id, chart, span) => {
-    if (chart === "D1") return `${name(id)} ${span} மாறாது.`;
-    const what = id === "lagnam" ? name(id) : `கட்டத்தில் ${name(id)}`;
-    return `${beforeNoun(chart)} ${what} ${span} மாறாது.`;
+    const inChart = chart === "D1" ? "" : `${joined(beforeNoun(chart), "கட்டத்தில்")} `;
+    const what = id === "lagnam" ? name(id) : `${PIECE_FORMS[id].of} ராசி`;
+    return `${inChart}${what} ${span} மாறாது.`;
   },
 
   fact,
@@ -280,13 +297,12 @@ export const TAMIL: Phrasebook = {
   clockNotYetMoved: (time) => `இன்னும் திருப்பப்படாத கடிகாரத்தில் ${time}`,
   clockAlreadyMoved: (time) => `ஏற்கனவே முன்னோக்கித் திருப்பப்பட்ட கடிகாரத்தில் ${time}`,
 
-  suggestion: (value, count) =>
-    `${change(value)} ${count === 1 ? "ஒரு நல்ல நேரம்" : `${grouped(count)} நல்ல நேரங்கள்`} உண்டு`,
+  suggestion,
   whyUnavailable,
   placement: (id, chart, sign, wish) => `${inSign(id, chart, sign)} (${WISHES[wish]})`,
 
-  inBothCharts: (value) => `இரண்டு ஜாதகங்களிலும் ${fact(value)}`,
-  onBoardAndInChart: (value) => `உங்கள் பலகையிலும் இவரது ஜாதகத்திலும் ${fact(value)}`,
+  inBothCharts: (facts) => `இரண்டு ஜாதகங்களிலும் ${facts.join("; ")}`,
+  onBoardAndInChart: (facts) => `உங்கள் பலகையிலும் இவரது ஜாதகத்திலும் ${facts.join("; ")}`,
   rarity: ({ having, among, exact }) => {
     if (among === 1) return "இந்தத் தொகுப்பில் உள்ள அனைவருக்கும் இது உண்டு";
     if (having === among) return "இந்தத் தொகுப்பில் கிட்டத்தட்ட அனைவருக்கும் இது உண்டு";
