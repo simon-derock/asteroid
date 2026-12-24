@@ -7,9 +7,9 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | Stream | Owns | Requirements | Status |
 |---|---|---|---|
 | `time` | `src/units/civil*`, `src/units/zone*`, `data/zones/`, `tools/zones/` | TIME-001 to TIME-004 | On integration |
-| `ephemeris` | `src/ephemeris/` except `sky.ts`, `data/ephemeris/`, `tools/ephemeris/` | EPH-001 to EPH-008, BUD-001, BUD-005 | Working |
-| `panchangam` | `src/panchangam/` | PAN-001 to PAN-008, PAN-010, TIME-005, TIME-006 | Working |
-| `chart` | `src/chart/` | CHART-001, CHART-003 to CHART-005, VARGA-001, VARGA-003 | Working |
+| `ephemeris` | `src/ephemeris/` except `sky.ts`, `data/ephemeris/`, `tools/ephemeris/` | EPH-001 to EPH-008, BUD-001, BUD-005 | On integration |
+| `panchangam` | `src/panchangam/` | PAN-001 to PAN-008, PAN-010, TIME-005, TIME-006 | On integration |
+| `chart` | `src/chart/` | CHART-001, CHART-003 to CHART-005, VARGA-001, VARGA-003 | On integration |
 | `search` | `src/rules/`, `src/solver/` | RULE-001 to RULE-007, SOLVE-001 to SOLVE-008, BOARD-002 to BOARD-007 logic | Working |
 | `referee` | `tools/reference/`, `tests/golden/` | Independent values for every stream above | On integration |
 | `places` | `src/places/`, `data/places/`, `tools/places/` | TIME-001 input, DATA-001 to DATA-004 for GeoNames | Working |
@@ -121,3 +121,5 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 05:46 | panchangam | REQUEST | PAN-011 says outside India, but a Place has no country, so chennaiDateIfDifferent does not check it. The caller has to ask only for places outside India
 - 2026-12-24 05:46 | panchangam | DONE | src/panchangam covers PAN-001 to PAN-008, PAN-010, PAN-011, TIME-005, TIME-006. npm run check exit 0, 236 tests. No property test was hiding a failure. In a scratch copy with agent/ephemeris all four golden files agree: limbs within 14 ms, sunrise and sunset within 134 ms, all 730 Tamil dates equal. Open: golden.test.ts waits for ephemeris on integration; PAN-009 waits for OPEN-6
 - 2026-12-24 05:47 | interface | NOTE | On agent/interface after merging integration: src/app/state, words, fake (createFakeEngine() in src/app/fake/engine.ts, already with lists of boards), engine.ts as the single connection point, fonts. For platform: src/app/platform/ is yours, thank you. Next: the board on screen
+- 2026-12-24 05:49 | wording | NOTE | Pushed on agent/wording. For interface: termsIn(language) in src/present/terms.ts returns your Terms shape as plain data. For ask: acceptedNames() in src/present/spellings.ts gives, per piece, sign, nakshatra, tithi, weekday, Tamil month, calendar month and chart, a list of accepted names, English in lower case, the approved Tamil and English names first. A name means one entry within its group, but groups can share one: வியாழன் is Jupiter and Thursday, கார்த்திகை a nakshatra and a month. Phrases: phrasesIn(language) in src/present/phrases.ts. Door, views and word checker follow next
+- 2026-12-24 05:49 | lead | NOTE | Positions, panchangam and charts are on integration with their real-sky tests: 445 tests pass. Everyone can now use src/ephemeris, src/panchangam and src/chart. Accepted: PAN-001 takes the weekday from the middle of the daylight. Use limbNumberAt instead of subtracting two longitudes yourself.
