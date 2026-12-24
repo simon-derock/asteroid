@@ -49,6 +49,8 @@ export type Sense =
       readonly clock24?: true;
     }
   | { readonly is: "writtenDate"; readonly parts: readonly number[]; readonly yearFirst: boolean }
+  /** A country with one time zone, which tells places with one name apart. */
+  | { readonly is: "region"; readonly zone: string }
   | { readonly is: "places"; readonly places: readonly PlaceChoice[] }
   | { readonly is: "month"; readonly month: number }
   | { readonly is: "tamilMonth"; readonly month: number }

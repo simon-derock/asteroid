@@ -5,10 +5,10 @@ import { NAMES } from "./testing/names.ts";
 
 const everyTamilName = [
   ...Object.values(NAMES.pieces),
-  ...NAMES.signs,
+  ...Object.values(NAMES.signs),
   ...NAMES.nakshatras,
   ...NAMES.tamilMonths,
-  ...NAMES.months,
+  ...NAMES.calendarMonths,
   ...NAMES.weekdays,
 ]
   .flat()

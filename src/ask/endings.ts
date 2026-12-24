@@ -13,6 +13,7 @@ export interface Stem {
 // Written and spoken forms. The same table reads an ending that stands alone, as in `11 ல்`.
 const WRITTEN: Readonly<Record<string, readonly Ending[]>> = {
   "இல் இல இலே இலெ ல ல் லே லெ லோ உள்": ["in"],
+  "இலும் லும் லயும் லேயும்": ["in", "and"],
   "க்கு உக்கு இற்கு ற்கு க்கான உக்கான இற்கான க்காக உக்காக இற்காக கு": ["to"],
   "இலிருந்து இலேருந்து இலேர்ந்து இலிருந்தே லிருந்து லேருந்து லேர்ந்து லருந்து லந்து இருந்து": ["from"],
   "வரை வரைக்கும் வரையில் வரையிலும்": ["until"],
@@ -101,7 +102,7 @@ function nominatives(base: string): readonly string[] {
 
 /** Before some words Tamil adds a linking letter: குருவைக், மதுரைக், லக்னத்திற்குச். */
 function withoutLink(sounds: string): string {
-  return /[aeiouAEIOUYW][kcTp]$/.test(sounds) ? sounds.slice(0, -1) : sounds;
+  return /[aeiouAEIOUYWyz][kcTp]$/.test(sounds) ? sounds.slice(0, -1) : sounds;
 }
 
 // Tamil written with Latin letters: lagnathil, maduraiyil, chennaila, guruvum.
