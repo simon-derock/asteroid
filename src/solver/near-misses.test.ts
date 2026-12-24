@@ -13,6 +13,7 @@ import {
   anyInstant,
   anyPicks,
   BOARDS,
+  inShortSteps,
   LONG,
   PACE,
   piecesAt,
@@ -25,6 +26,7 @@ import { covers, windowsOf } from "./windows.ts";
 
 const sky = syntheticSky();
 const quick = sourcesFor(fastSky(sky, PACE), PACE);
+const shortSteps = inShortSteps(quick);
 const stretches = stretchesOf(quick, 12);
 const real = sourcesFor(sky);
 
@@ -79,6 +81,7 @@ describe("SOLVE-006 the smallest changes that give a match", () => {
           const misses = nearMisses(query, quick.search);
           const found = misses.map(({ board, relax, windows }) => ({ board, relax, windows }));
           expect(found.sort(byPlace)).toEqual([...lookEverywhere(query, stretch)].sort(byPlace));
+          expect(nearMisses(query, shortSteps)).toEqual(misses);
           expect(misses.length === 0).toBe(search(query, quick.search).length > 0);
           if (misses.length > 0) withoutMatch += 1;
           for (const miss of misses.slice(0, 2)) expectChanges(miss, query);

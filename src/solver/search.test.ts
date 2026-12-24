@@ -10,6 +10,7 @@ import {
   anyInstant,
   anyPicks,
   BOARDS,
+  inShortSteps,
   LONG,
   PACE,
   piecesAt,
@@ -23,6 +24,7 @@ import { append, covers, windowsOf } from "./windows.ts";
 const DAY = 86_400_000;
 const sky = syntheticSky();
 const quick = sourcesFor(fastSky(sky, PACE), PACE);
+const shortSteps = inShortSteps(quick);
 const stretches = stretchesOf(quick, 12);
 const real = sourcesFor(sky);
 
@@ -96,6 +98,8 @@ describe("SOLVE-007 must filters and prefer only orders", () => {
           const found = [...searchInSteps(query, quick.search)].flatMap((step) => step.found);
           expect(found).toEqual(lookEverywhere(query, stretch));
           expect(search(query, quick.search)).toEqual(ranked(found));
+          const cut = [...searchInSteps(query, shortSteps)].flatMap((step) => step.found);
+          expect(cut).toEqual(found);
         }),
         { numRuns: BOARDS, seed: SEED, endOnFailure: true },
       );

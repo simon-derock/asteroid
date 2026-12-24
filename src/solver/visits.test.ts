@@ -57,6 +57,32 @@ describe("BOARD-002 counting stays without finding their times", () => {
     }
   });
 
+  it(
+    "keeps count of the Moon when time and angle disagree about the last round",
+    LONG,
+    async () => {
+      // Its speed varies, so after 27.32 days it can be a little short of a full round or past it.
+      const { search } = sourcesFor(sky);
+      const anyMonths = fc.record({
+        day: fc.integer({ min: 0, max: 70_000 }),
+        rounds: fc.integer({ min: 1, max: 30 }),
+        off: fc.integer({ min: -DAY / 2, max: DAY / 2 }),
+        chart: fc.constantFrom(...CHARTS),
+      });
+      await fc.assert(
+        fc.property(anyMonths, ({ day, rounds, off, chart }) => {
+          const start = sky.range.start + day * DAY;
+          const end = Math.round(start + rounds * 27.321661 * DAY + off);
+          const within = windowsOf([interval(utcMs(start), utcMs(end))]);
+          expect(countVisits("moon", chart, within, search)).toEqual(
+            countByReading({ kind: "sign", body: "moon", chart }, within, search),
+          );
+        }),
+        { numRuns: 300, seed: SEED, endOnFailure: true },
+      );
+    },
+  );
+
   it("keeps count of the Lagnam near a whole number of rounds", () => {
     const { search } = sourcesFor(sky);
     const round = 0.99726966 * DAY;
