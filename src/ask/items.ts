@@ -1,7 +1,7 @@
-import type { PlaceChoice } from "../present/contract.ts";
 import { type Ending, latinStems, loneEnding, tamilStems } from "./endings.ts";
 import type { Lexicon, Meaning, Near, Word } from "./lexicon.ts";
 import { BOARD_CHARTS } from "./names.ts";
+import type { FindPlaces } from "./places.ts";
 import type { Sense } from "./sense.ts";
 import { soundsOf, wordOfSounds } from "./tamil.ts";
 import { type Script, type Span, type Token, tokensOf } from "./text.ts";
@@ -14,9 +14,6 @@ export interface Item extends Span {
   readonly word?: Word;
 }
 
-/** Every place that goes by exactly this name, the best known first. */
-export type FindPlaces = (name: string) => readonly PlaceChoice[];
-
 /** Words the user has corrected, by the position they start at. */
 export type Respelled = ReadonlyMap<number, Near>;
 
@@ -25,13 +22,13 @@ type WordToken = Extract<Token, { kind: "word" }>;
 /** An item while words are still being joined, split and looked up. */
 interface Slot extends Item {
   readonly tokens: readonly WordToken[];
-  /** Only a place with a longer name than this may replace what is known. */
-  readonly stemLength?: number;
 }
 
 const LONGEST_PHRASE = 7;
 const LONGEST_PLACE = 4;
 const SHORTEST_PART = 3;
+/** A shorter name sounds like too many others. */
+const SHORTEST_BY_SOUND = 5;
 const SHORTEST_LATIN_PART = 4;
 /** Longer words are not two or three words without a gap. */
 const LONGEST_JOINED = 40;
@@ -59,7 +56,8 @@ export function itemsOf(
   const placed = withPlaces(slots, text, findPlaces);
   const heard = placed.map((slot) => known(slot, lexicon.bySound));
   const joined = withJoinedWords(heard, text, lexicon, findPlaces);
-  return joined.flatMap((slot) => splitWord(slot, lexicon));
+  const split = joined.flatMap((slot) => splitWord(slot, lexicon));
+  return split.map((slot, at) => withPlaceBySound(slot, split[at - 1], text, findPlaces));
 }
 
 const isUnknown = (slot: Slot): boolean => slot.senses.length === 0;
@@ -103,8 +101,8 @@ function withoutEnding(token: Token, lexicon: Lexicon): readonly Token[] {
 }
 
 function span(text: string, start: number, end: number, slot: Omit<Slot, keyof Span>): Slot {
-  const { senses, endings, tokens, word, stemLength = 0 } = slot;
-  const common = { text: text.slice(start, end), start, end, senses, endings, tokens, stemLength };
+  const { senses, endings, tokens, word } = slot;
+  const common = { text: text.slice(start, end), start, end, senses, endings, tokens };
   return word ? { ...common, word } : common;
 }
 
@@ -168,7 +166,6 @@ function wordAt(
     endings: found.endings,
     word: { script: token.script, word: token.word },
     tokens: used,
-    stemLength: found.stemLength ?? 0,
   });
   const corrected = respelled.get(start);
   if (corrected) {
@@ -256,19 +253,14 @@ function known(slot: Slot, lookUp: (word: Word) => Meaning | undefined): Slot {
   return found ? { ...slot, ...found, endings: [...found.endings, ...slot.endings] } : slot;
 }
 
-/**
- * Finds place names of up to four words around each unknown word, the longest first. A town whose
- * name only looks like a listed word with endings is found too: புதுக்கோட்டை is not புது.
- */
+/** Finds place names of up to four words around each unknown word, the longest first. */
 function withPlaces(slots: readonly Slot[], text: string, findPlaces: FindPlaces): Slot[] {
   const result = [...slots];
   for (let at = 0; at < result.length; at += 1) {
     const slot = result[at];
-    if (!slot || (!isUnknown(slot) && slot.tokens[0]?.script !== "tamil")) continue;
-    const found = isUnknown(slot)
-      ? placeAround(result, at, text, findPlaces)
-      : { from: at, length: 1, slot: placeNamed([slot], text, findPlaces) };
-    if (!found?.slot) continue;
+    if (!slot || !isUnknown(slot)) continue;
+    const found = placeAround(result, at, text, findPlaces);
+    if (!found) continue;
     result.splice(found.from, found.length, found.slot);
     at = found.from;
   }
@@ -280,12 +272,25 @@ function placeAround(slots: readonly Slot[], at: number, text: string, findPlace
     for (const from of length === 1 ? [at] : [at - 1, at]) {
       const window = slots.slice(from, from + length);
       if (from < 0 || from + length <= at || !isWordRun(window, length)) continue;
-      const slot = placeNamed(window, text, findPlaces);
+      if (!window.every(canBeInPlaceName)) continue;
+      const slot = placeNamed(window, text, findPlaces, saysIn(slots[from - 1]));
       if (slot) return { from, length, slot };
     }
   }
   return undefined;
 }
+
+/**
+ * "Kanya Kumari" and "New Delhi" have a listed word in them. No other listed word may be taken
+ * for part of a name, or it would be lost from the question.
+ */
+function canBeInPlaceName(slot: Slot): boolean {
+  const isNew = slot.tokens[0]?.word === "new";
+  return isUnknown(slot) || isNew || slot.senses.some(({ is }) => is === "sign");
+}
+
+const saysIn = (slot: Slot | undefined): boolean =>
+  slot?.senses.some((sense) => sense.is === "link" && sense.link === "in") ?? false;
 
 function isWordRun(window: readonly Slot[], length: number): boolean {
   return window.length === length && window.every((slot) => slot.tokens.length === 1);
@@ -295,37 +300,63 @@ function placeNamed(
   window: readonly Slot[],
   text: string,
   findPlaces: FindPlaces,
+  afterIn: boolean,
 ): Slot | undefined {
   const last = window.at(-1);
   const start = window[0]?.start ?? 0;
   const token = last?.tokens[0];
   if (!last || !token) return undefined;
   const before = window.slice(0, -1).map((slot) => slot.tokens[0]?.word ?? "");
-  for (const { name, endings, length } of nounsOf(token)) {
-    if (length <= (last.stemLength ?? 0)) continue;
-    const places = findPlaces([...before, name].join(" "));
-    if (places.length === 0) continue;
+  for (const { name, endings } of nounsOf(token)) {
+    const matches = findPlaces([...before, name].join(" ")).filter(({ written }) => written);
+    if (matches.length === 0) continue;
+    const all = [...endings, ...last.endings];
     return span(text, start, last.end, {
-      senses: [{ is: "places", places }],
-      endings: [...endings, ...last.endings],
+      senses: [{ is: "places", matches, named: afterIn || all.length > 0 }],
+      endings: all,
       tokens: [],
     });
   }
   return undefined;
 }
 
+/**
+ * Few villages have a recorded Tamil name. They are found by sound, but only when nothing else
+ * knows the word and the question says that a place stands here. The user is asked about it.
+ */
+function withPlaceBySound(
+  slot: Slot,
+  before: Slot | undefined,
+  text: string,
+  findPlaces: FindPlaces,
+): Slot {
+  const [token] = slot.tokens;
+  if (!isUnknown(slot) || !token) return slot;
+  const nouns = nounsOf(token);
+  const inside = nouns.find(({ endings, name }) => endings.includes("in") && isWhole(name));
+  const typed = inside ?? (saysIn(before) ? nouns[0] : undefined);
+  if (!typed || typed.name.length < SHORTEST_BY_SOUND) return slot;
+  const matches = findPlaces(typed.name);
+  if (matches.length === 0) return slot;
+  return span(text, slot.start, slot.end, {
+    senses: [{ is: "places", matches, named: true }],
+    endings: [...typed.endings, ...slot.endings],
+    tokens: [],
+  });
+}
+
+/** No Tamil name ends in ய் or வ் after a vowel sign, or in a doubled letter: மதுரைய், மீனத்த். */
+const isWhole = (name: string): boolean =>
+  !/[\u0bbe-\u0bcc][யவ]\u0bcd$|([\u0b95-\u0bb9])\u0bcd\1\u0bcd$/.test(name);
+
 /** The word, and what it would be without endings: மதுரையில் gives மதுரை. */
-function nounsOf(token: WordToken) {
+function nounsOf(token: Pick<WordToken, "script" | "word">) {
   if (token.script === "tamil") {
     return tamilStems(soundsOf(token.word))
       .filter(({ stem }) => stem.length >= SHORTEST_PART)
-      .map(({ stem, endings }) => ({ name: wordOfSounds(stem), endings, length: stem.length }));
+      .map(({ stem, endings }) => ({ name: wordOfSounds(stem), endings }));
   }
-  return latinStems(token.word).map(({ stem, endings }) => ({
-    name: stem,
-    endings,
-    length: stem.length,
-  }));
+  return latinStems(token.word).map(({ stem, endings }) => ({ name: stem, endings }));
 }
 
 /** Puts words together that were typed with a gap in them: மீ னத்தில், Jupi ter. */
@@ -376,10 +407,10 @@ function joinedWord(window: readonly Slot[], length: number) {
 }
 
 function placeMeaning(word: Word, findPlaces: FindPlaces): Meaning | undefined {
-  const token = { ...word, kind: "word", text: "", start: 0, end: 0, glued: false } as const;
-  for (const { name, endings } of nounsOf(token)) {
-    const places = findPlaces(name);
-    if (places.length > 0) return { senses: [{ is: "places", places }], endings };
+  for (const { name, endings } of nounsOf(word)) {
+    const matches = findPlaces(name).filter(({ written }) => written);
+    if (matches.length === 0) continue;
+    return { senses: [{ is: "places", matches, named: endings.length > 0 }], endings };
   }
   return undefined;
 }

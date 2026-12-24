@@ -2,10 +2,14 @@ import { globSync, readFileSync } from "node:fs";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { LONGEST_QUESTION } from "./ask.ts";
+import type { FindPlaces } from "./places.ts";
 import type { Asked, AskedBoards } from "./result.ts";
+import { FRESH } from "./testing/fresh-questions.ts";
+import { LATER_QUESTIONS } from "./testing/later-questions.ts";
 import { QUESTIONS } from "./testing/questions.ts";
 import { shareOneRange } from "./testing/reading.ts";
 import { ask, CONTEXT, CURRENT } from "./testing/world.ts";
+import { tokensOf } from "./text.ts";
 
 const boardsOf = (text: string, answers: Readonly<Record<string, number>> = {}): AskedBoards => {
   const asked = ask(text, { ...CONTEXT, answers });
@@ -14,6 +18,8 @@ const boardsOf = (text: string, answers: Readonly<Record<string, number>> = {}):
 };
 const unclearOf = (asked: Asked) =>
   "notUnderstood" in asked ? asked.notUnderstood.map(({ text }) => text) : [];
+
+const EVERY_QUESTION = [...QUESTIONS, ...LATER_QUESTIONS, ...FRESH];
 
 /** Any question from the table, so that properties meet every part of the grammar. */
 const question = fc.constantFrom(...QUESTIONS.map(([text]) => text));
@@ -45,6 +51,41 @@ describe("what every answer keeps to", () => {
         else expect(["notAnswered", "doctorFirst", "tooLong"]).toContain(asked.kind);
       }),
     );
+  });
+
+  it("ASK-004 loses no word: each one is understood, asked about, left out or passed over", () => {
+    for (const [text] of EVERY_QUESTION) {
+      const asked = ask(text, CONTEXT);
+      if (!("passedOver" in asked)) continue;
+      const accounted = [
+        ...asked.notUnderstood.map((one) => one.text),
+        ...asked.questions.map((one) => one.text),
+        ...("understood" in asked ? asked.understood : []).map((one) => one.text),
+        ...asked.passedOver,
+      ].join(" ");
+      const words = tokensOf(text).filter(({ kind }) => kind !== "mark");
+      // The ல் of 11ல்சுக்கிரன் is quoted with the number.
+      const missing = words.filter(
+        ({ text: word }) =>
+          !accounted.includes(word) && !accounted.includes(word.replace(/^ல்/, "")),
+      );
+      expect([text, missing.map((one) => one.text)]).toEqual([text, []]);
+      for (const { text: word } of words.filter((one) => !one.text.startsWith("ல்"))) {
+        const times = (where: string) => where.split(word).length;
+        expect([text, word, times(accounted) >= times(text)]).toEqual([text, word, true]);
+      }
+    }
+  });
+
+  it("ASK-004 never takes a word of the question for part of a town's name", () => {
+    // Finds Madurai in any text that has it, as a generous search would.
+    const generous: FindPlaces = (name) => {
+      const found = ["மதுரை", "madurai"].filter((town) => name.toLowerCase().includes(town));
+      return found.length > 0 ? CONTEXT.findPlaces("madurai") : CONTEXT.findPlaces(name);
+    };
+    for (const [text] of EVERY_QUESTION) {
+      expect(ask(text, { ...CONTEXT, findPlaces: generous })).toEqual(ask(text, CONTEXT));
+    }
   });
 
   it("ASK-001 gives boards that can be searched, whatever is typed", async () => {
@@ -224,7 +265,9 @@ describe("limits", () => {
       for (const [, from = ""] of code.matchAll(/from "([^"]+)"/g)) {
         expect([file, from]).toEqual([
           file,
-          expect.stringMatching(/^\.\/|^\.\.\/present\/(?:contract|index)\.ts$|^\.\.\/units\//),
+          expect.stringMatching(
+            /^\.\/|^\.\.\/(?:present\/(?:contract|index)|places\/index)\.ts$|^\.\.\/units\//,
+          ),
         ]);
       }
       expect(code).not.toMatch(

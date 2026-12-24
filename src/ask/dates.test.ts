@@ -79,6 +79,25 @@ describe("dates in words", () => {
     expect(datesOf(text)).toBe(dates);
   });
 
+  it("ASK-001 reads every word for a year with every word before it, in both purposes", () => {
+    const years = ["வருஷம்", "வருடம்", "ஆண்டு", "வருஷத்தில்", "வருடத்துல", "year"];
+    const which = [
+      ["அடுத்த", "2027-01-01 2027-12-31", "2027-01-01 2027-12-31"],
+      ["வரும்", "2027-01-01 2027-12-31", "2027-01-01 2027-12-31"],
+      ["இந்த", "2026-12-24 2026-12-31", "2026-01-01 2026-12-31"],
+    ] as const;
+    for (const year of years) {
+      for (const [word, opening, placing] of which) {
+        for (const town of ["மதுரையில", "மதுரையில்", "மதுரை", "in Madurai"]) {
+          const shop = `${word} ${year} ${town} கடை திறக்க நல்ல நேரம், காலையில்`;
+          expect([shop, datesOf(shop)]).toEqual([shop, opening]);
+          const chart = `${word} ${year} ${town} குரு கடகத்தில்`;
+          expect([chart, datesOf(chart)]).toEqual([chart, placing]);
+        }
+      }
+    }
+  });
+
   it("ASK-004 never makes up a day that does not exist", () => {
     for (const text of [
       "29 February 2027",
