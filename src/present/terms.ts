@@ -262,6 +262,7 @@ export const CONCEPTS = {
   houseLord: { ta: "அதிபதி", en: "House lord" },
 } as const satisfies Record<string, Bilingual>;
 
+export const signTerm = (sign: number): Bilingual => nth(Object.values(SIGNS), sign, "sign");
 export const nakshatraTerm = (number: number): Bilingual => nth(NAKSHATRAS, number, "nakshatra");
 export const tithiTerm = (number: number): Bilingual => nth(TITHIS, number, "tithi");
 export const yogaTerm = (number: number): Bilingual => nth(YOGAS, number, "yoga");

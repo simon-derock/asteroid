@@ -1,6 +1,8 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { sign } from "../units/angle.ts";
 import { grouped, lengthParts, rarityOf } from "./numbers.ts";
+import type { Placed, SquareReason } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
 
 const en = phrasesIn("en");
@@ -154,7 +156,7 @@ describe("facts read naturally in both languages", () => {
   });
 });
 
-describe("SOLVE-006 and BOARD-003 suggestions and reasons", () => {
+describe("SOLVE-006 suggestions", () => {
   it("doubles the consonant after an object in Tamil only before க, ச, த and ப", () => {
     const move = (to: 5 | 9 | 10) =>
       ta.suggestion([{ kind: "move", piece: "mars", chart: "D1", to }], 3);
@@ -183,9 +185,48 @@ describe("SOLVE-006 and BOARD-003 suggestions and reasons", () => {
     expect(en.suggestion([{ kind: "takeOff", piece: "moon", chart: "D9" }], 1)).toBe(
       "Take the Moon off the board in D9: 1 good time",
     );
-    expect(en.whyUnavailable({ kind: "staysNearSun", body: "mercury", degrees: 28 })).toBe(
+  });
+});
+
+describe("BOARD-003 why a square is unavailable", () => {
+  const square = { body: "mercury", chart: "D1", sign: sign(5) } as const;
+  const saturn = { body: "saturn", chart: "D9", sign: sign(5) } as const;
+  const mars = { body: "mars", chart: "D1", sign: sign(8) } as const;
+
+  it.each<[Placed, SquareReason, string, string]>([
+    [
+      square,
+      { kind: "staysNear", body: "sun", degrees: 28 },
       "Mercury is never more than about 28° from the Sun.",
-    );
+      "புதனுக்கும் சூரியனுக்கும் இடைப்பட்ட தொலைவு எப்போதும் சுமார் 28° வரை மட்டுமே.",
+    ],
+    [
+      saturn,
+      { kind: "linkedChart", charts: ["D1"] },
+      "With Saturn where it is in D1, other squares fit in D9.",
+      "ராசிக் கட்டத்தில் சனி இருக்கும் இடத்தின்படி, நவாம்சத்தில் வேறு கட்டங்கள் பொருந்தும்.",
+    ],
+    [
+      { ...saturn, chart: "D1" },
+      { kind: "notInRange", visits: [sign(12), sign(1)] },
+      "On these dates Saturn is in Meenam or Mesham.",
+      "இந்தத் தேதிகளில் சனி இருக்கும் ராசிகள்: மீனம், மேஷம்.",
+    ],
+    [
+      saturn,
+      { kind: "notInRange", visits: [1, 2, 3, 4, 6].map(sign) },
+      "Saturn does not come to Simmam in D9 on these dates.",
+      "இந்தத் தேதிகளில் நவாம்சத்தில் சனி சிம்மத்திற்கு வருவதில்லை.",
+    ],
+    [
+      square,
+      { kind: "neverWith", pieces: [mars, saturn] },
+      "On these dates this square does not come together with Mars in Viruchigam or Saturn in Simmam in D9.",
+      "இந்தத் தேதிகளில் இந்தக் கட்டத்துடன் சேர்ந்து அமையாதவை: விருச்சிகத்தில் செவ்வாய்; நவாம்சத்தில் சனி சிம்மத்தில்.",
+    ],
+  ])("%o, %o", (piece, reason, english, tamil) => {
+    expect(en.whyUnavailable(piece, reason)).toBe(english);
+    expect(ta.whyUnavailable(piece, reason)).toBe(tamil);
   });
 });
 
