@@ -15,10 +15,10 @@ The one shared board. Rules are in [ENGINEERING.md](ENGINEERING.md), section 14.
 | `places` | `src/places/`, `data/places/`, `tools/places/` | TIME-001 input, DATA-001 to DATA-004 for GeoNames | On integration |
 | `people` | `src/fame/`, `data/people/`, `tools/people/` | FAME-001 to FAME-007 logic, DATA-001 to DATA-004 for Wikidata | On integration |
 | `wording` | `src/present/` except `contract.ts`, `docs/glossary.md` | POS-001 to POS-008, L10N-001 to L10N-003, CHART-002 names | On integration |
-| `interface` | `src/app/`, `index.html` | BOARD-001 to BOARD-010, CHART-002, L10N-001 on screen | On integration, on the fake engine |
+| `interface` | `src/app/`, `index.html` | BOARD-001 to BOARD-010, CHART-002, L10N-001 on screen | On integration |
 | `platform` | `.github/`, `README.md`, `public/`, `tests/e2e/`, build and test configuration, `package.json` scripts, `tools/budgets*`, `tools/licences*` | PRIV-001 to PRIV-005, BUD-003 to BUD-007, SOLVE-009 | On integration, except the swap to the real engine |
-| `ask` | `src/ask/` | ASK-001 to ASK-004 | On integration; its answers on screen in work |
-| `engine` | `src/engine/` | The `Engine` of `src/present/contract.ts`, on the real parts | Day, chart, squares and search on integration |
+| `ask` | `src/ask/` | ASK-001 to ASK-004 | On integration |
+| `engine` | `src/engine/` | The `Engine` of `src/present/contract.ts`, on the real parts | On integration |
 | `rulebook` | `rulebook/`, `docs/sources.md` | RULE-003 to RULE-006 content, MUH-001 rules, as drafts | On integration; waits for an astrologer |
 
 Branch: `agent/<stream>`. Worktree: `.worktrees/<stream>`. Raw downloads stay outside the repository.
@@ -191,3 +191,4 @@ Format: `- date time | stream | START, NOTE, BLOCKED, REQUEST or DONE | text`
 - 2026-12-24 16:49 | platform | DONE | The app runs on the real engine; the fake is only in unit tests and in npm run build:fake. Pushed c7dd141. Ran: npm run check exit 0 with 1954 tests; check:site exit 0 with 122 browser tests; check:python 260 passed. First load 1956 KiB of 3072. First view 0.2 s and first real day 0.4 s on this laptop; 0.9 s and 5.6 s on a slow connection (1.6 Mbit/s). BUD-003 and BUD-004 are limited by counted planet calculations; clock time on a real phone is still unmeasured
 - 2026-12-24 17:02 | engine | DONE | MUH-003 end to end at 3f117ff, pushed, integration merged: Engine.compare(slots, board, owner?) in the contract, src/engine/compare.ts, src/present/slot-view.ts, src/app/compare/ with its fake, both languages. npm run check exit 0 with 2027 tests and 5 expected failures; all 114 browser tests passed before the last merge, and the 52 of tests/e2e and compare after it
 - 2026-12-24 17:02 | engine | REQUEST | For places: readPlaceData holds the worker for about 1 s on this laptop, in one piece. It runs once, a moment after the start, and whatever the user asks then has to wait; the first comparison took 0.9 s instead of 0.08 s for this reason. A version in steps, like squaresInSteps, would end that
+- 2026-12-24 17:08 | lead | NOTE | Every stream is on integration. 2033 unit tests, 104 of 105 v1 requirements have a test. Open: PAN-009 (OPEN-6) and the astrologer's review.

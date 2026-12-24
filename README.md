@@ -20,6 +20,7 @@ Asteroid is in development. There is no release and no public site yet.
 | Finding a town, in Tamil or English | Works offline. Few small places have a recorded Tamil name |
 | Questions in words, in Tamil or English | Works for planets, signs, houses, towns and dates, with a fixed grammar |
 | What a chart shares with a well-known person | Works |
+| Two to five fixed times side by side, such as the free hours of a hall | Works |
 | Working offline, and contacting no other host | Works, tested in Chrome only |
 | Yogas and the rules for opening a business | Drafts. None is shown until an astrologer has approved it |
 
