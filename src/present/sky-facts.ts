@@ -3,8 +3,8 @@ import type { PieceId } from "./terms.ts";
 
 // What the engine found out about a moment, as plain values that can be put into words.
 
-/** Where houses are counted from. */
-export type HouseOrigin = "lagnam" | "moon" | "sun";
+/** Where houses are counted from. `birthMoon` is the sign of the Moon at a birth. */
+export type HouseOrigin = "lagnam" | "moon" | "sun" | "birthMoon";
 
 /** One limb of the panchangam. Numbers count from 1 as in the engine, and vaaram 1 is Sunday. */
 export interface LimbName {
@@ -45,4 +45,7 @@ export type SkyFact =
       readonly dignity: "exalted" | "own";
     }
   | { readonly kind: "clearOfSun"; readonly body: BodyId }
-  | { readonly kind: "limb"; readonly value: LimbName };
+  | { readonly kind: "limb"; readonly value: LimbName }
+  /** From the owner's nakshatra, which is 1, to the Moon's. */
+  | { readonly kind: "starCount"; readonly count: number }
+  | { readonly kind: "tamilDate"; readonly month: number; readonly day: number };

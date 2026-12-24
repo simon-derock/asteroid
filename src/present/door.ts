@@ -71,9 +71,18 @@ export function highlight(strength: Strength, language: Language): Highlight {
   return {
     id: strength.id,
     title: NAMES_TEXTS_DISAGREE_ON.includes(strength.name.en) ? `${name} (${text})` : name,
-    reason: explanation === undefined ? seen : `${seen} ${explanation}`,
+    reason: explanation === undefined ? seen : `${seen} ${closing(explanation)}`,
     source: phrases.source(text, citation(source.verse)),
   };
+}
+
+/**
+ * The last sentence of an explanation: what the text says about the arrangement. A sentence before
+ * it describes the arrangement in general, which `seen` has already said for this chart. So a
+ * reason never has more than two sentences.
+ */
+export function closing(explanation: string): string {
+  return explanation.split(/(?<=[.!?])\s+/u).at(-1) ?? explanation;
 }
 
 export function plainFact(limit: PracticalLimit, language: Language): PlainFact {

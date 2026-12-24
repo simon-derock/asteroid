@@ -74,6 +74,23 @@ export const LEAVES: readonly SampleLeaf[] = [
     values: { kind: "panchangam", value: 4 },
     tells: { kind: "limb", value: { limb: "nakshatra", number: 4 } },
   },
+  {
+    condition: { kind: "inHouse", body: "moon", from: "birthMoon" },
+    values: { kind: "inHouse", house: 11 },
+    tells: { kind: "inHouse", body: "moon", from: "birthMoon", house: 11 },
+  },
+  {
+    condition: { kind: "starCount" },
+    values: { kind: "starCount", count: 22 },
+    tells: { kind: "starCount", count: 22 },
+  },
+  {
+    condition: { kind: "tamilDate", month: 9 },
+    values: { kind: "tamilDate", day: 9 },
+    tells: { kind: "tamilDate", month: 9, day: 9 },
+  },
+  // Parts of the day are for filtering inside the engine and are never named (POS-008).
+  { condition: { kind: "dayPart" }, values: { kind: "dayPart", part: 2 } },
 ];
 
 export function judged(leaf: SampleLeaf, holds: boolean): JudgedCondition {

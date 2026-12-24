@@ -17,7 +17,9 @@ export type AskedCondition =
   | {
       readonly kind: "panchangam";
       readonly limb: "vaaram" | "tithi" | "nakshatra" | "yoga" | "karana";
-    };
+    }
+  | { readonly kind: "starCount" | "dayPart" }
+  | { readonly kind: "tamilDate"; readonly month: number };
 
 /** What the engine saw. `Values` of `src/rules` fits. */
 export type SeenValues =
@@ -28,11 +30,16 @@ export type SeenValues =
   | { readonly kind: "ownsHouse"; readonly owned: readonly number[] }
   | { readonly kind: "dignity"; readonly sign: number; readonly dignities: readonly Dignity[] }
   | { readonly kind: "clearOfSun"; readonly limit: number }
-  | { readonly kind: "panchangam"; readonly value: number };
+  | { readonly kind: "panchangam"; readonly value: number }
+  | { readonly kind: "starCount"; readonly count: number }
+  | { readonly kind: "dayPart"; readonly part: number }
+  | { readonly kind: "tamilDate"; readonly day: number };
 
 /** A judged rule. `Trace` of `src/rules` fits as it is. */
 export interface JudgedCondition {
   readonly condition: AskedCondition;
+  /** The planets that the rule names by a house they rule. `condition` has them by name. */
+  readonly lords?: readonly { readonly house: number; readonly planet: BodyId }[];
   readonly holds: boolean;
   readonly values: SeenValues;
   readonly of: readonly JudgedCondition[];
@@ -47,7 +54,11 @@ export function reasonsOf(judged: JudgedCondition): readonly SkyFact[] {
   if (!judged.holds || judged.condition.kind === "not") return [];
   if (judged.of.length > 0) return judged.of.flatMap(reasonsOf);
   const fact = factOf(judged.condition, judged.values);
-  return fact === undefined ? [] : [fact];
+  if (fact === undefined) return [];
+  const lords = (judged.lords ?? []).map(
+    ({ house, planet }): SkyFact => ({ kind: "ownsHouse", body: planet, houses: [house] }),
+  );
+  return [...lords, fact];
 }
 
 function factOf(asked: AskedCondition, seen: SeenValues): SkyFact | undefined {
@@ -96,6 +107,13 @@ function factOf(asked: AskedCondition, seen: SeenValues): SkyFact | undefined {
         kind: "limb",
         value: { limb: asked.limb, number: seenAs(seen, "panchangam").value },
       };
+    case "starCount":
+      return { kind: "starCount", count: seenAs(seen, "starCount").count };
+    case "tamilDate":
+      return { kind: "tamilDate", month: asked.month, day: seenAs(seen, "tamilDate").day };
+    // Only used inside the engine, to leave times out. They are never named (POS-008).
+    case "dayPart":
+      return undefined;
   }
 }
 

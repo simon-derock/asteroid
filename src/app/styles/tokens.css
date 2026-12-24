@@ -1,0 +1,132 @@
+/* The board is a courtyard house seen from above: cement tiles around a square open to the sky.
+   Lime-washed walls, grey-green tiles, turmeric for light, and pigments for the planets. */
+
+@font-face {
+  font-family: "Anek Tamil";
+  src: url("../fonts/anek-tamil.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --wall: #e9efec;
+  --paper: #f8fbf9;
+  --tile: #cfdcd7;
+  --tile-light: #d9e4e0;
+  --tile-line: #b4c6bf;
+  --tile-dim: #dde6e2;
+  --ink: #0f2a30;
+  --ink-soft: #3c5459;
+  --line: #6a8079;
+  --act: #0b4f57;
+  --on-act: #ffffff;
+  --lit: #ffd45c;
+  --lit-line: #8f6400;
+  --on-lit: #2a1e00;
+
+  --sky-open: #c4dde9;
+  --on-sky-open: #0f2a30;
+  --sky-dawn: #f7cdb0;
+  --on-sky-dawn: #3d1a08;
+  --sky-day: #a5d2ea;
+  --on-sky-day: #08293a;
+  --sky-dusk: #ee9d6e;
+  --on-sky-dusk: #351201;
+  --sky-night: #1d2b5c;
+  --on-sky-night: #f2f4ff;
+
+  --token-edge: rgb(15 42 48 / 0.4);
+
+  /* The colours of the cloth each planet wears in a navagraha shrine. */
+  --sun: #bf3c1c;
+  --on-sun: #ffffff;
+  --moon: #fbfcf8;
+  --on-moon: #0f2a30;
+  --mars: #8c1c2b;
+  --on-mars: #ffffff;
+  --mercury: #1b6845;
+  --on-mercury: #ffffff;
+  --jupiter: #e2a10c;
+  --on-jupiter: #221800;
+  --venus: #d9e5f5;
+  --on-venus: #17305c;
+  --saturn: #26336f;
+  --on-saturn: #ffffff;
+  --rahu: #544f69;
+  --on-rahu: #ffffff;
+  --ketu: #764629;
+  --on-ketu: #ffffff;
+
+  --gap: 3px;
+  --side: 0.75rem;
+  /* At least 44 px to touch, a little more for a reader who enlarges the text. */
+  --target: clamp(44px, 2.75rem, 56px);
+
+  --quick: 120ms;
+  --normal: 180ms;
+  --slow: 240ms;
+  --out: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --wall: #0d2026;
+    --paper: #15303a;
+    --tile: #24434d;
+    --tile-light: #2b4c56;
+    --tile-line: #35565f;
+    --tile-dim: #152d35;
+    --ink: #e6f0ec;
+    --ink-soft: #aec3bf;
+    --line: #75928f;
+    --act: #a3dcdc;
+    --on-act: #06262b;
+    --lit: #f4c64a;
+    --lit-line: #ffe7a8;
+    --on-lit: #221800;
+    --sky-open: #1c4058;
+    --on-sky-open: #e6f0ec;
+    --sky-dawn: #7b4634;
+    --on-sky-dawn: #ffeee4;
+    --sky-day: #1f6286;
+    --on-sky-day: #f0f9ff;
+    --sky-dusk: #823c26;
+    --on-sky-dusk: #ffeee4;
+    --sky-night: #1a2350;
+    --on-sky-night: #eef1ff;
+    --token-edge: rgb(255 255 255 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --wall: #0d2026;
+  --paper: #15303a;
+  --tile: #24434d;
+  --tile-light: #2b4c56;
+  --tile-line: #35565f;
+  --tile-dim: #152d35;
+  --ink: #e6f0ec;
+  --ink-soft: #aec3bf;
+  --line: #75928f;
+  --act: #a3dcdc;
+  --on-act: #06262b;
+  --lit: #f4c64a;
+  --lit-line: #ffe7a8;
+  --on-lit: #221800;
+  --sky-open: #1c4058;
+  --on-sky-open: #e6f0ec;
+  --sky-dawn: #7b4634;
+  --on-sky-dawn: #ffeee4;
+  --sky-day: #1f6286;
+  --on-sky-day: #f0f9ff;
+  --sky-dusk: #823c26;
+  --on-sky-dusk: #ffeee4;
+  --sky-night: #1a2350;
+  --on-sky-night: #eef1ff;
+  --token-edge: rgb(255 255 255 / 0.6);
+}

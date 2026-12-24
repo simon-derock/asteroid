@@ -169,6 +169,29 @@ describe("POS-003 positive never means untrue", () => {
     expect(reasonsOf(judged(leaf, false))).toEqual([]);
   });
 
+  it("says which house a planet rules when the rule names it by that house", () => {
+    const lords = [
+      { house: 9, planet: "mars" },
+      { house: 10, planet: "venus" },
+    ] as const;
+    const trace: JudgedCondition = {
+      condition: { kind: "together", bodies: ["mars", "venus"] },
+      values: { kind: "together", signs: [{ sign: 8 }, { sign: 8 }] },
+      lords,
+      holds: true,
+      of: [],
+    };
+    expect(reasonsOf(trace)).toEqual([
+      { kind: "ownsHouse", body: "mars", houses: [9] },
+      { kind: "ownsHouse", body: "venus", houses: [10] },
+      { kind: "together", bodies: ["mars", "venus"], chart: "D1", sign: 8 },
+    ]);
+    // Nothing is said of the lords when the rest of the condition cannot be told either.
+    const hidden = { kind: "dignity", sign: 4, dignities: ["debilitated"] } as const;
+    const weak = { kind: "dignity", body: "mars", oneOf: ["debilitated"] } as const;
+    expect(reasonsOf({ ...trace, condition: weak, values: hidden })).toEqual([]);
+  });
+
   it("refuses values that belong to another condition", () => {
     const mixed: JudgedCondition = { ...HOLDS, values: { kind: "inSign", sign: 4 } };
     expect(() => reasonsOf(mixed)).toThrow(TypeError);
@@ -205,6 +228,19 @@ describe("RULE-003 the explanation of a rule", () => {
     expect(highlight({ ...gajakesari, explanation }, "ta").reason).toBe(
       "சந்திரனுக்கு 4-ஆம் வீட்டில் குரு. விளக்கம்.",
     );
+  });
+
+  it("leaves out its first sentence, which says in general what was seen here", () => {
+    const explanation = {
+      ta: "குரு சந்திரனிலிருந்து 1, 4, 7, 10-ஆம் ராசிகளில் ஒன்றில் இருக்கிறார். நூல் இதை நற்பெயருடன் இணைக்கிறது.",
+      en: "Jupiter stands in the 1st, 4th, 7th or 10th from the Moon. The text links this with a good name.",
+    };
+    const reasons = (language: Language) =>
+      highlight({ ...gajakesari, explanation }, language).reason;
+    expect(reasons("en")).toBe(
+      "Jupiter is in the 4th house from the Moon. The text links this with a good name.",
+    );
+    expect(reasons("ta")).toBe("சந்திரனுக்கு 4-ஆம் வீட்டில் குரு. நூல் இதை நற்பெயருடன் இணைக்கிறது.");
   });
 });
 

@@ -245,7 +245,7 @@ Asteroid shows strengths. It does not show negative findings.
 ## 13. Shared with well-known people
 
 - **FAME-001 [v1]** Beside a chart, a small widget names one well-known person and one thing the two charts share. A tap shows the next.
-- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, and the data set is named.
+- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, among those for whom it is certain, and the data set is named. The person's recorded birth date is shown.
 - **FAME-003 [v1]** When a person's birth time is unknown, only features that stay the same for that whole day are compared. Lagnam and houses are never shown for them.
 - **FAME-004 [v1]** People are ordered by how widely known they are, with Tamil and Indian people first for Tamil users.
 - **FAME-005 [v1]** The widget states a shared feature. It never says the user will become like that person.
@@ -272,7 +272,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 16. Languages
 
-- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. The one exception is the button that switches the language, which names the other one in its own script.
+- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. There are two exceptions: the button that switches the language names the other one in its own script, and a place without a recorded Tamil name keeps its English name. Asteroid never makes up a Tamil spelling.
 - **L10N-002 [v1]** A missing translation fails the build.
 - **L10N-003 [v1]** Every astrological term has one approved Tamil form and one approved English form, kept in one glossary.
 
@@ -293,8 +293,8 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | NASA JPL DE440 | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
-| Wikidata | Well-known people and organisations | CC0 |
-| Noto Sans Tamil | Font | SIL Open Font License 1.1 |
+| Wikidata | Well-known people, Tamil names of places in India | CC0 |
+| Anek Tamil | Font | SIL Open Font License 1.1 |
 | Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 
 - **DATA-001 [v1]** A source enters the project only with a recorded licence, origin, version and hash.
@@ -310,8 +310,8 @@ A change that breaks a budget fails the build.
 |---|---|---|---|
 | **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.009″ against independent values |
 | **BUD-002** | Window edge error | ≤ 1 s | Not yet measured |
-| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 1.8 ms on a laptop, D1 only, plain JavaScript |
-| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone |
+| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 4.5 ms at most on a laptop, for D1, D9 and D10 over 200 years |
+| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.8 ms prepared and 72 ms unprepared, on a laptop |
 | **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 826 KiB, 574 KiB compressed |
 | **BUD-006** | First load, compressed, without the optional model | ≤ 3 MiB | Not yet measured |
 | **BUD-007** | Requests to other hosts after loading | 0 | Not yet measured |

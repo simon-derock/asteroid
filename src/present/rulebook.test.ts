@@ -2,6 +2,7 @@ import { globSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import type { Bilingual } from "./bilingual.ts";
 import { citation } from "./citation.ts";
+import { closing } from "./door.ts";
 import { sourceTitle } from "./terms.ts";
 import { textProblems } from "./text-check.ts";
 
@@ -29,4 +30,15 @@ it("POS-007 every supporting rule has a name, an explanation and a source that m
       );
     });
   expect(problems).toEqual([]);
+});
+
+it("RULE-003 every explanation ends with one sentence that can follow what was seen", () => {
+  for (const { id, explanation } of rules) {
+    for (const language of ["ta", "en"] as const) {
+      const said = closing(explanation[language]);
+      expect(said, id).toMatch(/^\S.*\.$/u);
+      expect(said.match(/[.!?](?=\s|$)/gu), id).toHaveLength(1);
+      expect(explanation[language].endsWith(said), id).toBe(true);
+    }
+  }
 });

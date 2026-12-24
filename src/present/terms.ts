@@ -279,7 +279,7 @@ export function sourceTitle(text: string): Bilingual {
   return title;
 }
 
-/** What Tamil says before a 12-hour time, where English writes 24 hours. `hour` is 0 to 23. */
+/** What Tamil says before a 12-hour time, where English writes am or pm. `hour` is 0 to 23. */
 export function tamilPartOfDay(hour: number): string {
   if (hour < 3) return "நள்ளிரவு";
   if (hour < 6) return "அதிகாலை";

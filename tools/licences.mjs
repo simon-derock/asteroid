@@ -40,6 +40,7 @@ const DATA = [
   "Apache-2.0",
   "CC BY 4.0",
   "CC0 1.0",
+  "CC0-1.0",
   "Free to use, no fee",
   "MIT",
   "Public domain",
