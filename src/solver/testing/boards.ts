@@ -1,6 +1,8 @@
 import * as fc from "fast-check";
 import { CHARTS, type Condition, type Moment, POINTS } from "../../rules/index.ts";
 import { type Interval, interval, utcMs } from "../../units/instant.ts";
+import type { SearchSources } from "../readers.ts";
+import { SkyIndex } from "../sky-index.ts";
 import { everyMoment, type Sources } from "./fast-sky.ts";
 
 // Tests only. Random boards over short stretches in which every millisecond has been looked up.
@@ -9,6 +11,15 @@ import { everyMoment, type Sources } from "./fast-sky.ts";
 export const PACE = 100_000;
 /** About 2 days each, spread over the 200 years. */
 export const STRETCH = 2000;
+
+/**
+ * The same sources with search steps 16 times shorter, so that steps cut through most windows.
+ * Only for searches: squares count rounds by the true pace.
+ */
+export function inShortSteps({ search }: Sources): SearchSources {
+  const { sky, signIn } = search.index;
+  return { ...search, index: new SkyIndex(sky, signIn, PACE * 16) };
+}
 
 export interface Stretch {
   readonly range: Interval;
