@@ -137,6 +137,21 @@ test("BOARD-008 dragging a planet to a lit square places it, also from square to
   await expect(token).toHaveCount(0);
 });
 
+test("BOARD-009 the charts stay where they are when a piece is put down", async ({ page }) => {
+  await open(page);
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, "a phone shows the hint under the board");
+  for (const width of [1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const top = () =>
+      page.locator(".charts").evaluate((charts) => charts.getBoundingClientRect().top);
+    await piece(page, "moon").click();
+    const before = await top();
+    await lit(page).first().click();
+    await expect(page.locator(".guide .choice")).toBeVisible();
+    expect(await top(), `${width}`).toBe(before);
+  }
+});
+
 test("BOARD-008 the keyboard alone places, moves and removes a planet", async ({ page }) => {
   await open(page);
   await expect(piece(page, "moon")).toHaveAccessibleName(/not placed/);
