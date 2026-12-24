@@ -73,6 +73,23 @@ export class FactReader {
   }
 }
 
+/** Fills `values` for `at` and returns how long all of them hold, up to `limit`. */
+export function readAll(
+  readers: readonly FactReader[],
+  values: number[],
+  at: number,
+  limit: number,
+): number {
+  let until = limit;
+  for (let i = 0; i < readers.length; i++) {
+    const reader = readers[i] as FactReader;
+    reader.seek(at, limit);
+    values[i] = reader.value;
+    if (reader.until < until) until = reader.until;
+  }
+  return until;
+}
+
 const NOTHING_YET: Stays = {
   times: new Float64Array(0),
   values: new Uint8Array(0),

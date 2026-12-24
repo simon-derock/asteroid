@@ -9,7 +9,7 @@ import {
   needsPlace,
 } from "../rules/index.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
-import { type FactReader, readerOf, type SearchSources } from "./readers.ts";
+import { readAll, readerOf, type SearchSources } from "./readers.ts";
 import { append, atLeast, complement, NO_WINDOWS, union, type Windows } from "./windows.ts";
 
 /** The parts of `within` in which the condition holds, with exact edges (SOLVE-001, SOLVE-004). */
@@ -75,23 +75,6 @@ export function windowsOfTest(test: LeafTest, within: Windows, sources: SearchSo
     }
   }
   return found as readonly Interval[] as Windows;
-}
-
-/** Fills `values` for `at` and returns how long all of them hold, up to `limit`. */
-export function readAll(
-  readers: readonly FactReader[],
-  values: number[],
-  at: number,
-  limit: number,
-): number {
-  let until = limit;
-  for (let i = 0; i < readers.length; i++) {
-    const reader = readers[i] as FactReader;
-    reader.seek(at, limit);
-    values[i] = reader.value;
-    if (reader.until < until) until = reader.until;
-  }
-  return until;
 }
 
 /** Slow bodies first: they leave the fewest and longest windows for the fast ones. */
