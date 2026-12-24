@@ -1,0 +1,331 @@
+.button,
+.quiet {
+  min-height: var(--target);
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.button {
+  border: 1.5px solid var(--act);
+  background: var(--act);
+  color: var(--on-act);
+}
+
+.button.is-plain {
+  border-color: var(--line);
+  background: none;
+  color: var(--ink);
+}
+
+.quiet {
+  padding-inline: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--act);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.button:active,
+.quiet:active,
+.suggestion:active,
+.step:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: none;
+}
+
+.arrow {
+  width: 1rem;
+  height: 1rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  min-height: 3rem;
+}
+
+.bar-count {
+  font-feature-settings: "tnum";
+}
+
+/* Fields. The frame is drawn around the control, so the label above it stays plain text. */
+
+.field,
+.choice {
+  min-width: 0;
+}
+
+.field-label,
+.choice-label {
+  display: block;
+  margin-block-end: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.ask input,
+.mini select,
+.mini input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  text-overflow: ellipsis;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--ink);
+  border-width: 2.5px;
+}
+
+/* Drawn from two gradients, because the policy of the page allows no image inside a style. */
+.field select {
+  padding-inline-end: 2.25rem;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--act) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--act) 50%);
+  background-position:
+    right 1.25rem center,
+    right 0.875rem center;
+  background-repeat: no-repeat;
+  background-size: 0.4rem 0.4rem;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mini {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mini > span {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.mini-day,
+.mini-minute {
+  flex: 0 1 4.25rem;
+}
+
+.mini-month,
+.mini-hour {
+  flex: 1 1 7.25rem;
+  min-width: 0;
+}
+
+.mini-month select {
+  padding-inline: 0.5rem 1.75rem;
+  font-stretch: 85%;
+}
+
+.mini-year {
+  flex: 0 1 5.5rem;
+}
+
+.field-note,
+.note {
+  margin-block-start: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 4px solid var(--act);
+  background: var(--paper);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1rem 2rem;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.choice-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+}
+
+.choice-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice-option span {
+  display: grid;
+  place-items: center;
+  min-height: var(--target);
+  padding: 0.25rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.choice-option input:checked + span {
+  border-color: var(--act);
+  background: var(--act);
+  color: var(--on-act);
+  font-weight: 600;
+}
+
+.choice-option input:focus-visible + span {
+  outline: 3px solid var(--act);
+  outline-offset: 2px;
+}
+
+.place-list:empty {
+  display: none;
+}
+
+.place-list {
+  margin-block-start: 0.35rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.place-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+}
+
+.place-option span {
+  color: var(--ink-soft);
+}
+
+.place-option[aria-selected="true"] {
+  background: var(--tile);
+}
+
+.place-option[aria-selected="true"] span {
+  color: var(--ink);
+}
+
+.panel {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.panel > .quiet {
+  padding-inline: 0;
+}
+
+.panel > h2 {
+  margin-block-end: 0.5rem;
+}
+
+.suggestion {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 3rem;
+  margin-block-start: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--lit-line);
+  border-radius: 6px;
+  background: var(--lit);
+  color: var(--on-lit);
+  font-weight: 600;
+  text-align: start;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target);
+  color: var(--act);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--quick) ease;
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.highlights,
+.why ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.highlights li,
+.why li {
+  display: grid;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 4px solid var(--lit);
+}
+
+.facts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.person {
+  display: grid;
+}
+
+.shared {
+  margin-block: 0.35rem;
+  font-size: 1.125rem;
+}
