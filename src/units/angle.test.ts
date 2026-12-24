@@ -16,8 +16,8 @@ import {
 } from "./angle.ts";
 
 describe("NUM-001 whole milliarcseconds", () => {
-  it("wraps any angle into one turn and keeps the direction", () => {
-    fc.assert(
+  it("wraps any angle into one turn and keeps the direction", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -4e12, max: 4e12 }), (value) => {
         const wrapped = wrapMas(value);
         expect(wrapped).toBeGreaterThanOrEqual(0);

@@ -87,9 +87,9 @@ describe("TIME-001 local dates and times", () => {
     expect(weekdayOf(civilDate(year, month, day))).toBe(weekday);
   });
 
-  it("moves by whole days and comes back", () => {
+  it("moves by whole days and comes back", async () => {
     const day = fc.integer({ min: FIRST_DAY, max: LAST_DAY });
-    fc.assert(
+    await fc.assert(
       fc.property(day, day, (from, to) => {
         const start = addDays(civilDate(1970, 1, 1), from);
         const end = addDays(start, to - from);
@@ -117,10 +117,10 @@ describe("TIME-001 local dates and times", () => {
     expect(() => clockTime(hour, minute, second, millisecond)).toThrow(RangeError);
   });
 
-  it("counts milliseconds on the wall clock and reads them back", () => {
+  it("counts milliseconds on the wall clock and reads them back", async () => {
     const local = { date: civilDate(1969, 12, 31), time: clockTime(23, 59, 59, 999) };
     expect(wallMs(local)).toBe(-1);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: FIRST_DAY * 86_400_000, max: (LAST_DAY + 1) * 86_400_000 - 1 }),
         (wall) => {
