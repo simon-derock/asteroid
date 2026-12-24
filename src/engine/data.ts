@@ -15,6 +15,11 @@ export interface EngineData {
   readonly rulebook: readonly unknown[];
   /** The present moment, in milliseconds since 1970, such as `Date.now`. */
   readonly now: () => number;
+  /**
+   * Resolves once everything that waits has had its turn, such as a message to the worker. With it,
+   * the engine finds the sign changes of all years ahead of time, a few milliseconds at once.
+   */
+  readonly rest?: () => Promise<void>;
 }
 
 /** The data after checking, ready to be used by every method. */

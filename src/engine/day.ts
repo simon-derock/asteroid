@@ -7,6 +7,7 @@ import {
   type LimbKind,
   limbAt,
   limbsDuring,
+  type NoSunrise,
   type SolarDay,
   tamilDayAt,
 } from "../panchangam/index.ts";
@@ -38,15 +39,18 @@ export function dayOn(
   const date = dateFrom(text);
   const midnight = firstInstantOf(date, MIDNIGHT, site);
   const day = daylightOn(sky, date, site);
+  if (day.kind === "noSunrise") {
+    const limbs = limbsIn(sky, interval(midnight, utcMs(midnight + DAY_MS)));
+    return viewAt(sky, midnight, limbs, site, language, day);
+  }
   // Near the poles the Sun can rise just before midnight. The view is about the date asked for.
-  const start = utcMs(Math.max(midnight, day?.sunrise ?? midnight));
-  const until = day?.nextSunrise ?? utcMs(midnight + DAY_MS);
-  const from = day?.sunrise ?? midnight;
-  const view = viewAt(sky, start, limbsIn(sky, interval(from, until)), site, language);
+  const start = utcMs(Math.max(midnight, day.sunrise));
+  const whole = limbsIn(sky, interval(day.sunrise, day.nextSunrise));
+  const view = viewAt(sky, start, whole, site, language);
 
   const present = now();
-  if (day === undefined || present < midnight || present >= day.sunrise) return view;
-  const limbs = limbsIn(sky, interval(present, until));
+  if (present < midnight || present >= day.sunrise) return view;
+  const limbs = limbsIn(sky, interval(present, day.nextSunrise));
   const early = viewAt(sky, present, limbs, site, language);
   // The next sunrise is worth more to a reader than yesterday's.
   return { ...early, sunrise: view.sunrise, sunset: view.sunset };
@@ -65,10 +69,23 @@ export function dayOfBirth(sky: Sky, at: UtcMs, site: Site, language: Language):
   return dayView({ at, days, limbs, inChennai: inChennai(sky, at, site) }, clock, language);
 }
 
-function viewAt(sky: Sky, at: UtcMs, limbs: DayLimbs, site: Site, language: Language): DayView {
+/** `none` says that no Tamil day begins on the date, even if one from before is still running. */
+function viewAt(
+  sky: Sky,
+  at: UtcMs,
+  limbs: DayLimbs,
+  site: Site,
+  language: Language,
+  none?: NoSunrise,
+): DayView {
   const { place, clock } = site;
+  const found = daysAt(sky, place, clock, at);
   // A day was asked for, not a birth, so no clock error can move it over a sunrise (TIME-006).
-  const days = { ...daysAt(sky, place, clock, at), nearSunrise: null };
+  const days = {
+    ...found,
+    ...(none === undefined ? {} : { tamil: none, differ: false }),
+    nearSunrise: null,
+  };
   return dayView({ at, days, limbs, inChennai: inChennai(sky, at, site) }, clock, language);
 }
 
@@ -82,16 +99,15 @@ function limbsIn(sky: Sky, during: Interval): DayLimbs {
 }
 
 /** The solar day whose daylight belongs to a date (PAN-001), if the Sun rises then. */
-function daylightOn(sky: Sky, date: CivilDate, site: Site): SolarDay | undefined {
+function daylightOn(sky: Sky, date: CivilDate, site: Site): SolarDay | NoSunrise {
   const { place, clock } = site;
   const weekday = WEEKDAYS.indexOf(weekdayOf(date)) + 1;
+  const noon = firstInstantOf(date, NOON, site);
+  const day = tamilDayAt(sky, place, clock, noon);
+  if (day.kind === "noSunrise" || day.vaaram === weekday) return day;
   // At noon the Sun is up almost everywhere. Where clocks run far ahead of it, it rises later.
-  let at = firstInstantOf(date, NOON, site);
-  for (let tries = 0; tries < 2; tries++) {
-    const day = tamilDayAt(sky, place, clock, at);
-    if (day.kind === "noSunrise") return undefined;
-    if (day.vaaram === weekday) return day;
-    at = day.nextSunrise;
-  }
-  return undefined;
+  const next = tamilDayAt(sky, place, clock, day.nextSunrise);
+  if (next.kind === "day" && next.vaaram === weekday) return next;
+  // On the first dates of a polar summer or winter, the last day that began is still running.
+  return { kind: "noSunrise", sun: noon < day.sunset ? "staysUp" : "staysDown" };
 }
