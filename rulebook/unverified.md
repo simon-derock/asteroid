@@ -14,7 +14,7 @@ A yoga becomes a rule only after its defining verse has been read and the condit
 | Mahapurusha yogas counted from the Moon | No verse found. Saravali, 1928, has a chapter on them that has not been read |
 | Adhi, stricter form | Brihat Jataka's translator reports that Saravali adds conditions. Saravali itself has not been read for it |
 
-## Read, but the condition language cannot say it
+## Read, but not expressible when it was read
 
 "Strong" means a full measure of strength, which comes in version 2 (STR-001).
 
@@ -45,14 +45,10 @@ A yoga becomes a rule only after its defining verse has been read and the condit
 
 ## Read and expressible, left for later
 
-Khadga (Jataka Parijata 7.150), Subha (7.125), Malika (7.132-135) and Kurma (7.148). They are less known. Khadga needs only the lords of houses, so it becomes short once the addition below exists.
+Khadga (Jataka Parijata 7.150), Subha (7.125), Malika (7.132-135) and Kurma (7.148). They are less known. Khadga needs only the lords of houses, so `lordOf` makes it short.
 
-## The smallest addition that helps most
+## What `lordOf` changes
 
-Let a condition name the lord of a house wherever it names a planet:
+SPEC.md section 8 now lets a condition name the lord of a house wherever it names a planet. No rule uses it yet, because the evaluator has to read it first.
 
-```ts
-type Planet = Body | { lordOf: House };
-```
-
-`{ kind: "together", bodies: [{ lordOf: 9 }, { lordOf: 10 }] }` then says in one line what `dharma-karmadhipati.c` says in 21 conditions. It would shorten eight rules, and open up Khadga, the Dhana Yoga above and Raja Yoga by lords of angles and trines. A second step, letting `inHouse` count `from` any planet, opens Kahala, Parvata and Sankha apart from strength.
+`{ kind: "together", bodies: [{ lordOf: 9 }, { lordOf: 10 }] }` then says in one line what `dharma-karmadhipati.c` says in 21 conditions. It will shorten eight rules, and open up Khadga, the Dhana Yoga above and Raja Yoga by lords of angles and trines. A second step, letting `inHouse` count `from` any planet, opens Kahala, Parvata and Sankha apart from strength.
