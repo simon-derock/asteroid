@@ -1,0 +1,324 @@
+/* Panchangam */
+
+.day-screen {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.day-place {
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.day-steps {
+  justify-content: space-between;
+}
+
+.day-steps strong {
+  font-size: 1.1875rem;
+}
+
+.day-waiting {
+  padding-block: 5rem;
+  text-align: center;
+}
+
+/* Two pages of one calendar. The Tamil day is the one this app counts by, so it stands in the sky. */
+.two-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--gap);
+  margin-block: 0.5rem;
+}
+
+.page-pair {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 1rem 0.5rem 1.25rem;
+  border-radius: 2px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.page-pair .page-weekday {
+  margin-block: 0.6rem 0.35rem;
+  font-size: 1.25rem;
+}
+
+.page-pair .page-day {
+  font-size: clamp(4rem, 20vw, 7rem);
+}
+
+.is-calendar {
+  background: var(--tile);
+}
+
+.is-tamil {
+  background: var(--sky-day);
+  color: var(--on-sky-day);
+}
+
+.day-begins {
+  margin-block: 0.75rem;
+}
+
+.sun-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin-block-end: 1rem;
+}
+
+.sun-times dt {
+  color: var(--ink-soft);
+}
+
+.sun-times dd {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.limb {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.limb dt {
+  color: var(--ink-soft);
+}
+
+.limb dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+
+.limb dd strong {
+  font-size: 1.1875rem;
+}
+
+.now {
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: var(--lit);
+  color: var(--on-lit);
+  font-weight: 600;
+}
+
+.run {
+  flex: 1 0 100%;
+  height: 4px;
+  margin-block-start: 0.25rem;
+}
+
+.run-all {
+  fill: var(--tile);
+}
+
+.run-done {
+  fill: var(--act);
+}
+
+@media (min-width: 48em) {
+  .limbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+}
+
+/* Birth chart */
+
+.birth-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.birth-screen > * {
+  max-width: 34rem;
+  width: 100%;
+}
+
+.birth-screen > .quiet {
+  width: auto;
+  padding-inline: 0;
+}
+
+.birth-screen > .birth-result {
+  max-width: none;
+}
+
+.birth-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.birth-form > * {
+  width: 100%;
+}
+
+.birth-form > .button {
+  width: auto;
+}
+
+.birth-figure {
+  container-type: inline-size;
+  max-width: 34rem;
+}
+
+.birth-figure > .ring {
+  margin-block: 0.75rem;
+}
+
+.save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+
+.save .field {
+  flex: 1 1 12rem;
+}
+
+.save .hint {
+  flex: 1 0 100%;
+}
+
+.piece-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.piece-list th,
+.piece-list td {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-block-end: 1px solid var(--tile-line);
+  font-stretch: 85%;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.piece-list thead th {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.number {
+  font-feature-settings: "tnum";
+}
+
+.dasa-now {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: 0.35rem 0.5rem;
+}
+
+.dasa-now li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr));
+  gap: 0 0.75rem;
+  align-items: baseline;
+  padding-block: 0.3rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.periods .periods {
+  padding-inline-start: 1.25rem;
+}
+
+.periods li {
+  min-height: var(--target);
+  padding-block: 0.4rem;
+}
+
+.periods summary {
+  flex-wrap: wrap;
+  color: inherit;
+  font-weight: 400;
+}
+
+.saved li {
+  display: flex;
+  align-items: center;
+  border-block-end: 1px solid var(--tile-line);
+}
+
+.saved {
+  margin-block: 0.5rem 1rem;
+}
+
+.saved-open {
+  display: grid;
+  flex: 1;
+  min-height: 3.5rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+@media (min-width: 64em) {
+  .birth-screen > .birth-result {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 3.5rem;
+  }
+  .birth-notes > .panel:first-child {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+/* About */
+
+.about-screen {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.about-screen .lead {
+  margin-block: 0.75rem 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.about-screen h2 {
+  margin-block: 2rem 0.35rem;
+}
+
+.about-screen p + p {
+  margin-block-start: 0.6rem;
+}
+
+.credits {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 0.5rem;
+}
+
+.credits li {
+  display: grid;
+  justify-items: start;
+}
+
+.credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+
+.credits > li > a:first-child {
+  font-weight: 650;
+}

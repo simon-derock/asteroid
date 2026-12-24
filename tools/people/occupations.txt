@@ -1,0 +1,123 @@
+# What people are known for, in our own words. Someone with none of these occupations is left out.
+# When a person's short English description says nothing, the first match from the top is taken.
+# English | Tamil | Wikidata occupations | words in the English description that mean the same
+cricketer | கிரிக்கெட் ஆட்டக்காரர் | Q12299841 | cricketer; cricket player
+footballer | கால்பந்து ஆட்டக்காரர் | Q937857 | footballer; football player; soccer player
+football coach | கால்பந்துப் பயிற்சியாளர் | Q628099 | football manager; football coach
+tennis player | டென்னிஸ் ஆட்டக்காரர் | Q10833314 | tennis player
+chess player | சதுரங்க ஆட்டக்காரர் | Q10873124 Q105269 | chess player; chess grandmaster; chess
+badminton player | இறகுப்பந்து ஆட்டக்காரர் | Q13141064 Q134619568 | badminton player; badminton
+hockey player | ஹாக்கி ஆட்டக்காரர் | Q10843263 | hockey player
+basketball player | கூடைப்பந்து ஆட்டக்காரர் | Q3665646 | basketball player
+table tennis player | மேசைப்பந்து ஆட்டக்காரர் | Q13382519 | table tennis player
+squash player | ஸ்குவாஷ் ஆட்டக்காரர் | Q16278103 | squash player
+golfer | கோல்ஃப் ஆட்டக்காரர் | Q11303721 | golfer
+kabaddi player | கபடி ஆட்டக்காரர் | Q45968384 | kabaddi player
+boxer | குத்துச்சண்டை விளையாட்டாளர் | Q11338576 | boxer
+wrestler | மல்யுத்த விளையாட்டாளர் | Q12369333 Q13474373 | wrestler
+swimmer | நீச்சல் விளையாட்டாளர் | Q10843402 | swimmer
+sport shooter | துப்பாக்கி சுடும் விளையாட்டாளர் | Q17486376 | sport shooter; shooter
+archer | வில்வித்தை விளையாட்டாளர் | Q13382355 | archer
+weightlifter | பளுதூக்கும் விளையாட்டாளர் | Q13381376 Q23845879 | weightlifter; powerlifter
+athlete | தடகள விளையாட்டாளர் | Q11513337 Q4009406 Q2066131 Q25439032 Q13381753 Q17405793 Q18510502 Q13382460 Q13381689 Q13382122 Q13464497 Q13381428 Q4439155 Q13848274 Q18534714 Q13724897 Q12803959 | athlete; sprinter; runner; jumper; discus thrower; javelin thrower; race walker
+gymnast | சீருடற்பயிற்சி விளையாட்டாளர் | Q13381572 | gymnast
+racing driver | கார் பந்தய ஓட்டுநர் | Q10349745 Q10841764 Q378622 | racing driver; formula one
+martial artist | தற்காப்புக் கலைஞர் | Q11124885 Q9017214 Q6665249 Q13382533 Q11607585 Q11296761 | martial artist; judoka; karateka; taekwondo
+mountaineer | மலையேறுநர் | Q9149093 | mountaineer; mountain climber
+astronaut | விண்வெளிப் பயணி | Q11631 | astronaut; cosmonaut
+playback singer | பின்னணிப் பாடகர் | Q1755412 | playback singer
+actor | நடிகர் | Q33999 Q10800557 Q10798782 Q2259451 Q948329 Q2405480 Q1954956 | actor; actress
+film director | திரைப்பட இயக்குநர் | Q2526255 Q1414443 Q1235146 | film director; filmmaker; film maker; director
+singer | பாடகர் | Q177220 Q488205 Q55960555 Q60723829 Q2865819 Q2643890 Q104218554 Q66314404 | singer; vocalist; musical artist
+rapper | ராப் பாடகர் | Q2252262 | rapper
+composer | இசையமைப்பாளர் | Q36834 Q1415090 Q1198887 Q21680663 | composer; music director
+conductor | இசை நடத்துநர் | Q158852 | conductor
+lyricist | பாடலாசிரியர் | Q822146 Q753110 | lyricist; songwriter
+musician | இசைக்கலைஞர் | Q639669 Q486748 Q855091 Q1259917 Q15981151 Q51679083 Q4351403 Q386854 Q12374149 Q765778 Q102277154 Q12902372 Q12800682 Q1327329 Q103600172 | musician; pianist; guitarist; violinist; sitarist; drummer; flautist; player of
+dancer | நடனக் கலைஞர் | Q5716684 Q805221 | dancer
+choreographer | நடன இயக்குநர் | Q2490358 | choreographer
+comedian | நகைச்சுவைக் கலைஞர் | Q245068 Q18545066 Q12406482 | comedian; comic
+film producer | திரைப்படத் தயாரிப்பாளர் | Q3282637 | film producer; producer
+cinematographer | ஒளிப்பதிவாளர் | Q222344 | cinematographer
+film editor | படத்தொகுப்பாளர் | Q7042855 | film editor
+screenwriter | திரைக்கதை எழுத்தாளர் | Q28389 Q69423232 | screenwriter
+television presenter | தொலைக்காட்சித் தொகுப்பாளர் | Q947873 Q18668527 Q270389 Q44508716 | television presenter; tv host; television host; television personality; news presenter; news anchor
+model | மாடல் கலைஞர் | Q4610556 Q3357567 | model
+painter | ஓவியர் | Q1028181 | painter
+sculptor | சிற்பி | Q1281618 | sculptor
+photographer | ஒளிப்படக் கலைஞர் | Q33231 Q957729 | photographer; photojournalist
+architect | கட்டடக் கலைஞர் | Q42973 | architect
+cartoonist | கேலிச்சித்திரக் கலைஞர் | Q1114448 Q715301 Q3658608 | cartoonist; comic artist
+animator | அசைவூட்டக் கலைஞர் | Q266569 | animator
+fashion designer | ஆடை வடிவமைப்பாளர் | Q3501317 | fashion designer
+designer | வடிவமைப்பாளர் | Q5322166 Q627325 | designer
+artist | ஓவியக் கலைஞர் | Q483501 Q3391743 Q644687 Q1925963 | artist; illustrator
+poet | கவிஞர் | Q49757 | poet
+novelist | நாவலாசிரியர் | Q6625963 | novelist
+playwright | நாடக ஆசிரியர் | Q214917 | playwright; dramatist
+short story writer | சிறுகதை எழுத்தாளர் | Q15949613 | short story writer
+children's writer | சிறுவர் இலக்கிய எழுத்தாளர் | Q4853732 | children's writer; children's author
+physicist | இயற்பியலாளர் | Q169470 Q19350898 Q16742096 Q63017728 | physicist
+astrophysicist | வானியற்பியலாளர் | Q752129 | astrophysicist
+astronomer | வானியலாளர் | Q11063 | astronomer
+mathematician | கணிதவியலாளர் | Q170790 | mathematician
+statistician | புள்ளியியலாளர் | Q2732142 | statistician
+computer scientist | கணினி அறிவியலாளர் | Q82594 Q15976092 Q5482740 | computer scientist; computer programmer; programmer
+biochemist | உயிர்வேதியியலாளர் | Q2919046 | biochemist
+chemist | வேதியியலாளர் | Q593644 | chemist
+botanist | தாவரவியலாளர் | Q2374149 | botanist
+zoologist | விலங்கியலாளர் | Q350979 Q1225716 Q3055126 | zoologist; ornithologist; entomologist
+geneticist | மரபியலாளர் | Q3126128 | geneticist
+physiologist | உடலியங்கியலாளர் | Q2055046 | physiologist
+biologist | உயிரியலாளர் | Q864503 Q15839206 Q3779582 Q12119633 Q16063497 Q15839136 | biologist; microbiologist; immunologist
+naturalist | இயற்கையியலாளர் | Q18805 | naturalist
+neuroscientist | நரம்பியல் அறிவியலாளர் | Q6337803 | neuroscientist
+geologist | நிலவியலாளர் | Q520549 | geologist
+geographer | புவியியலாளர் | Q901402 | geographer
+archaeologist | தொல்லியலாளர் | Q3621491 | archaeologist
+anthropologist | மானிடவியலாளர் | Q4773904 | anthropologist
+sociologist | சமூகவியலாளர் | Q2306091 | sociologist
+psychologist | உளவியலாளர் | Q212980 | psychologist
+economist | பொருளியலாளர் | Q188094 | economist
+political scientist | அரசியல் அறிவியலாளர் | Q1238570 | political scientist
+historian | வரலாற்றாசிரியர் | Q201788 Q1792450 | historian
+linguist | மொழியியலாளர் | Q14467526 Q13418253 | linguist; philologist
+Indologist | இந்தியவியலாளர் | Q18524037 | indologist
+inventor | கண்டுபிடிப்பாளர் | Q205375 | inventor
+engineer | பொறியாளர் | Q81096 Q13582652 Q1326886 Q1906857 Q15895020 | engineer
+physician | மருத்துவர் | Q39631 Q774306 Q2640827 Q13638192 Q211346 Q783906 Q12013238 Q3368718 Q1919436 | physician; surgeon; gynecologist; psychiatrist; neurologist; doctor; pathologist
+nurse | செவிலியர் | Q186360 | nurse
+scientist | அறிவியலாளர் | Q901 Q1650915 | scientist; researcher
+freedom fighter | சுதந்திரப் போராளி | Q30242234 Q11571698 | freedom fighter; independence activist; indian independence; freedom activist
+revolutionary | புரட்சியாளர் | Q3242115 | revolutionary; revolutionist
+monarch | அரசர் | Q116 Q12097 Q1097498 Q2304859 Q39018 Q19643 Q43292 Q16511993 | king; queen; emperor; empress; monarch; maharaja; maharani; sultan; tsar; nizam; raja; rani; ruler
+diplomat | இராஜதந்திரி | Q193391 Q121998 | diplomat; ambassador
+judge | நீதிபதி | Q16533 | judge; justice
+environmentalist | சுற்றுச்சூழல் ஆர்வலர் | Q3578589 Q61048378 Q16060693 | environmentalist; environmental activist; climate activist; conservationist
+social reformer | சமூக சீர்திருத்தவாதி | Q16611574 Q124985058 | social reformer; reformer
+social worker | சமூக சேவகர் | Q7019111 Q22336956 | social worker; humanitarian
+philanthropist | கொடையாளர் | Q12362622 | philanthropist
+politician | அரசியல் தலைவர் | Q82955 Q372436 Q2285706 Q132050 Q83307 Q30185 Q486839 Q30461 Q48352 Q7330070 Q42178 Q1553195 Q7614320 | politician; prime minister; president of; chief minister; minister; statesman; stateswoman; governor; chancellor; member of parliament; political leader; senator; head of state
+activist | சமூகச் செயற்பாட்டாளர் | Q15253558 Q1476215 Q11499147 Q28692502 Q8359428 Q16323111 Q1021386 Q34074720 Q27532437 Q12526417 | activist; human rights; feminist; abolitionist; suffragist; civil rights
+lawyer | வழக்கறிஞர் | Q40348 Q808967 | lawyer; barrister; advocate
+jurist | சட்ட அறிஞர் | Q185351 | jurist
+civil servant | அரசு அதிகாரி | Q212238 | civil servant
+police officer | காவல்துறை அதிகாரி | Q384593 Q361593 | police officer
+military officer | இராணுவ அதிகாரி | Q189290 Q1402561 Q38239859 Q10669499 Q11545923 | military officer; general; admiral; field marshal; military leader; army officer; military commander; air marshal
+aircraft pilot | விமானி | Q2095549 Q618694 Q730242 | pilot; aviator
+explorer | நாடுகாண் பயணி | Q11900058 | explorer
+businessperson | தொழிலதிபர் | Q43845 Q131524 Q6606110 Q484876 Q13235160 Q2961975 Q911554 Q557880 Q133253419 Q806798 | business; businessman; businesswoman; businessperson; entrepreneur; industrialist; chief executive; ceo; magnate; investor; banker
+chef | சமையல் கலைஞர் | Q3499072 Q156839 | chef
+spiritual teacher | ஆன்மிக குரு | Q484260 Q29352392 Q2901587 Q267658 Q64711780 | spiritual; guru; yogi; mystic; swami
+religious leader | சமயத் தலைவர் | Q15995642 Q611644 Q250867 Q49476 Q29182 Q2259532 Q19546 Q733786 Q1469535 Q219477 Q42603 Q3409375 Q191808 | religious leader; pope; bishop; archbishop; cardinal; priest; missionary; nun; monk; saint; dalai lama
+theologian | இறையியலாளர் | Q1234713 Q98833890 | theologian
+philosopher | மெய்யியலாளர் | Q4964182 | philosopher
+member of a royal family | அரச குடும்பத்தினர் | Q2478141 Q11573099 | royal family; princess; prince; duke; duchess
+astrologer | சோதிடர் | Q155647 | astrologer
+journalist | பத்திரிகையாளர் | Q1930187 Q1086863 Q17351648 | journalist; columnist
+translator | மொழிபெயர்ப்பாளர் | Q333634 | translator
+librarian | நூலகர் | Q182436 | librarian
+educator | கல்வியாளர் | Q1231865 Q3400985 Q37226 Q121594 Q1622272 Q974144 Q20826540 | educationist; educator; educationalist; academic; teacher; professor; pedagogue; scholar
+writer | எழுத்தாளர் | Q36180 Q482980 Q11774202 Q12144794 Q15980158 Q4263842 Q864380 Q18844224 | writer; author; essayist; critic; biographer
+theatre director | நாடக இயக்குநர் | Q3387717 | theatre director; theater director
+YouTuber | யூடியூபர் | Q17125263 | youtuber

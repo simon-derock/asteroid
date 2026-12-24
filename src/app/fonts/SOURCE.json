@@ -1,0 +1,11 @@
+{
+  "name": "Anek Tamil",
+  "version": "1.003",
+  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/anektamil/AnekTamil%5Bwdth%2Cwght%5D.ttf",
+  "upstream": "https://github.com/EkType/Anek at 34074c6b406f4112e20c7ad10254a6e954d0324b",
+  "retrieved": "2026-12-24",
+  "licence": "SIL Open Font License 1.1, see OFL.txt. No reserved font name",
+  "sha256Original": "4b2bb7d91a001180b88862177ef2901e027e6428dec7f8e269413db51f550013",
+  "sha256": "378ffdb30d5909270cf36e1e1045d2b90ef1a9873a5091a2214deb10b55bad7b",
+  "changes": "fontTools 4.46: subset to U+0020-007E, U+00A0-017F, U+0B80-0BFF, U+0964-0965 and common punctuation, default layout features plus tnum and lnum, no hinting; axes limited to wdth 75-100 and wght 400-700; saved as WOFF2"
+}

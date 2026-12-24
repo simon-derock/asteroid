@@ -1,0 +1,257 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+
+// The board in a real browser. Run by the configuration of the platform stream, which opens the
+// app at "/" on phone and desktop sizes.
+
+const square = (page: Page, name: string): Locator => page.locator(`[data-square="${name}"]`);
+const piece = (page: Page, name: string): Locator => page.locator(`[data-piece="${name}"]`);
+const lit = (page: Page, chart = "D1"): Locator =>
+  page.locator(`.is-lit[data-square^="${chart}-"]`);
+const day = (page: Page): Locator => page.locator(".slide-D1 .page-day");
+
+async function open(page: Page, hash = "", language: "ta" | "en" = "en"): Promise<void> {
+  await page.addInitScript((kept) => localStorage.setItem("asteroid.language.v1", kept), language);
+  await page.goto(`./${hash}`);
+  await expect(page.locator("h1")).toBeVisible();
+}
+
+async function pick(page: Page, name: string): Promise<void> {
+  await piece(page, name).click();
+  await expect(lit(page).first()).toBeVisible();
+}
+
+test("BOARD-001 BOARD-008 tapping a planet and then a lit square gives a date", async ({
+  page,
+}) => {
+  await open(page);
+  await pick(page, "moon");
+  const target = lit(page).nth(1);
+  const name = await target.getAttribute("data-square");
+  const matches = Number(await target.locator(".square-count").textContent());
+  await target.click();
+  await expect(square(page, name ?? "").locator('[data-token="moon"]')).toBeVisible();
+  await expect(day(page)).toBeVisible();
+  await expect(page.locator(".bar-count")).toHaveText(`1 of ${matches}`);
+});
+
+test("L10N-001 every planet's name fits its piece in both languages", async ({ page }) => {
+  for (const language of ["ta", "en"] as const) {
+    await open(page, "", language);
+    await page.evaluate(() => document.fonts.ready);
+    const cut = await page
+      .locator(".tray .token")
+      .evaluateAll((tokens) =>
+        tokens.filter((one) => one.scrollWidth > one.clientWidth).map((one) => one.textContent),
+      );
+    expect(cut, language).toEqual([]);
+  }
+});
+
+test("BOARD-002 BOARD-003 lit squares carry a number, the others explain themselves", async ({
+  page,
+}) => {
+  await open(page);
+  await pick(page, "jupiter");
+  for (const count of await lit(page).locator(".square-count").allTextContents()) {
+    expect(Number(count)).toBeGreaterThan(0);
+  }
+  const places = await lit(page).evaluateAll((squares) =>
+    squares.map((one) => {
+      const count = one.querySelector(".square-count")?.getBoundingClientRect();
+      const box = one.getBoundingClientRect();
+      return count !== undefined && count.top > box.top && count.bottom <= box.bottom;
+    }),
+  );
+  expect(places, "every number is inside its square").not.toContain(false);
+  const closed = page.locator(".slide-D1 .is-dim").first();
+  await expect(closed).toHaveAccessibleName(/no match/);
+  await closed.click();
+  await expect(page.locator(".slide-D1 .page-text")).toContainText("Jupiter does not reach");
+  await expect(page.locator(".is-lit").first()).toBeVisible();
+});
+
+test("BOARD-004 Rahu and Ketu are placed and moved together", async ({ page }) => {
+  await open(page, "#/board/1.raa11m");
+  await expect(square(page, "D1-11").locator('[data-token="rahu"]')).toBeVisible();
+  await expect(square(page, "D1-5").locator('[data-token="ketu"]')).toBeVisible();
+  await square(page, "D1-5").click();
+  await expect(square(page, "D1-11")).toHaveClass(/is-dim|is-lit/);
+});
+
+test("BOARD-005 a planet that cannot move in these dates looks locked and says so", async ({
+  page,
+}) => {
+  await open(page);
+  await expect(piece(page, "saturn")).toHaveClass(/is-locked/);
+  await expect(piece(page, "saturn")).toHaveAccessibleName(/stays in/);
+  await piece(page, "saturn").click();
+  await expect(page.locator(".slide-D1 .page-text")).toContainText("Choose a longer range");
+});
+
+test("BOARD-006 a sign in D1 leaves nine squares in D9 and ten in D10", async ({ page }) => {
+  await open(page, "#/board/1.moa02m");
+  await piece(page, "moon").click();
+  await expect(lit(page, "D9")).toHaveCount(9);
+  await expect(lit(page, "D10")).toHaveCount(10);
+});
+
+test("BOARD-007 a piece can be must, prefer or free", async ({ page }) => {
+  await open(page);
+  await pick(page, "moon");
+  await lit(page).first().click();
+  await page.getByRole("radio", { name: "Prefer" }).click();
+  await expect(page.locator('.slide-D1 [data-token="moon"]')).toHaveClass(/is-prefer/);
+  await page.getByRole("radio", { name: "Free" }).click();
+  await expect(page.locator('.slide-D1 [data-token="moon"]')).toHaveCount(0);
+});
+
+test("BOARD-008 dragging a planet to a lit square places it, also from square to square", async ({
+  page,
+}) => {
+  await open(page);
+  await expect(piece(page, "moon")).toBeEnabled();
+  const drag = async (from: Locator, to: () => Locator): Promise<string> => {
+    await from.scrollIntoViewIfNeeded();
+    const start = await from.boundingBox();
+    if (!start) throw new Error("nothing to drag");
+    await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(start.x + start.width / 2, start.y - 20, { steps: 3 });
+    const target = to();
+    await expect(target).toBeVisible();
+    const end = await target.boundingBox();
+    if (!end) throw new Error("nowhere to drop");
+    await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 5 });
+    const name = (await target.getAttribute("data-square")) ?? "";
+    await page.mouse.up();
+    return name;
+  };
+  const first = await drag(piece(page, "moon").locator("[data-token]"), () => lit(page).first());
+  const token = square(page, first).locator('[data-token="moon"]');
+  await expect(token).toBeVisible();
+  await expect(page.locator(".in-hand")).toHaveCount(0);
+  const second = await drag(token, () => lit(page).last());
+  expect(second).not.toBe(first);
+  await expect(square(page, second).locator('[data-token="moon"]')).toBeVisible();
+  await expect(token).toHaveCount(0);
+});
+
+test("BOARD-008 the keyboard alone places, moves and removes a planet", async ({ page }) => {
+  await open(page);
+  await expect(piece(page, "moon")).toHaveAccessibleName(/not placed/);
+  await piece(page, "moon").focus();
+  await page.keyboard.press("Enter");
+  const first = page.locator(":focus");
+  await expect(first).toHaveAccessibleName(/time/);
+  await expect(page.getByRole("status").first()).toContainText("Moon picked up");
+  await page.keyboard.press("Enter");
+  await expect(first.locator('[data-token="moon"]')).toBeAttached();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(page.locator('.slide-D1 [data-token="moon"]')).toHaveCount(1);
+  await expect(first.locator('[data-token="moon"]')).toBeAttached();
+  await page.keyboard.press("Delete");
+  await expect(page.locator('.slide-D1 [data-token="moon"]')).toHaveCount(0);
+  await piece(page, "moon").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(piece(page, "moon")).toBeFocused();
+  await expect(lit(page)).toHaveCount(0);
+});
+
+test("BOARD-009 one chart fills a phone and three share a desktop", async ({ page }) => {
+  await open(page);
+  const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+  const charts = page.locator(".charts");
+  const seen = await charts.evaluate((row) => {
+    const box = row.getBoundingClientRect();
+    return [...row.children].filter((slide) => {
+      const own = slide.getBoundingClientRect();
+      return own.left >= box.left - 1 && own.right <= box.right + 1;
+    }).length;
+  });
+  expect(seen).toBe(wide ? 3 : 1);
+  if (wide) return;
+  await charts.evaluate((row) => row.scrollTo({ left: row.clientWidth, behavior: "instant" }));
+  await expect(page.locator('[data-tab="D9"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-tab="D10"]').click();
+  await expect(square(page, "D10-12")).toBeInViewport();
+});
+
+test("BOARD-010 the address holds the arrangement and nothing about the search", async ({
+  page,
+}) => {
+  await open(page);
+  await pick(page, "moon");
+  const name = await lit(page).first().getAttribute("data-square");
+  await lit(page).first().click();
+  const sign = String(name?.split("-")[1]).padStart(2, "0");
+  await expect.poll(() => new URL(page.url()).hash).toBe(`#/board/1.moa${sign}m`);
+  await page.reload();
+  await expect(square(page, name ?? "").locator('[data-token="moon"]')).toBeVisible();
+  await page.goto("./#/board/1.broken");
+  await expect(page.getByText("does not hold a complete board")).toBeVisible();
+});
+
+test("SOLVE-006 when nothing fits, one tap on a suggestion opens up times", async ({ page }) => {
+  await open(page, "#/board/1.saa09m");
+  const change = page.locator(".suggestion").first();
+  await expect(change).toContainText("Move Saturn");
+  await change.click();
+  await expect(page.locator(".window").first()).toBeVisible();
+});
+
+test("ASK-001 ASK-004 words fill the board, and nothing is searched before it is checked", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel("Say it in words").getByRole("textbox").fill("Jupiter in Kadagam quickly");
+  await page.getByRole("button", { name: "Fill the board" }).click();
+  await expect(square(page, "D1-4").locator('[data-token="jupiter"]')).toBeVisible();
+  await expect(page.locator(".word.is-faint")).toHaveText("quickly");
+  await expect(day(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Find the dates" }).click();
+  await expect(day(page)).toBeVisible();
+});
+
+test("ASK-001 several boards at once are shown as any of these", async ({ page }) => {
+  await open(page);
+  await page
+    .getByLabel("Say it in words")
+    .getByRole("textbox")
+    .fill("Jupiter in Kadagam or Simmam");
+  await page.getByRole("button", { name: "Fill the board" }).click();
+  await expect(page.getByText("Any of these: 1 of 2")).toBeVisible();
+  await page.getByRole("button", { name: "Next arrangement" }).click();
+  await expect(square(page, "D1-5").locator('[data-token="jupiter"]')).toBeVisible();
+  await page.getByRole("button", { name: "Keep only this one" }).click();
+  await expect(page.getByText("Any of these")).toHaveCount(0);
+});
+
+test("MUH-001 a day to open a shop needs no planet on the board", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: /Looking for/ }).click();
+  await page.getByRole("radio", { name: "Opening a shop or business" }).click();
+  await page.getByLabel("Owner’s nakshatra").selectOption({ label: "Rohini" });
+  await expect(page.locator(".window").first()).toBeVisible();
+  await page.locator(".why summary").first().click();
+  await expect(page.locator(".why li").first()).toContainText("Rohini");
+});
+
+for (const language of ["ta", "en"] as const) {
+  for (const scheme of ["light", "dark"] as const) {
+    test(`the board has no accessibility problem in ${language}, ${scheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await open(page, "#/board/1.moa02m.raa11p", language);
+      await expect(day(page)).toBeVisible();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      await piece(page, "venus").click();
+      await expect(lit(page).first()).toBeVisible();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(width[0]).toBeLessThanOrEqual(width[1] ?? 0);
+    });
+  }
+}
