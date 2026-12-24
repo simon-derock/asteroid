@@ -1,5 +1,5 @@
 // Serves a folder the way free static hosting does: from a sub-path, with a plain 404 for an
-// unknown address and without security headers. `vite preview` answers unknown addresses with
+// unknown address, compressed, and without security headers. `vite preview` answers unknown addresses with
 // the start page, which would hide a missing file.
 //
 //   node tests/e2e/support/host.ts dist 4173
@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, normalize, sep } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const BASE = "/asteroid/";
 const TYPES: Readonly<Record<string, string>> = {
@@ -46,8 +47,10 @@ export async function startHost(folder: string, port = 0): Promise<Host> {
     try {
       const content = readFileSync(join(root, file));
       const type = TYPES[extname(file)] ?? "application/octet-stream";
-      response.writeHead(200, { "content-type": type, "cache-control": "max-age=600" });
-      response.end(content);
+      const headers = { "content-type": type, "cache-control": "max-age=600" };
+      if (/\.(png|woff2)$/.test(file)) response.writeHead(200, headers).end(content);
+      else
+        response.writeHead(200, { ...headers, "content-encoding": "gzip" }).end(gzipSync(content));
     } catch {
       response.writeHead(404).end();
     }
