@@ -1,5 +1,5 @@
 import type { AskMessage, AskOpen, AskView, Language } from "../present/contract.ts";
-import { type CalendarDate, type LeftOutReason, phrasesIn } from "../present/index.ts";
+import { type CalendarDate, type LeftOutReason, phrasesIn, placeText } from "../present/index.ts";
 import type { Asked, Meaning, NotUnderstood, Unclear } from "./result.ts";
 
 /**
@@ -118,7 +118,7 @@ function meaningText(meaning: Meaning, language: Language): string {
         ),
       );
     case "place":
-      return `${meaning.place.name}, ${meaning.place.detail}`;
+      return placeText(meaning.place);
     case "opening":
       return phrases.opening();
     case "ownerNakshatra":

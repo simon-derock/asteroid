@@ -21,8 +21,10 @@ export function placeFinder(data: PlaceData, language: Language): FindPlaces {
     const typed = findPlaces(data, name, script);
     const shown = script === language ? typed : findPlaces(data, name, language);
     return typed.flatMap(({ id, name: recorded, otherName, latitude, longitude }) => {
-      const place = shown.find((one) => one.id === id);
-      if (!place) return [];
+      const found = shown.find((one) => one.id === id);
+      if (!found) return [];
+      const { nameLanguage, otherName: _, ...rest } = found;
+      const place = nameLanguage === language ? rest : { ...rest, nameLanguage };
       const written = [recorded, otherName ?? ""].some((one) => letters(one) === letters(name));
       return [{ place, written, worth: worthAt(data, latitude, longitude) }];
     });

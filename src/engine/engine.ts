@@ -8,6 +8,7 @@ import { openingsOn } from "./openings.ts";
 import { peopleLike } from "./people.ts";
 import { placesFor } from "./places.ts";
 import { preparing } from "./prepare.ts";
+import { questionReader } from "./questions.ts";
 import { searchBoards } from "./search.ts";
 import { squaresOf } from "./squares.ts";
 
@@ -24,6 +25,7 @@ export function createEngine(data: EngineData): Engine {
   loading.catch(() => undefined);
   const places = once(async () => readPlaceData(await data.places()));
   const people = once(async () => readPeople(await data.people()));
+  let questions: ReturnType<typeof questionReader> | undefined;
   let searches = 0;
   if (data.rest) void prepare(data.rest).catch(() => undefined);
 
@@ -94,7 +96,13 @@ export function createEngine(data: EngineData): Engine {
       const spoken = language;
       return peopleLike(await loading, await people(), subject, spoken);
     },
-    ask: () => notYet("the questions"),
+    async ask(text, current, answers = {}) {
+      const spoken = language;
+      const loaded = await loading;
+      const towns = await places().catch(() => undefined);
+      questions ??= questionReader();
+      return questions(loaded, towns, text, current, answers, spoken);
+    },
   };
 }
 
@@ -108,9 +116,4 @@ function once<T>(make: () => Promise<T>): () => Promise<T> {
     });
     return made;
   };
-}
-
-/** A clear failure is better than an empty answer, which would look like a result. */
-async function notYet(what: string): Promise<never> {
-  throw new Error(`${what} are not connected yet`);
 }

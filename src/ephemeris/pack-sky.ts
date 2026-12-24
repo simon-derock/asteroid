@@ -1,9 +1,10 @@
 import { FULL_CIRCLE_MAS, type Mas, wrapMas } from "../units/angle.ts";
 import type { UtcMs } from "../units/instant.ts";
 import { wrapExact } from "./angles.ts";
+import { dailyNutation } from "./daily-nutation.ts";
 import { deflectionInLongitude } from "./deflection.ts";
 import { meanNode } from "./mean-node.ts";
-import { type Nutation, readNutation } from "./nutation.ts";
+import type { Nutation } from "./nutation.ts";
 import { type Pack, readPack, type Sha256 } from "./pack.ts";
 import { meanAyanamsa, meanObliquity } from "./precession.ts";
 import { valueAt } from "./series.ts";
@@ -31,6 +32,7 @@ export async function loadSky(
 
 export function skyFromPack(pack: Pack): Sky {
   const { range, epochMs, series } = pack;
+  const readNutation = dailyNutation(range);
   const nutation: Nutation = { longitude: 0, obliquity: 0 };
 
   function terrestrial(at: UtcMs): TtMs {
@@ -65,8 +67,9 @@ export function skyFromPack(pack: Pack): Sky {
   }
 
   function orientation(at: UtcMs): EarthOrientation {
-    const t = centuriesSinceJ2000(terrestrial(at));
-    readNutation(t, nutation);
+    const tt = terrestrial(at);
+    const t = centuriesSinceJ2000(tt);
+    readNutation(tt, nutation);
     const trueObliquity = meanObliquity(t) + nutation.obliquity;
     return {
       ayanamsa: wrapMas(meanAyanamsa(t)),

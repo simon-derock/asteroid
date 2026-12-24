@@ -450,6 +450,7 @@ export function BoardScreen({
         <Results
           key={searchKey}
           found={found}
+          ready={game.waiting}
           index={index}
           panelRef={results}
           onIndex={(to) => {

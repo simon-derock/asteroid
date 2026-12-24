@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DayView, LimbView, PlaceChoice } from "../../present/contract.ts";
+import { areaOf } from "../../present/place-text.ts";
 import { Arrow } from "../board/results.tsx";
 import { DateField, Panel, Retry } from "../parts/controls.tsx";
 import { PlaceField } from "../parts/place-field.tsx";
@@ -23,6 +24,7 @@ export function DayScreen({
   onPlace(place: PlaceChoice): void;
 }) {
   const { words, engine } = useUi();
+  const area = areaOf(place);
   const {
     value: day,
     failed,
@@ -59,7 +61,7 @@ export function DayScreen({
       </div>
       <p className="day-place">
         <span lang={place.nameLanguage}>{place.name}</span>
-        {`, ${place.detail}`}
+        {area && `, ${area}`}
       </p>
       {failed && <Retry onRetry={retry} />}
       <div aria-live="polite">

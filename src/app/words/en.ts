@@ -130,6 +130,7 @@ export const en: Words = {
   results: {
     title: "Dates that fit",
     waiting: "Dates appear here as soon as a planet is on the board.",
+    ready: "Dates appear here once you search.",
     searching: "Looking through your dates",
     count: (count) => (count === 1 ? "1 time fits" : `${count} times fit`),
     position: (index, count) => `${index} of ${count}`,
