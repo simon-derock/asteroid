@@ -33,7 +33,19 @@ export interface LeafTest {
 const first = (facts: ArrayLike<number>): number => facts[0] as number;
 const d1 = (body: Point): Fact => ({ kind: "sign", body, chart: "D1" });
 
+/** Judging many instants asks for the same leaf again and again, so its test is made once. */
+const made = new WeakMap<Leaf, LeafTest>();
+
 export function leafTest(leaf: Leaf): LeafTest {
+  let test = made.get(leaf);
+  if (test === undefined) {
+    test = makeTest(leaf);
+    made.set(leaf, test);
+  }
+  return test;
+}
+
+function makeTest(leaf: Leaf): LeafTest {
   switch (leaf.kind) {
     case "inSign":
       return {

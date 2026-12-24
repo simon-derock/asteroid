@@ -54,11 +54,13 @@ const PART_MAS: Readonly<Record<Chart, number>> = {
 export class SkyIndex {
   readonly sky: Sky;
   readonly signIn: SignIn;
+  /** How many times faster than the real sky this one moves. Always 1 outside tests. */
+  readonly pace: number;
   private readonly block: number;
-  private readonly pace: number;
+  private readonly charts = new Map<Chart, Division>();
   private readonly tracks = new Map<string, Track>();
 
-  /** `pace` is 1 for the real sky. Tests speed the sky up so they can check every instant. */
+  /** Tests speed the sky up, so that they can check every single instant. */
   constructor(sky: Sky, signIn: SignIn, pace = 1) {
     this.sky = sky;
     this.signIn = signIn;
@@ -90,6 +92,16 @@ export class SkyIndex {
         yield;
       }
     }
+  }
+
+  /** Where the signs of a chart begin and end. */
+  division(chart: Chart): Division {
+    let division = this.charts.get(chart);
+    if (division === undefined) {
+      division = chartDivision(this.signIn, chart);
+      this.charts.set(chart, division);
+    }
+    return division;
   }
 
   /** The memory used by everything found so far, in bytes. */
@@ -129,8 +141,7 @@ export class SkyIndex {
   }
 
   private divisionOf(fact: SkyFact): Division {
-    const { signIn } = this;
-    if (fact.kind === "sign") return chartDivision(signIn, fact.chart);
+    if (fact.kind === "sign") return this.division(fact.chart);
     const limit = sunLimitOf(fact.body) ?? 0;
     // The far border is one past the last clear milliarcsecond, since the limit itself is clear.
     const borders = [wrapMas(limit), wrapMas(FULL_CIRCLE_MAS - limit + 1)];
