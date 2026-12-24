@@ -37,14 +37,14 @@ Two pages were read on 2026-12-24. This is a first look, not a survey, and no pr
 - **Lagnam.** A [present-day guide to shop openings](https://astrobix.com/astrosight/1389-auspicious-muhurat-to-start-a-new-business-shop-opening-dates-and-rules.html) uses the nakshatras of Muhurta Chintamani but prefers fixed signs, Kumbam included, which the verse rules out.
 - **Added checks.** Both pages use the star count and the Moon's place from the owner's birth star or sign.
 
-## What the condition language cannot say yet
+## Parts that are still tables
 
-These parts are kept as tables in `rulebook/tables/` until it can. Times to avoid are for the engine only and are never listed for users (POS-008).
+SPEC.md section 8 now has conditions for these, but no rule uses them yet: the evaluator has to read them first. Until then they are tables in `rulebook/tables/`. Times to avoid are for the engine only and are never listed for users (POS-008).
 
-| Needed for | Table | Smallest addition |
+| Needed for | Table | Condition |
 | --- | --- | --- |
 | The owner's nakshatra | `star-count.json` | `{ kind: "starCount"; oneOf: number[] }`, counted from the owner's nakshatra to the Moon's, 1 to 27 |
-| Chandrashtamam | note in `star-count.json` | `"birthMoon"` as one more `Reference`, so that `inHouse` can count from the owner's birth sign |
+| Chandrashtamam | note in `star-count.json` | `inHouse` counted from `birthMoon`, the owner's birth sign |
 | Rahu Kalam, Yamagandam, Gulikai | `day-parts.json` | `{ kind: "dayPart"; oneOf: number[] }`, the eighth of the daytime, 1 to 8. With the weekday it covers all five |
 | Kari days | `kari-days.json` | `{ kind: "tamilDate"; month: number; days: number[] }` |
 

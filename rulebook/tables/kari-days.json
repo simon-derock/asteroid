@@ -10,7 +10,7 @@
     "For the engine only, to leave days out. Never shown to users (POS-008).",
     "Days of the Tamil month, Chithirai first. They were not compared with a present-day almanac.",
     "The text adds the first Monday of Karthigai, the last three days of each month, the last fifteen of the year, and three days before and after an eclipse.",
-    "The condition language cannot name a Tamil date yet: see opening/README.md."
+    "No rule uses this table yet: see opening/README.md."
   ],
   "values": [
     [6, 15],
