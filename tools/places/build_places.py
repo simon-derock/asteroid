@@ -70,6 +70,10 @@ GONE = {"PPLQ", "PPLH", "PPLW", "PPLCH"}
 PUDUCHERRY_DISTRICTS = {"634", "635", "636", "637"}
 # GeoNames cuts "Tirunelveli Kattabomman" short here. Its own English name is Tirunelveli.
 AREA_NAMES = {"IN.25.628": "Tirunelveli"}
+# The seat of Theni district. Allinagaram is a part of it; people look for Theni.
+PLACE_NAMES = {"1278983": "Theni"}
+# "District" and "taluk" at the end of a Tamil name.
+AREA_WORDS = re.compile(" (?:மாவட்டம்|வட்டம்)$")
 
 TWIN_KM_VILLAGE = 1.0
 TWIN_KM_TOWN = 10.0
@@ -102,7 +106,8 @@ class AltName(NamedTuple):
     language: str
     name: str
     preferred: bool
-    outdated: bool
+    colloquial: bool
+    historic: bool
 
 
 Names = dict[str, list[AltName]]
@@ -153,7 +158,7 @@ def read_india(folder: Path, areas: dict[str, Area], seen: Counter[str]) -> list
         if not (home or int(r[14]) > 0 or r[7] in SEATS):
             continue
         codes = [r[10], r[11], r[12]] if home else [r[10]]
-        towns.append(town(r, r[2], codes, r[11]))
+        towns.append(town(r, PLACE_NAMES.get(r[0], r[2]), codes, r[11]))
         seen["read in India"] += 1
     puducherry = [place for place, district in towns if district in PUDUCHERRY_DISTRICTS]
     kept = []
@@ -197,9 +202,9 @@ def read_names(folder: Path, wanted: set[str]) -> Names:
     names: Names = defaultdict(list)
     for r in rows(folder, "alternateNamesV2.zip", "alternateNamesV2.txt"):
         if r[2] in ("ta", "en", "") and r[1] in wanted and r[3]:
-            outdated = "1" in (r[6], r[7]) or r[9] != ""
-            name = tidy(r[3]).removesuffix(" மாவட்டம்")  # "district"
-            names[r[1]].append(AltName(int(r[0]), r[2], name, r[4] == "1", outdated))
+            colloquial, historic = r[6] == "1", r[7] == "1" or r[9] != ""
+            name = AREA_WORDS.sub("", tidy(r[3]))
+            names[r[1]].append(AltName(int(r[0]), r[2], name, r[4] == "1", colloquial, historic))
     return names
 
 
@@ -226,6 +231,11 @@ def check_places(
     towns: list[Town], areas: dict[str, Area], zones: set[str], seen: Counter[str]
 ) -> list[Town]:
     """Leaves out what cannot be right (DATA-004) and counts it in `seen`."""
+    taluks = Counter(code.rpartition(".")[0] for code in areas if code.count(".") == 3)
+    # GeoNames puts all of Chennai into one taluk, Tiruvottiyur, which is only a part of it.
+    alone = {
+        code for code in areas if code.count(".") == 3 and taluks[code.rpartition(".")[0]] == 1
+    }
     kept = []
     for place in towns:
         if place.kind in GONE:
@@ -234,8 +244,10 @@ def check_places(
             seen["impossible coordinates"] += 1
         elif place.zone not in zones:
             seen["unknown zone"] += 1
+        elif re.search(r"https?:|\?", place.name):
+            seen["a remark instead of a name"] += 1
         else:
-            around = tuple(code for code in place.areas if code in areas)
+            around = tuple(code for code in place.areas if code in areas and code not in alone)
             seen["without a known state"] += len(around) < 2
             kept.append(place._replace(areas=around))
     return without_strays(kept, seen)
@@ -334,6 +346,16 @@ def letters(name: str) -> str:
     return "".join(c for c in plain if c.isascii() and c.isalnum())
 
 
+def is_same(one: str, other: str) -> bool:
+    """Whether two English spellings are one name: Thoothukkudi and Thoothukudi."""
+
+    def plain(name: str) -> str:
+        text = letters(name).replace("ee", "i").replace("oo", "u").replace("h", "")
+        return re.sub(r"(.)\1", r"\1", text)
+
+    return plain(one) == plain(other)
+
+
 TAMIL_SOUNDS = dict(zip("கஙசஞடணதநபமயரலவழளறனஜஷஸஹஶ", "knsntntnpmyrlvllrnsssks", strict=True)) | dict(
     zip("அஆஇஈஉஊஎஏஐஒஓஔாிீுூெேைொோௌ", "aaiiuueeaooaaiiuueeaooa", strict=True)
 )
@@ -352,7 +374,8 @@ def tamil_name(english: str, names: Iterable[AltName]) -> str:
     The Tamil name to show. Preferred names come first. Of several, the one that sounds most like
     the English name is the full form: கோயம்புத்தூர் for Coimbatore, not கோவை.
     """
-    found = [n for n in names if n.language == "ta" and is_tamil(n.name) and not n.outdated]
+    found = [n for n in names if n.language == "ta" and is_tamil(n.name)]
+    found = [n for n in found if not (n.colloquial or n.historic)]
     found = [n for n in found if n.preferred] or found
     if not found:
         return ""
@@ -367,8 +390,8 @@ def tamil_name(english: str, names: Iterable[AltName]) -> str:
 def other_names(place: Town, shown: str, names: Iterable[AltName]) -> list[str]:
     """
     Other spellings to search by, such as Madras and Trichy. Outside India only names marked as
-    English count, because unlabelled ones there are in many languages. A spelling that begins
-    like the main name is found without its help.
+    English count, because unlabelled ones there are in many languages, and nicknames such as "The
+    Big Apple" do not. A spelling that begins like the main name is found without its help.
     """
     kept = []
     main = letters(place.name)
@@ -378,7 +401,7 @@ def other_names(place: Town, shown: str, names: Iterable[AltName]) -> list[str]:
         if name.language == "ta" and is_tamil(name.name):
             if name.name != shown and name.name not in kept:
                 kept.append(name.name)
-        elif name.language == "en" or (in_india and name.language == ""):
+        elif in_india or (name.language == "en" and not name.colloquial):
             key = letters(name.name)
             known = key in have or main.startswith(key) or key.startswith(main)
             if is_latin(name.name) and not known:
@@ -421,9 +444,7 @@ def share_tamil_names(towns: list[Town], areas: dict[str, Area], names: Names) -
     """
     shared = dict(names)
     for place in sorted(towns, key=lambda p: -p.population):
-        namesakes = {
-            areas[c].id for c in place.areas if letters(areas[c].name) == letters(place.name)
-        }
+        namesakes = {areas[c].id for c in place.areas if is_same(areas[c].name, place.name)}
         same = [place.id, *sorted(namesakes)] if place.areas[0] == "IN" else [place.id]
         tamil = {name for key in same for name in shared.get(key, []) if name.language == "ta"}
         for key in {place.id, *namesakes} if tamil else ():
