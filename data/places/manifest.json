@@ -1,0 +1,57 @@
+{
+  "file": "places.json",
+  "version": "2026-12-23",
+  "origin": "https://download.geonames.org/export/dump/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Place data from GeoNames (https://www.geonames.org), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Selected and shortened for Asteroid.",
+  "sources": {
+    "IN.zip": "a1afce22e953e483f29db7fb639abc4b8882f088fbab7f1fbc44a534e83e6788",
+    "admin1CodesASCII.txt": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813",
+    "admin2Codes.txt": "7e45fee0f342680b98a43f86c2b23ca3d4e6ffab9c16c145341820f247031f5d",
+    "alternateNamesV2.zip": "4db28e39cda7f111b1b95448a7c63b8c4cfec880e114536eca166c3281c0628f",
+    "cities500.zip": "363f3f5d7dc7d0b2b726b8789906d9dafdc5123ad319b450b9a0ff587425f8a6",
+    "countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+  },
+  "tamilNames": {
+    "origin": "https://query.wikidata.org/sparql",
+    "licence": "CC0 1.0",
+    "sources": {
+      "india-tamil-labels-0.json.zst": "a41673169135cdeb09e16a2bdd9570922740c1c010fb45e085ce41583990af03",
+      "india-tamil-labels-1.json.zst": "1a2810cb85388b16e0798743cfdff1fa216b04d9c4ae9a01495575c8a31ddc16",
+      "india-tamil-labels-2.json.zst": "920301cf40f9b84517c9bc9b1d63d7872c7024e1a705ef56aec28a383a4884ba",
+      "india-tamil-labels-3.json.zst": "2ea5e828411626ea84c50fb9a6fcd5265479c0500a9a5de8697f69bf4ef51de8",
+      "india-tamil-labels-4.json.zst": "e8074f18b942c2ea32b48b1b52331d422494d1c5b89672abcb35ef6a9d2a3996",
+      "india-tamil-labels-5.json.zst": "4ab16ebcea6143a55a13400671f01b017cad14b50113dbfadd51cc32197ee074",
+      "india-tamil-labels-6.json.zst": "8f66d50fcd2928ec6e05c7c7138e6c99b47bedc6720ca2dfd07dabd278aae958",
+      "india-tamil-labels-7.json.zst": "10e36904f0236236e0c6dd1f7bfb1e2ebeae5548fb05d30bb76908e696a8b5cb",
+      "india-tamil-labels-8.json.zst": "c9c4dba222f3be2cad14cdafc5c448a27de7629afb235433f6e85c58fc87ed5a",
+      "india-tamil-labels-9.json.zst": "8e3060788e8441b73365022a82a3c0904afabaeca2e8effc151553e7f40d7e64"
+    }
+  },
+  "zoneVersion": "2026f",
+  "counts": {
+    "places": 87353,
+    "withTamilName": 3560,
+    "homePlaces": 40219,
+    "homePlacesWithTamilName": 549
+  },
+  "checks": {
+    "Tamil label added": 2629,
+    "Tamil label of a place elsewhere": 30,
+    "Tamil label of another name": 29,
+    "Tamil label that is no name": 15,
+    "a remark instead of a name": 8,
+    "far from their taluk": 0,
+    "listed twice": 157,
+    "no longer lived in": 322,
+    "population of a whole district removed": 3,
+    "read elsewhere": 40861,
+    "read in India": 47000,
+    "without a known state": 211,
+    "wrong state": 21,
+    "zone of another country replaced": 5
+  },
+  "bytes": 2333572,
+  "sha256": "53294db95597cec39632077c9097318dece2684f4e97a01217d8da027ddcf138"
+}

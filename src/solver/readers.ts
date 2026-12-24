@@ -1,7 +1,7 @@
-import type { Chart, Fact, Limb } from "../rules/index.ts";
+import { type Chart, type Fact, type Limb, type Owner, starsFrom } from "../rules/index.ts";
 import type { Mas } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
-import type { SkyFact, SkyIndex } from "./sky-index.ts";
+import type { SkyIndex } from "./sky-index.ts";
 import { type Stays, staysBetween } from "./stays.ts";
 
 const HOUR = 3_600_000;
@@ -26,6 +26,11 @@ export interface SearchSources {
   readonly limbStays: (limb: Limb, within: Interval) => readonly LimbStay[];
   /** Left out while no place is chosen. */
   readonly lagnamAt?: (at: UtcMs) => Mas;
+  /** The eighths of each day, with a gap for each night. Needs a place, as the next one does. */
+  readonly dayPartStays?: (within: Interval) => readonly LimbStay[];
+  /** The days of one Tamil month, with the day as value. */
+  readonly tamilDayStays?: (month: number, within: Interval) => readonly LimbStay[];
+  readonly owner?: Owner;
 }
 
 /**
@@ -97,13 +102,47 @@ const NOTHING_YET: Stays = {
 };
 
 export function readerOf(fact: Fact, sources: SearchSources): FactReader {
-  if (fact.kind === "limb") return new FactReader(limbLoader(fact.limb, sources));
-  if (isSkyFact(fact)) return new FactReader((at) => sources.index.staysAt(fact, at));
-  return new FactReader(lagnamLoader(fact.kind === "sign" ? fact.chart : "D1", sources));
+  const { index, limbStays, owner } = sources;
+  switch (fact.kind) {
+    case "sign": {
+      if (fact.body === "lagnam") return new FactReader(lagnamLoader(fact.chart, sources));
+      const { kind, body, chart } = fact;
+      return new FactReader((at) => index.staysAt({ kind, body, chart }, at));
+    }
+    case "sunBand":
+    case "backward":
+      return new FactReader((at) => index.staysAt(fact, at));
+    case "limb":
+      return new FactReader(stayLoader((within) => limbStays(fact.limb, within), index));
+    case "birthMoon": {
+      const sign = known(owner?.moonSign, "the owner's moonSign");
+      return new FactReader((at, limit) => ({
+        times: Float64Array.of(at),
+        values: Uint8Array.of(sign),
+        end: limit,
+      }));
+    }
+    case "starCount": {
+      const from = known(owner?.nakshatra, "the owner's nakshatra");
+      const counted = (within: Interval): readonly LimbStay[] =>
+        limbStays("nakshatra", within).map((stay) => ({
+          ...stay,
+          value: starsFrom(from, stay.value),
+        }));
+      return new FactReader(stayLoader(counted, index));
+    }
+    case "dayPart":
+      return new FactReader(stayLoader(known(sources.dayPartStays, "a place"), index));
+    case "tamilDay": {
+      const stays = known(sources.tamilDayStays, "a place");
+      return new FactReader(stayLoader((within) => stays(fact.month, within), index));
+    }
+  }
 }
 
-function isSkyFact(fact: Fact): fact is SkyFact {
-  return fact.kind !== "limb" && fact.body !== "lagnam";
+function known<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error(`this search needs ${what}`);
+  return value;
 }
 
 function lagnamLoader(
@@ -118,17 +157,18 @@ function lagnamLoader(
     staysBetween({ longitudeAt, step }, index.division(chart), at, Math.min(limit, at + chunk));
 }
 
-function limbLoader(
-  limb: Limb,
-  { index, limbStays }: SearchSources,
+/** Fills the gaps between stays with 0, which no condition accepts. */
+function stayLoader(
+  staysIn: (within: Interval) => readonly LimbStay[],
+  { pace }: SkyIndex,
 ): (at: number, limit: number) => Stays {
-  const chunk = Math.max(1, Math.round(LIMB_CHUNK / index.pace));
+  const chunk = Math.max(1, Math.round(LIMB_CHUNK / pace));
   return (at, limit) => {
     const end = Math.min(limit, at + chunk);
     const times: number[] = [];
     const values: number[] = [];
     let covered = at;
-    for (const stay of limbStays(limb, { start: at as UtcMs, end: end as UtcMs })) {
+    for (const stay of staysIn({ start: at as UtcMs, end: end as UtcMs })) {
       if (stay.end <= covered) continue;
       if (stay.start >= end) break;
       if (stay.start > covered) {

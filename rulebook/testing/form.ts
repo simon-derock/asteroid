@@ -100,11 +100,16 @@ function conditionProblems(data: unknown, path: string): string[] {
   return wrong;
 }
 
+/** `{ lordOf: 9 }` may stand wherever a planet may. */
+function isLord(value: unknown): boolean {
+  return sameKeys(value, ["lordOf"]) && isWhole((value as Fields).lordOf, 1, 12);
+}
+
 function valueFits(condition: Fields, key: string, value: unknown): boolean {
   const list = (fits: (item: unknown) => boolean, least = 1): boolean =>
     Array.isArray(value) &&
     value.length >= least &&
-    new Set(value).size === value.length &&
+    new Set(value.map((item) => JSON.stringify(item))).size === value.length &&
     value.every(fits);
   switch (key) {
     case "signs":
@@ -112,7 +117,7 @@ function valueFits(condition: Fields, key: string, value: unknown): boolean {
     case "by":
       return list((item) => isWhole(item, 1, 12));
     case "bodies":
-      return list((item) => BODIES.includes(String(item)), 2);
+      return list((item) => BODIES.includes(String(item)) || isLord(item), 2);
     case "oneOf":
       if (condition.kind === "dignity") {
         return list((item) => ["exalted", "own", "debilitated"].includes(String(item)));
@@ -123,11 +128,13 @@ function valueFits(condition: Fields, key: string, value: unknown): boolean {
     case "limb":
       return String(value) in LAST;
     case "from":
-      if (condition.kind === "aspects") return BODIES.includes(String(value));
+      if (condition.kind === "aspects") return BODIES.includes(String(value)) || isLord(value);
       return ["lagnam", "moon", "sun"].includes(String(value)) && value !== condition.body;
     case "to":
+      if (isLord(value)) return JSON.stringify(value) !== JSON.stringify(condition.from);
       return isWhole(value, 1, 12) || (BODIES.includes(String(value)) && value !== condition.from);
     case "body":
+      if (isLord(value)) return true;
       if (condition.kind === "inSign") return POINTS.includes(String(value));
       if (condition.kind === "inHouse") return BODIES.includes(String(value));
       return LORDS.includes(String(value));
@@ -144,7 +151,7 @@ function exampleProblems(rule: RuleFile): string[] {
     const values = Object.values(example.longitudes);
     const whole = values.every((value) => isWhole(value, 0, CIRCLE - 1));
     const complete = leaves.every((leaf) => {
-      const { points, limb } = inputsOf(leaf);
+      const { points, limb } = inputsOf(leaf, example);
       const known = points.every((point) => example.longitudes[point] !== undefined);
       return known && (limb === undefined || example.limbs?.[limb] !== undefined);
     });

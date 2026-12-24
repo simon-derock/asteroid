@@ -16,7 +16,9 @@ export const POINTS = [
   "ketu",
 ] as const;
 export type Point = (typeof POINTS)[number];
-type Body = Exclude<Point, "lagnam">;
+type Planet = Exclude<Point, "lagnam">;
+/** A planet by its name, or by a house it rules. */
+export type Body = Planet | { lordOf: number };
 
 export type Condition =
   | { kind: "all" | "any"; of: Condition[] }
@@ -24,7 +26,12 @@ export type Condition =
   | { kind: "atLeast"; count: number; of: Condition[] }
   | Leaf;
 export type Leaf =
-  | { kind: "inSign"; body: Point; chart: "D1" | "D9" | "D10"; signs: number[] }
+  | {
+      kind: "inSign";
+      body: Point | { lordOf: number };
+      chart: "D1" | "D9" | "D10";
+      signs: number[];
+    }
   | { kind: "inHouse"; body: Body; from: "lagnam" | "moon" | "sun"; houses: number[] }
   | { kind: "together"; bodies: Body[] }
   | { kind: "aspects"; from: Body; to: Body | number; by?: number[] }
@@ -32,6 +39,15 @@ export type Leaf =
   | { kind: "dignity"; body: Body; oneOf: ("exalted" | "own" | "debilitated")[] }
   | { kind: "clearOfSun"; body: Body }
   | { kind: "panchangam"; limb: string; oneOf: number[] };
+/** A leaf in which every body is named. */
+type PlainLeaf = Plain<Leaf>;
+type Plain<T> = T extends { lordOf: number }
+  ? never
+  : T extends (infer Item)[]
+    ? Plain<Item>[]
+    : T extends object
+      ? { [Key in keyof T]: Plain<T[Key]> }
+      : T;
 
 export interface Example {
   holds: boolean;
@@ -73,8 +89,31 @@ export function leavesOf(condition: Condition): Leaf[] {
   return "of" in condition ? condition.of.flatMap(leavesOf) : [condition];
 }
 
+/** Puts the planets in the place of the lords, for the Lagnam of this example. */
+export function withPlanets(leaf: Leaf, given: Example): PlainLeaf {
+  const { lagnam } = given.longitudes;
+  const text = JSON.stringify(leaf);
+  if (!text.includes("lordOf")) return leaf as PlainLeaf;
+  if (lagnam === undefined) throw new Error("no longitude for lagnam");
+  return JSON.parse(text, (_, value) =>
+    value?.lordOf === undefined
+      ? value
+      : LORDS[(Math.floor(lagnam / SIGN) + value.lordOf - 1) % 12],
+  ) as PlainLeaf;
+}
+
 /** The longitudes and limbs a leaf looks at. */
-export function inputsOf(leaf: Leaf): { points: Point[]; limb?: string } {
+export function inputsOf(asked: Leaf, given: Example): { points: Point[]; limb?: string } {
+  if (JSON.stringify(asked).includes("lordOf") && given.longitudes.lagnam === undefined) {
+    return { points: ["lagnam"] };
+  }
+  const leaf = withPlanets(asked, given);
+  const { points, limb } = inputsOfPlain(leaf);
+  const all = leaf === asked ? points : ["lagnam" as const, ...points];
+  return limb === undefined ? { points: all } : { points: all, limb };
+}
+
+function inputsOfPlain(leaf: PlainLeaf): { points: Point[]; limb?: string } {
   switch (leaf.kind) {
     case "inSign":
     case "dignity":
@@ -94,7 +133,8 @@ export function inputsOf(leaf: Leaf): { points: Point[]; limb?: string } {
   }
 }
 
-function leafHolds(leaf: Leaf, given: Example): boolean {
+function leafHolds(asked: Leaf, given: Example): boolean {
+  const leaf = withPlanets(asked, given);
   const longitude = (point: Point): number => {
     const value = given.longitudes[point];
     if (value === undefined) throw new Error(`no longitude for ${point}`);
@@ -108,6 +148,8 @@ function leafHolds(leaf: Leaf, given: Example): boolean {
     case "inHouse":
       return leaf.houses.includes(count(signOf(leaf.from), signOf(leaf.body)));
     case "together":
+      // One planet that rules both houses is not two planets together.
+      if (new Set(leaf.bodies).size < leaf.bodies.length) return false;
       return new Set(leaf.bodies.map(signOf)).size === 1;
     case "aspects": {
       const target =
@@ -131,6 +173,7 @@ function leafHolds(leaf: Leaf, given: Example): boolean {
       });
     }
     case "clearOfSun": {
+      if (leaf.body === "sun") return true;
       const apart = Math.abs(longitude(leaf.body) - longitude("sun"));
       return Math.min(apart, CIRCLE - apart) >= (LIMITS[leaf.body] ?? Number.NaN) * DEGREE;
     }
@@ -155,7 +198,7 @@ const LAST: Record<string, number> = { vaaram: 7, tithi: 30, nakshatra: 27, yoga
  */
 export function bordersOf(leaf: Leaf, example: Example): ("start" | "end")[] {
   const now = leafHolds(leaf, example);
-  const { points, limb } = inputsOf(leaf);
+  const { points, limb } = inputsOf(leaf, example);
   const earlier: Example[] = points.map((point) => {
     const value = ((example.longitudes[point] ?? 0) - 1 + CIRCLE) % CIRCLE;
     return { ...example, longitudes: { ...example.longitudes, [point]: value } };
@@ -165,9 +208,15 @@ export function bordersOf(leaf: Leaf, example: Example): ("start" | "end")[] {
     const before = value === 1 ? (LAST[limb] ?? 0) : value - 1;
     earlier.push({ ...example, limbs: { ...example.limbs, [limb]: before } });
   }
-  return earlier
-    .filter((given) => leafHolds(leaf, given) !== now)
-    .map(() => (now ? "start" : "end"));
+  return (
+    earlier
+      // With another sign rising, the lord may be a planet that the example does not place.
+      .filter((given) =>
+        inputsOf(leaf, given).points.every((p) => given.longitudes[p] !== undefined),
+      )
+      .filter((given) => leafHolds(leaf, given) !== now)
+      .map(() => (now ? "start" : "end"))
+  );
 }
 
 export { LAST as LIMB_LAST };

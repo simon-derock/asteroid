@@ -3,13 +3,14 @@ import { readFileSync } from "node:fs";
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { loadSky, type Sky } from "../ephemeris/index.ts";
-import { type Condition, evaluate, momentAt } from "../rules/index.ts";
+import { type Condition, evaluate, momentAt, ownerFromMoon } from "../rules/index.ts";
 import { anyCondition } from "../rules/testing/arbitrary.ts";
-import type { Sign } from "../units/angle.ts";
+import { type Sign, wrapMas } from "../units/angle.ts";
 import { interval, type UtcMs, utcMs } from "../units/instant.ts";
 import { place } from "../units/place.ts";
 import { covers, type Here, openIndex, sourcesAt, windowsOf, windowsWhere } from "./index.ts";
 import { LONG, SEED } from "./testing/boards.ts";
+import { NO_WINDOWS } from "./windows.ts";
 
 const DAY = 86_400_000;
 const INDIA = 19_800_000;
@@ -66,8 +67,66 @@ describe("BUD-002 window edges against the reference values of SPEC.md section 2
   });
 });
 
+describe("what is counted from sunrise", () => {
+  const day = (month: number, days: number[]): Condition => ({ kind: "tamilDate", month, days });
+
+  it("Thai 1 is one whole Tamil day, 14 January in 2026 and 15 January in 2027", () => {
+    for (const [year, date] of [
+      [2026, 14],
+      [2027, 15],
+    ]) {
+      const found = windows(day(10, [1]), `${year}-01-01T00:00:00`, `${year}-02-20T00:00:00`);
+      expect(found).toHaveLength(1);
+      const { start = 0, end = 0 } = found[0] ?? {};
+      const sunrise = new Date(start + INDIA).toISOString();
+      expect(sunrise.slice(0, 13)).toBe(`${year}-01-${date}T06`);
+      expect(Math.abs(end - start - DAY)).toBeLessThan(120_000);
+    }
+  });
+
+  it("finds every day of a year that has a date, and each day once", () => {
+    const sources = sourcesAt(index, chennai);
+    const year = windowsOf([
+      interval(inIndia("2026-04-20T12:00:00"), inIndia("2027-04-10T12:00:00")),
+    ]);
+    const whole = Array.from({ length: 32 }, (_, i) => i + 1);
+    const months = Array.from({ length: 12 }, (_, i) =>
+      windowsWhere(day(i + 1, whole), year, sources),
+    );
+    // The twelve months touch each other, and together they are the whole year.
+    expect(months.map((found) => found.length)).toEqual(Array(12).fill(1));
+    expect(windowsOf(months.flat())).toEqual(year);
+    for (let at: number = year[0]?.start ?? 0; at < (year[0]?.end ?? 0); at += 5 * DAY) {
+      const date = sources.tamilDateAt?.(at as UtcMs);
+      expect(covers(months[(date?.month ?? 0) - 1] ?? NO_WINDOWS, at as UtcMs)).toBe(true);
+    }
+  });
+
+  it("Margazhi 9 of 2026 holds at noon on 24 December and not at 05:00", () => {
+    const found = windows(day(9, [9]), "2026-12-01T00:00:00", "2027-01-31T00:00:00");
+    expect(covers(found, inIndia("2026-12-24T12:00:00"))).toBe(true);
+    expect(covers(found, inIndia("2026-12-24T05:00:00"))).toBe(false);
+  });
+
+  it("the day has eight equal parts from sunrise to sunset, and the night has none", () => {
+    const parts = [1, 2, 3, 4, 5, 6, 7, 8].map((part) => {
+      const condition: Condition = { kind: "dayPart", oneOf: [part] };
+      return windows(condition, "2026-12-24T00:00:00", "2026-12-25T00:00:00")[0];
+    });
+    const starts = parts.map((part) => part?.start ?? 0);
+    const ends = parts.map((part) => part?.end ?? 0);
+    expect(ends.slice(0, 7)).toEqual(starts.slice(1));
+    expect(Math.abs((starts[0] ?? 0) - inIndia("2026-12-24T06:27:36"))).toBeLessThanOrEqual(1500);
+    const lengths = parts.map((_, i) => (ends[i] ?? 0) - (starts[i] ?? 0));
+    expect(Math.max(...lengths) - Math.min(...lengths)).toBeLessThanOrEqual(1);
+    // Daylight in Chennai in December: a little over eleven hours.
+    expect((ends[7] ?? 0) - (starts[0] ?? 0)).toBeGreaterThan(11 * 3_600_000);
+    expect((ends[7] ?? 0) - (starts[0] ?? 0)).toBeLessThan(12 * 3_600_000);
+  });
+});
+
 it("RULE-007 SOLVE-002 chart and search agree under the real sky of Chennai", LONG, async () => {
-  const sources = sourcesAt(index, chennai);
+  const sources = sourcesAt(index, chennai, ownerFromMoon(wrapMas(1_000_000_000)));
   const anyRange = fc.record({
     first: fc.integer({ min: 0, max: 72_900 }),
     days: fc.integer({ min: 1, max: 30 }),

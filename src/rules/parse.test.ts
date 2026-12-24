@@ -122,6 +122,46 @@ describe("a problem names its place and what was expected", () => {
       { kind: "panchangam", limb: "tithi", oneOf: [31] },
       "oneOf[0]: expected a whole number from 1 to 30, got 31",
     ],
+    [
+      "a house of 13 for a lord",
+      { kind: "clearOfSun", body: { lordOf: 13 } },
+      "body.lordOf: expected a whole number from 1 to 12, got 13",
+    ],
+    [
+      "a lord given as text",
+      { kind: "clearOfSun", body: { lordOf: "9" } },
+      'body.lordOf: expected a whole number from 1 to 12, got "9"',
+    ],
+    [
+      "one lord twice",
+      { kind: "together", bodies: [{ lordOf: 9 }, { lordOf: 9 }] },
+      "bodies: one lord is named twice",
+    ],
+    [
+      "a lord that aspects itself",
+      { kind: "aspects", from: { lordOf: 2 }, to: { lordOf: 2 } },
+      "to: a lord does not aspect itself",
+    ],
+    [
+      "an aspect that no planet has",
+      { kind: "aspects", from: { lordOf: 2 }, to: 1, by: [2] },
+      "by[0]: no planet has an aspect on house 2",
+    ],
+    [
+      "nakshatra 28 in a star count",
+      { kind: "starCount", oneOf: [28] },
+      "oneOf[0]: expected a whole number from 1 to 27, got 28",
+    ],
+    [
+      "a ninth part of the day",
+      { kind: "dayPart", oneOf: [9] },
+      "oneOf[0]: expected a whole number from 1 to 8, got 9",
+    ],
+    [
+      "day 33 of a Tamil month",
+      { kind: "tamilDate", month: 1, days: [33] },
+      "days[0]: expected a whole number from 1 to 32, got 33",
+    ],
     ["not an object", null, ": expected a condition, got null"],
   ])("refuses %s", (_, data, message) => {
     expect(problems(data)).toEqual([message]);

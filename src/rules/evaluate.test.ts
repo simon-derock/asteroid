@@ -9,9 +9,18 @@ import {
   SIGN_MAS,
   wrapMas,
 } from "../units/angle.ts";
-import { type Condition, LIMBS, type Limb, POINTS, type Point, partsOf } from "./condition.ts";
+import {
+  type Condition,
+  LIMBS,
+  type Limb,
+  type LordOf,
+  POINTS,
+  type Point,
+  partsOf,
+} from "./condition.ts";
 import { evaluate, type Trace } from "./evaluate.ts";
 import { type Moment, momentOf } from "./moment.ts";
+import { ownerFromMoon } from "./owner.ts";
 import { anyCondition } from "./testing/arbitrary.ts";
 import { signIn } from "./testing/stand-ins.ts";
 
@@ -156,6 +165,50 @@ describe("conditions change exactly at a border", () => {
     }
   });
 
+  it("names a planet by the house it rules, and changes it when another sign rises", () => {
+    const together: Condition = {
+      kind: "together",
+      bodies: [{ lordOf: 9 }, { lordOf: 10 }] as LordOf[],
+    };
+    // Mesham rises: Jupiter rules the 9th and Saturn the 10th.
+    const moment = sky({ jupiter: 5, saturn: 7, mars: 100, moon: 5, sun: 40 }, 30 - MAS);
+    const trace = evaluate(together, moment);
+    expect(trace).toMatchObject({
+      holds: true,
+      condition: { kind: "together", bodies: ["jupiter", "saturn"] },
+      lords: [
+        { house: 9, planet: "jupiter" },
+        { house: 10, planet: "saturn" },
+      ],
+    });
+    // One step later Rishabam rises, and Saturn rules both. One planet is not two together.
+    const next = sky({ jupiter: 5, saturn: 7 }, 30);
+    expect(evaluate(together, next)).toMatchObject({
+      holds: false,
+      condition: { bodies: ["saturn", "saturn"] },
+    });
+  });
+
+  it("counts from the sign of the Moon at birth, and nakshatras from the owner's", () => {
+    const owner = ownerFromMoon(wrapMas(8 * SIGN_MAS));
+    const moment = momentOf(
+      { longitudes: { moon: wrapMas(3 * SIGN_MAS) }, limbs: { nakshatra: 8 }, owner },
+      signIn,
+    );
+    // Dhanusu and Moolam (19) at birth. Kadagam is the 8th sign, Poosam (8) the 17th star.
+    const eighth: Condition = {
+      kind: "inHouse",
+      body: "moon",
+      from: "birthMoon",
+      houses: houses(8),
+    };
+    expect(evaluate(eighth, moment)).toMatchObject({ holds: true, values: { house: 8 } });
+    expect(evaluate({ kind: "starCount", oneOf: [17] }, moment)).toMatchObject({
+      holds: true,
+      values: { count: 17 },
+    });
+  });
+
   it("aspects by whole signs, with the extra aspects of Mars, Jupiter and Saturn only", () => {
     const expected: Partial<Record<Body, number[]>> = {
       mars: [4, 7, 8],
@@ -211,6 +264,11 @@ function judgedAgain(condition: Condition, at: Moment): boolean {
   const highest = { sun: 0, moon: 1, mars: 9, mercury: 5, jupiter: 3, venus: 11, saturn: 6 };
   const limits = { moon: 12, mars: 17, mercury: 14, jupiter: 11, venus: 10, saturn: 15 };
   const extra = { mars: [4, 8], jupiter: [5, 9], saturn: [3, 10] };
+  // The planet itself, or the one that rules the sign so many places after the Lagnam's.
+  const who = <T extends string>(named: T | LordOf): T | Body =>
+    typeof named === "object"
+      ? (lords.split(" ")[(lagnam + named.lordOf - 1) % 12] as Body)
+      : named;
   const look = <T>(table: Record<string, T>, key: string): T | undefined => table[key];
   switch (condition.kind) {
     case "all":
@@ -225,40 +283,63 @@ function judgedAgain(condition: Condition, at: Moment): boolean {
       return found >= condition.count;
     }
     case "inSign":
-      return condition.signs.includes(at.signIn(condition.chart, at.longitude(condition.body)));
+      return condition.signs.includes(
+        at.signIn(condition.chart, at.longitude(who(condition.body))),
+      );
     case "inHouse": {
-      const from = condition.from === "lagnam" ? lagnam : sign(condition.from);
-      return condition.houses.some((house) => house === count(from, sign(condition.body)));
+      const from =
+        condition.from === "birthMoon" ? (at.owner.moonSign ?? 0) - 1 : sign(condition.from);
+      return condition.houses.some((house) => house === count(from, sign(who(condition.body))));
     }
-    case "together":
-      return new Set(condition.bodies.map(sign)).size === 1;
+    case "together": {
+      const planets = condition.bodies.map((named) => who(named));
+      if (new Set(planets).size < planets.length) return false;
+      return new Set(planets.map(sign)).size === 1;
+    }
     case "aspects": {
       const target =
-        typeof condition.to === "number" ? (lagnam + condition.to - 1) % 12 : sign(condition.to);
-      const house = count(sign(condition.from), target);
-      const cast = house === 7 || (look(extra, condition.from)?.includes(house) ?? false);
+        typeof condition.to === "number"
+          ? (lagnam + condition.to - 1) % 12
+          : sign(who(condition.to));
+      const house = count(sign(who(condition.from)), target);
+      const cast = house === 7 || (look(extra, who(condition.from))?.includes(house) ?? false);
       return cast && (condition.by?.some((by) => by === house) ?? true);
     }
     case "ownsHouse":
-      return owned(condition.body).some((s) =>
+      return owned(who(condition.body)).some((s) =>
         condition.houses.some((house) => house === count(lagnam, s)),
       );
     case "dignity": {
-      const s = sign(condition.body);
-      const top = look(highest, condition.body) ?? -1;
+      const planet = who(condition.body);
+      const s = sign(planet);
+      const top = look(highest, planet) ?? -1;
       return condition.oneOf.some((dignity) => {
-        if (dignity === "own") return owned(condition.body).includes(s);
+        if (dignity === "own") return owned(planet).includes(s);
         return s === (dignity === "exalted" ? top : (top + 6) % 12);
       });
     }
     case "clearOfSun": {
-      const gap = Math.abs(at.longitude(condition.body) - at.longitude("sun"));
-      const back = at.isBackward(condition.body) ? { mercury: 12, venus: 8 } : {};
-      const limit = (look(back, condition.body) ?? look(limits, condition.body) ?? 0) * DEGREE_MAS;
+      const planet = who(condition.body);
+      if (planet === "sun") return true;
+      const gap = Math.abs(at.longitude(planet) - at.longitude("sun"));
+      const back = at.isBackward(planet) ? { mercury: 12, venus: 8 } : {};
+      const limit = (look(back, planet) ?? look(limits, planet) ?? 0) * DEGREE_MAS;
       return Math.min(gap, FULL_CIRCLE_MAS - gap) >= limit;
     }
     case "panchangam":
       return condition.oneOf.includes(at.limb(condition.limb) ?? 0);
+    case "starCount": {
+      let steps = 1;
+      let star: number = at.owner.nakshatra ?? 0;
+      for (; star !== at.limb("nakshatra"); steps++) star = star === 27 ? 1 : star + 1;
+      return condition.oneOf.includes(steps);
+    }
+    case "dayPart":
+      return condition.oneOf.some((part) => part === at.dayPart());
+    case "tamilDate": {
+      const { month, day } = at.tamilDate() ?? { month: 0, day: 0 };
+      return month === condition.month && condition.days.includes(day);
+    }
   }
 }
 
@@ -267,17 +348,30 @@ const anyMoment: fc.Arbitrary<Moment> = fc
     longitudes: fc.tuple(...POINTS.map(() => fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }))),
     limbs: fc.tuple(...LIMBS.map(() => fc.integer({ min: 1, max: 7 }))),
     backward: fc.subarray([...BODIES]),
+    birth: fc.integer({ min: 0, max: FULL_CIRCLE_MAS - 1 }),
+    dayPart: fc.integer({ min: 0, max: 8 }),
+    tamilDate: fc.record({
+      month: fc.integer({ min: 1, max: 12 }),
+      day: fc.integer({ min: 1, max: 32 }),
+    }),
   })
-  .map(({ longitudes, limbs, backward }) =>
+  .map(({ longitudes, limbs, backward, birth, dayPart, tamilDate }) =>
     momentOf(
       {
         longitudes: Object.fromEntries(POINTS.map((b, i) => [b, wrapMas(longitudes[i] as number)])),
         backward,
+        owner: ownerFromMoon(wrapMas(birth)),
+        dayPart,
+        tamilDate,
         limbs: Object.fromEntries(LIMBS.map((limb, i) => [limb, limbs[i] as number])),
       },
       signIn,
     ),
   );
+
+function everyPart(condition: Condition): readonly Condition[] {
+  return [condition, ...partsOf(condition).flatMap(everyPart)];
+}
 
 function everyTrace(trace: Trace): readonly Trace[] {
   return [trace, ...trace.of.flatMap(everyTrace)];
@@ -286,9 +380,17 @@ function everyTrace(trace: Trace): readonly Trace[] {
 it("RULE-002 every condition in a random trace agrees with a second, separate reading", async () => {
   await fc.assert(
     fc.property(anyCondition, anyMoment, (condition, moment) => {
-      for (const trace of everyTrace(evaluate(condition, moment))) {
+      const whole = evaluate(condition, moment);
+      const asked = everyPart(condition);
+      expect(everyTrace(whole).map((trace) => trace.holds)).toEqual(
+        asked.map((part) => judgedAgain(part, moment)),
+      );
+      expect(everyTrace(whole).map((trace) => trace.condition.kind)).toEqual(
+        asked.map((part) => part.kind),
+      );
+      // A trace names planets, never lords, and still says the same.
+      for (const trace of everyTrace(whole)) {
         expect(trace.holds).toBe(judgedAgain(trace.condition, moment));
-        expect(trace.of.map((part) => part.condition)).toEqual(partsOf(trace.condition));
       }
     }),
     { numRuns: 2000 },

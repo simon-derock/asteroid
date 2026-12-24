@@ -17,85 +17,29 @@
     "en": "The lord of the Lagnam is exalted in the 1st, 4th, 7th or 10th house, and Jupiter aspects it. The text links this with learning, eloquence and respect."
   },
   "when": {
-    "kind": "any",
+    "kind": "all",
     "of": [
       {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mars",
-            "houses": [1]
-          },
-          {
-            "kind": "dignity",
-            "body": "mars",
-            "oneOf": ["exalted"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "mars",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          },
-          {
-            "kind": "aspects",
-            "from": "jupiter",
-            "to": "mars"
-          }
-        ]
+        "kind": "dignity",
+        "body": {
+          "lordOf": 1
+        },
+        "oneOf": ["exalted"]
       },
       {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "mercury",
-            "houses": [1]
-          },
-          {
-            "kind": "dignity",
-            "body": "mercury",
-            "oneOf": ["exalted"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "mercury",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          },
-          {
-            "kind": "aspects",
-            "from": "jupiter",
-            "to": "mercury"
-          }
-        ]
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 1
+        },
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
       },
       {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "ownsHouse",
-            "body": "saturn",
-            "houses": [1]
-          },
-          {
-            "kind": "dignity",
-            "body": "saturn",
-            "oneOf": ["exalted"]
-          },
-          {
-            "kind": "inHouse",
-            "body": "saturn",
-            "from": "lagnam",
-            "houses": [1, 4, 7, 10]
-          },
-          {
-            "kind": "aspects",
-            "from": "jupiter",
-            "to": "saturn"
-          }
-        ]
+        "kind": "aspects",
+        "from": "jupiter",
+        "to": {
+          "lordOf": 1
+        }
       }
     ]
   },
@@ -180,7 +124,8 @@
         "mars": 1008000000,
         "jupiter": 360000000,
         "mercury": 144000000,
-        "saturn": 252000000
+        "saturn": 252000000,
+        "venus": 36000000
       }
     },
     {
@@ -200,7 +145,8 @@
         "mars": 511200000,
         "jupiter": 1069200000,
         "mercury": 543600000,
-        "saturn": 457200000
+        "saturn": 457200000,
+        "moon": 252000000
       }
     },
     {

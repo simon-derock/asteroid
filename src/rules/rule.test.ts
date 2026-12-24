@@ -136,6 +136,50 @@ describe("RULE-004 a rule is proved by its examples", () => {
     expect(found({ ...gajakesari, when, examples })).toEqual([]);
   });
 
+  it("covers lords, the owner, parts of the day and Tamil dates", () => {
+    const when = {
+      kind: "all",
+      of: [
+        { kind: "inHouse", body: { lordOf: 1 }, from: "birthMoon", houses: [2] },
+        { kind: "starCount", oneOf: [27, 1] },
+        { kind: "dayPart", oneOf: [1, 8] },
+        { kind: "tamilDate", month: 1, days: [1, 2] },
+      ],
+    };
+    // Mesham rises, so the planet is Mars. No other is needed.
+    const at = (mars: number, star: number, dayPart: number, date: object, holds: boolean) => ({
+      holds,
+      longitudes: { lagnam: 5, mars },
+      limbs: { nakshatra: star },
+      owner: { nakshatra: 10, moonSign: 4 },
+      dayPart,
+      tamilDate: date,
+    });
+    const examples = [
+      at(4 * SIGN_MAS, 9, 1, { month: 1, day: 1 }, true),
+      at(5 * SIGN_MAS, 11, 0, { month: 1, day: 3 }, false),
+    ];
+    expect(found({ ...gajakesari, when, examples })).toEqual([]);
+    const [first, second] = examples;
+    const { owner: _, dayPart: __, ...less } = first ?? {};
+    expect(found({ ...gajakesari, when, examples: [first, second, less] })).toEqual([
+      "examples[2]: gives no value for owner.moonSign",
+      "examples[2]: gives no value for owner.nakshatra",
+      "examples[2]: gives no value for dayPart",
+    ]);
+  });
+
+  it("finds the end of a month's last day on the first of the next month", () => {
+    const when = { kind: "tamilDate", month: 12, days: [29, 30, 31, 32] };
+    const on = (month: number, day: number, holds: boolean) => ({
+      holds,
+      longitudes: {},
+      tamilDate: { month, day },
+    });
+    const examples = [on(12, 29, true), on(1, 1, false)];
+    expect(found({ ...gajakesari, when, examples })).toEqual([]);
+  });
+
   it("reads limbs and the Lagnam within their ranges", () => {
     const example = { holds: true, longitudes: { moon: -1, lagnam: 0.5 }, limbs: { tithi: 31 } };
     expect(problems({ ...gajakesari, examples: [example] })).toEqual([

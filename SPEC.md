@@ -272,7 +272,7 @@ Asteroid shows strengths. It does not show negative findings.
 
 ## 16. Languages
 
-- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. The one exception is the button that switches the language, which names the other one in its own script.
+- **L10N-001 [v1]** The interface has two modes, Tamil and English. Neither mixes in the other. There are two exceptions: the button that switches the language names the other one in its own script, and a place without a recorded Tamil name keeps its English name. Asteroid never makes up a Tamil spelling.
 - **L10N-002 [v1]** A missing translation fails the build.
 - **L10N-003 [v1]** Every astrological term has one approved Tamil form and one approved English form, kept in one glossary.
 
@@ -293,7 +293,7 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | NASA JPL DE440 | Planet positions | [Free to use](https://naif.jpl.nasa.gov/naif/rules.html), no fee |
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
-| Wikidata | Well-known people and organisations | CC0 |
+| Wikidata | Well-known people, Tamil names of places in India | CC0 |
 | Anek Tamil | Font | SIL Open Font License 1.1 |
 | Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 

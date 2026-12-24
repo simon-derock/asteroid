@@ -1,7 +1,22 @@
 import type { Body } from "../ephemeris/sky.ts";
 import type { House, Mas, Sign } from "../units/angle.ts";
-import { type Condition, type Dignity, type Leaf, partsOf } from "./condition.ts";
-import { aspectsUsed, distanceFromSun, housesOwned, leafTest } from "./facts.ts";
+import {
+  type Condition,
+  type Dignity,
+  type Leaf,
+  lordsIn,
+  type PlainLeaf,
+  partsOf,
+} from "./condition.ts";
+import {
+  aspectsUsed,
+  distanceFromSun,
+  housesOwned,
+  isPlain,
+  leafTest,
+  lordOfHouse,
+  withPlanets,
+} from "./facts.ts";
 import { factAt, type Moment } from "./moment.ts";
 import { dignitiesIn, signAfter, sunLimitOf } from "./tables.ts";
 
@@ -38,11 +53,21 @@ export type Values =
       readonly backward: boolean;
     }
   /** 0 when the limb has no value, such as a weekday where the Sun does not rise. */
-  | { readonly kind: "panchangam"; readonly value: number };
+  | { readonly kind: "panchangam"; readonly value: number }
+  | { readonly kind: "starCount"; readonly count: number }
+  /** 0 between sunset and sunrise. */
+  | { readonly kind: "dayPart"; readonly part: number }
+  /** 0 in the other months. */
+  | { readonly kind: "tamilDate"; readonly day: number };
+
+type TracedCondition = Exclude<Condition, Leaf> | PlainLeaf;
 
 /** One condition, its result, the values used, and the same for every condition inside it. */
 export interface Trace {
-  readonly condition: Condition;
+  /** With the planet in the place of every lord, so it says what was really looked at. */
+  readonly condition: TracedCondition;
+  /** The planets that stand for lords here, when the rule named any. */
+  readonly lords?: readonly { readonly house: House; readonly planet: Body }[];
   readonly holds: boolean;
   readonly values: Values;
   readonly of: readonly Trace[];
@@ -61,14 +86,24 @@ export function evaluate(condition: Condition, moment: Moment): Trace {
       const holds = condition.kind === "not" ? holding === 0 : holding >= needed;
       return { condition, holds, values: { kind: "parts", holding, needed }, of };
     }
-    default: {
-      const test = leafTest(condition);
-      const facts = test.facts.map((fact) => factAt(fact, moment));
-      const value = test.valueOf(facts);
-      const holds = test.accepts[value] === true;
-      return { condition, holds, values: valuesOf(condition, facts, value, moment), of: [] };
-    }
+    default:
+      return judgeLeaf(condition, moment);
   }
+}
+
+function judgeLeaf(asked: Leaf, moment: Moment): Trace {
+  if (isPlain(asked)) return judgePlain(asked, moment);
+  const lagnam = moment.signIn("D1", moment.longitude("lagnam"));
+  const lords = lordsIn(asked).map((house) => ({ house, planet: lordOfHouse(house, lagnam) }));
+  return { ...judgePlain(withPlanets(asked, lagnam), moment), lords };
+}
+
+function judgePlain(condition: PlainLeaf, moment: Moment): Trace {
+  const test = leafTest(condition);
+  const facts = test.facts.map((fact) => factAt(fact, moment));
+  const value = test.valueOf(facts);
+  const holds = test.accepts[value] === true;
+  return { condition, holds, values: valuesOf(condition, facts, value, moment), of: [] };
 }
 
 function neededParts(condition: Exclude<Condition, Leaf>): number {
@@ -85,7 +120,12 @@ function neededParts(condition: Exclude<Condition, Leaf>): number {
 }
 
 /** `value` is the number the leaf was judged by, and `facts` is what it was made from. */
-function valuesOf(leaf: Leaf, facts: readonly number[], value: number, moment: Moment): Values {
+function valuesOf(
+  leaf: PlainLeaf,
+  facts: readonly number[],
+  value: number,
+  moment: Moment,
+): Values {
   const signs = facts as readonly Sign[];
   const [one, two] = signs as readonly [Sign, Sign];
   switch (leaf.kind) {
@@ -129,6 +169,12 @@ function valuesOf(leaf: Leaf, facts: readonly number[], value: number, moment: M
       };
     }
     case "panchangam":
-      return { kind: "panchangam", value: one };
+      return { kind: "panchangam", value };
+    case "starCount":
+      return { kind: "starCount", count: value };
+    case "dayPart":
+      return { kind: "dayPart", part: value };
+    case "tamilDate":
+      return { kind: "tamilDate", day: value };
   }
 }

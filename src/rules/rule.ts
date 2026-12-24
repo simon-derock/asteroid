@@ -1,5 +1,6 @@
-import { type Condition, LIMB_VALUES, LIMBS, POINTS } from "./condition.ts";
-import type { Arrangement } from "./moment.ts";
+import { type Condition, LIMB_VALUES, LIMBS, LONGEST_MONTH, POINTS } from "./condition.ts";
+import type { Arrangement, MonthDay } from "./moment.ts";
+import type { Owner } from "./owner.ts";
 import { join, type Parsed, Reader, readCondition } from "./parse.ts";
 
 // A rule is data (RULE-001): a condition, where it comes from, and examples that prove it.
@@ -56,6 +57,7 @@ export interface Example extends Arrangement {
 const ID = /^[a-z0-9]+(?:[.-][a-z0-9]+)+$/;
 /** Allowed while a rule is a draft, never once it is approved. */
 const UNSETTLED_VERSE = /^(?:unknown|to be confirmed)$/i;
+const EXAMPLE_KEYS = ["limbs", "backward", "owner", "dayPart", "tamilDate"];
 const RULE_KEYS = ["id", "name", "source", "variant", "effect", "status", "when", "examples"];
 
 export function parseRule(data: unknown): Parsed<Rule> {
@@ -189,7 +191,7 @@ function readTexts<Key extends string, Extra extends string = never>(
 }
 
 function readExample(reader: Reader, data: unknown, path: string): Example | undefined {
-  const fields = reader.record(data, path, ["holds", "longitudes"], ["limbs", "backward"]);
+  const fields = reader.record(data, path, ["holds", "longitudes"], EXAMPLE_KEYS);
   if (fields === undefined) return undefined;
   const { holds } = fields;
   if (typeof holds !== "boolean") reader.reject(join(path, "holds"), "expected true or false");
@@ -213,13 +215,44 @@ function readExample(reader: Reader, data: unknown, path: string): Example | und
       : reader.list(fields.backward, join(path, "backward"), (item, where) =>
           reader.body(item, where),
         );
+  const owner = fields.owner === undefined ? undefined : readOwner(reader, fields.owner, path);
+  const dayPart =
+    fields.dayPart === undefined
+      ? undefined
+      : reader.whole(fields.dayPart, join(path, "dayPart"), 0, 8);
+  const tamilDate =
+    fields.tamilDate === undefined
+      ? undefined
+      : readDate(reader, fields.tamilDate, join(path, "tamilDate"));
   if (typeof holds !== "boolean" || longitudes === undefined) return undefined;
   return {
     holds,
     longitudes,
     ...(limbs === undefined ? {} : { limbs }),
     ...(backward === undefined ? {} : { backward }),
+    ...(owner === undefined ? {} : { owner }),
+    ...(dayPart === undefined ? {} : { dayPart }),
+    ...(tamilDate === undefined ? {} : { tamilDate }),
   };
+}
+
+function readOwner(reader: Reader, data: unknown, example: string): Owner | undefined {
+  const last = { nakshatra: 27, moonSign: 12 } as const;
+  return readNumbers(
+    reader,
+    data,
+    join(example, "owner"),
+    ["nakshatra", "moonSign"],
+    (item, where, key) => reader.whole(item, where, 1, last[key]),
+  ) as Owner | undefined;
+}
+
+function readDate(reader: Reader, data: unknown, path: string): MonthDay | undefined {
+  const fields = reader.record(data, path, ["month", "day"]);
+  if (fields === undefined) return undefined;
+  const month = reader.whole(fields.month, join(path, "month"), 1, 12);
+  const day = reader.whole(fields.day, join(path, "day"), 1, LONGEST_MONTH);
+  return month && day ? { month, day } : undefined;
 }
 
 /** Reads the keys that are present. The rest stay out of the result. */
