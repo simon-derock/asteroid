@@ -174,6 +174,11 @@ describe("near misses in the order they are offered", () => {
       real.search,
     );
     expect(asked.length).toBeGreaterThan(0);
-    expect(asked.filter((at) => !covers(either, utcMs(at)))).toEqual([]);
+    // Months that are needed anyway are worked out in whole blocks of 16 days and then kept.
+    const block = 16 * 86_400_000;
+    const nearby = windowsOf(
+      either.map(({ start, end }) => interval(utcMs(start - block), utcMs(end + block))),
+    );
+    expect(asked.filter((at) => !covers(nearby, utcMs(at)))).toEqual([]);
   });
 });

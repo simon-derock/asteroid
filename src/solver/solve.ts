@@ -1,5 +1,6 @@
 import type { Body } from "../ephemeris/sky.ts";
 import {
+  type Chart,
   type Condition,
   type Fact,
   type LeafTest,
@@ -8,7 +9,7 @@ import {
   needsPlace,
 } from "../rules/index.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
-import { readAll, readerOf, type SearchSources } from "./readers.ts";
+import { lagnamReader, readAll, readerOf, type SearchSources } from "./readers.ts";
 import { append, atLeast, complement, NO_WINDOWS, union, type Windows } from "./windows.ts";
 
 /** The parts of `within` in which the condition holds, with exact edges (SOLVE-001, SOLVE-004). */
@@ -62,7 +63,15 @@ function windowsWithEnough(
 
 /** Moves through all facts of one leaf at once and asks again whenever any of them changes. */
 export function windowsOfTest(test: LeafTest, within: Windows, sources: SearchSources): Windows {
-  const readers = test.facts.map((fact) => readerOf(fact, sources));
+  const [only] = test.facts;
+  if (test.facts.length === 1 && only?.kind === "sign" && only.body === "lagnam") {
+    const accepts = Array.from(
+      { length: 13 },
+      (_, sign) => sign > 0 && test.accepts[test.valueOf([sign])] === true,
+    );
+    return windowsOfLagnam(only.chart, accepts, within, sources);
+  }
+  const readers = test.facts.map((fact) => readerOf(fact, sources, within));
   const values = readers.map(() => 0);
   const found: Interval[] = [];
   for (const { start, end } of within) {
@@ -70,6 +79,27 @@ export function windowsOfTest(test: LeafTest, within: Windows, sources: SearchSo
     while (at < end) {
       const next = readAll(readers, values, at, end);
       if (test.accepts[test.valueOf(values)] === true) append(found, at as UtcMs, next as UtcMs);
+      at = next;
+    }
+  }
+  return found as readonly Interval[] as Windows;
+}
+
+/** With the signs reduced to yes and no, only the borders between the two have to be found. */
+function windowsOfLagnam(
+  chart: Chart,
+  accepts: readonly boolean[],
+  within: Windows,
+  sources: SearchSources,
+): Windows {
+  const reader = lagnamReader(chart, sources, within, accepts);
+  const found: Interval[] = [];
+  for (const { start, end } of within) {
+    let at: number = start;
+    while (at < end) {
+      reader.seek(at, end);
+      const next = Math.min(reader.until, end);
+      if (reader.value === 1) append(found, at as UtcMs, next as UtcMs);
       at = next;
     }
   }

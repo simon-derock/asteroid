@@ -1,3 +1,4 @@
+import type { Body } from "../ephemeris/sky.ts";
 import type { Chart, Fact, Point } from "../rules/index.ts";
 import { arcFrom, FULL_CIRCLE_MAS, type Mas, wrapMas } from "../units/angle.ts";
 import type { UtcMs } from "../units/instant.ts";
@@ -32,9 +33,29 @@ export function countVisits(
   sources: SearchSources,
 ): number[] {
   const round = ROUND_DAYS[point];
-  return round === undefined
+  return round === undefined || isWorthReading(point, chart, round, within, sources)
     ? countByReading({ kind: "sign", body: point, chart }, within, sources)
     : countByRounds(point, round, sources.index.division(chart), within, sources);
+}
+
+/**
+ * Two positions for each window cost little when the windows are few. When there are many, it is
+ * better to have the stays in the index, where the next question finds them without a look.
+ */
+function isWorthReading(
+  point: Point,
+  chart: Chart,
+  round: number,
+  within: Windows,
+  { index }: SearchSources,
+): boolean {
+  const [first] = within;
+  const last = within[within.length - 1];
+  if (point === "lagnam" || !first || !last || within.length < 8) return false;
+  if (index.isFilled({ kind: "sign", body: point, chart }, first.start, last.end)) return true;
+  // About eight looks find one of the 120 changes in a round. Four questions share the cost.
+  const days = ((last.end - first.start) * index.pace) / DAY;
+  return 2 * within.length * 4 >= (days / Math.abs(round)) * 120 * 8;
 }
 
 /** The slow twin of `countByRounds`, and the only way for planets that turn back. */
@@ -61,10 +82,11 @@ function countByRounds(
   { index, lagnamAt }: SearchSources,
 ): number[] {
   if (point === "lagnam" && lagnamAt === undefined) throw new Error("the Lagnam needs a place");
+  const kept = point === "lagnam" && lagnamAt ? index.lagnam(lagnamAt) : undefined;
   const longitudeAt = (at: number): Mas =>
-    point === "lagnam"
-      ? (lagnamAt as (at: UtcMs) => Mas)(at as UtcMs)
-      : wrapMas(index.sky.exactSiderealLongitude(point, at as UtcMs));
+    kept !== undefined
+      ? kept.longitudeAt(at)
+      : wrapMas(index.sky.exactSiderealLongitude(point as Body, at as UtcMs));
   const { values } = division;
   const parts = values.length;
   const direction = Math.sign(roundDays);

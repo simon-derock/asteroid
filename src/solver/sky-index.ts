@@ -2,6 +2,7 @@ import type { Body, Sky } from "../ephemeris/sky.ts";
 import { type Chart, driftAt, PROBE, type SignIn, sunBandOf, sunLimitOf } from "../rules/index.ts";
 import { FULL_CIRCLE_MAS, type Mas, SIGN_MAS, wrapMas } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
+import { LagnamIndex } from "./lagnam-index.ts";
 import { type Division, divisionOf, flipsBetween, type Stays, staysBetween } from "./stays.ts";
 
 /** A fact that is the same everywhere on Earth and depends on positions alone. */
@@ -11,7 +12,7 @@ export type SkyFact =
 
 const DAY = 86_400_000;
 /** Steps in one block. Filling a block takes a millisecond or two for any body and chart. */
-const BLOCK_STEPS = 64;
+const BLOCK_STEPS = 32;
 
 /**
  * Days in which a body turns at most once and moves less than half a circle.
@@ -48,6 +49,7 @@ export class SkyIndex {
   /** See `driftAt`. */
   readonly probe: number;
   private readonly charts = new Map<Chart, Division>();
+  private readonly places = new WeakMap<(at: UtcMs) => Mas, LagnamIndex>();
   private readonly tracks = new Map<string, Track>();
 
   /** Tests speed the sky up, so that they can check every single instant. */
@@ -83,6 +85,27 @@ export class SkyIndex {
         yield;
       }
     }
+  }
+
+  /** What is known about the Lagnam of one place. The same function always finds the same one. */
+  lagnam(lagnamAt: (at: UtcMs) => Mas): LagnamIndex {
+    let known = this.places.get(lagnamAt);
+    if (known === undefined) {
+      known = new LagnamIndex(lagnamAt, this.sky.range, this.pace);
+      this.places.set(lagnamAt, known);
+    }
+    return known;
+  }
+
+  /** Whether every stay of a fact between two instants has been worked out already. */
+  isFilled(fact: SkyFact, start: number, end: number): boolean {
+    const { step, blocks } = this.trackOf(fact);
+    const { range } = this.sky;
+    const length = step * BLOCK_STEPS;
+    for (let at = start; at < end; at += length) {
+      if (blocks[Math.floor((at - range.start) / length)] === undefined) return false;
+    }
+    return blocks[Math.floor((end - 1 - range.start) / length)] !== undefined;
   }
 
   /** Where the signs of a chart begin and end. */

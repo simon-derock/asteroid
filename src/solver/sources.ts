@@ -34,13 +34,13 @@ export function openIndex(sky: Sky): SkyIndex {
 }
 
 /**
- * Joins the index with a place. It costs nothing, so a new place needs only a new call.
+ * Joins the index with a place. It costs little, so a new place needs only a new call.
  * `owner` is the Moon at a person's birth: see `ownerFromMoon` and `ownerFromNakshatra`.
  * Without a place, or inside the polar circles, there is no `lagnamAt`. Ask `missingInputs` first.
  */
 export function sourcesAt(index: SkyIndex, here?: Here, owner?: Owner): Sources {
   const { sky, signIn } = index;
-  const rising = here && risingAt(sky, here.place);
+  const rising = here && risingAt(index, here.place);
   return {
     index,
     sky,
@@ -57,7 +57,30 @@ export function sourcesAt(index: SkyIndex, here?: Here, owner?: Owner): Sources 
   };
 }
 
-function risingAt(sky: Sky, place: Place): ((at: UtcMs) => Mas) | undefined {
+/** So many places keep what is known about their Lagnam. The one used longest ago goes first. */
+const PLACES_KEPT = 4;
+const places = new WeakMap<SkyIndex, Map<string, Rising>>();
+type Rising = ((at: UtcMs) => Mas) | undefined;
+
+/** The same function for the same place, because the index keeps the Lagnam's windows by it. */
+function risingAt(index: SkyIndex, place: Place): Rising {
+  let known = places.get(index);
+  if (known === undefined) {
+    known = new Map();
+    places.set(index, known);
+  }
+  const key = `${place.latitude} ${place.longitude}`;
+  const rising = known.has(key) ? known.get(key) : lagnamOf(index.sky, place);
+  known.delete(key);
+  known.set(key, rising);
+  for (const oldest of known.keys()) {
+    if (known.size <= PLACES_KEPT) break;
+    known.delete(oldest);
+  }
+  return rising;
+}
+
+function lagnamOf(sky: Sky, place: Place): Rising {
   // The polar circles move by a few hundredths of a degree in 200 years, so look at both ends.
   const ends = [sky.range.start, utcMs(sky.range.end - 1)];
   if (ends.some((at) => lagnamAt(sky, place, at).kind === "polar")) return undefined;
