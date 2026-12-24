@@ -16,7 +16,10 @@ const link = (name: Extract<Sense, { is: "link" }>["link"], side: "pre" | "post"
 const LINKS: WordList = [
   [link("in", "pre"), "in, into, inside, at, on, during, enters, enter, entering"],
   [link("from", "pre"), "from, since, starting from, starting"],
-  [link("from", "post"), "முதல், இருந்து, இலிருந்து, ஆரம்பித்து, தொடங்கி ~ irundhu, mudhal"],
+  [
+    link("from", "post"),
+    "onwards, onward, on wards, முதல், இருந்து, இலிருந்து, ஆரம்பித்து, தொடங்கி ~ irundhu, mudhal",
+  ],
   [link("to", "pre"), "to, through"],
   [
     link("until", "pre"),

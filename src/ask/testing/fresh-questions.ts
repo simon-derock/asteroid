@@ -50,7 +50,7 @@ export const FRESH: readonly Question[] = [
   ],
   [
     "shop opening from 10 am onwards on 5 February",
-    { opening: true, dates: "2027-02-05 2027-02-05", hours: "10:00 00:00", not: ["onwards"] },
+    { opening: true, dates: "2027-02-05 2027-02-05", hours: "10:00 00:00" },
   ],
   ["open my office before March 15", { opening: true, dates: "2026-12-24 2027-03-14" }],
   ["shop opening on the 25th", { opening: true, dates: "2026-12-25 2026-12-25" }],

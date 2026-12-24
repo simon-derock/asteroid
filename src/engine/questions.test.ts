@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AskView, Board } from "../present/contract.ts";
 import { createEngine } from "./index.ts";
-import { CHENNAI, REAL_DATA } from "./testing/real-data.ts";
+import { CHENNAI, LONGYEARBYEN, REAL_DATA } from "./testing/real-data.ts";
 
 const engine = createEngine(REAL_DATA);
 const CURRENT: Board = {
@@ -33,6 +33,30 @@ describe("ask", () => {
   it("takes the start of a Tamil month from the sky (PAN-004)", async () => {
     const board = boardOf(await engine.ask("தை மாதம் குரு கடகத்தில்", CURRENT));
     expect(board).toMatchObject({ from: "2027-01-15", to: "2027-02-12" });
+  });
+
+  it("reads Tamil months up to both ends of the years that can be calculated", async () => {
+    await engine.setLanguage("en");
+    const range = async (text: string) => {
+      const { from, to } = boardOf(await engine.ask(text, CURRENT));
+      return `${from} ${to}`;
+    };
+    const kept = `${CURRENT.from} ${CURRENT.to}`;
+    expect(await range("Jupiter in Cancer, Aadi 1900")).toMatch(/^1900-07-1\d 1900-08-1\d$/);
+    expect(await range("Jupiter in Cancer, Karthigai month 2099")).toMatch(
+      /^2099-11-1\d 2099-12-1\d$/,
+    );
+    expect(await range("Jupiter in Cancer, Aadi 1899")).toBe(kept);
+    expect(await range("Jupiter in Cancer, Aadi 2100")).toBe(kept);
+  });
+
+  it("gives a Tamil month back where the Sun does not rise when it begins", async () => {
+    const view = await engine.ask("Thai month, Jupiter in Cancer", {
+      ...CURRENT,
+      place: LONGYEARBYEN,
+    });
+    expect(boardOf(view).from).toBe(CURRENT.from);
+    expect(view.notUnderstood.length).toBeGreaterThan(0);
   });
 
   it("gives a board that the search takes as it is", async () => {

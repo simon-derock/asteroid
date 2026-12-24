@@ -81,7 +81,7 @@ function rangeAt(line: Line, at: number): HoursFound | undefined {
   const lead = between || line.link(at, "from", "pre") || line.link(at, "in", "pre");
   const first = clockAt(line, lead ? line.after(at) : at);
   if (!first) return undefined;
-  const joint = jointAfter(line, first, between);
+  const joint = jointAfter(line, first, between) ?? bothAnd(line, first);
   const last = joint && clockAt(line, joint.next);
   if (!joint || !last) return undefined;
   if (!first.sure && !last.sure && looksLikeHouses(line, first, last)) return undefined;
@@ -101,6 +101,14 @@ function jointAfter(line: Line, first: ClockRead, between: boolean) {
     (between && line.link(next, "and"));
   if (joins) return { used: [next], next: line.after(next) };
   return line.ends(first.end, "from") ? { used: [], next } : undefined;
+}
+
+/** "9 மணிக்கும் 11 மணிக்கும் இடையில்": each end has its own "and", and "between" stands last. */
+function bothAnd(line: Line, first: ClockRead) {
+  const next = line.after(first.end);
+  const last = line.ends(first.end, "and") ? clockAt(line, next) : undefined;
+  if (!last || !line.ends(last.end, "and")) return undefined;
+  return line.link(line.after(last.end), "between", "post") ? { used: [], next } : undefined;
 }
 
 /** "Houses 5 to 9" and "5ஆம் வீடு முதல்" are places in the chart. */
@@ -147,13 +155,14 @@ function openEndedAt(line: Line, at: number): HoursFound | undefined {
     line.link(next, "from", "post") ||
     line.ends(clock.end, "from");
   if (!isBefore && !isAfter) return undefined;
-  const trailing =
-    !lead &&
-    (line.link(next, "before", "post") ||
+  // "From 9 am onwards" says it twice.
+  const trailing = lead
+    ? after && line.link(next, "from", "post")
+    : line.link(next, "before", "post") ||
       line.link(next, "until", "post") ||
       line.link(next, "within", "post") ||
       line.link(next, "after", "post") ||
-      line.link(next, "from", "post"));
+      line.link(next, "from", "post");
   return {
     used: [...(lead ? [at] : []), ...clock.used, ...(trailing ? [next] : [])],
     readings: clock.times.map((time) =>
