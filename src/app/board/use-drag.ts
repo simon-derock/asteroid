@@ -1,9 +1,14 @@
 import { type PointerEvent as ReactPointerEvent, useEffect, useRef } from "react";
 import type { BoardChart, SignNumber } from "../../present/contract.ts";
+import { STILL } from "../parts/media.ts";
 import type { Held } from "../state/arrangement.ts";
 
 /** Movement in pixels that turns a tap into a drag. */
 const SLOP = 7;
+/** The width of a tile in the hand. It is small, so the square below it can be seen. */
+const HAND = 36;
+/** The most that a tile leans into its movement, in degrees. */
+const LEAN = 14;
 
 export interface Square {
   readonly chart: BoardChart;
@@ -13,10 +18,10 @@ export interface Square {
 interface Handlers {
   onLift(held: Held): void;
   /**
-   * `square` is undefined when the piece was let go outside every square.
+   * `place` is undefined when the piece was let go outside every square and the tray.
    * `from` is where the piece was let go.
    */
-  onDrop(held: Held, square: Square | undefined, from: DOMRect): void;
+  onDrop(held: Held, place: Square | "tray" | undefined, from: DOMRect): void;
   /** The piece passes over the tab of another chart. */
   onTab(chart: BoardChart): void;
 }
@@ -48,6 +53,7 @@ export function useDrag(handlers: Handlers) {
     const box = source.getBoundingClientRect();
     let copy: HTMLElement | undefined;
     let over: Element | undefined;
+    let last = event.clientX;
 
     const at = (e: PointerEvent): Element | undefined =>
       document.elementFromPoint(e.clientX, e.clientY) ?? undefined;
@@ -69,16 +75,26 @@ export function useDrag(handlers: Handlers) {
         copy.classList.add("in-hand");
         copy.removeAttribute("data-token");
         copy.setAttribute("aria-hidden", "true");
-        copy.style.left = `${box.left}px`;
-        copy.style.top = `${box.top}px`;
-        copy.style.width = `${box.width}px`;
-        copy.style.height = `${box.height}px`;
+        copy.querySelector(".emblem")?.remove();
+        copy.style.left = `${from.x - HAND / 2}px`;
+        copy.style.top = `${from.y - HAND / 2}px`;
+        copy.style.width = `${HAND}px`;
+        copy.style.height = `${HAND}px`;
         document.body.append(copy);
+        // It shrinks from the size it had into the hand.
+        if (!matchMedia(STILL).matches) {
+          copy.animate([{ scale: box.width / HAND }, { scale: 1 }], { duration: 140 });
+        }
+        source.classList.add("is-away");
         latest.current.onLift(held);
       }
-      copy.style.transform = `translate(${x}px, ${y}px) scale(1.12)`;
+      copy.style.translate = `${x}px ${y}px`;
+      // It leans the way it is pulled, and hangs a little when it rests.
+      const lean = matchMedia(STILL).matches ? 0 : -4 + (e.clientX - last) * 1.2;
+      copy.style.rotate = `${Math.max(-LEAN, Math.min(LEAN, lean))}deg`;
+      last = e.clientX;
       const below = at(e);
-      mark(below?.closest("[data-square]") ?? undefined);
+      mark(below?.closest("[data-square], [data-tray]") ?? undefined);
       const tab = below?.closest<HTMLElement>("[data-tab]")?.dataset.tab;
       if (tab) latest.current.onTab(tab as BoardChart);
     };
@@ -87,12 +103,14 @@ export function useDrag(handlers: Handlers) {
       if (e.pointerId !== id) return;
       if (copy) {
         justDragged.current = true;
-        const square = e.type === "pointerup" ? at(e)?.closest<HTMLElement>("[data-square]") : null;
-        latest.current.onDrop(
-          held,
-          square ? readSquare(square) : undefined,
-          copy.getBoundingClientRect(),
-        );
+        const below = e.type === "pointerup" ? at(e) : undefined;
+        const square = below?.closest<HTMLElement>("[data-square]");
+        const place = below?.closest("[data-tray]")
+          ? "tray"
+          : square
+            ? readSquare(square)
+            : undefined;
+        latest.current.onDrop(held, place, copy.getBoundingClientRect());
       }
       finish();
     };
@@ -100,6 +118,7 @@ export function useDrag(handlers: Handlers) {
     const finish = (): void => {
       mark(undefined);
       copy?.remove();
+      source.classList.remove("is-away");
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);

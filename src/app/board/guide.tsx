@@ -51,10 +51,10 @@ export function Guide({
               key={body}
               type="button"
               className="piece"
-              aria-label={terms.bodies[body].name}
               onClick={() => onLift(body, step.chart)}
             >
-              <Token body={body} wish={wish} size="full" />
+              <span className="unseen">{terms.bodies[body].name}</span>
+              <Token body={body} wish={wish} picture />
             </button>
           ))}
         </div>

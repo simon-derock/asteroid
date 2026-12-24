@@ -96,7 +96,7 @@ const NAKSHATRA_MAS = 48_000_000;
 - Printed like a panchangam: black and red on white paper, and no other colour, tint or shade. In the dark theme it is white and red on black. A test in `src/app/styles` holds every style sheet to this.
 - Red is for headings, the Lagnam, what runs now, and what can be chosen on the board. Red is never the only sign: a number, a word or bold type says the same.
 - One serif typeface in three widths, thin black lines, square corners.
-- Planets are told apart by name.
+- Planets are told apart by name. On the board they are small tiles with a short name, and a square always shows its own name and its number beside them. A screen reader hears the full name.
 
 ## 5. Spec first
 

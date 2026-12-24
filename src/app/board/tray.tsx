@@ -27,7 +27,7 @@ export function Tray({
 
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields, these are pieces
-    <div className="tray" role="group" aria-label={words.board.tray}>
+    <div className="tray" data-tray="" role="group" aria-label={words.board.tray}>
       {PIECES.map((piece) => {
         const placed = arrangement.filter((p) => p.body === piece);
         const only = lockedSign(squares, piece);
@@ -54,8 +54,8 @@ export function Tray({
             key={piece}
             type="button"
             className={className}
+            title={nameOf(piece)}
             data-piece={piece}
-            aria-label={label}
             aria-pressed={held?.piece === piece}
             onClick={(event) => onPick(piece, event)}
             onPointerDown={(event) => {
@@ -63,13 +63,10 @@ export function Tray({
               onPointerDown(event, lift(end ? "ketu" : piece));
             }}
           >
-            <Token body={piece} size="full" />
-            {piece === "rahu" && (
-              <>
-                {" "}
-                <Token body="ketu" size="full" />
-              </>
-            )}
+            {/* The tiles show only the start of a name, so the full words are written beside them. */}
+            <span className="unseen">{label}</span>
+            <Token body={piece} picture />
+            {piece === "rahu" && <Token body="ketu" picture />}
             {only && <Lock />}
           </button>
         );

@@ -133,8 +133,37 @@ test("BOARD-008 dragging a planet to a lit square places it, also from square to
   await expect(page.locator(".in-hand")).toHaveCount(0);
   const second = await drag(token, () => lit(page).last());
   expect(second).not.toBe(first);
-  await expect(square(page, second).locator('[data-token="moon"]')).toBeVisible();
+  const moved = square(page, second).locator('[data-token="moon"]');
+  await expect(moved).toBeVisible();
   await expect(token).toHaveCount(0);
+
+  // Dropped on its empty place in the tray, it is off the board again.
+  await expect(piece(page, "moon")).toHaveClass(/is-placed/);
+  await expect(page.locator(".in-hand")).toHaveCount(0);
+  const [from, back] = [await moved.boundingBox(), await piece(page, "moon").boundingBox()];
+  if (!from || !back) throw new Error("nothing to drag back");
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(back.x + back.width / 2, back.y + back.height / 2, { steps: 8 });
+  await expect(page.locator(".tray")).toHaveClass(/is-over/);
+  await page.mouse.up();
+  await expect(moved).toHaveCount(0);
+  await expect(piece(page, "moon")).toHaveAccessibleName(/not placed/);
+});
+
+test("BOARD-008 many tiles share one square without leaving it", async ({ page }) => {
+  // The Sun, the Moon, Mercury, Venus and Jupiter are all asked for in Kadagam.
+  await open(page, "#/board/1.sua04m.moa04m.mea04m.vea04m.jua04m");
+  const crowded = square(page, "D1-4");
+  await expect(crowded.locator("[data-token]")).toHaveCount(5);
+  const outside = await crowded.evaluate((one) => {
+    const box = one.getBoundingClientRect();
+    return [...one.querySelectorAll("[data-token]")].filter((tile) => {
+      const own = tile.getBoundingClientRect();
+      return own.left < box.left || own.right > box.right || own.bottom > box.bottom + 0.5;
+    }).length;
+  });
+  expect(outside).toBe(0);
 });
 
 test("BOARD-009 the charts stay where they are when a piece is put down", async ({ page }) => {

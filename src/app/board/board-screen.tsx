@@ -35,7 +35,7 @@ import { boardOf, spanFrom } from "../state/look.ts";
 import { useUi } from "../ui.tsx";
 import { AskBox } from "./ask-box.tsx";
 import { DatePage, OpenCourtyard } from "./courtyard.tsx";
-import { fly } from "./fly.ts";
+import { fly, makeRoom } from "./fly.ts";
 import { Guide, heldIn, type Step } from "./guide.tsx";
 import { LookPanel } from "./look-panel.tsx";
 import { Arrow, ResultBar, Results } from "./results.tsx";
@@ -88,6 +88,7 @@ export function BoardScreen({
   const slides = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const flight = useRef<{ from: DOMRect; square: Square; body: string } | undefined>(undefined);
+  const spots = useRef<ReturnType<typeof makeRoom>>(new Map());
   const held = heldIn(step);
 
   const nameOf = (h: Held): string => terms.bodies[h.end ?? h.piece].name;
@@ -95,6 +96,7 @@ export function BoardScreen({
 
   // The piece is drawn in its square first, and then travels there from where it was.
   useLayoutEffect(() => {
+    if (slides.current) spots.current = makeRoom(slides.current, spots.current);
     const { current } = flight;
     flight.current = undefined;
     if (!current) return;
@@ -165,8 +167,11 @@ export function BoardScreen({
   const drag = useDrag({
     onLift: pickUp,
     onTab: show,
-    onDrop: (piece, square, from) => {
-      if (square) setDown(piece, square, from);
+    onDrop: (piece, place, from) => {
+      if (place === "tray") {
+        if (piece.from) setFree(piece);
+        else setStep({ kind: "start" });
+      } else if (place) setDown(piece, place, from);
       else setStep(piece.from ? { kind: "placed", held: piece } : { kind: "held", held: piece });
     },
   });
@@ -215,7 +220,10 @@ export function BoardScreen({
   };
 
   const onSquareDown = (event: PointerEvent<HTMLElement>, chart: BoardChart): void => {
-    const token = (event.target as Element).closest<HTMLElement>("[data-token]")?.dataset.token;
+    // A tile is small for a finger, so a square with only one can be held anywhere.
+    const tiles = event.currentTarget.querySelectorAll<HTMLElement>("[data-token]");
+    const touched = (event.target as Element).closest<HTMLElement>("[data-token]");
+    const token = (touched ?? (tiles.length === 1 ? tiles[0] : undefined))?.dataset.token;
     if (token) drag.start(event, lift(token as Parameters<typeof lift>[0], chart));
   };
 
@@ -244,7 +252,7 @@ export function BoardScreen({
   const face = (chart: BoardChart, sign: SignNumber): SquareFace => {
     const pieces = standingIn(arrangement, chart, sign);
     const tokens = pieces.map(({ body, wish: kind }) => (
-      <Token key={body} body={body} wish={kind} size="short" />
+      <Token key={body} body={body} wish={kind} />
     ));
     const names = pieces.map(({ body }) => terms.bodies[body].name).join(", ");
     const name = signName(sign);

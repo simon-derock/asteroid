@@ -58,7 +58,7 @@ describe("board on screen", () => {
   it("BOARD-004 has one piece in the tray for Rahu and Ketu together", () => {
     const html = tray("en", {});
     expect(html.match(/data-piece=/g)).toHaveLength(9);
-    expect(html).toContain('aria-label="Rahu, Ketu, not placed"');
+    expect(html).toContain("Rahu, Ketu, not placed<");
     expect(html).not.toContain('data-piece="ketu"');
   });
 
@@ -67,7 +67,7 @@ describe("board on screen", () => {
     expect(lockedSign({ saturn: { ...only(12), locked: false } }, "saturn")).toBeUndefined();
     expect(lockedSign({}, "saturn")).toBeUndefined();
     const html = tray("en", { saturn: only(12) });
-    expect(html).toContain('aria-label="Saturn, stays in Meenam for these dates"');
+    expect(html).toContain("Saturn, stays in Meenam for these dates<");
     expect(html.match(/is-locked/g)).toHaveLength(1);
   });
 
