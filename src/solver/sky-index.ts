@@ -1,22 +1,14 @@
 import type { Body, Sky } from "../ephemeris/sky.ts";
-import { type Chart, isClearOfSun, type SignIn, sunLimitOf } from "../rules/index.ts";
+import { type Chart, driftAt, PROBE, type SignIn, sunBandOf, sunLimitOf } from "../rules/index.ts";
 import { FULL_CIRCLE_MAS, type Mas, SIGN_MAS, wrapMas } from "../units/angle.ts";
 import type { Interval, UtcMs } from "../units/instant.ts";
-import {
-  type Division,
-  divisionOf,
-  type Motion,
-  type Stays,
-  shortestArc,
-  staysBetween,
-} from "./stays.ts";
+import { type Division, divisionOf, flipsBetween, type Stays, staysBetween } from "./stays.ts";
 
 /** A fact that is the same everywhere on Earth and depends on positions alone. */
 export type SkyFact =
   | { readonly kind: "sign"; readonly body: Body; readonly chart: Chart }
-  | { readonly kind: "clearOfSun"; readonly body: Body };
+  | { readonly kind: "sunBand" | "backward"; readonly body: Body };
 
-const MINUTE = 60_000;
 const DAY = 86_400_000;
 /** Steps in one block. Filling a block takes a millisecond or two for any body and chart. */
 const BLOCK_STEPS = 64;
@@ -37,9 +29,6 @@ const STEP_DAYS: Readonly<Record<Body, number>> = {
   ketu: 16,
 };
 const NEVER_TURNS: ReadonlySet<Body> = new Set(["sun", "moon", "rahu", "ketu"]);
-/** Long enough to see the drift above rounding, short enough to place a turn within 0.1 s. */
-const PROBE = 10 * MINUTE;
-
 /** Milliarcseconds in one part of each chart. Source: SPEC.md section 3. */
 const PART_MAS: Readonly<Record<Chart, number>> = {
   D1: SIGN_MAS,
@@ -56,11 +45,14 @@ export class SkyIndex {
   readonly signIn: SignIn;
   /** How many times faster than the real sky this one moves. Always 1 outside tests. */
   readonly pace: number;
+  /** See `driftAt`. */
+  readonly probe: number;
   private readonly charts = new Map<Chart, Division>();
   private readonly tracks = new Map<string, Track>();
 
   /** Tests speed the sky up, so that they can check every single instant. */
-  constructor(sky: Sky, signIn: SignIn, pace = 1) {
+  constructor(sky: Sky, signIn: SignIn, pace = 1, probe = Math.max(1, Math.round(PROBE / pace))) {
+    this.probe = probe;
     this.sky = sky;
     this.signIn = signIn;
     this.pace = pace;
@@ -71,13 +63,13 @@ export class SkyIndex {
     const { range } = this.sky;
     if (at < range.start || at >= range.end) throw new RangeError(`outside the sky: ${at}`);
     const track = this.trackOf(fact);
-    const length = track.motion.step * BLOCK_STEPS;
+    const length = track.step * BLOCK_STEPS;
     const number = Math.floor((at - range.start) / length);
     const known = track.blocks[number];
     if (known !== undefined) return known;
     const start = range.start + number * length;
     const end = Math.min(start + length, range.end);
-    const stays = staysBetween(track.motion, track.division, start, end);
+    const stays = track.find(start, end);
     track.blocks[number] = stays;
     return stays;
   }
@@ -115,60 +107,64 @@ export class SkyIndex {
   }
 
   private trackOf(fact: SkyFact): Track {
-    const key = fact.kind === "sign" ? `${fact.body} ${fact.chart}` : `${fact.body} clear`;
+    const key = `${fact.kind} ${fact.body} ${fact.kind === "sign" ? fact.chart : ""}`;
     let track = this.tracks.get(key);
     if (track === undefined) {
-      track = { motion: this.motionOf(fact), division: this.divisionOf(fact), blocks: [] };
+      track = { ...this.pathOf(fact), blocks: [] };
       this.tracks.set(key, track);
     }
     return track;
   }
 
-  private motionOf({ kind, body }: SkyFact): Motion {
-    const { sky, pace } = this;
-    const alone = kind === "sign";
-    const longitudeAt = alone
-      ? (at: number) => sky.exactSiderealLongitude(body, at as UtcMs)
-      : (at: number) =>
-          sky.exactSiderealLongitude(body, at as UtcMs) -
-          sky.exactSiderealLongitude("sun", at as UtcMs);
-    const days = alone ? STEP_DAYS[body] : Math.min(STEP_DAYS[body], STEP_DAYS.sun);
-    const step = Math.max(1, Math.round((days * DAY) / pace));
-    if (NEVER_TURNS.has(body)) return { longitudeAt, step };
-    const probe = Math.max(1, Math.round(PROBE / pace));
-    return { longitudeAt, step, driftAt: driftOf(longitudeAt, probe, sky.range) };
+  private pathOf(fact: SkyFact): Omit<Track, "blocks"> {
+    const { sky, probe } = this;
+    const { kind, body } = fact;
+    const step = this.stepOf(body);
+    const turns = !NEVER_TURNS.has(body);
+    const bodyDrift = (at: number): number => driftAt(sky, body, at, probe);
+    if (kind === "backward") {
+      const isBackward = (at: number): number => (bodyDrift(at) < 0 ? 1 : 0);
+      return { step, find: (start, end) => flipsBetween(isBackward, step, start, end) };
+    }
+    if (kind === "sign") {
+      const longitudeAt = (at: number) => sky.exactSiderealLongitude(body, at as UtcMs);
+      const motion = { longitudeAt, step, ...(turns ? { driftAt: bodyDrift } : {}) };
+      const division = this.division(fact.chart);
+      return { step, find: (start, end) => staysBetween(motion, division, start, end) };
+    }
+    const near = Math.min(step, this.stepOf("sun"));
+    const longitudeAt = (at: number) =>
+      sky.exactSiderealLongitude(body, at as UtcMs) -
+      sky.exactSiderealLongitude("sun", at as UtcMs);
+    const gapDrift = (at: number) => bodyDrift(at) - driftAt(sky, "sun", at, probe);
+    const motion = { longitudeAt, step: near, ...(turns ? { driftAt: gapDrift } : {}) };
+    const division = sunDivision(body);
+    return { step: near, find: (start, end) => staysBetween(motion, division, start, end) };
   }
 
-  private divisionOf(fact: SkyFact): Division {
-    if (fact.kind === "sign") return this.division(fact.chart);
-    const limit = sunLimitOf(fact.body) ?? 0;
-    // The far border is one past the last clear milliarcsecond, since the limit itself is clear.
-    const borders = [wrapMas(limit), wrapMas(FULL_CIRCLE_MAS - limit + 1)];
-    return divisionOf(borders, (start) => (isClearOfSun(fact.body, start) ? 1 : 0));
+  private stepOf(body: Body): number {
+    return Math.max(1, Math.round((STEP_DAYS[body] * DAY) / this.pace));
   }
 }
 
 interface Track {
-  readonly motion: Motion;
-  readonly division: Division;
+  readonly step: number;
+  readonly find: (start: number, end: number) => Stays;
   readonly blocks: (Stays | undefined)[];
+}
+
+/** The parts of the circle, counted from the Sun, that `sunBandOf` tells apart. */
+function sunDivision(body: Body): Division {
+  const { forward, backward } = sunLimitOf(body) ?? { forward: 0, backward: 0 };
+  // A far border is one past the last clear milliarcsecond, since the limit itself is clear.
+  const farForward = FULL_CIRCLE_MAS - forward + 1;
+  const farBackward = FULL_CIRCLE_MAS - backward + 1;
+  const borders = [...new Set([backward, forward, farForward, farBackward])].map(wrapMas);
+  return divisionOf(borders, (start) => sunBandOf(body, start));
 }
 
 export function chartDivision(signIn: SignIn, chart: Chart): Division {
   const part = PART_MAS[chart];
   const borders = Array.from({ length: FULL_CIRCLE_MAS / part }, (_, i) => (i * part) as Mas);
   return divisionOf(borders, (start) => signIn(chart, start));
-}
-
-/** Which way a longitude moves: only the sign of the result means anything. */
-function driftOf(
-  longitudeAt: (at: number) => number,
-  probe: number,
-  range: Interval,
-): (at: number) => number {
-  return (at) => {
-    const before = Math.max(at - probe, range.start);
-    const after = Math.min(at + probe, range.end - 1);
-    return shortestArc(longitudeAt(before), longitudeAt(after));
-  };
 }

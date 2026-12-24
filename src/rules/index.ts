@@ -21,18 +21,20 @@ export { checkExamples } from "./examples.ts";
 export {
   type Fact,
   factNeedsPlace,
-  isClearOfSun,
   type LeafTest,
   leafTest,
   needsPlace,
+  sunBandOf,
 } from "./facts.ts";
 export {
   type Arrangement,
+  driftAt,
   factAt,
   type Moment,
   type MomentSources,
   momentAt,
   momentOf,
+  PROBE,
   type SignIn,
 } from "./moment.ts";
 export { type Parsed, type Problem, parseCondition } from "./parse.ts";

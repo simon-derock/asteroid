@@ -17,8 +17,8 @@ export const STRETCH = 2000;
  * Only for searches: squares count rounds by the true pace.
  */
 export function inShortSteps({ search }: Sources): SearchSources {
-  const { sky, signIn } = search.index;
-  return { ...search, index: new SkyIndex(sky, signIn, PACE * 16) };
+  const { sky, signIn, probe } = search.index;
+  return { ...search, index: new SkyIndex(sky, signIn, PACE * 16, probe) };
 }
 
 export interface Stretch {

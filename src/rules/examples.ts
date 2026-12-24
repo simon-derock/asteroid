@@ -53,7 +53,8 @@ function justBefore(example: Example, fact: Fact): readonly Example[] {
   const { longitudes, limbs } = example;
   switch (fact.kind) {
     case "sign":
-    case "clearOfSun":
+    case "backward":
+    case "sunBand":
       return pointsIn(fact).flatMap((point) => {
         const longitude = longitudes[point];
         if (longitude === undefined) return [];
@@ -81,5 +82,5 @@ function missingFrom(example: Example, condition: Condition): readonly string[] 
 
 function pointsIn(fact: Fact): readonly Point[] {
   if (fact.kind === "sign") return [fact.body];
-  return fact.kind === "clearOfSun" ? [fact.body, "sun"] : [];
+  return fact.kind === "sunBand" ? [fact.body, "sun"] : [];
 }

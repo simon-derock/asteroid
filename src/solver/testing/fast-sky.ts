@@ -32,13 +32,14 @@ export interface Sources {
 export function sourcesFor(sky: Sky, pace = 1, latitude = 13, east = 80): Sources {
   const day = DAY / pace;
   const lagnam = lagnamAt(sky, latitude, east);
+  const index = new SkyIndex(sky, signIn, pace);
   return {
     search: {
-      index: new SkyIndex(sky, signIn, pace),
+      index,
       limbStays: limbStays(sky, day),
       lagnamAt: lagnam,
     },
-    moment: { sky, signIn, limbAt: limbAt(sky, day), lagnamAt: lagnam },
+    moment: { sky, signIn, limbAt: limbAt(sky, day), lagnamAt: lagnam, probe: index.probe },
   };
 }
 
@@ -52,11 +53,13 @@ export function everyMoment(sources: MomentSources, range: Interval): readonly M
     const live = momentAt(sources, at as UtcMs);
     const longitudes = new Map(POINTS.map((point) => [point, live.longitude(point)]));
     const ahead = new Map(BODIES.map((body) => [body, live.aheadOfSun(body)]));
+    const backward = new Set(BODIES.filter((body) => live.isBackward(body)));
     const limbs = new Map(LIMBS.map((limb) => [limb, live.limb(limb)]));
     moments.push({
       signIn: sources.signIn,
       longitude: (point) => longitudes.get(point) as Mas,
       aheadOfSun: (body) => ahead.get(body) as Mas,
+      isBackward: (body) => backward.has(body),
       limb: (limb) => limbs.get(limb),
     });
   }
