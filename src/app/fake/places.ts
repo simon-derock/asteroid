@@ -66,3 +66,10 @@ export function fakePlaces(text: string, language: Language): readonly PlaceChoi
 export function pick(both: Both, language: Language): string {
   return both[language === "ta" ? 0 : 1];
 }
+
+/** Whether this is a complete name of the town, in either language. */
+export function isWholeName(name: string, id: string): boolean {
+  const [names] = TOWNS[Number(id.replace("invented-", ""))] ?? [];
+  const wanted = name.trim().toLocaleLowerCase();
+  return names?.some((written) => written.toLocaleLowerCase() === wanted) ?? false;
+}

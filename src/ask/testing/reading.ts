@@ -8,7 +8,7 @@ import { ask, CONTEXT, CURRENT } from "./world.ts";
 //   pieces  "jupiter:h1 venus:h11"   houses from the Lagnam; "moon:Mesham"  a sign
 //           "jupiter:h7<moon"        the 7th from the Moon; "@D9" after the piece  another chart
 //           "~venus:h11" prefer, "!saturn:h8" not, "h1/5/9" any of these, " or " between lists
-//   dates   "2027-01-01 2027-12-31"; hours "09:00 17:00", with " or " between two
+//   dates   "2027-01-01 2027-12-31"; hours "09:00 17:00"
 //   not     words that must come back as not understood, in order
 //   ask     what the user must be asked to choose
 //

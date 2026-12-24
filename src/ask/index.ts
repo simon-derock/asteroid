@@ -3,13 +3,13 @@
 // returned word for word, and what can be read in two ways is returned as a question.
 
 export { type Ask, type AskContext, createAsk, LONGEST_QUESTION } from "./ask.ts";
+export { askView } from "./ask-view.ts";
 export { MOST_BOARDS, type Together, type Wanted, type Where } from "./boards.ts";
-export type { FindPlaces } from "./items.ts";
 export type { Names, Spellings } from "./names.ts";
+export { type FindPlaces, type PlaceMatch, placeFinder } from "./places.ts";
 export type {
   Asked,
   AskedBoards,
-  BoardPart,
   Meaning,
   NotUnderstood,
   Question,

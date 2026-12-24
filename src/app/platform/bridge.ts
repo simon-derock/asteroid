@@ -120,9 +120,9 @@ export function engineOver(port: Port): Engine {
     chart: (birth) => ask("chart", birth),
     squares: (board, body) => ask("squares", board, body),
     sharedWith: (subject) => ask("sharedWith", subject),
-    ask: (text, current) => ask("ask", text, current),
+    ask: (text, current, answers) => ask("ask", text, current, answers),
     search: (boards, signal) => start("search", [boards], signal),
-    openingTimes: (board, owner, signal) => start("openingTimes", [board, owner], signal),
+    openingTimes: (boards, owner, signal) => start("openingTimes", [boards, owner], signal),
   };
 }
 
@@ -191,7 +191,7 @@ export function serveEngine(engine: Engine | Promise<Engine>, port: Port): void 
 }
 
 /** Lets waiting messages in. A timer would do the same, but browsers slow repeated timers down. */
-function nextTurn(): Promise<void> {
+export function nextTurn(): Promise<void> {
   return new Promise((resolve) => {
     const { port1, port2 } = new MessageChannel();
     port1.onmessage = () => {

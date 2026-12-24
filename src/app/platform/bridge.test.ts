@@ -199,13 +199,13 @@ describe("a search", () => {
       async *search(boards) {
         for (let done = 0; done < 3; done++) yield progress(boards.length * 10 + done);
       },
-      async *openingTimes(_board, owner) {
+      async *openingTimes(_boards, owner) {
         for (let done = 0; done < 3; done++) yield progress(owner.nakshatra * 100 + done);
       },
     });
     const [board, opening] = await Promise.all([
       collect(engine.search([BOARD], never())),
-      collect(engine.openingTimes(BOARD, { nakshatra: 4 }, never())),
+      collect(engine.openingTimes([BOARD], { nakshatra: 4 }, never())),
     ]);
     expect(board).toEqual([10, 11, 12].map(progress));
     expect(opening).toEqual([400, 401, 402].map(progress));

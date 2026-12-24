@@ -22,7 +22,15 @@ import {
   targetSign,
   wish,
 } from "../state/arrangement.ts";
-import { arrangementOf, type Game, searchOf, withArrangement, withBoards } from "../state/game.ts";
+import {
+  arrangementOf,
+  type Game,
+  lacksStar,
+  searchOf,
+  withArrangement,
+  withBoards,
+  withQuestion,
+} from "../state/game.ts";
 import { boardOf, spanFrom } from "../state/look.ts";
 import { useUi } from "../ui.tsx";
 import { AskBox } from "./ask-box.tsx";
@@ -68,6 +76,9 @@ export function BoardScreen({
   const index = picked.searchKey === searchKey ? picked.index : 0;
   const window = found.windows[index];
   const [beforeAsk, setBeforeAsk] = useState<Game>();
+  const [starMissing, setStarMissing] = useState(false);
+  // A question is about the board as it was before, also when it is answered step by step.
+  const asking = game.waiting && beforeAsk ? beforeAsk : game;
 
   const slides = useRef<HTMLDivElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -285,15 +296,24 @@ export function BoardScreen({
 
       <div className="area-ask">
         <AskBox
-          current={board}
-          onFill={(boards) => {
-            setBeforeAsk(game);
+          current={boardOf(arrangementOf(asking), asking.look)}
+          onFill={(asked) => {
+            setBeforeAsk(asking);
+            setStarMissing(lacksStar(asking, asked));
             setStep({ kind: "start" });
-            onGame(withBoards(game, boards, true));
+            onGame(withQuestion(asking, asked));
             scrollTo(0, 0);
           }}
           waiting={game.waiting}
           onUndo={() => beforeAsk && onGame(beforeAsk)}
+          onStar={
+            starMissing
+              ? (nakshatra) => {
+                  setStarMissing(false);
+                  onGame({ ...game, look: { ...look, purpose: { kind: "opening", nakshatra } } });
+                }
+              : undefined
+          }
         />
       </div>
 
@@ -378,6 +398,7 @@ export function BoardScreen({
             <button
               type="button"
               className="button"
+              disabled={starMissing}
               onClick={() => onGame({ ...game, waiting: false })}
             >
               {words.ask.confirm}

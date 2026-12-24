@@ -662,6 +662,78 @@
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
 
+/* The bar at the foot of a phone would cover the end of an answer. */
+.ask-answer {
+  scroll-margin-block-end: 6rem;
+}
+
+.ask-answer:focus {
+  outline: none;
+}
+
+.owner-star {
+  margin-block: 1rem 0.5rem;
+}
+
+/* One tap answers a question, so the options look like the buttons they are. */
+.ask-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.35rem;
+}
+
+.ask-choice > p {
+  flex: 1 0 100%;
+  font-weight: 600;
+}
+
+.ask-option {
+  min-height: var(--target);
+  max-width: 100%;
+  padding: 0.35rem 1rem;
+  border: 1.5px solid var(--act);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--act);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.left-out ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.left-out li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.left-out .word {
+  overflow-wrap: anywhere;
+}
+
+.reach-out {
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--tile-light);
+  font-size: 1.1rem;
+}
+
+.reach-out .button {
+  text-decoration: none;
+}
+
 .ask > .quiet,
 .look-panel > .quiet {
   padding-inline: 0;
@@ -814,7 +886,7 @@
   }
   .board-screen > h1 {
     grid-area: 1 / 1;
-    align-self: center;
+    align-self: start;
   }
   .area-look {
     grid-area: auto / 1 / auto / -1;

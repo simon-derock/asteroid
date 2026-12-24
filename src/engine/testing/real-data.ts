@@ -20,6 +20,8 @@ export const REAL_DATA: EngineData = {
   sha256: async (bytes) => createHash("sha256").update(bytes).digest("hex"),
   zones: json("data/zones/zones.json"),
   rulebook: globSync("rulebook/{yogas,opening}/*.json").sort().map(json),
+  places: async () => json("data/places/places.json"),
+  people: async () => json("data/people/people.json"),
   now: () => NOW,
 };
 
