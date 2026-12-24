@@ -12,7 +12,7 @@ const day = (page: Page): Locator => page.locator(".slide-D1 .page-day");
 
 async function open(page: Page, hash = "", language: "ta" | "en" = "en"): Promise<void> {
   await page.addInitScript((kept) => localStorage.setItem("asteroid.language.v1", kept), language);
-  await page.goto(`/${hash}`);
+  await page.goto(`./${hash}`);
   await expect(page.locator("h1")).toBeVisible();
 }
 
@@ -35,6 +35,19 @@ test("BOARD-001 BOARD-008 tapping a planet and then a lit square gives a date", 
   await expect(page.locator(".bar-count")).toHaveText(`1 of ${matches}`);
 });
 
+test("L10N-001 every planet's name fits its piece in both languages", async ({ page }) => {
+  for (const language of ["ta", "en"] as const) {
+    await open(page, "", language);
+    await page.evaluate(() => document.fonts.ready);
+    const cut = await page
+      .locator(".tray .token")
+      .evaluateAll((tokens) =>
+        tokens.filter((one) => one.scrollWidth > one.clientWidth).map((one) => one.textContent),
+      );
+    expect(cut, language).toEqual([]);
+  }
+});
+
 test("BOARD-002 BOARD-003 lit squares carry a number, the others explain themselves", async ({
   page,
 }) => {
@@ -43,6 +56,14 @@ test("BOARD-002 BOARD-003 lit squares carry a number, the others explain themsel
   for (const count of await lit(page).locator(".square-count").allTextContents()) {
     expect(Number(count)).toBeGreaterThan(0);
   }
+  const places = await lit(page).evaluateAll((squares) =>
+    squares.map((one) => {
+      const count = one.querySelector(".square-count")?.getBoundingClientRect();
+      const box = one.getBoundingClientRect();
+      return count !== undefined && count.top > box.top && count.bottom <= box.bottom;
+    }),
+  );
+  expect(places, "every number is inside its square").not.toContain(false);
   const closed = page.locator(".slide-D1 .is-dim").first();
   await expect(closed).toHaveAccessibleName(/no match/);
   await closed.click();
@@ -170,7 +191,7 @@ test("BOARD-010 the address holds the arrangement and nothing about the search",
   await expect.poll(() => new URL(page.url()).hash).toBe(`#/board/1.moa${sign}m`);
   await page.reload();
   await expect(square(page, name ?? "").locator('[data-token="moon"]')).toBeVisible();
-  await page.goto("/#/board/1.broken");
+  await page.goto("./#/board/1.broken");
   await expect(page.getByText("does not hold a complete board")).toBeVisible();
 });
 

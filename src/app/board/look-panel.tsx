@@ -41,7 +41,7 @@ export function LookPanel({
       topic: "hours",
       label: words.search.hours,
       value: look.hours
-        ? words.search.hoursText(look.hours.from, look.hours.to)
+        ? words.search.hoursText(words.clock(look.hours.from), words.clock(look.hours.to))
         : words.search.anyHour,
     },
     {

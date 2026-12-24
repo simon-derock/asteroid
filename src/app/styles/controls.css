@@ -1,3 +1,5 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules it pairs never meet on one element */
+
 .button,
 .quiet {
   min-height: var(--target);

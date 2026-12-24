@@ -7,6 +7,7 @@ export interface SquareFace {
   readonly className?: string;
   /** What a screen reader says for the whole square. */
   readonly label: string;
+  /** Hidden from a screen reader, which hears the label. */
   readonly mark?: ReactNode;
   readonly tokens: ReactNode;
 }
@@ -42,7 +43,7 @@ export function Ring({
         <span className="long">{terms.signs[sign - 1]?.name}</span>
         <span className="brief">{terms.signs[sign - 1]?.short}</span>
       </span>
-      {mark && <span aria-hidden="true">{mark}</span>}
+      {mark}
       <span className="square-tokens" aria-hidden="true">
         {tokens}
       </span>

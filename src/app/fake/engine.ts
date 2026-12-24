@@ -194,8 +194,11 @@ export function createFakeEngine(pace = 25): Engine {
       startUtc: span.start,
       endUtc: span.end,
       day: longDate(start.date),
-      start: start.time,
-      end: end.date === start.date ? end.time : `${shortDate(span.end, zone)}, ${end.time}`,
+      start: words().clock(start.time),
+      end:
+        end.date === start.date
+          ? words().clock(end.time)
+          : `${shortDate(span.end, zone)}, ${words().clock(end.time)}`,
       length: length(span),
       highlights,
       facts: [],
@@ -294,7 +297,9 @@ export function createFakeEngine(pace = 25): Engine {
           const endUtc = Math.round(startUtc + span);
           const end = wallClock(endUtc, place.zone);
           const when =
-            end.date === date ? end.time : `${shortDate(endUtc, place.zone)}, ${end.time}`;
+            end.date === date
+              ? words().clock(end.time)
+              : `${shortDate(endUtc, place.zone)}, ${words().clock(end.time)}`;
           return { name: name(index + n), span: words().birth.until(when), startUtc, endUtc };
         });
     };
@@ -314,8 +319,8 @@ export function createFakeEngine(pace = 25): Engine {
       tamilDate: `${month} ${Math.floor(sun % 30) + (early ? 0 : 1) || 30}`,
       tamilWeekday: words().weekdays[(weekday + (early ? 6 : 0)) % 7] ?? "",
       daysDiffer: early,
-      sunrise: "06:27",
-      sunset: "17:49",
+      sunrise: words().clock("06:27"),
+      sunset: words().clock("17:49"),
       tithi: limb(apart, 12, (i) => nth(TITHIS, i % 15)),
       nakshatra: limb(moon, 360 / 27, (i) => terms().nakshatras[i % 27] ?? ""),
       yoga: limb(together, 360 / 27, (i) => nth(YOGAS, i)),

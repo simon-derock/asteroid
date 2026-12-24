@@ -289,8 +289,11 @@ main:focus-visible {
   *,
   *::before,
   *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a reader who asks for stillness gets it everywhere */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a reader who asks for stillness gets it everywhere */
     animation-delay: 0ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a reader who asks for stillness gets it everywhere */
     transition-duration: 0.01ms !important;
   }
 }
