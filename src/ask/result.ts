@@ -63,7 +63,7 @@ export type Meaning =
   | { readonly kind: "ownerNakshatra"; readonly nakshatra: number }
   /** Clear, but a board has no room for it. */
   | { readonly kind: "beyond"; readonly what: Beyond }
-  /** A word from the lists that may have been meant. */
+  /** A word from the lists that may have been meant. English is in small letters. */
   | { readonly kind: "word"; readonly word: string };
 
 export interface NotUnderstood extends Span {

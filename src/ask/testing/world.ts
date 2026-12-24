@@ -1,6 +1,6 @@
 import type { Board, PlaceChoice } from "../../present/contract.ts";
+import { acceptedNames } from "../../present/index.ts";
 import { type Ask, type AskContext, createAsk } from "../ask.ts";
-import { NAMES } from "./names.ts";
 
 // A small world for tests: a fixed day, a few towns and the month starts of two years.
 
@@ -96,4 +96,4 @@ export const CURRENT: Board = {
 
 export const CONTEXT: AskContext = { today: TODAY, current: CURRENT, findPlaces, tamilMonthStart };
 
-export const ask: Ask = createAsk(NAMES);
+export const ask: Ask = createAsk(acceptedNames());
