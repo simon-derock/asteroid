@@ -195,7 +195,7 @@ data(zones): reach back to November 1899 for the first Tamil month
 
 Shared CI machines vary in speed, so pull requests are judged on counted operations. Wall-clock time is measured on the reference phone before each release.
 
-`npm run check` runs the same checks locally. CI has no private rules of its own.
+`npm run check` works offline and takes under a minute: format, lint, types, layers, trace, documents, licences, private data and tests. `npm run check:all` adds the slower jobs of CI: the Python reference, the built site in a browser, budgets and mutation tests. CI has no private rules of its own.
 
 ## 10. Documents
 
