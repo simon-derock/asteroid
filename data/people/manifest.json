@@ -74,5 +74,9 @@
   "builtWith": {
     "skyfield": "1.55",
     "numpy": "2.5.5"
+  },
+  "removed": {
+    "file": "removed.json",
+    "use": "Wikidata numbers that every build leaves out (FAME-007)"
   }
 }
