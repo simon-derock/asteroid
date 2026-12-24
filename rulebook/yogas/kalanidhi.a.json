@@ -1,0 +1,133 @@
+{
+  "id": "yoga.kalanidhi.a",
+  "name": {
+    "ta": "கலாநிதி யோகம்",
+    "en": "Kalanidhi Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.158",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n244"
+  },
+  "variant": "Jupiter in the 2nd or 5th, tied to Mercury and Venus",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "குரு 2 அல்லது 5-ஆம் வீட்டில் இருக்க, புதனும் சுக்கிரனும் அவருடன் சேர்ந்தோ பார்த்தோ இருக்கிறார்கள்; அல்லது குரு அவர்களது ராசியில் இருக்கிறார். கலைகளையும் நல்ல குணங்களையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Jupiter stands in the 2nd or 5th house, and Mercury and Venus join or aspect it, or it stands in one of their signs. The text links this with the arts and good qualities."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [2, 5]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "any",
+                "of": [
+                  {
+                    "kind": "together",
+                    "bodies": ["jupiter", "mercury"]
+                  },
+                  {
+                    "kind": "aspects",
+                    "from": "mercury",
+                    "to": "jupiter"
+                  }
+                ]
+              },
+              {
+                "kind": "any",
+                "of": [
+                  {
+                    "kind": "together",
+                    "bodies": ["jupiter", "venus"]
+                  },
+                  {
+                    "kind": "aspects",
+                    "from": "venus",
+                    "to": "jupiter"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "inSign",
+            "body": "jupiter",
+            "chart": "D1",
+            "signs": [2, 3, 6, 7]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The last part of the verse, about the signs of Mercury and Venus, is read as still needing the 2nd or 5th house. It could also stand alone."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "jupiter": 468000000,
+        "mercury": 504000000,
+        "venus": 522000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "jupiter": 468000000,
+        "mercury": 504000000,
+        "venus": 558000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "jupiter": 540000000,
+        "mercury": 504000000,
+        "venus": 522000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 385200000,
+        "jupiter": 756000000,
+        "mercury": 133200000,
+        "venus": 183600000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "jupiter": 432000000,
+        "mercury": 504000000,
+        "venus": 522000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1267200000,
+        "jupiter": 108000000,
+        "mercury": 669600000,
+        "venus": 709200000
+      }
+    }
+  ]
+}

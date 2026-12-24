@@ -1,0 +1,85 @@
+{
+  "id": "yoga.vasumathi.a",
+  "name": {
+    "ta": "வசுமதி யோகம்",
+    "en": "Vasumathi Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.9",
+    "link": "https://archive.org/details/b2488442x/page/n182"
+  },
+  "variant": "Counted from the Lagnam, all three benefics",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் மூவரும் லக்னத்திலிருந்து 3, 6, 10, 11-ஆம் வீடுகளில் இருக்கிறார்கள். வளரும் செல்வத்தை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter and Venus all stand in the 3rd, 6th, 10th or 11th from the Lagnam. The text links this with growing wealth."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [3, 6, 10, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [3, 6, 10, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [3, 6, 10, 11]
+      }
+    ]
+  },
+  "notes": [
+    "The stanza gives the arrangement but not the name. The name comes from later works that have not been read.",
+    "Two planets instead of three give a middling result and one a small one, says the stanza.",
+    "The stanza says this yoga holds even where Kemadruma is present."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 1008000000,
+        "jupiter": 252000000,
+        "venus": 1116000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 1008000000,
+        "jupiter": 360000000,
+        "venus": 1116000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "mercury": 1180800000,
+        "jupiter": 637200000,
+        "venus": 1184400000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 972000000,
+        "mercury": 1180800000,
+        "jupiter": 637200000,
+        "venus": 1184400000
+      }
+    }
+  ]
+}

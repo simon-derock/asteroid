@@ -1,0 +1,70 @@
+{
+  "id": "yoga.ruchaka.a",
+  "name": {
+    "ta": "ருசக யோகம்",
+    "en": "Ruchaka Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.59",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n219"
+  },
+  "variant": "Mars in its own or exaltation sign, in an angle from the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "செவ்வாய் தன் சொந்த அல்லது உச்ச ராசியில், லக்னத்திலிருந்து 1, 4, 7, 10-ஆம் வீட்டில் இருக்கிறார். உடல் வலிமை, புகழ், தலைமை ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mars stands in its own or exaltation sign, in the 1st, 4th, 7th or 10th from the Lagnam. The text links this with physical strength, fame and command."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "dignity",
+        "body": "mars",
+        "oneOf": ["exalted", "own"]
+      },
+      {
+        "kind": "inHouse",
+        "body": "mars",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      }
+    ]
+  },
+  "notes": [
+    "The verse also calls the planet very strong. Strength cannot be tested yet, so only the house and the sign are. What makes it too weak: being hidden by the Sun, or an aspect?",
+    "The verse names the moolatrikona sign as well. By whole signs it is always the planet's own or exaltation sign, so it is covered.",
+    "Only angles from the Lagnam. Some astrologers count from the Moon too; no verse for that was found."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1008000000,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1008000000,
+        "lagnam": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 0,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 108000000,
+        "lagnam": 36000000
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "opening.trade-lagnam.a",
+  "name": {
+    "ta": "வியாபாரத்துக்குப் பொருந்தாத லக்னம்",
+    "en": "Lagnam not used for trade"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 19",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n20"
+  },
+  "variant": "Kadagam rising",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "கடக லக்னம். நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "The Lagnam is Kadagam. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "inSign",
+    "body": "lagnam",
+    "chart": "D1",
+    "signs": [4]
+  },
+  "notes": [
+    "The list gives one kind of work that does not suit each Lagnam. Trade is named for Kadagam.",
+    "The machine-read text of this page loses the heading and the last word and seems to say the opposite. The page image is clear.",
+    "Page 17 of the same book counts Kadagam among the good signs for good work in general.",
+    "Never shown to users."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 360000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 468000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 324000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 432000000
+      }
+    }
+  ]
+}

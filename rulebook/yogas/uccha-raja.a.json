@@ -1,0 +1,225 @@
+{
+  "id": "yoga.uccha-raja.a",
+  "name": {
+    "ta": "உச்ச ராஜ யோகம்",
+    "en": "Raja Yoga of exalted planets"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "11.2, first half",
+    "link": "https://archive.org/details/b2488442x/page/n154"
+  },
+  "variant": "Three or four of Mars, Saturn, the Sun and Jupiter exalted, one of them in the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "செவ்வாய், சனி, சூரியன், குரு ஆகியோரில் மூவரோ நால்வரோ உச்சமாக இருக்க, அவர்களில் ஒருவர் லக்னத்தில் இருக்கிறார். மிக உயர்ந்த நிலையை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Three or four of Mars, Saturn, the Sun and Jupiter are exalted, and one of them stands in the Lagnam. The text links this with a very high position."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "atLeast",
+        "count": 3,
+        "of": [
+          {
+            "kind": "dignity",
+            "body": "mars",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "dignity",
+            "body": "sun",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "dignity",
+            "body": "jupiter",
+            "oneOf": ["exalted"]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "mars",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "saturn",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "sun",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "jupiter",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The stanza counts 16 forms of this kind. It gives no name; the one here only describes it.",
+    "Exaltation is judged by whole sign."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1008000000,
+        "saturn": 144000000,
+        "sun": 72000000,
+        "jupiter": 360000000,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1008000000,
+        "saturn": 144000000,
+        "sun": 72000000,
+        "jupiter": 360000000,
+        "lagnam": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 972000000,
+        "saturn": 421200000,
+        "sun": 0,
+        "jupiter": 331200000,
+        "lagnam": 997200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1008000000,
+        "saturn": 144000000,
+        "sun": 108000000,
+        "jupiter": 360000000,
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 997200000,
+        "saturn": 648000000,
+        "sun": 86400000,
+        "jupiter": 763200000,
+        "lagnam": 673200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 997200000,
+        "saturn": 756000000,
+        "sun": 86400000,
+        "jupiter": 763200000,
+        "lagnam": 673200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1080000000,
+        "saturn": 925200000,
+        "sun": 79200000,
+        "jupiter": 421200000,
+        "lagnam": 1051200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1033200000,
+        "saturn": 655200000,
+        "sun": 158400000,
+        "jupiter": 324000000,
+        "lagnam": 403200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1033200000,
+        "saturn": 655200000,
+        "sun": 158400000,
+        "jupiter": 432000000,
+        "lagnam": 403200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1008000000,
+        "saturn": 144000000,
+        "sun": 0,
+        "jupiter": 360000000,
+        "lagnam": 36000000
+      }
+    }
+  ]
+}

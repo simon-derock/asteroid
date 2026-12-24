@@ -1,0 +1,44 @@
+{
+  "id": "opening.nitya-yoga.a",
+  "name": {
+    "ta": "விலக்கப்படும் ஒன்பது யோகங்கள்",
+    "en": "Nine yogas left out"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "33.18-19",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n425"
+  },
+  "variant": "Any part of the nine yogas",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "நூல் விலக்கும் ஒன்பது யோகங்களில் ஒன்று நடக்கிறது. நேரங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "One of the nine yogas that the text leaves out is running. This rule is only used to weigh times."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "yoga",
+    "oneOf": [1, 6, 9, 10, 13, 15, 17, 19, 27]
+  },
+  "notes": [
+    "Pachai Segaram, page 17, has the same nine. Its page 19 leaves out only the first part of six of them: 3 nazhigai of Vishkambham, 6 of Atigandam, 5 of Sulam, 6 of Gandam, 9 of Vyaghatam and 9 of Vajram. The other three it leaves out whole. A part of a yoga cannot be tested yet.",
+    "Never shown to users."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "yoga": 17
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "yoga": 18
+      }
+    }
+  ]
+}

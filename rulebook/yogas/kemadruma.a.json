@@ -1,0 +1,130 @@
+{
+  "id": "yoga.kemadruma.a",
+  "name": {
+    "ta": "கேமத்ரும யோகம்",
+    "en": "Kemadruma Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.3",
+    "link": "https://archive.org/details/b2488442x/page/n178"
+  },
+  "variant": "No planet but the Sun in the 2nd or 12th from the Moon",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரனின் இரு பக்கத்து ராசிகளிலும் சூரியன் அல்லாத கிரகம் இல்லை. மற்ற யோகங்களை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "No planet other than the Sun stands beside the Moon. This rule is only used to weigh other yogas."
+  },
+  "when": {
+    "kind": "not",
+    "of": {
+      "kind": "any",
+      "of": [
+        {
+          "kind": "inHouse",
+          "body": "mars",
+          "from": "moon",
+          "houses": [2, 12]
+        },
+        {
+          "kind": "inHouse",
+          "body": "mercury",
+          "from": "moon",
+          "houses": [2, 12]
+        },
+        {
+          "kind": "inHouse",
+          "body": "jupiter",
+          "from": "moon",
+          "houses": [2, 12]
+        },
+        {
+          "kind": "inHouse",
+          "body": "venus",
+          "from": "moon",
+          "houses": [2, 12]
+        },
+        {
+          "kind": "inHouse",
+          "body": "saturn",
+          "from": "moon",
+          "houses": [2, 12]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Jataka Parijata 7.82 says that Raja Yogas come to nothing where this one is present. Should it switch them off, and which ones?",
+    "The stanza reports that Garga and others lift it when a planet joins the Moon or the Moon is in an angle from the Lagnam, and calls these views not authoritative. Jataka Parijata 7.80-81 has more exceptions.",
+    "Never shown to users."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 468000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 144000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 432000000,
+        "mars": 619200000,
+        "mercury": 399600000,
+        "jupiter": 745200000,
+        "venus": 345600000,
+        "saturn": 601200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 648000000,
+        "mars": 457200000,
+        "mercury": 651600000,
+        "jupiter": 727200000,
+        "venus": 504000000,
+        "saturn": 1033200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 1080000000,
+        "mars": 468000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 1188000000,
+        "mars": 468000000,
+        "mercury": 612000000,
+        "jupiter": 1116000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    }
+  ]
+}

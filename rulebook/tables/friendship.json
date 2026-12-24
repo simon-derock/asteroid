@@ -1,0 +1,51 @@
+{
+  "id": "friendship.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "2.16-17",
+    "link": "https://archive.org/details/b2488442x/page/n59"
+  },
+  "status": "draft",
+  "notes": [
+    "This is the lasting friendship by Satyacharya's rule, which Varahamihira prefers. Stanza 2.15 records an older list, where only Jupiter is the Sun's friend.",
+    "Stanza 2.18 adds a friendship of the moment: planets in the 2nd, 3rd, 4th, 10th, 11th and 12th from a planet are its friends. Both together give five grades.",
+    "Rahu and Ketu are not in the text."
+  ],
+  "values": {
+    "sun": {
+      "friends": ["moon", "mars", "jupiter"],
+      "neutral": ["mercury"],
+      "enemies": ["venus", "saturn"]
+    },
+    "moon": {
+      "friends": ["sun", "mercury"],
+      "neutral": ["mars", "jupiter", "venus", "saturn"],
+      "enemies": []
+    },
+    "mars": {
+      "friends": ["sun", "moon", "jupiter"],
+      "neutral": ["venus", "saturn"],
+      "enemies": ["mercury"]
+    },
+    "mercury": {
+      "friends": ["sun", "venus"],
+      "neutral": ["mars", "jupiter", "saturn"],
+      "enemies": ["moon"]
+    },
+    "jupiter": {
+      "friends": ["sun", "moon", "mars"],
+      "neutral": ["saturn"],
+      "enemies": ["mercury", "venus"]
+    },
+    "venus": {
+      "friends": ["mercury", "saturn"],
+      "neutral": ["mars", "jupiter"],
+      "enemies": ["sun", "moon"]
+    },
+    "saturn": {
+      "friends": ["mercury", "venus"],
+      "neutral": ["jupiter"],
+      "enemies": ["sun", "moon", "mars"]
+    }
+  }
+}

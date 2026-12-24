@@ -1,0 +1,79 @@
+{
+  "id": "yoga.dharma-karmadhipati-set-aside.a",
+  "name": {
+    "ta": "தர்ம கர்மாதிபதி யோக விலக்கு",
+    "en": "Dharma Karmadhipati Yoga set aside"
+  },
+  "source": {
+    "text": "Sundarasekaram",
+    "verse": "page 55",
+    "link": "https://archive.org/details/rmrl_04692_1928/page/n53"
+  },
+  "variant": "A lord of the 9th or 10th also rules the 8th or 11th",
+  "effect": "weakens",
+  "status": "draft",
+  "explanation": {
+    "ta": "9 அல்லது 10-ஆம் வீட்டு அதிபதியே 8 அல்லது 11-ஆம் வீட்டுக்கும் அதிபதியாக இருக்கும் நிலை. தர்ம கர்மாதிபதி யோகத்தை எடைபோட மட்டும் இந்த விதி பயன்படுகிறது.",
+    "en": "A lord of the 9th or 10th house also rules the 8th or 11th. This rule is only used to weigh Dharma Karmadhipati Yoga."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "ownsHouse",
+        "body": "saturn",
+        "houses": [9, 10]
+      },
+      {
+        "kind": "ownsHouse",
+        "body": "saturn",
+        "houses": [8, 11]
+      }
+    ]
+  },
+  "notes": [
+    "By whole signs only Saturn can do this, for Mesham and Mithunam as the Lagnam.",
+    "Jataka Chandrika 21 has the same rule.",
+    "The page also sets the yoga aside when the lords of the 8th or 11th are tied to the two lords. That half is not tested: it needs a way to name the lord of a house.",
+    "Page 42 of the same book still calls Jupiter and Saturn yoga planets for Mithunam, by their strength. How should the two be reconciled?",
+    "Never shown to users."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 216000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 324000000
+      }
+    }
+  ]
+}
