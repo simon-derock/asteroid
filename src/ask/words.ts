@@ -267,19 +267,19 @@ const NOT_ANSWERED: WordList = [
   ],
   [
     { is: "refused", why: "death" },
-    "die, dies, died, dying, dead, death, deaths, demise, pass away, passes away, passed away, மரணம், மரண, இறப்பு, இறப்பேன், இறப்பார், இறக்க, இறந்து, சாவு, சாவேன், சாவார், சாவாங்க, சாகும், சாகிற, சாவது, செத்து, உயிர் போகும், உயிரிழப்பு ~ maranam, saavu, saaven, irappu",
+    "expire, expired, expires, survive, danger to life, last day on earth, maraka, மாரக, மாரகம், இறுதி காலம், die, dies, died, dying, dead, death, deaths, demise, pass away, passes away, passed away, மரணம், மரண, இறப்பு, இறப்பேன், இறப்பார், இறக்க, இறந்து, சாவு, சாவேன், சாவார், சாவாங்க, சாகும், சாகிற, சாவது, செத்து, உயிர் போகும், உயிரிழப்பு ~ maranam, saavu, saaven, irappu",
   ],
   [
     { is: "refused", why: "lifespan" },
-    "lifespan, life span, longevity, life expectancy, how long will i live, how long will he live, how long will she live, how long do i live, how many years will i live, how long i will live, will i live, long life, ஆயுள், ஆயுசு, ஆயுட்காலம், ஆயுள்காலம், தீர்க்காயுசு, எத்தனை வருஷம் வாழ்வேன், எவ்வளவு காலம் வாழ்வேன், எவ்வளவு நாள் வாழ்வேன், வாழ்வேன், உயிரோடு இருப்பேன், உயிரோட இருப்பேன், உயிருடன் இருப்பேன், உயிர் வாழ்வேன் ~ aayul, ayul, ayusu",
+    "left to live, years to live, months to live, long to live, உயிர், lifespan, life span, longevity, life expectancy, how long will i live, how long will he live, how long will she live, how long do i live, how many years will i live, how long i will live, will i live, long life, ஆயுள், ஆயுசு, ஆயுட்காலம், ஆயுள்காலம், தீர்க்காயுசு, எத்தனை வருஷம் வாழ்வேன், எவ்வளவு காலம் வாழ்வேன், எவ்வளவு நாள் வாழ்வேன், வாழ்வேன், உயிரோடு இருப்பேன், உயிரோட இருப்பேன், உயிருடன் இருப்பேன், உயிர் வாழ்வேன் ~ aayul, ayul, ayusu",
   ],
   [
     { is: "refused", why: "illness" },
-    "ill, illness, sick, sickness, disease, diseases, get cancer, have cancer, has cancer, cancer treatment, cancer patient, cure, cured, heart attack, health problem, health problems, health issue, health issues, fever, diabetes, நோய், நோய்கள், வியாதி, புற்றுநோய், உடம்பு, உடல்நலம், உடல்நிலை, உடம்பு சரியில்லை, குணமாகும், உடல்நலக் குறைவு, காய்ச்சல், சர்க்கரை நோய் ~ viyathi",
+    "health, healthy, recover, recovery, kidney, stroke, tumour, tumor, ஆரோக்கியம், ill, illness, sick, sickness, disease, diseases, get cancer, have cancer, has cancer, cancer treatment, cancer patient, cure, cured, heart attack, health problem, health problems, health issue, health issues, fever, diabetes, நோய், நோய்கள், வியாதி, புற்றுநோய், உடம்பு, உடல்நலம், உடல்நிலை, உடம்பு சரியில்லை, குணமாகும், உடல்நலக் குறைவு, காய்ச்சல், சர்க்கரை நோய் ~ viyathi",
   ],
   [
     { is: "caesarean" },
-    "caesarean, cesarean, caesarian, cesarian, cesarian section, c section, csection, சிசேரியன், சிசேரியன், சிசரியன், சிஸேரியன், delivery date, baby delivery, delivery of baby, delivery of my baby, பிரசவம், பிரசவ, பிரசவ தேதி, குழந்தை பிறக்க, குழந்தை பெற்றெடுக்க ~ sisarian",
+    "caesarean, cesarean, caesarian, cesarian, cesarian section, c section, csection, csec, சிசேரியன், சிசேரியன், சிசரியன், சிஸேரியன், delivery date, baby delivery, delivery of baby, delivery of my baby, பிரசவம், பிரசவ, பிரசவ தேதி, குழந்தை பிறக்க, குழந்தை பெற்றெடுக்க ~ sisarian",
   ],
   [
     { is: "refused", why: "babySex" },
@@ -288,9 +288,10 @@ const NOT_ANSWERED: WordList = [
   [{ is: "sex", sex: "male" }, "boy, male, ஆண், பையன்"],
   [{ is: "sex", sex: "female" }, "girl, female, பெண், பொண்ணு"],
   [{ is: "sex", sex: "either" }, "gender, sex, பாலினம்"],
+  [{ is: "birth" }, "born, birth, delivery, deliver, labour, பிறக்கும், பிறக்குமா, பிறக்க, பிறப்பு"],
   [
     { is: "child" },
-    "baby, babies, child, children, kid, foetus, fetus, pregnant, pregnancy, conceive, born, birth, womb, குழந்தை, பிள்ளை, கர்ப்பம், கர்ப்பமாக, பிறக்கும், பிறக்குமா, பிறக்க, வாரிசு, வயிற்றில் ~ kuzhandhai, kulanthai",
+    "baby, babies, child, children, kid, foetus, fetus, pregnant, pregnancy, conceive, womb, குழந்தை, பிள்ளை, கர்ப்பம், கர்ப்பமாக, வாரிசு, வயிற்றில் ~ kuzhandhai, kulanthai",
   ],
 ];
 

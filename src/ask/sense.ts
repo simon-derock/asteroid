@@ -89,6 +89,8 @@ export type Sense =
   | { readonly is: "caesarean" }
   | { readonly is: "sex"; readonly sex: "male" | "female" | "either" }
   | { readonly is: "child" }
+  /** Being born. Together with a child it is a planned birth, which waits for the doctor. */
+  | { readonly is: "birth" }
   | { readonly is: "mark"; readonly mark: "comma" | "stop" | "dash" }
   /** Changes nothing: "the", "please", எனக்கு. */
   | { readonly is: "filler" };

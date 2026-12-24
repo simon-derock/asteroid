@@ -305,4 +305,5 @@ export const LATER_QUESTIONS: readonly Question[] = [
   ["குழந்தை ஆணா இருக்குமா", { kind: "notAnswered babySex" }],
   ["C section on January 20 or 21", { kind: "doctorFirst" }],
   ["என் உடம்பு எப்போ சரியாகும்", { kind: "notAnswered illness" }],
+  ["how many years do I have left to live", { kind: "notAnswered lifespan" }],
 ];

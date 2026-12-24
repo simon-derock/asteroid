@@ -16,13 +16,20 @@ export function refusalOf(items: readonly Item[]): Refusal | "caesarean" | undef
   if (senses.some(({ is }) => is === "venture")) refused.delete("illness");
   const first = ORDER.find((why) => refused.has(why));
   if (first === "selfHarm" || first === "babySex") return first;
-  return senses.some((sense) => sense.is === "caesarean") ? "caesarean" : first;
+  return isPlannedBirth(senses) ? "caesarean" : first;
+}
+
+/** Named as a caesarean, or as a birth to choose a time for: "the baby should be born …". */
+function isPlannedBirth(senses: readonly Sense[]): boolean {
+  const has = (...kinds: readonly Sense["is"][]) => senses.some(({ is }) => kinds.includes(is));
+  const operation = senses.some((sense) => sense.is === "beyond" && sense.what === "purpose");
+  return has("caesarean") || (has("birth") && (has("child") || operation));
 }
 
 /** "A baby boy", "boy or girl": a sex together with a child, or both sexes to choose from. */
 function asksForSex(senses: readonly Sense[]): boolean {
   const sexes = new Set(senses.flatMap((sense) => (sense.is === "sex" ? [sense.sex] : [])));
-  const child = senses.some((sense) => sense.is === "child" || sense.is === "caesarean");
+  const child = senses.some((sense) => ["child", "birth", "caesarean"].includes(sense.is));
   const toChoose = senses.some((sense) => sense.is === "link" && sense.link === "or");
   return (sexes.size > 0 && child) || (sexes.has("male") && sexes.has("female") && toChoose);
 }
