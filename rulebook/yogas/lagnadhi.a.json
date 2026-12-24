@@ -1,0 +1,370 @@
+{
+  "id": "yoga.lagnadhi.a",
+  "name": {
+    "ta": "லக்ன அதி யோகம்",
+    "en": "Lagnadhi Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.114",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n233"
+  },
+  "variant": "Benefics in the 6th, 7th and 8th from the Lagnam, untouched by malefics, and no malefic in the 4th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் மூவரும் லக்னத்திலிருந்து 6, 7, 8-ஆம் ராசிகளுக்குள் இருக்கிறார்கள். கல்வி, பணிவு, நற்பெயர் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter and Venus all stand within the 6th, 7th and 8th signs from the Lagnam. The text links this with learning, modesty and a good name."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [6, 7, 8]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [6, 7, 8]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [6, 7, 8]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "together",
+              "bodies": ["sun", "mercury"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["sun", "jupiter"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["sun", "venus"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["mars", "mercury"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["mars", "jupiter"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["mars", "venus"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["saturn", "mercury"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["saturn", "jupiter"]
+            },
+            {
+              "kind": "together",
+              "bodies": ["saturn", "venus"]
+            },
+            {
+              "kind": "aspects",
+              "from": "sun",
+              "to": "mercury"
+            },
+            {
+              "kind": "aspects",
+              "from": "sun",
+              "to": "jupiter"
+            },
+            {
+              "kind": "aspects",
+              "from": "sun",
+              "to": "venus"
+            },
+            {
+              "kind": "aspects",
+              "from": "mars",
+              "to": "mercury"
+            },
+            {
+              "kind": "aspects",
+              "from": "mars",
+              "to": "jupiter"
+            },
+            {
+              "kind": "aspects",
+              "from": "mars",
+              "to": "venus"
+            },
+            {
+              "kind": "aspects",
+              "from": "saturn",
+              "to": "mercury"
+            },
+            {
+              "kind": "aspects",
+              "from": "saturn",
+              "to": "jupiter"
+            },
+            {
+              "kind": "aspects",
+              "from": "saturn",
+              "to": "venus"
+            },
+            {
+              "kind": "inHouse",
+              "body": "sun",
+              "from": "lagnam",
+              "houses": [4]
+            },
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "lagnam",
+              "houses": [4]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "lagnam",
+              "houses": [4]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The verse itself sets the conditions about malefics. They are taken as the Sun, Mars and Saturn (Brihat Jataka 2.5). Should Rahu, Ketu and the waning Moon count too?"
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 576000000,
+        "jupiter": 792000000,
+        "venus": 666000000,
+        "sun": 522000000,
+        "mars": 900000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 576000000,
+        "jupiter": 792000000,
+        "venus": 666000000,
+        "sun": 558000000,
+        "mars": 900000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 540000000,
+        "mercury": 972000000,
+        "jupiter": 1051200000,
+        "venus": 1044000000,
+        "sun": 903600000,
+        "mars": 925200000,
+        "saturn": 259200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 421200000,
+        "mercury": 867600000,
+        "jupiter": 925200000,
+        "venus": 864000000,
+        "sun": 774000000,
+        "mars": 1159200000,
+        "saturn": 648000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 475200000,
+        "mercury": 1094400000,
+        "jupiter": 1177200000,
+        "venus": 1159200000,
+        "sun": 997200000,
+        "mars": 864000000,
+        "saturn": 997200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 205200000,
+        "mercury": 673200000,
+        "jupiter": 648000000,
+        "venus": 669600000,
+        "sun": 597600000,
+        "mars": 583200000,
+        "saturn": 403200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 216000000,
+        "mars": 997200000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 216000000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 756000000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 997200000,
+        "saturn": 216000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 997200000,
+        "saturn": 324000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 997200000,
+        "saturn": 108000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 540000000,
+        "jupiter": 792000000,
+        "venus": 666000000,
+        "sun": 522000000,
+        "mars": 900000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 352800000,
+        "mars": 324000000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 61200000,
+        "mercury": 396000000,
+        "jupiter": 1015200000,
+        "venus": 360000000,
+        "sun": 432000000,
+        "mars": 133200000,
+        "saturn": 1249200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 576000000,
+        "jupiter": 1080000000,
+        "venus": 666000000,
+        "sun": 522000000,
+        "mars": 900000000,
+        "saturn": 252000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 864000000,
+        "mars": 997200000,
+        "saturn": 745200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 979200000,
+        "mercury": 313200000,
+        "jupiter": 241200000,
+        "venus": 244800000,
+        "sun": 972000000,
+        "mars": 997200000,
+        "saturn": 745200000
+      }
+    }
+  ]
+}

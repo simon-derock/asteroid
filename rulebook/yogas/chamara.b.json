@@ -1,0 +1,119 @@
+{
+  "id": "yoga.chamara.b",
+  "name": {
+    "ta": "சாமர யோகம்",
+    "en": "Chamara Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.136, second half",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n238"
+  },
+  "variant": "Two benefics together in the 1st, 7th, 9th or 10th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "புதன், குரு, சுக்கிரன் ஆகியோரில் இருவர் லக்னத்திலிருந்து 1, 7, 9 அல்லது 10-ஆம் வீட்டில் சேர்ந்து இருக்கிறார்கள். கல்வி, பேச்சுத் திறன், மரியாதை ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Two of Mercury, Jupiter and Venus stand together in the 1st, 7th, 9th or 10th from the Lagnam. The text links this with learning, eloquence and respect."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": ["mercury", "jupiter"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": ["mercury", "venus"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 7, 9, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "together",
+            "bodies": ["jupiter", "venus"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "lagnam",
+            "houses": [1, 7, 9, 10]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Read as two planets in one of these houses. They could also be meant in two different ones."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "mercury": 900000000,
+        "jupiter": 252000000,
+        "lagnam": 36000000,
+        "venus": 936000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mercury": 792000000,
+        "jupiter": 252000000,
+        "lagnam": 36000000,
+        "venus": 828000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mercury": 540000000,
+        "jupiter": 432000000,
+        "lagnam": 997200000,
+        "venus": 399600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mercury": 756000000,
+        "jupiter": 781200000,
+        "lagnam": 979200000,
+        "venus": 694800000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mercury": 154800000,
+        "jupiter": 151200000,
+        "lagnam": 108000000,
+        "venus": 108000000
+      }
+    }
+  ]
+}

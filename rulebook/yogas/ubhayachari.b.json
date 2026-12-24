@@ -1,0 +1,187 @@
+{
+  "id": "yoga.ubhayachari.b",
+  "name": {
+    "ta": "உபயசரி யோகம்",
+    "en": "Ubhayachari Yoga"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "2.103",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n303"
+  },
+  "variant": "Any planets but the Moon on both sides of the Sun",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியனின் இரு பக்கத்து ராசிகளிலும் சந்திரன் அல்லாத கிரகங்கள் இருக்கின்றன. பரவலான நற்பெயரை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Planets other than the Moon stand in the signs on both sides of the Sun. The text links this with a widely known good name."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "sun",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "sun",
+            "houses": [2]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "sun",
+            "houses": [12]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Kalaprakasika 2.103 names the yogas, and its English part on page 14 gives the definition. It makes no difference between benefics and malefics."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 144000000,
+        "mars": 684000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 252000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "mars": 684000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 180000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 1080000000,
+        "mars": 1033200000,
+        "mercury": 1166400000,
+        "jupiter": 1285200000,
+        "venus": 1162800000,
+        "saturn": 1080000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 648000000,
+        "mars": 799200000,
+        "mercury": 554400000,
+        "jupiter": 648000000,
+        "venus": 626400000,
+        "saturn": 133200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 972000000,
+        "mars": 169200000,
+        "mercury": 972000000,
+        "jupiter": 79200000,
+        "venus": 856800000,
+        "saturn": 1159200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 864000000,
+        "mars": 864000000,
+        "mercury": 928800000,
+        "jupiter": 223200000,
+        "venus": 993600000,
+        "saturn": 1123200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 943200000,
+        "mars": 169200000,
+        "mercury": 972000000,
+        "jupiter": 756000000,
+        "venus": 856800000,
+        "saturn": 1159200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 943200000,
+        "mars": 169200000,
+        "mercury": 972000000,
+        "jupiter": 79200000,
+        "venus": 856800000,
+        "saturn": 756000000
+      }
+    }
+  ]
+}
