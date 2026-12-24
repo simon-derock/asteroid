@@ -1,44 +1,30 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { syntheticSky } from "../../tests/support/synthetic-sky.ts";
-import { CHARTS, type Condition, evaluate, type Moment, momentAt, POINTS } from "../rules/index.ts";
+import { type Condition, evaluate, type Moment, momentAt } from "../rules/index.ts";
 import { anyCondition } from "../rules/testing/arbitrary.ts";
 import type { Sign } from "../units/angle.ts";
 import { interval, type UtcMs, utcMs } from "../units/instant.ts";
 import { bruteForceWindows } from "./brute-force.ts";
 import type { SearchSources } from "./readers.ts";
 import { windowsWhere } from "./solve.ts";
-import { everyMoment, fastSky, sourcesFor } from "./testing/fast-sky.ts";
+import {
+  anyInstant,
+  anyPicks,
+  BOARDS,
+  LONG,
+  PACE,
+  piecesAt,
+  SEED,
+  stretchesOf,
+} from "./testing/boards.ts";
+import { fastSky, sourcesFor } from "./testing/fast-sky.ts";
 import { covers, type Windows, windowsOf } from "./windows.ts";
 
 const DAY = 86_400_000;
 
-// 100,000 times faster: a day takes 864 ms, the Lagnam's D9 sign about 8 ms.
-const PACE = 100_000;
 const quick = sourcesFor(fastSky(syntheticSky(), PACE), PACE);
-/** Stretches of about 2 days each, spread over the 200 years. */
-const STRETCH = 2000;
-const stretches = Array.from({ length: 24 }, (_, i) => {
-  const start = utcMs(i * 2_600_000 + 12_345);
-  const range = interval(start, utcMs(start + STRETCH));
-  return { range, moments: everyMoment(quick.moment, range) };
-});
-
-/** Pieces taken from the sky at one instant, so that the board has a match there. */
-function boardAt(moment: Moment, picks: readonly (readonly [number, number])[]): Condition {
-  const pieces = new Map<string, Condition>();
-  for (const [p, c] of picks) {
-    const body = POINTS[p % POINTS.length] as (typeof POINTS)[number];
-    const chart = CHARTS[c % CHARTS.length] as (typeof CHARTS)[number];
-    const sign: Sign = moment.signIn(chart, moment.longitude(body));
-    pieces.set(`${body} ${chart}`, { kind: "inSign", body, chart, signs: [sign] });
-  }
-  return { kind: "all", of: [...pieces.values()] };
-}
-
-/** Set BOARDS and SEED to look further than the everyday run does. */
-const BOARDS = Number(process.env.BOARDS ?? 1000);
-const SEED = Number(process.env.SEED ?? 20261224);
+const stretches = stretchesOf(quick, 24);
 
 describe("SOLVE-002 the search equals a look at every single instant", () => {
   const compare = (condition: Condition, which: number): Windows => {
@@ -49,27 +35,22 @@ describe("SOLVE-002 the search equals a look at every single instant", () => {
   };
   const stretch = fc.nat({ max: stretches.length - 1 });
 
-  it("on random boards that have at least one match", { timeout: 60_000 }, async () => {
+  it("on random boards that have at least one match", LONG, async () => {
     let shortest = Number.POSITIVE_INFINITY;
     await fc.assert(
-      fc.property(
-        stretch,
-        fc.nat({ max: STRETCH - 1 }),
-        fc.array(fc.tuple(fc.nat({ max: 9 }), fc.nat({ max: 2 })), { minLength: 1, maxLength: 8 }),
-        (which, at, picks) => {
-          const { moments } = stretches[which] as (typeof stretches)[number];
-          const found = compare(boardAt(moments[at] as Moment, picks), which);
-          expect(found.length).toBeGreaterThan(0);
-          for (const { start, end } of found) shortest = Math.min(shortest, end - start);
-        },
-      ),
+      fc.property(stretch, anyInstant, anyPicks(8), (which, at, picks) => {
+        const { moments } = stretches[which] as (typeof stretches)[number];
+        const found = compare({ kind: "all", of: piecesAt(moments[at] as Moment, picks) }, which);
+        expect(found.length).toBeGreaterThan(0);
+        for (const { start, end } of found) shortest = Math.min(shortest, end - start);
+      }),
       { numRuns: BOARDS, seed: SEED, endOnFailure: true },
     );
     // A window that a search by fixed steps would jump over.
     expect(shortest).toBe(1);
   });
 
-  it("on random conditions of every kind, nested", { timeout: 60_000 }, async () => {
+  it("on random conditions of every kind, nested", LONG, async () => {
     await fc.assert(
       fc.property(anyCondition, stretch, (condition, which) => {
         compare(condition, which);
