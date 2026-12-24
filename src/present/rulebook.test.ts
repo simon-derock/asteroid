@@ -8,21 +8,24 @@ import { textProblems } from "./text-check.ts";
 interface RuleFile {
   readonly id: string;
   readonly name: Bilingual;
+  readonly explanation: Bilingual;
   readonly effect: string;
   readonly source: { readonly text: string; readonly verse: string };
 }
 
-// Only names and sources of supporting rules can reach the interface.
+// Only names, explanations and sources of supporting rules can reach the interface.
 const files = [...globSync("rulebook/yogas/*.json"), ...globSync("rulebook/opening/*.json")];
 const rules = files.map((file) => JSON.parse(readFileSync(file, "utf8")) as RuleFile);
 
-it("POS-007 every supporting rule has a name and a source that may be shown", () => {
+it("POS-007 every supporting rule has a name, an explanation and a source that may be shown", () => {
   const problems = rules
     .filter(({ effect }) => effect === "supports")
-    .flatMap(({ id, name, source }) => {
+    .flatMap(({ id, name, explanation, source }) => {
       expect(() => [citation(source.verse), sourceTitle(source.text)], id).not.toThrow();
       return (["ta", "en"] as const).flatMap((language) =>
-        textProblems(name[language], language).map((problem) => ({ id, ...problem })),
+        [name[language], explanation[language]].flatMap((text) =>
+          textProblems(text, language).map((problem) => ({ id, text, ...problem })),
+        ),
       );
     });
   expect(problems).toEqual([]);
