@@ -1,8 +1,17 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import type { BirthInput, ChartView, Language } from "../present/contract.ts";
+import type {
+  BirthInput,
+  ChartView,
+  Engine,
+  Highlight,
+  Language,
+  Placement,
+  SignNumber,
+} from "../present/contract.ts";
 import { textProblems } from "../present/index.ts";
-import { type Connected, createEngine } from "./engine.ts";
+import { createEngine } from "./index.ts";
+import { anySample, BODIES, resultOf, type Sample } from "./testing/boards.ts";
 import { PLACES, REAL_DATA } from "./testing/real-data.ts";
 import { approved, INVENTED_RULE, RULE_FILES } from "./testing/rules.ts";
 import { textsIn } from "./testing/texts.ts";
@@ -21,9 +30,13 @@ const anyBirth: fc.Arbitrary<BirthInput> = fc
     when: { date: iso.slice(0, 10), time: iso.slice(11, 16) },
   }));
 
+const someBoard = anySample({ days: 60, pieces: 4 });
+const someShare = fc.double({ min: 0, max: 1, noNaN: true });
+const LONG = { timeout: 120_000 };
+
 const withRules = (rulebook: readonly unknown[]) => createEngine({ ...REAL_DATA, rulebook });
 
-async function chartOf(engine: Connected, birth: BirthInput): Promise<ChartView> {
+async function chartOf(engine: Engine, birth: BirthInput): Promise<ChartView> {
   let view = await engine.chart(birth);
   if (view.kind === "timeQuestion") {
     const timeChoice = view.choices[0]?.id ?? "";
@@ -87,37 +100,86 @@ describe("POS-001 POS-003 with every rule of the rulebook approved", () => {
   });
 });
 
-describe("L10N-001 POS-007 every text of every method", () => {
+describe("POS-003 what is said about a window", () => {
   const engine = withRules(RULE_FILES.map(approved));
 
-  /** Every answer of the engine about one birth. */
-  const answersIn = async (language: Language, birth: BirthInput) => {
-    await engine.setLanguage(language);
-    return {
-      chart: await chartOf(engine, birth),
-      day: await engine.day(birth.place, birth.when.date),
-    };
-  };
+  // In Tamil a semicolon separates the facts, so they can be compared one by one.
+  const factsOf = ({ reason }: Highlight) =>
+    (/^(.*?)\.(?:\s|$)/u.exec(reason)?.[1] ?? "").split("; ");
 
-  it("is in one language and free of negative and guaranteeing words", async () => {
+  it("is true all the way through it, with every reason given", LONG, async () => {
+    await engine.setLanguage("ta");
+    let seen = 0;
     await fc.assert(
-      fc.asyncProperty(anyBirth, async (birth) => {
-        for (const language of LANGUAGES) {
-          for (const { path, text } of textsIn(await answersIn(language, birth))) {
-            expect(textProblems(text, language), `${path}: ${text}`).toEqual([]);
+      fc.asyncProperty(anySample({ days: 20, pieces: 4 }), someShare, async ({ board }, share) => {
+        const { windows } = await resultOf(engine, [board]);
+        for (const { startUtc, endUtc, highlights } of windows.slice(0, 12)) {
+          const at = new Date(Math.floor(startUtc + share * (endUtc - 1 - startUtc)));
+          const birth: BirthInput = {
+            place: { ...board.place, zone: "Etc/UTC" },
+            when: { date: at.toISOString().slice(0, 10), time: at.toISOString().slice(11, 19) },
+          };
+          // A birth is typed in whole seconds, which can lie just before a very short window.
+          if (Math.floor(at.getTime() / 1000) * 1000 < startUtc) continue;
+          const there = (await chartOf(engine, birth)).highlights;
+          for (const highlight of highlights) {
+            const same = there.find(({ id }) => id === highlight.id);
+            expect(same?.title).toBe(highlight.title);
+            // At some moments there can be one more reason, but never one less.
+            expect(same && factsOf(same)).toEqual(expect.arrayContaining(factsOf(highlight)));
+            seen++;
           }
         }
       }),
-      { numRuns: 25 },
+      { numRuns: 60 },
+    );
+    expect(seen).toBeGreaterThan(20);
+  });
+});
+
+describe("L10N-001 POS-007 every text of every method", () => {
+  const engine = withRules(RULE_FILES.map(approved));
+
+  /** Every answer of the engine about one birth, one board and one board without a match. */
+  const answersIn = async (language: Language, birth: BirthInput, { board }: Sample) => {
+    await engine.setLanguage(language);
+    const turned = board.placements.map(
+      (piece): Placement => ({ ...piece, sign: ((piece.sign % 12) + 1) as SignNumber }),
+    );
+    const found = await resultOf(engine, [board]);
+    return {
+      chart: await chartOf(engine, birth),
+      day: await engine.day(birth.place, birth.when.date),
+      windows: found.windows.slice(0, 20),
+      suggestions: (await resultOf(engine, [{ ...board, placements: turned }])).suggestions.map(
+        ({ text }) => ({ text }),
+      ),
+      squares: await Promise.all(BODIES.map((body) => engine.squares(board, body))),
+    };
+  };
+
+  it("is in one language and free of negative and guaranteeing words", LONG, async () => {
+    const clean = new Set<string>();
+    await fc.assert(
+      fc.asyncProperty(anyBirth, someBoard, async (birth, sample) => {
+        for (const language of LANGUAGES) {
+          for (const { path, text } of textsIn(await answersIn(language, birth, sample))) {
+            if (clean.has(language + text)) continue;
+            expect(textProblems(text, language), `${path}: ${text}`).toEqual([]);
+            clean.add(language + text);
+          }
+        }
+      }),
+      { numRuns: 10 },
     );
   });
 
-  it("changes when the language is switched", async () => {
+  it("changes when the language is switched", LONG, async () => {
     await fc.assert(
-      fc.asyncProperty(anyBirth, async (birth) => {
+      fc.asyncProperty(anyBirth, someBoard, async (birth, sample) => {
         const [tamil, english] = [
-          textsIn(await answersIn("ta", birth)),
-          textsIn(await answersIn("en", birth)),
+          textsIn(await answersIn("ta", birth, sample)),
+          textsIn(await answersIn("en", birth, sample)),
         ];
         expect(tamil.map(({ path }) => path)).toEqual(english.map(({ path }) => path));
         for (const [i, { path, text }] of tamil.entries()) {
@@ -125,7 +187,7 @@ describe("L10N-001 POS-007 every text of every method", () => {
           if (/\p{L}/u.test(text)) expect(text, path).not.toBe(english[i]?.text);
         }
       }),
-      { numRuns: 25 },
+      { numRuns: 10 },
     );
   });
 

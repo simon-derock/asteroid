@@ -110,6 +110,13 @@ describe("the panchangam of a date", () => {
     for (const limb of LIMBS) expect(view[limb].length).toBeGreaterThan(0);
   });
 
+  it("TIME-005 names no Tamil day on the first date of a polar summer", async () => {
+    // The day that began on the 17th is still running at midnight, but none begins on the 18th.
+    const view = await engine.day(LONGYEARBYEN, "2016-04-18");
+    expect(view).toMatchObject({ calendarWeekday: "Monday", tamilWeekday: "", daysDiffer: false });
+    expect(view.facts.map(({ id }) => id)).toContain("noSunrise");
+  });
+
   it("gives every date from 1900 to 2099 its own weekday, everywhere", async () => {
     const weekday = new Intl.DateTimeFormat("en", { weekday: "long", timeZone: "UTC" });
     const anyDate = fc
