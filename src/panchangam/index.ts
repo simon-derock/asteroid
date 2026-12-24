@@ -23,6 +23,7 @@ export {
   type Tithi,
   type Yoga,
 } from "./limbs.ts";
+export { tamilMonthStart } from "./month-start.ts";
 export { type Panchangam, panchangamAt } from "./panchangam.ts";
 export { type NoSunrise, type SolarDay, solarDayAt, sunrisesDuring } from "./sunrise.ts";
 export {

@@ -34,7 +34,7 @@ const DAY_MS = 86_400_000;
 const CLOSE_TO_SUNSET_MS = 60_000;
 
 // Measured with DE440s every 6 hours from 1900 to 2100: 0.952 to 1.020 degrees a day.
-const SUN_SIGN: GrowingAngle = {
+export const SUN_SIGN: GrowingAngle = {
   exactAt: (sky, at) => sky.exactSiderealLongitude("sun", at),
   partMas: SIGN_MAS,
   slowest: 0.9,
@@ -64,13 +64,13 @@ export function tamilDateOf(sky: Sky, place: Place, day: SolarDay): TamilDate | 
   return { kind: "tamilDate", month, day: passed + 1, closeStarts };
 }
 
-interface MonthStart {
+export interface MonthStart {
   readonly kind: "monthStart";
   readonly firstDay: SolarDay;
   readonly couldBegin: CloseStart["couldBegin"] | null;
 }
 
-function monthStart(sky: Sky, place: Place, sunEnters: UtcMs): MonthStart | NoSunrise {
+export function monthStart(sky: Sky, place: Place, sunEnters: UtcMs): MonthStart | NoSunrise {
   const day = solarDayAt(sky, place, sunEnters);
   if (day.kind === "noSunrise") return day;
   const isClose = Math.abs(sunEnters - day.sunset) <= CLOSE_TO_SUNSET_MS;
