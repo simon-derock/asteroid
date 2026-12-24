@@ -239,6 +239,15 @@ describe("beside a chart", () => {
     expect(ids(matchChart(people, chart, { language: "en", limit: 2 }))).toEqual(["Q1", "Q2"]);
   });
 
+  it("SOLVE-008 orders equally known people by number, so the order never changes", () => {
+    const signs = { "D1 mars": 5 };
+    const people = collection([{ signs }, { signs }, { signs }]);
+    const backwards = { ...people, list: people.list.toReversed() };
+    const chart = arrangement(signs);
+    expect(ids(matchChart(people, chart, EVERYONE))).toEqual(["Q1", "Q2", "Q3"]);
+    expect(ids(matchChart(backwards, chart, EVERYONE))).toEqual(["Q1", "Q2", "Q3"]);
+  });
+
   it("FAME-003 never compares a sign that is not certain", () => {
     const people = readPeople({
       version: "test",
@@ -268,6 +277,19 @@ describe("on the board", () => {
         }
       }),
     );
+  });
+
+  it.each([
+    ["one body", { "D1 mars": 5 }, "inSign"],
+    ["two bodies in one sign", { "D1 mars": 5, "D1 sun": 5 }, "inSign"],
+    ["two bodies in two signs", { "D1 mars": 5, "D1 sun": 6 }, "placements"],
+    ["one body in one sign of both charts", { "D1 mars": 5, "D9 mars": 5 }, "inBothCharts"],
+    ["one body in two signs", { "D1 mars": 5, "D9 mars": 6 }, "placements"],
+    ["two bodies in one sign of two charts", { "D1 mars": 5, "D9 sun": 5 }, "placements"],
+    ["three pieces in one sign", { "D1 sun": 5, "D1 mars": 5, "D9 sun": 5 }, "placements"],
+  ])("FAME-006 describes %s", (_, signs: Record<string, number>, kind) => {
+    const [match] = matchBoard(collection([{ signs }]), arrangement(signs), EVERYONE);
+    expect(match?.shared.kind).toBe(kind);
   });
 
   it("FAME-006 names nobody before the first piece is placed", () => {
