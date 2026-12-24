@@ -23,11 +23,12 @@ Checked on 2026-12-24. This is a record of what was found, not legal advice.
 | **Muhurta Chintamani** of Rama Daivajna. Tamil: முகூர்த்த சிந்தாமணி | Sanskrit with Marathi by Vishnu Vasudev Shastri Joshi, Pune, 1911 | US: public domain. India: translator's year of death unknown | [archive.org](https://archive.org/details/sclk-muhurta-chintamani-marathi-bhashantara-sahita-by-r) |
 | **Sadhagalankaram** of Keeranur Nataraja. Tamil: சாதகாலங்காரம் | Tamil verse, Vithiyarathnakara Press, Madras, 1903. The last digit on the title page could also be an 8 | US: public domain. India: the poem is old; it has no modern commentary in this edition | [archive.org](https://archive.org/details/rmrl_06738_1903) |
 | **Sundarasekaram.** Tamil: சுந்தரசேகரம் | Tamil prose compiled by T. S. Appasami Pillai, Tiruchirappalli, 1928 | US: public domain. India: compiler's year of death unknown | [archive.org](https://archive.org/details/rmrl_04692_1928) |
+| **Surya Siddhanta.** Tamil: சூரிய சித்தாந்தம். Used only to check the Sun limits | English by Bapu Deva Sastri, Benares, 1860 | US: public domain. India: translator's year of death not looked up | [archive.org](https://archive.org/details/dli.csl.7956) |
 | **Pachai Segaram, Sodhida Mugurtha Vidhanam.** Tamil: பச்சைய சேகரம், சோதிட முகூர்த்த விதானம் | Tamil prose compiled by Pachaiyanna Sastri of Palani, Madras, 1916 by the library's record | US: public domain. India: compiler's year of death unknown | [archive.org](https://archive.org/details/rmrl_13235_1916) |
 
-The last three are the Tamil witnesses. Where a Tamil text and a Sanskrit text define the same yoga differently, each has its own rule (RULE-006).
+Sadhagalankaram, Sundarasekaram and Pachai Segaram are the Tamil witnesses. Where a Tamil text and a Sanskrit text define the same yoga differently, each has its own rule (RULE-006).
 
-Kalaprakasika is the work of the South Indian author Nrisimha by the record of another edition; this edition was not checked for his name.
+Kalaprakasika names its author, Nrisimha, in verse 21.30.
 
 ## Ready to read, not used yet
 
@@ -52,6 +53,11 @@ Many scans on archive.org carry a "public domain" label chosen by the person who
 ## Traps found while reading
 
 - **Machine-read text is not evidence.** In Pachai Segaram, page 19, it lost the heading and the last word of a list. The list says which work does *not* suit each Lagnam. Read from the machine text, it says the opposite. Every Tamil page used here was read as an image.
+- **A translation can differ from the verse beside it.** The rules follow the verse, and their notes say where the English differs:
+  - Jataka Chandrika 15: the Sanskrit has the lords of the 9th and 10th exchange houses; the English puts each in its own house.
+  - Kalaprakasika 2.104: the Sanskrit has Jupiter in an angle from the Moon; the English leaves out the Moon's own sign.
+  - Kalaprakasika 33.15: the Sanskrit leaves out ten nakshatras; the English lists nine.
+  - Kalaprakasika 33.63: the Sanskrit calls Gulika a serious fault; a footnote to the English says it does no harm.
 - **Two names change places.** Jataka Parijata calls a planet in the 2nd from the Sun *Vesi* and in the 12th *Vosi*. Kalaprakasika prints *Vahsi* for the 2nd and *Vaysi* for the 12th.
 - **Chapter numbers differ between editions.** Chidambaram Iyer's Brihat Samhita prints two numbers, for example "LII (99)". Rules give both.
 
