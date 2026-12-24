@@ -6,7 +6,7 @@ const words = (list: string): readonly string[] => list.split(", ");
 
 export const NAMES: Names = {
   pieces: {
-    sun: words("சூரியன், Sun, ஞாயிறு, சூரிய, ரவி, Surya, Suriyan"),
+    sun: words("சூரியன், Sun, ஞாயிறு, சூரிய, ரவி, Surya, Suriyan, Ravi"),
     moon: words("சந்திரன், Moon, சந்திர, திங்கள், Chandra, Chandran, Chandiran"),
     mars: words("செவ்வாய், Mars, அங்காரகன், Sevvai, Mangal, Kuja"),
     mercury: words("புதன், Mercury, Budhan, Budha, Pudhan"),
@@ -17,20 +17,20 @@ export const NAMES: Names = {
     ketu: words("கேது, Ketu, Kethu"),
     lagnam: words("லக்னம், Lagnam, இலக்கினம், Lagna, Ascendant, Rising, Asc"),
   },
-  signs: [
-    words("மேஷம், Mesham, மேடம், Aries"),
-    words("ரிஷபம், Rishabam, இடபம், விருஷபம், Taurus, Vrishabha, Rishabha"),
-    words("மிதுனம், Mithunam, Gemini, Mithuna"),
-    words("கடகம், Kadagam, கர்க்கடகம், Cancer, Kataka, Karka, Karkatakam"),
-    words("சிம்மம், Simmam, சிங்கம், Leo, Simha, Simham"),
-    words("கன்னி, Kanni, கன்யா, Virgo, Kanya"),
-    words("துலாம், Thulam, துலா, Libra, Tula"),
-    words("விருச்சிகம், Viruchigam, Scorpio, Vrischika, Vrischikam"),
-    words("தனுசு, Dhanusu, தனுர், Sagittarius, Dhanus, Dhanu, Dhanur"),
-    words("மகரம், Magaram, Capricorn, Makara, Makaram"),
-    words("கும்பம், Kumbam, Aquarius, Kumbha"),
-    words("மீனம், Meenam, Pisces, Meena"),
-  ],
+  signs: {
+    1: words("மேஷம், Mesham, மேடம், Aries"),
+    2: words("ரிஷபம், Rishabam, இடபம், விருஷபம், Taurus, Vrishabha, Rishabha"),
+    3: words("மிதுனம், Mithunam, Gemini, Mithuna"),
+    4: words("கடகம், Kadagam, கர்க்கடகம், Cancer, Kataka, Karka, Karkatakam"),
+    5: words("சிம்மம், Simmam, சிங்கம், Leo, Simha, Simham"),
+    6: words("கன்னி, Kanni, கன்யா, Virgo, Kanya"),
+    7: words("துலாம், Thulam, துலா, Libra, Tula"),
+    8: words("விருச்சிகம், Viruchigam, Scorpio, Vrischika, Vrischikam"),
+    9: words("தனுசு, Dhanusu, தனுர், Sagittarius, Dhanus, Dhanu, Dhanur"),
+    10: words("மகரம், Magaram, Capricorn, Makara, Makaram"),
+    11: words("கும்பம், Kumbam, Aquarius, Kumbha"),
+    12: words("மீனம், Meenam, Pisces, Meena"),
+  },
   nakshatras: [
     words("அஸ்வினி, Ashwini"),
     words("பரணி, Bharani"),
@@ -74,7 +74,7 @@ export const NAMES: Names = {
     words("மாசி, Maasi"),
     words("பங்குனி, Panguni"),
   ],
-  months: [
+  calendarMonths: [
     words("ஜனவரி, January, Jan"),
     words("பிப்ரவரி, February, Feb"),
     words("மார்ச், March, Mar, மார்ச்சு"),
