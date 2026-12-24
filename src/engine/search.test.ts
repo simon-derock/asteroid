@@ -235,6 +235,33 @@ describe("SOLVE-006 when nothing matches", () => {
 });
 
 describe("SOLVE-008 SOLVE-009 running and stopping", () => {
+  it("says how far it has come, and shows each time as soon as that part is searched", async () => {
+    // The Moon is in Kadagam for about two days in each of the twelve months.
+    const board: Board = {
+      ...january,
+      to: "2026-12-31",
+      placements: [{ body: "moon", chart: "D1", sign: 4, wish: "must" }],
+    };
+    const [start, end] = [Date.UTC(2025, 11, 31, 18, 30), Date.UTC(2026, 11, 31, 18, 30)];
+    const seen: number[] = [];
+    let done = 0;
+    for await (const event of engine.search([board], new AbortController().signal)) {
+      if (event.kind === "progress") {
+        expect(event.done).toBeGreaterThanOrEqual(done);
+        done = event.done;
+      } else if (event.kind === "window") {
+        const share = (event.window.startUtc - start) / (end - start);
+        // A window belongs to the part that has just been searched, so it is never far ahead.
+        expect(share).toBeGreaterThanOrEqual(done - 0.001);
+        seen.push(done);
+      }
+    }
+    expect(done).toBe(1);
+    expect(seen.length).toBeGreaterThanOrEqual(13);
+    expect(new Set(seen).size).toBeGreaterThan(3);
+    expect(Math.max(...seen)).toBeGreaterThan(0.5);
+  });
+
   const tenYears: Board = {
     place: LONDON,
     from: "2026-01-01",
