@@ -88,7 +88,7 @@ export function glossary(): string {
 
 The one approved Tamil and English form of every astrological term (L10N-003).
 
-This file is generated from \`src/present/terms.ts\` and \`src/present/spellings.ts\`. Change those, then run \`npx vitest run -u src/present/glossary.test.ts\`.
+This file is generated from \`src/present/terms.ts\` and \`src/present/spellings.ts\`. Change those, then run \`npx vitest run src/present/glossary.test.ts -u\`.
 
 ${sections.join("\n\n")}
 `;

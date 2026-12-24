@@ -8,7 +8,6 @@ import {
   CONCEPTS,
   DASA_LEVELS,
   KARANAS,
-  type KaranaId,
   NAKSHATRAS,
   PAKSHAS,
   PIECES,
@@ -60,9 +59,10 @@ const FACTS: Samples<SkyFact> = {
     ),
   ),
   together: [
-    { kind: "together", bodies: ["sun", "mercury"], sign: 10 },
-    { kind: "together", bodies: ["moon", "mars", "jupiter"], sign: 4 },
+    { kind: "together", bodies: ["sun", "mercury"], chart: "D1", sign: 10 },
+    { kind: "together", bodies: ["moon", "mars", "jupiter"], chart: "D9", sign: 4 },
   ],
+  vargottama: every(bodies.map((body) => ({ kind: "vargottama", body, sign: 9 }))),
   aspectsBody: every(
     bodies.map((from) => ({
       kind: "aspectsBody" as const,
@@ -93,14 +93,11 @@ const FACTS: Samples<SkyFact> = {
         ["tithi", 30],
         ["nakshatra", 27],
         ["yoga", 27],
+        ["karana", 60],
       ] as const
     ).flatMap(([limb, count]) =>
       range(count).map((number) => ({ kind: "limb" as const, value: { limb, number } })),
     ),
-    ...(Object.keys(KARANAS) as KaranaId[]).map((name) => ({
-      kind: "limb" as const,
-      value: { limb: "karana" as const, name },
-    })),
   ]),
 };
 
@@ -122,7 +119,10 @@ const LIMITS: Samples<PracticalLimit> = {
   ],
   noSunrise: [{ kind: "noSunrise" }],
   oldZoneRecords: [{ kind: "oldZoneRecords" }],
-  monthNearSunset: [{ kind: "monthNearSunset" }],
+  monthNearSunset: [
+    { kind: "monthNearSunset", month: 10, couldBegin: "earlier" },
+    { kind: "monthNearSunset", month: 10, couldBegin: "later" },
+  ],
   dateInChennai: [{ kind: "dateInChennai", month: 9, day: 9 }],
   noLagnam: [{ kind: "noLagnam" }],
   d60Lagnam: [{ kind: "d60Lagnam" }],
@@ -173,6 +173,7 @@ const allOf = <T extends { kind: string }>(samples: Samples<T>): readonly T[] =>
   Object.values(samples).flat() as T[];
 
 export const EVERY_FACT = allOf<SkyFact>(FACTS);
+export const EVERY_LIMIT = allOf<PracticalLimit>(LIMITS);
 const everyFact = EVERY_FACT.map((fact) => [fact] as const);
 
 /** Arguments for each phrase. Texts that go into a phrase are made by the phrasebook itself. */
@@ -210,7 +211,7 @@ function phraseSamples(book: Phrasebook, language: Language) {
     supportiveOnly: once,
     thisChartHas: once,
     thisChartShows: [[twoFacts]],
-    limit: allOf<PracticalLimit>(LIMITS).map((limit) => [limit] as const),
+    limit: EVERY_LIMIT.map((limit) => [limit] as const),
     repeatedTime: withTime,
     firstOfTwo: withTime,
     secondOfTwo: withTime,
@@ -220,8 +221,8 @@ function phraseSamples(book: Phrasebook, language: Language) {
     suggestion: allOf<BoardChange>(CHANGES).flatMap(
       (change) =>
         [
-          [change, 1],
-          [change, 1234],
+          [[change], 1],
+          [[change, change], 1234],
         ] as const,
     ),
     whyUnavailable: allOf<SquareReason>(REASONS).map((reason) => [reason] as const),
@@ -232,8 +233,8 @@ function phraseSamples(book: Phrasebook, language: Language) {
           ["jupiter", chart, 4, "prefer"],
         ] as const,
     ),
-    inBothCharts: everyFact,
-    onBoardAndInChart: everyFact,
+    inBothCharts: [[twoFacts.slice(0, 1)], [twoFacts]],
+    onBoardAndInChart: [[twoFacts.slice(0, 1)], [twoFacts]],
     rarity: [
       [{ having: 1, among: 1, exact: true }],
       [{ having: 10, among: 10, exact: false }],

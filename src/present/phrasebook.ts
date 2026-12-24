@@ -35,7 +35,11 @@ export type PracticalLimit =
   /** TIME-007. */
   | { readonly kind: "oldZoneRecords" }
   /** PAN-008. */
-  | { readonly kind: "monthNearSunset" }
+  | {
+      readonly kind: "monthNearSunset";
+      readonly month: number;
+      readonly couldBegin: "earlier" | "later";
+    }
   /** PAN-011. */
   | { readonly kind: "dateInChennai"; readonly month: number; readonly day: number }
   | { readonly kind: "noLagnam" }
@@ -126,12 +130,13 @@ export interface Phrasebook {
   clockAlreadyMoved(clock: string): string;
 
   // Board and search
-  suggestion(change: BoardChange, count: number): string;
+  /** All the changes are made together. */
+  suggestion(changes: readonly BoardChange[], count: number): string;
   whyUnavailable(reason: SquareReason): string;
   placement(piece: PieceId, chart: BoardChart, sign: SignNumber, wish: Wish): string;
 
   // Well-known people
-  inBothCharts(fact: SkyFact): string;
-  onBoardAndInChart(fact: SkyFact): string;
+  inBothCharts(facts: readonly string[]): string;
+  onBoardAndInChart(facts: readonly string[]): string;
   rarity(rarity: Rarity): string;
 }
