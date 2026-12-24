@@ -53,6 +53,8 @@ export interface Match {
   /** The position in the name index. */
   readonly entry: number;
   readonly points: number;
+  /** The text is a complete name of the place, even if another of its names fits better. */
+  readonly whole: boolean;
 }
 
 /**
@@ -65,8 +67,13 @@ export function keepBest(best: Match[], limit: number, match: Match): void {
   const same = best.findIndex((other) => other.place === match.place);
   const known = best[same];
   if (known) {
-    if (!isBetter(match, known)) return;
+    const whole = known.whole || match.whole;
+    if (!isBetter(match, known)) {
+      best[same] = { ...known, whole };
+      return;
+    }
     best.splice(same, 1);
+    match = { ...match, whole };
   }
   const worse = best.findIndex((other) => isBetter(match, other));
   best.splice(worse < 0 ? best.length : worse, 0, match);

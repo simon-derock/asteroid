@@ -51,7 +51,8 @@ function ordered(
     const place = index.places[entry] ?? 0;
     const points = (data.worth[place] ?? 0) + closeness(kind, asTyped, complete);
     const known = best.get(place);
-    if (!known || known.points < points) best.set(place, { place, entry, points });
+    if (!known || known.points < points)
+      best.set(place, { place, entry, points, whole: complete !== "no" });
   }
   const sorted = [...best.values()].sort((a, b) => b.points - a.points || a.entry - b.entry);
   return { places: sorted.map((match) => match.place), hasWhole };

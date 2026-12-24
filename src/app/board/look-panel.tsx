@@ -54,7 +54,9 @@ export function LookPanel({
       label: words.search.purpose,
       value:
         purpose.kind === "opening"
-          ? `${words.search.purposes.opening}, ${terms.nakshatras[purpose.nakshatra - 1]}`
+          ? [words.search.purposes.opening, terms.nakshatras[(purpose.nakshatra ?? 0) - 1]]
+              .filter(Boolean)
+              .join(", ")
           : words.search.purposes.any,
     },
   ];
@@ -222,7 +224,7 @@ function PurposeTopic({ look, onChange }: TopicProps) {
         onChange={(kind) =>
           onChange({
             ...look,
-            purpose: kind === "any" ? { kind } : { kind, nakshatra: 1 },
+            purpose: { kind },
           })
         }
       />
@@ -233,7 +235,7 @@ function PurposeTopic({ look, onChange }: TopicProps) {
           </label>
           <select
             id={id}
-            value={purpose.nakshatra}
+            value={purpose.nakshatra ?? ""}
             onChange={(e) =>
               onChange({
                 ...look,
@@ -241,6 +243,9 @@ function PurposeTopic({ look, onChange }: TopicProps) {
               })
             }
           >
+            <option value="" disabled>
+              {words.ask.chooseStar}
+            </option>
             {terms.nakshatras.map((name, index) => (
               <option key={name} value={index + 1}>
                 {name}

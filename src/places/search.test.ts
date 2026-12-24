@@ -160,6 +160,10 @@ describe("the fast search equals looking at every name", () => {
     for (const text of ["a", "c", "h", "k", "w", "z", "th", "க", "ஹ", "மு"]) same(text);
   });
 
+  it("for a text that is one name of a place and the beginning of another", () => {
+    same("Vishāk");
+  });
+
   it("for beginnings of real names, some with a wrong letter", async () => {
     const names = FILE.names
       .flatMap((line) => line.split("|"))

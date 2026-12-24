@@ -56,7 +56,7 @@ export function useSearch(boards: readonly Board[], purpose: Purpose): Found & {
     };
     const run = async (): Promise<void> => {
       const events: AsyncIterable<SearchEvent> =
-        purpose.kind === "opening"
+        purpose.kind === "opening" && purpose.nakshatra !== undefined
           ? engine.openingTimes(boards, { nakshatra: purpose.nakshatra }, control.signal)
           : engine.search(boards, control.signal);
       try {

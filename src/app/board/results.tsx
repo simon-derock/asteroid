@@ -58,6 +58,7 @@ export function ResultBar({
 /** Every window with its day, start, end, length and reasons, in the order they were found. */
 export function Results({
   found,
+  idle,
   index,
   panelRef,
   onIndex,
@@ -66,6 +67,8 @@ export function Results({
   onWiden,
 }: {
   readonly found: Found & { again(): void };
+  /** What the user can do for a search to begin. */
+  readonly idle: string;
   readonly index: number;
   readonly panelRef: Ref<HTMLDivElement>;
   onIndex(index: number): void;
@@ -94,7 +97,7 @@ export function Results({
           />
         )}
         <p className="results-count" role="status">
-          {state === "idle" && words.results.waiting}
+          {state === "idle" && idle}
           {state === "searching" && windows.length === 0 && words.results.searching}
           {windows.length > 0 && words.results.count(windows.length)}
         </p>

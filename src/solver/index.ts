@@ -20,6 +20,7 @@ export {
   type Square,
   type Squares,
   squaresFor,
+  squaresInSteps,
   wishesOf,
 } from "./squares.ts";
 export {

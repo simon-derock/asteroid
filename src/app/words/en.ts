@@ -43,7 +43,10 @@ export const en: Words = {
   shortDate: (day, month, year) => `${day} ${month} ${year}`,
   hour: (hour) => `${hour % 12 === 0 ? 12 : hour % 12} ${hour < 12 ? "am" : "pm"}`,
 
-  clock: (time) => time,
+  clock: (time) => {
+    const hour = Number(time.slice(0, 2));
+    return `${hour % 12 || 12}${time.slice(2)} ${hour < 12 ? "am" : "pm"}`;
+  },
 
   field: {
     day: "Day",
@@ -130,6 +133,8 @@ export const en: Words = {
   results: {
     title: "Dates that fit",
     waiting: "Dates appear here as soon as a planet is on the board.",
+    ready: "Dates appear here once you search.",
+    starFirst: "Choose the owner’s nakshatra first.",
     searching: "Looking through your dates",
     count: (count) => (count === 1 ? "1 time fits" : `${count} times fit`),
     position: (index, count) => `${index} of ${count}`,

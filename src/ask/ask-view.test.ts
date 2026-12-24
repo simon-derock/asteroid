@@ -23,7 +23,7 @@ describe("a question as the reader sees it", () => {
       kind: "boards",
       purpose: "arrangement",
       understood: [
-        "Madurai, Madurai, Tamil Nadu, India",
+        "Madurai, Tamil Nadu, India",
         "From 1 January 2027 to 31 December 2027",
         "Lagnam in Mesham",
         "Jupiter in the 1st house",

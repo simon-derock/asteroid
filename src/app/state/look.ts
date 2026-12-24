@@ -5,8 +5,11 @@ import { addDays, addMonths } from "./dates.ts";
 /** What the dates are for. */
 export type Purpose =
   | { readonly kind: "any" }
-  /** Opening a shop or business (MUH-001). The nakshatra is the owner's, from 1 to 27. */
-  | { readonly kind: "opening"; readonly nakshatra: number };
+  /**
+   * Opening a shop or business (MUH-001). The nakshatra is the owner's, from 1 to 27. It is missing
+   * until the user names it, and nothing is searched before that.
+   */
+  | { readonly kind: "opening"; readonly nakshatra?: number };
 
 export type SpanName = "quarter" | "year" | "decade" | "own";
 
