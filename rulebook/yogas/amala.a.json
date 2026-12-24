@@ -1,0 +1,157 @@
+{
+  "id": "yoga.amala.a",
+  "name": {
+    "ta": "அமல யோகம்",
+    "en": "Amala Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.119",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n234"
+  },
+  "variant": "A benefic in the 10th from the Lagnam or from the Moon",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "லக்னத்துக்கோ சந்திரனுக்கோ 10-ஆம் வீட்டில் புதன், குரு அல்லது சுக்கிரன் இருக்கிறார். நீடித்த நற்பெயரையும் பிறருக்கு உதவும் மனதையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Mercury, Jupiter or Venus stands in the 10th from the Lagnam or from the Moon. The text links this with a lasting good name and helpfulness."
+  },
+  "when": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "lagnam",
+        "houses": [10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "mercury",
+        "from": "moon",
+        "houses": [10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "moon",
+        "houses": [10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "moon",
+        "houses": [10]
+      }
+    ]
+  },
+  "notes": [
+    "Verse 7.118 names only the 10th from the Moon.",
+    "The verse does not say whether a malefic in the same house spoils it.",
+    "The waxing Moon in the 10th from the Lagnam could count as a benefic. It is not counted here."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 900000000,
+        "jupiter": 468000000,
+        "venus": 1008000000,
+        "moon": 576000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 900000000,
+        "jupiter": 468000000,
+        "venus": 1116000000,
+        "moon": 576000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 432000000,
+        "mercury": 7200000,
+        "jupiter": 637200000,
+        "venus": 108000000,
+        "moon": 529200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 511200000,
+        "mercury": 108000000,
+        "jupiter": 979200000,
+        "venus": 32400000,
+        "moon": 493200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 25200000,
+        "mercury": 399600000,
+        "jupiter": 385200000,
+        "venus": 630000000,
+        "moon": 756000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 817200000,
+        "mercury": 1033200000,
+        "jupiter": 432000000,
+        "venus": 928800000,
+        "moon": 835200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "mercury": 900000000,
+        "jupiter": 468000000,
+        "venus": 1008000000,
+        "moon": 576000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 864000000,
+        "mercury": 900000000,
+        "jupiter": 468000000,
+        "venus": 1008000000,
+        "moon": 576000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "mercury": 900000000,
+        "jupiter": 468000000,
+        "venus": 1116000000,
+        "moon": 216000000
+      }
+    }
+  ]
+}
