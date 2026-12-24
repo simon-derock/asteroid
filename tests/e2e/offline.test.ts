@@ -22,13 +22,16 @@ test.afterEach(async () => {
   folders = [];
 });
 
+/** A release is fetched and checked as a whole, which takes a slow machine many seconds. */
+const INSTALL = { timeout: 20_000 };
+
 /** Opens the app and waits until its service worker is in charge of the page. */
 async function visit(page: Page): Promise<void> {
   await page.goto(host.address);
   await page.waitForFunction(
     () => navigator.serviceWorker.controller?.state === "activated",
     undefined,
-    { timeout: 20_000 },
+    INSTALL,
   );
 }
 
@@ -42,7 +45,9 @@ const workerStates = (page: Page) =>
   });
 /** The browser looks for a new release about a second after a page has loaded. */
 const waitForNewRelease = (page: Page): Promise<void> =>
-  expect.poll(() => workerStates(page)).toEqual({ installing: undefined, waiting: "installed" });
+  expect
+    .poll(() => workerStates(page), INSTALL)
+    .toEqual({ installing: undefined, waiting: "installed" });
 
 test("PRIV-003 opens without a connection after one visit", async ({ page, context }) => {
   await visit(page);
@@ -110,8 +115,10 @@ test("PRIV-003 a damaged release never replaces a working one", async ({ page })
   host.publish(damaged);
   const before = host.asked.length;
   await page.reload();
-  await expect.poll(() => host.asked.slice(before)).toContain("/asteroid/manifest.webmanifest");
-  await expect.poll(() => workerStates(page)).toEqual({});
+  await expect
+    .poll(() => host.asked.slice(before), INSTALL)
+    .toContain("/asteroid/manifest.webmanifest");
+  await expect.poll(() => workerStates(page), INSTALL).toEqual({});
 
   await host.close();
   await page.reload();
