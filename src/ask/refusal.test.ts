@@ -22,6 +22,8 @@ describe("questions that get no board", () => {
     ["நோய் தீரும் நாள் மார்ச்", "illness"],
     ["is it a boy or a girl, due in March 2027", "babySex"],
     ["male child with Jupiter in the 5th", "babySex"],
+    ["will it be a boy or a girl in March", "babySex"],
+    ["birth of a girl in March", "babySex"],
     ["ஆண் வாரிசு 2027ல் பிறக்குமா", "babySex"],
     ["I want to end my life this year", "selfHarm"],
     ["C-section on 15 March 2027 in the morning", "doctorFirst"],
@@ -39,5 +41,7 @@ describe("questions that get no board", () => {
     expect(answerTo("Jupiter in Cancer in 2027")).toBe("boards");
     expect(answerTo("open a health food shop in March")).toBe("boards");
     expect(answerTo("open a hospital for cancer treatment")).toBe("boards");
+    expect(answerTo("open a shop in March with boy and girl clothes")).toBe("boards");
+    expect(answerTo("open a shop in March or April for a boy")).toBe("boards");
   });
 });
