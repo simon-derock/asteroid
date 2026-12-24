@@ -144,10 +144,11 @@ function collect(
   test: Test,
 ): void {
   const { places, soundLengths, writtenLengths } = data.index;
+  const [mostAsPart, mostAsWhole] = [closenessLimit(false), closenessLimit(true)];
   for (let entry = from; entry < to; entry++) {
     const canBeComplete =
       (soundLengths[entry] ?? 0) <= sound.length || writtenLengths[entry] === written.length;
-    const most = (data.worth[places[entry] ?? 0] ?? 0) + closenessLimit(canBeComplete);
+    const most = (data.worth[places[entry] ?? 0] ?? 0) + (canBeComplete ? mostAsWhole : mostAsPart);
     if (most < (best[limit - 1]?.points ?? 0) || !test(entry)) continue;
     keepBest(best, limit, matchOf(data, entry, sound, written));
   }
