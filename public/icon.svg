@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Asteroid</title>
+  <rect width="512" height="512" rx="96" fill="#16203a"/>
+  <path d="M96 96H416V416H96ZM176 176H336V336H176ZM176 96V176M256 96V176M336 96V176M176 336V416M256 336V416M336 336V416M96 176H176M96 256H176M96 336H176M336 176H416M336 256H416M336 336H416" fill="none" stroke="#c9d2ea" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="296" cy="136" r="22" fill="#ffb84d"/>
+</svg>

@@ -1,0 +1,962 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules it pairs never meet on one element */
+
+.board-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.board-screen > h1 {
+  text-align: center;
+}
+
+/* The charts: one fills a phone and a swipe brings the next, all three share a wide screen. */
+
+.charts {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.charts::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 3px;
+  container-type: inline-size;
+  scroll-snap-align: center;
+}
+
+.area-board {
+  /* Room for the bar with the four screens, when the board is scrolled into view. */
+  scroll-margin-block: 0.5rem 5rem;
+  width: 100%;
+  max-width: 34rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tab {
+  position: relative;
+  min-height: var(--target);
+  padding: 0.25rem;
+  border: 0;
+  border-block-end: 3px solid var(--tile-line);
+  background: none;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 5.4vw, 1.0625rem);
+  font-stretch: 85%;
+  line-height: 1.2;
+}
+
+.tab[aria-pressed="true"] {
+  border-color: var(--act);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.tab-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-start: 0.35rem;
+  border-radius: 50%;
+  background: var(--act);
+  vertical-align: middle;
+}
+
+.ring {
+  --row: calc((100cqi - 3 * var(--gap)) / 4);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(var(--row), auto));
+  gap: var(--gap);
+}
+
+.square {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--tile);
+  text-align: start;
+  transition: background-color var(--normal) ease;
+}
+
+/* A paler quarter circle in the corner that faces the courtyard, as on a cement floor tile. */
+.square::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--cx, 50%) var(--cy, 50%),
+    var(--tile-light) 56%,
+    transparent calc(56% + 1px)
+  );
+  pointer-events: none;
+}
+
+.square > * {
+  position: relative;
+}
+
+/* Text in the chart grows with the reader's setting until the square is full. */
+.square-name {
+  font-size: clamp(16px, 30cqi, 1rem);
+  font-stretch: 75%;
+  line-height: 1.25;
+}
+
+.square-name .brief {
+  display: none;
+}
+
+@container (width < 4.4rem) {
+  .square-name .long {
+    display: none;
+  }
+  .square-name .brief {
+    display: inline;
+  }
+}
+
+.at-12 {
+  grid-area: 1 / 1;
+}
+.at-1 {
+  grid-area: 1 / 2;
+}
+.at-2 {
+  grid-area: 1 / 3;
+}
+.at-3 {
+  grid-area: 1 / 4;
+}
+.at-4 {
+  grid-area: 2 / 4;
+}
+.at-5 {
+  grid-area: 3 / 4;
+}
+.at-6 {
+  grid-area: 4 / 4;
+}
+.at-7 {
+  grid-area: 4 / 3;
+}
+.at-8 {
+  grid-area: 4 / 2;
+}
+.at-9 {
+  grid-area: 4 / 1;
+}
+.at-10 {
+  grid-area: 3 / 1;
+}
+.at-11 {
+  grid-area: 2 / 1;
+}
+
+.at-12,
+.at-1,
+.at-11 {
+  --cx: 100%;
+  --cy: 100%;
+}
+.at-2,
+.at-3,
+.at-4 {
+  --cx: 0%;
+  --cy: 100%;
+}
+.at-5,
+.at-6,
+.at-7 {
+  --cx: 0%;
+  --cy: 0%;
+}
+.at-8,
+.at-9,
+.at-10 {
+  --cx: 100%;
+  --cy: 0%;
+}
+
+.square-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 2px;
+  flex: 1;
+  margin-block-start: 0.2rem;
+}
+
+.square-count {
+  position: absolute;
+  inset-block-end: 0.15rem;
+  inset-inline-end: 0.4rem;
+  font-size: clamp(16px, 42cqi, 1.5rem);
+  font-weight: 650;
+  font-stretch: 80%;
+  line-height: 1.2;
+}
+
+/* Lamps light around the ring, one after the other. */
+.is-lit {
+  background: var(--lit);
+  color: var(--on-lit);
+  box-shadow: inset 0 0 0 2px var(--lit-line);
+  animation: light var(--slow) var(--out) backwards;
+}
+
+.is-lit::before {
+  opacity: 0;
+}
+
+@keyframes light {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.is-dim {
+  background: var(--tile-dim);
+  color: var(--ink-soft);
+}
+
+.is-dim::before {
+  opacity: 0.45;
+}
+
+.at-2 {
+  animation-delay: 15ms;
+}
+.at-3 {
+  animation-delay: 30ms;
+}
+.at-4 {
+  animation-delay: 45ms;
+}
+.at-5 {
+  animation-delay: 60ms;
+}
+.at-6 {
+  animation-delay: 75ms;
+}
+.at-7 {
+  animation-delay: 90ms;
+}
+.at-8 {
+  animation-delay: 105ms;
+}
+.at-9 {
+  animation-delay: 120ms;
+}
+.at-10 {
+  animation-delay: 135ms;
+}
+.at-11 {
+  animation-delay: 150ms;
+}
+.at-12 {
+  animation-delay: 165ms;
+}
+
+.square.is-over {
+  outline: 4px solid var(--act);
+  outline-offset: -4px;
+}
+
+/* The courtyard: open sky, and the date as a page of a tear-off calendar. */
+
+.courtyard {
+  grid-area: 2 / 2 / 4 / 4;
+  display: grid;
+  min-width: 0;
+}
+
+.page {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 2px;
+  background: var(--sky-open);
+  color: var(--on-sky-open);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.sky-dawn {
+  background: var(--sky-dawn);
+  color: var(--on-sky-dawn);
+}
+.sky-day {
+  background: var(--sky-day);
+  color: var(--on-sky-day);
+}
+.sky-dusk {
+  background: var(--sky-dusk);
+  color: var(--on-sky-dusk);
+}
+.sky-night {
+  background: var(--sky-night);
+  color: var(--on-sky-night);
+}
+
+.page-title {
+  font-size: clamp(18px, 8cqi, 1.1875rem);
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.page-text {
+  margin-block-start: 0.25rem;
+  font-size: clamp(16px, 6.5cqi, 1rem);
+  font-stretch: 88%;
+  text-wrap: pretty;
+}
+
+.page-weekday,
+.page-month,
+.page-time {
+  font-size: clamp(16px, 7cqi, 1.0625rem);
+}
+
+.page-weekday {
+  font-weight: 600;
+}
+
+.page-day {
+  font-size: clamp(3.25rem, 21cqi, 6.5rem);
+  font-weight: 600;
+  font-feature-settings: "lnum";
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.page-month {
+  font-stretch: 85%;
+}
+
+.page-time {
+  font-weight: 650;
+}
+
+.page:has(.page-day) > * {
+  animation: arrive var(--normal) var(--out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.is-busy .page-title {
+  animation: wait 900ms ease-in-out infinite alternate;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* Pieces are round, squares are not. A must is filled. A prefer has a broken outline. */
+
+.token {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--on-fill);
+  box-shadow: inset 0 0 0 1.5px var(--token-edge);
+  font-size: 1rem;
+  font-weight: 600;
+  font-stretch: 75%;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.token-short {
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.3em;
+  font-size: clamp(16px, 30cqi, 1rem);
+}
+
+.token-short .long {
+  display: none;
+}
+
+@container (width > 6rem) {
+  .token-short {
+    padding: 0 0.6rem;
+  }
+  .token-short .long {
+    display: inline;
+  }
+  .token-short .brief {
+    display: none;
+  }
+}
+
+.token-full {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.2rem 2px;
+}
+
+.of-sun {
+  --fill: var(--sun);
+  --on-fill: var(--on-sun);
+}
+.of-moon {
+  --fill: var(--moon);
+  --on-fill: var(--on-moon);
+}
+.of-mars {
+  --fill: var(--mars);
+  --on-fill: var(--on-mars);
+}
+.of-mercury {
+  --fill: var(--mercury);
+  --on-fill: var(--on-mercury);
+}
+.of-jupiter {
+  --fill: var(--jupiter);
+  --on-fill: var(--on-jupiter);
+}
+.of-venus {
+  --fill: var(--venus);
+  --on-fill: var(--on-venus);
+}
+.of-saturn {
+  --fill: var(--saturn);
+  --on-fill: var(--on-saturn);
+}
+.of-rahu {
+  --fill: var(--rahu);
+  --on-fill: var(--on-rahu);
+}
+.of-ketu {
+  --fill: var(--ketu);
+  --on-fill: var(--on-ketu);
+}
+/* The Lagnam is a point on the horizon and not a planet, so it is not round. */
+.of-lagnam {
+  --fill: var(--ink);
+  --on-fill: var(--wall);
+  border-radius: 5px;
+}
+
+.token.is-prefer {
+  border: 2px dashed currentColor;
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.in-hand {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.is-landing {
+  visibility: hidden;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(4.05rem, 100%), 1fr));
+  gap: 0.125rem 0.375rem;
+}
+
+.piece {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+}
+
+.piece-pair {
+  grid-column: span 2;
+}
+
+.piece-pair .token:first-child {
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+.piece-pair .token:nth-child(2) {
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
+}
+
+.piece.is-locked .token {
+  padding-inline-end: 1.15rem;
+  background: var(--tile);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--tile-line);
+}
+
+/* A placed piece leaves a hollow behind in the tray. */
+.piece.is-placed .token {
+  background: var(--tile-dim);
+  color: var(--ink);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+}
+
+.lock {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.piece.is-held .token {
+  box-shadow:
+    0 0 0 2px var(--wall),
+    0 0 0 5px var(--lit-line);
+}
+
+.guide {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding-block-start: 0.35rem;
+  text-align: center;
+}
+
+.guide .choice-row {
+  justify-content: center;
+}
+
+.guide-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.guide-pieces .token {
+  min-width: 4.5rem;
+}
+
+/* Place, dates, hours and purpose. */
+
+.look {
+  border-block: 1px solid var(--tile-line);
+}
+
+.look-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+}
+
+.look-fact {
+  display: grid;
+  align-content: start;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.look-label {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.look-value {
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.look-fact[aria-expanded="true"] {
+  box-shadow: inset 0 -3px var(--act);
+}
+
+.look-panel {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding-block: 0.75rem;
+}
+
+.look-panel > .pair,
+.look-panel > .field {
+  width: 100%;
+}
+
+.ask-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ask-row input {
+  flex: 1 1 12rem;
+}
+
+.answer {
+  display: grid;
+  gap: 0.35rem;
+  margin-block-start: 0.75rem;
+}
+
+.answer-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.word {
+  padding: 0.1rem 0.75rem;
+  border-radius: 6px;
+  background: var(--tile);
+}
+
+.word.is-faint {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* The bar at the foot of a phone would cover the end of an answer. */
+.ask-answer {
+  scroll-margin-block-end: 6rem;
+}
+
+.ask-answer:focus {
+  outline: none;
+}
+
+.owner-star {
+  margin-block: 1rem 0.5rem;
+}
+
+/* One tap answers a question, so the options look like the buttons they are. */
+.ask-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.35rem;
+}
+
+.ask-choice > p {
+  flex: 1 0 100%;
+  font-weight: 600;
+}
+
+.ask-option {
+  min-height: var(--target);
+  max-width: 100%;
+  padding: 0.35rem 1rem;
+  border: 1.5px solid var(--act);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--act);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.left-out ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.left-out li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.left-out .word {
+  overflow-wrap: anywhere;
+}
+
+.reach-out {
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--tile-light);
+  font-size: 1.1rem;
+}
+
+.reach-out .button {
+  text-decoration: none;
+}
+
+.ask > .quiet,
+.look-panel > .quiet {
+  padding-inline: 0;
+}
+
+/* Results */
+
+.results {
+  scroll-margin-block-start: 0.5rem;
+}
+
+.results .panel {
+  border-block-start: 0;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--act);
+}
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  column-gap: 2rem;
+}
+
+.window {
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--tile-line);
+}
+
+.window.is-shown {
+  box-shadow: inset 0 3px var(--act);
+}
+
+.window-time {
+  font-size: 1.1875rem;
+  font-feature-settings: "tnum";
+}
+
+.window-length {
+  color: var(--ink-soft);
+}
+
+.window-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
+.window-actions .quiet {
+  padding-inline: 0;
+}
+
+.shown-note {
+  font-weight: 600;
+}
+
+.area-more {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.area-more > * {
+  width: 100%;
+}
+
+.area-more > .quiet {
+  width: auto;
+  padding-inline: 0;
+}
+
+@media (min-width: 48em) {
+  .board-screen {
+    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    gap: 0.75rem 2rem;
+  }
+  .board-screen > h1,
+  .board-screen > .note {
+    grid-column: 1 / -1;
+    text-align: start;
+  }
+  .area-board {
+    grid-area: 2 / 1 / 4 / 2;
+    margin-inline: 0;
+  }
+  .area-results {
+    grid-area: 4 / 1 / 6 / 2;
+  }
+  .area-tray {
+    grid-area: 2 / 2;
+  }
+  .area-look {
+    grid-area: 3 / 2;
+  }
+  .area-ask {
+    grid-area: 4 / 2;
+  }
+  .area-more {
+    grid-area: 5 / 2;
+  }
+  .look-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide > .quiet {
+    padding-inline: 0;
+  }
+  .guide,
+  .guide .choice-row {
+    justify-items: start;
+    justify-content: start;
+    text-align: start;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .area-ask {
+    order: 5;
+  }
+  /* The words that were understood stand beside the board they filled, until it is confirmed. */
+  .is-asked .area-ask {
+    order: 0;
+  }
+  .area-board {
+    order: 1;
+  }
+  .area-tray {
+    order: 2;
+  }
+  .area-look {
+    order: 3;
+  }
+  .area-results {
+    order: 4;
+  }
+  .area-more {
+    order: 6;
+  }
+}
+
+@media (min-width: 64em) {
+  .board-screen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    grid-template-rows: none;
+    gap: 0.75rem 2.5rem;
+  }
+  .board-screen > h1 {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .area-look {
+    grid-area: auto / 1 / auto / -1;
+    order: 1;
+  }
+  .look-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .area-tray {
+    grid-area: auto / 1 / auto / -1;
+    order: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(3.5rem, auto);
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+  }
+  .area-tray > .tray {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .area-tray > .bar {
+    grid-area: 2 / 2;
+  }
+  /* One line of its own, so the charts below do not jump when a piece is put down. */
+  .area-tray > .guide,
+  .guide .choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+  }
+  .area-tray > .guide {
+    grid-area: 2 / 1;
+    padding: 0;
+  }
+  .guide .choice-label {
+    float: left;
+    margin: 0 1rem 0 0;
+    line-height: var(--target);
+  }
+  .area-board {
+    grid-area: auto / 1 / auto / -1;
+    order: 3;
+    max-width: none;
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: start;
+    gap: 1.75rem;
+    overflow: visible;
+  }
+  .area-results {
+    grid-area: auto / 1;
+    order: 4;
+  }
+  .area-ask {
+    grid-area: 1 / 2;
+  }
+  .area-more {
+    grid-area: auto / 2;
+    order: 5;
+    align-content: start;
+  }
+}
+
+/* A short phone keeps more of the board and the tray in view. */
+@media (max-height: 44em) and (max-width: 47.99em) {
+  .board-screen > h1 {
+    font-size: 1.125rem;
+  }
+}

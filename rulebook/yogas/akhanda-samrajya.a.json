@@ -29,57 +29,27 @@
         "of": [
           {
             "kind": "inHouse",
-            "body": "jupiter",
+            "body": {
+              "lordOf": 9
+            },
             "from": "moon",
             "houses": [1, 4, 7, 10]
           },
           {
-            "kind": "all",
-            "of": [
-              {
-                "kind": "ownsHouse",
-                "body": "saturn",
-                "houses": [9]
-              },
-              {
-                "kind": "inHouse",
-                "body": "saturn",
-                "from": "moon",
-                "houses": [1, 4, 7, 10]
-              }
-            ]
+            "kind": "inHouse",
+            "body": {
+              "lordOf": 11
+            },
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
           },
           {
-            "kind": "all",
-            "of": [
-              {
-                "kind": "ownsHouse",
-                "body": "venus",
-                "houses": [9]
-              },
-              {
-                "kind": "inHouse",
-                "body": "venus",
-                "from": "moon",
-                "houses": [1, 4, 7, 10]
-              }
-            ]
-          },
-          {
-            "kind": "all",
-            "of": [
-              {
-                "kind": "ownsHouse",
-                "body": "mercury",
-                "houses": [2]
-              },
-              {
-                "kind": "inHouse",
-                "body": "mercury",
-                "from": "moon",
-                "houses": [1, 4, 7, 10]
-              }
-            ]
+            "kind": "inHouse",
+            "body": {
+              "lordOf": 2
+            },
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
           }
         ]
       }
@@ -139,7 +109,8 @@
         "jupiter": 252000000,
         "saturn": 360000000,
         "venus": 1224000000,
-        "mercury": 1116000000
+        "mercury": 1116000000,
+        "mars": 144000000
       }
     },
     {
@@ -183,7 +154,8 @@
         "jupiter": 313200000,
         "saturn": 493200000,
         "venus": 1054800000,
-        "mercury": 1062000000
+        "mercury": 1062000000,
+        "mars": 144000000
       }
     },
     {
@@ -194,7 +166,8 @@
         "jupiter": 252000000,
         "saturn": 360000000,
         "venus": 1224000000,
-        "mercury": 1116000000
+        "mercury": 1116000000,
+        "sun": 1008000000
       }
     }
   ]

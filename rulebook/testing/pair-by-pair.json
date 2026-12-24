@@ -1,0 +1,1473 @@
+{
+  "yoga.akhanda-samrajya.a": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "ownsHouse",
+        "body": "jupiter",
+        "houses": [11]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "moon",
+                "houses": [1, 4, 7, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "moon",
+                "houses": [1, 4, 7, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [2]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "moon",
+                "houses": [1, 4, 7, 10]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yoga.chamara.a": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [1]
+          },
+          {
+            "kind": "dignity",
+            "body": "mars",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "aspects",
+            "from": "jupiter",
+            "to": "mars"
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [1]
+          },
+          {
+            "kind": "dignity",
+            "body": "mercury",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "aspects",
+            "from": "jupiter",
+            "to": "mercury"
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [1]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "aspects",
+            "from": "jupiter",
+            "to": "saturn"
+          }
+        ]
+      }
+    ]
+  },
+  "yoga.dharma-karmadhipati.a": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["jupiter", "saturn"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["jupiter", "mars"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["mars", "venus"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["venus", "mercury"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["mercury", "moon"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["moon", "sun"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "moon",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [9, 10]
+              },
+              {
+                "kind": "together",
+                "bodies": ["sun", "mercury"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [9, 10]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [9, 10]
+            },
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [8, 11]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "yoga.dharma-karmadhipati.b": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "moon",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "moon",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [9, 10]
+            },
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [8, 11]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "yoga.dharma-karmadhipati.c": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["jupiter", "saturn"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["jupiter", "mars"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["mars", "venus"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["venus", "mercury"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["mercury", "moon"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["moon", "sun"]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [9, 10]
+          },
+          {
+            "kind": "together",
+            "bodies": ["sun", "mercury"]
+          }
+        ]
+      }
+    ]
+  },
+  "yoga.dharma-karmadhipati.d": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "moon",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [9]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [10]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "sun",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "moon",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "moon",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mars",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "mercury",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mercury",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "jupiter",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "venus",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "venus",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "ownsHouse",
+                "body": "saturn",
+                "houses": [10]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [9]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yoga.kahala.a": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "moon",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["moon", "saturn"]
+              },
+              {
+                "kind": "aspects",
+                "from": "saturn",
+                "to": "moon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "sun",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["sun", "saturn"]
+              },
+              {
+                "kind": "aspects",
+                "from": "saturn",
+                "to": "sun"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "mercury",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["mercury", "jupiter"]
+              },
+              {
+                "kind": "aspects",
+                "from": "jupiter",
+                "to": "mercury"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "venus",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["venus", "mars"]
+              },
+              {
+                "kind": "aspects",
+                "from": "mars",
+                "to": "venus"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "mars",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["mars", "venus"]
+              },
+              {
+                "kind": "aspects",
+                "from": "venus",
+                "to": "mars"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "jupiter",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["jupiter", "mercury"]
+              },
+              {
+                "kind": "aspects",
+                "from": "mercury",
+                "to": "jupiter"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["saturn", "moon"]
+              },
+              {
+                "kind": "aspects",
+                "from": "moon",
+                "to": "saturn"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [4]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [10]
+          },
+          {
+            "kind": "dignity",
+            "body": "saturn",
+            "oneOf": ["exalted", "own"]
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "together",
+                "bodies": ["saturn", "sun"]
+              },
+              {
+                "kind": "aspects",
+                "from": "sun",
+                "to": "saturn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yoga.parvata.b": {
+    "kind": "any",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["venus", "jupiter"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["mercury", "mars"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["moon", "venus"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "moon",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["sun", "mercury"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "sun",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "mercury",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "moon",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["mercury", "moon"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "venus",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "sun",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["venus", "sun"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "mars",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["saturn", "mars"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "ownsHouse",
+            "body": "saturn",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "ownsHouse",
+            "body": "jupiter",
+            "houses": [2, 12]
+          },
+          {
+            "kind": "together",
+            "bodies": ["saturn", "jupiter"]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      }
+    ]
+  }
+}

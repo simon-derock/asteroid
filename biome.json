@@ -7,6 +7,7 @@
       "!**/dist",
       "!**/.worktrees",
       "!**/.cache",
+      "!**/.*_cache",
       "!**/.venv",
       "!data",
       "!**/*.md"
@@ -15,8 +16,14 @@
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "linter": {
     "rules": {
-      "suspicious": { "noExplicitAny": "error" },
-      "style": { "noNonNullAssertion": "error", "useImportType": "error" }
+      "suspicious": { "noExplicitAny": "error", "noImportCycles": "error" },
+      "style": { "noNonNullAssertion": "error", "useImportType": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useAwaitThenable": "error",
+        "useExhaustiveSwitchCases": "error"
+      }
     }
   }
 }
