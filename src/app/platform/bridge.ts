@@ -120,7 +120,7 @@ export function engineOver(port: Port): Engine {
     chart: (birth) => ask("chart", birth),
     squares: (board, body) => ask("squares", board, body),
     sharedWith: (subject) => ask("sharedWith", subject),
-    ask: (text, current) => ask("ask", text, current),
+    ask: (text, current, answers) => ask("ask", text, current, answers),
     search: (boards, signal) => start("search", [boards], signal),
     openingTimes: (boards, owner, signal) => start("openingTimes", [boards, owner], signal),
   };

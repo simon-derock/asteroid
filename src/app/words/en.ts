@@ -151,7 +151,7 @@ export const en: Words = {
 
   ask: {
     label: "Say it in words",
-    hint: "Name planets, signs and a time span.",
+    hint: "Name planets, signs or houses, a town and a time. Or ask when to open a shop.",
     example: "Jupiter in Kadagam next year",
     go: "Fill the board",
     understood: "Understood",
@@ -159,7 +159,7 @@ export const en: Words = {
     check: "This is on the board now. Change anything you like, then find the dates.",
     confirm: "Find the dates",
     undo: "Undo",
-    nothing: "No planet or sign was recognised. Try a planet and a sign, such as the example.",
+    chooseStar: "Choose one",
   },
 
   share: {

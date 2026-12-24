@@ -1,4 +1,5 @@
 import type { Board, PlaceChoice, Placement } from "../present/contract.ts";
+import type { BoardPart } from "../present/index.ts";
 import { readArrangement, type Statement } from "./arrangement.ts";
 import { placementsFor, type Together } from "./boards.ts";
 import { dayOfIso, isoOf, monthsLater, weekdayNumber } from "./calendar.ts";
@@ -19,7 +20,7 @@ import type { Names } from "./names.ts";
 import { readPlace } from "./place.ts";
 import type { FindPlaces } from "./places.ts";
 import { refusalOf } from "./refusal.ts";
-import type { Asked, AskedBoards, BoardPart, Meaning, Question } from "./result.ts";
+import type { Asked, AskedBoards, Meaning, Question } from "./result.ts";
 import type { Sense } from "./sense.ts";
 
 /** Longer texts are not questions. The limit also keeps the work small. */
@@ -110,17 +111,25 @@ function boardsFrom(line: Line, lexicon: Lexicon, context: AskContext): Asked {
   if (!place) kept.push("place");
   if (!hours && current.hours) kept.push("hours");
   const placements = pieces ?? [isNew ? [] : current.placements];
-  const boards = placements.flatMap((some) =>
-    (hours ?? [undefined]).map((one): Board => {
-      const { hours: before, ...rest } = current;
-      const hourPart = one ? { hours: shownHours(one) } : before ? { hours: before } : {};
-      return { ...rest, ...range, ...hourPart, place: place ?? current.place, placements: some };
+  const { hours: hoursBefore, ...rest } = current;
+  const shownHoursPart = hours
+    ? { hours: shownHours(hours) }
+    : hoursBefore
+      ? { hours: hoursBefore }
+      : {};
+  const boards = placements.map(
+    (some): Board => ({
+      ...rest,
+      ...range,
+      ...shownHoursPart,
+      place: place ?? current.place,
+      placements: some,
     }),
   );
   const [first = current, ...others] = boards;
   const result: AskedBoards = {
     kind: "boards",
-    purpose: isOpening ? "opening" : "arrangement",
+    ...(isNew ? { purpose: isOpening ? "opening" : "arrangement" } : {}),
     boards: [first, ...others],
     understood: draft.understood,
     kept,
@@ -239,8 +248,8 @@ function settleSharedNames(
   }
 }
 
-/** A single range, or two joined by "or". More than one range otherwise is a question. */
-function hoursOf(line: Line, draft: Draft): readonly Hours[] | undefined {
+/** One range of hours. "Morning or evening" is a question, because a search has one range. */
+function hoursOf(line: Line, draft: Draft): Hours | undefined {
   const found = readHours(line);
   for (const { used, readings } of found) {
     if (readings.length === 0) draft.leaveOut(used, "boardCannotHold", "timeOfDayPoint");
@@ -250,19 +259,11 @@ function hoursOf(line: Line, draft: Draft): readonly Hours[] | undefined {
   );
   const used = real.flatMap((one) => one.used);
   const readings = real.flatMap((one) => one.readings);
-  if (readings.length === 0) return undefined;
-  const meaning = (hours: Hours): Meaning => ({ kind: "hours", ...shownHours(hours) });
-  const single = real.every((one) => one.readings.length === 1);
-  if (single && real.length > 1 && areAlternatives(line, used)) {
-    for (const one of real)
-      for (const hours of one.readings) draft.understand(one.used, meaning(hours));
-    return readings;
-  }
-  const chosen = draft.choose("hours", used, readings.map(meaning));
-  const hours = chosen === undefined ? undefined : readings[chosen];
-  if (!hours) return undefined;
-  draft.understand(used, meaning(hours));
-  return [hours];
+  const options = readings.map((hours): Meaning => ({ kind: "hours", ...shownHours(hours) }));
+  const chosen = draft.choose("hours", used, options);
+  const [hours, meaning] = chosen === undefined ? [] : [readings[chosen], options[chosen]];
+  if (meaning) draft.understand(used, meaning);
+  return hours;
 }
 
 function areAlternatives(line: Line, used: readonly number[]): boolean {

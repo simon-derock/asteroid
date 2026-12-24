@@ -1,6 +1,6 @@
-import type { Board } from "../../present/contract.ts";
+import type { AskBoards, Board } from "../../present/contract.ts";
 import type { Arrangement } from "./arrangement.ts";
-import { boardOf, type Look } from "./look.ts";
+import { boardOf, type Look, type Purpose } from "./look.ts";
 
 /** Everything on the board screen that is worth keeping when the user looks at another screen. */
 export interface Game {
@@ -23,6 +23,26 @@ export function withArrangement(game: Game, arrangement: Arrangement): Game {
 }
 
 /** Takes over boards from the engine, together with their dates, hours and place. */
+/** What a question put on the board, and what it wants to know (ASK-001). It waits for a check. */
+export function withQuestion(game: Game, asked: AskBoards): Game {
+  const filled = withBoards(game, asked.boards, true);
+  const before = game.look.purpose;
+  const star = asked.ownerNakshatra ?? (before.kind === "opening" ? before.nakshatra : 1);
+  const purpose: Purpose =
+    asked.purpose === undefined
+      ? before
+      : asked.purpose === "opening"
+        ? { kind: "opening", nakshatra: star }
+        : { kind: "any" };
+  return { ...filled, look: { ...filled.look, purpose } };
+}
+
+/** An opening needs the owner's nakshatra, and nobody has given it yet. */
+export function lacksStar(game: Game, asked: AskBoards): boolean {
+  const known = asked.ownerNakshatra !== undefined || game.look.purpose.kind === "opening";
+  return asked.purpose === "opening" && !known;
+}
+
 export function withBoards(game: Game, boards: readonly Board[], waiting: boolean): Game {
   const [first] = boards;
   if (!first) return game;

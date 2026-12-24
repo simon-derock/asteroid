@@ -64,19 +64,26 @@ describe("fake engine", () => {
     expect(again.at(-1)).toMatchObject({ kind: "finished", total: change.matches });
   });
 
-  it("reads a planet and a sign in both languages, and keeps what it did not read", async () => {
+  it("reads a question in both languages, with the towns of the fake", async () => {
     const { engine, empty } = await start();
-    for (const text of ["Jupiter in Kadagam next quickly", "அடுத்த ஆண்டு கடகத்தில் குரு"]) {
-      const { boards } = await engine.ask(text, empty);
-      expect(boards[0]?.placements).toEqual([
+    const next = new Date().getFullYear() + 1;
+    for (const text of [
+      "Jupiter in Kadagam next year in Madurai",
+      "அடுத்த ஆண்டு கடகத்தில் குரு, மதுரையில்",
+    ]) {
+      const asked = await engine.ask(text, empty);
+      if (asked.kind !== "boards") throw new Error(asked.kind);
+      expect(asked.boards[0]?.placements).toEqual([
         { body: "jupiter", chart: "D1", sign: 4, wish: "must" },
       ]);
-      expect(boards[0]?.from).toBe("2028-01-01");
+      expect(asked.boards[0]).toMatchObject({ from: `${next}-01-01`, place: { name: "Madurai" } });
+      expect(asked.notUnderstood).toEqual([]);
     }
-    expect((await engine.ask("Jupiter in Kadagam quickly", empty)).notUnderstood).toEqual([
-      "quickly",
-    ]);
-    expect((await engine.ask("Jupiter in Kadagam or Simmam", empty)).boards).toHaveLength(2);
+    const open = await engine.ask("open a shop in London", empty);
+    const [question] = open.questions;
+    expect(question?.options).toHaveLength(2);
+    const chosen = await engine.ask("open a shop in London", empty, { [question?.id ?? ""]: 1 });
+    expect(chosen).toMatchObject({ kind: "boards", purpose: "opening", questions: [] });
   });
 
   it("asks which of two times is meant when the clocks went back", async () => {

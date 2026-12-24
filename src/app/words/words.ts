@@ -151,7 +151,7 @@ export interface Words {
     readonly check: string;
     readonly confirm: string;
     readonly undo: string;
-    readonly nothing: string;
+    readonly chooseStar: string;
   };
 
   readonly share: {
