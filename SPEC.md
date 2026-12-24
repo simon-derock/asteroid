@@ -310,8 +310,8 @@ A change that breaks a budget fails the build.
 |---|---|---|---|
 | **BUD-001** | Planet longitude error | ≤ 0.1″ | 0.009″ against independent values |
 | **BUD-002** | Window edge error | ≤ 1 s | Not yet measured |
-| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 1.8 ms on a laptop, D1 only, plain JavaScript |
-| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.02 ms on a laptop for the index scan alone |
+| **BUD-003** | Legal squares after picking up a piece, mid-range phone | ≤ 16 ms | 4.5 ms at most on a laptop, for D1, D9 and D10 over 200 years |
+| **BUD-004** | Three-planet search over 200 years, mid-range phone | ≤ 100 ms | 0.8 ms prepared and 72 ms unprepared, on a laptop |
 | **BUD-005** | Planet data for 200 years | ≤ 1 MiB | 826 KiB, 574 KiB compressed |
 | **BUD-006** | First load, compressed, without the optional model | ≤ 3 MiB | Not yet measured |
 | **BUD-007** | Requests to other hosts after loading | 0 | Not yet measured |
