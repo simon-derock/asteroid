@@ -1,0 +1,95 @@
+{
+  "id": "yoga.hamsa.b",
+  "name": {
+    "ta": "ஹம்ச யோகம்",
+    "en": "Hamsa Yoga"
+  },
+  "source": {
+    "text": "Sadhagalankaram",
+    "verse": "278",
+    "link": "https://archive.org/details/rmrl_06738_1903/page/n61"
+  },
+  "variant": "Jupiter in Kadagam, aspecting the Moon in the Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "கடகத்தில் உள்ள குரு, லக்னத்தில் உள்ள சந்திரனைப் பார்க்கிறார். மிகுந்த நற்பலனையும் பாக்கியத்தையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Jupiter in Kadagam aspects the Moon, which stands in the Lagnam. The text links this with great benefit and good fortune."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inSign",
+        "body": "jupiter",
+        "chart": "D1",
+        "signs": [4]
+      },
+      {
+        "kind": "inHouse",
+        "body": "moon",
+        "from": "lagnam",
+        "houses": [1]
+      },
+      {
+        "kind": "aspects",
+        "from": "jupiter",
+        "to": "moon"
+      }
+    ]
+  },
+  "notes": [
+    "The Tamil poem uses the name Hamsa for this arrangement. It is not the one of Jataka Parijata 7.59.",
+    "It can only happen with Viruchigam, Magaram or Meenam as the Lagnam."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "jupiter": 360000000,
+        "lagnam": 792000000,
+        "moon": 828000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "jupiter": 360000000,
+        "lagnam": 900000000,
+        "moon": 936000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "jupiter": 324000000,
+        "lagnam": 792000000,
+        "moon": 828000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "jupiter": 432000000,
+        "lagnam": 792000000,
+        "moon": 828000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "jupiter": 360000000,
+        "lagnam": 756000000,
+        "moon": 828000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "jupiter": 360000000,
+        "lagnam": 864000000,
+        "moon": 828000000
+      }
+    }
+  ]
+}

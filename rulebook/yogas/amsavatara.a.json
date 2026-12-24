@@ -1,0 +1,106 @@
+{
+  "id": "yoga.amsavatara.a",
+  "name": {
+    "ta": "அம்சாவதார யோகம்",
+    "en": "Amsavatara Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.160",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n244"
+  },
+  "variant": "Venus and Jupiter in angles, Saturn exalted in an angle, a movable Lagnam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சுக்கிரனும் குருவும் 1, 4, 7, 10-ஆம் வீடுகளில் இருக்க, சனி துலாமில் உச்சமாகவும் அதே வீடுகளில் ஒன்றிலும் இருக்கிறார். கலை, தன்னடக்கம், நற்பெயர் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Venus and Jupiter stand in the 1st, 4th, 7th or 10th house, and Saturn is exalted in Thulam in one of them. The text links this with the arts, self-control and a good name."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "venus",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "inHouse",
+        "body": "jupiter",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      },
+      {
+        "kind": "dignity",
+        "body": "saturn",
+        "oneOf": ["exalted"]
+      },
+      {
+        "kind": "inHouse",
+        "body": "saturn",
+        "from": "lagnam",
+        "houses": [1, 4, 7, 10]
+      }
+    ]
+  },
+  "notes": [
+    "The verse asks for a movable Lagnam. Saturn in Thulam in an angle already makes sure of it, so it is not tested again."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "venus": 1008000000,
+        "jupiter": 360000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000,
+        "venus": 1116000000,
+        "jupiter": 468000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "venus": 1008000000,
+        "jupiter": 360000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 108000000,
+        "venus": 1008000000,
+        "jupiter": 360000000,
+        "saturn": 684000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "venus": 1008000000,
+        "jupiter": 360000000,
+        "saturn": 648000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "venus": 1008000000,
+        "jupiter": 360000000,
+        "saturn": 756000000
+      }
+    }
+  ]
+}
