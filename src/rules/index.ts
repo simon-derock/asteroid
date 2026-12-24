@@ -5,11 +5,14 @@ export {
   type Condition,
   DIGNITIES,
   type Dignity,
+  isLord,
   type Leaf,
   LIMB_VALUES,
   LIMBS,
   type Limb,
+  type LordOf,
   leavesOf,
+  type PlainLeaf,
   POINTS,
   type Point,
   partsOf,
@@ -23,6 +26,8 @@ export {
   factNeedsPlace,
   type LeafTest,
   leafTest,
+  type MissingInput,
+  missingInputs,
   needsPlace,
   sunBandOf,
 } from "./facts.ts";
@@ -32,11 +37,14 @@ export {
   factAt,
   type Moment,
   type MomentSources,
+  type MonthDay,
   momentAt,
   momentOf,
   PROBE,
   type SignIn,
+  starsFrom,
 } from "./moment.ts";
+export { type Owner, ownerFromMoon, ownerFromNakshatra } from "./owner.ts";
 export { type Parsed, type Problem, parseCondition } from "./parse.ts";
 export {
   type ApprovedRule,

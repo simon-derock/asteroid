@@ -1,7 +1,22 @@
 import { BODIES, type Sky } from "../../ephemeris/sky.ts";
-import { LIMBS, type Moment, type MomentSources, momentAt, POINTS } from "../../rules/index.ts";
-import { lagnamAt, limbAt, limbStays, signIn } from "../../rules/testing/stand-ins.ts";
-import type { Mas } from "../../units/angle.ts";
+import {
+  LIMBS,
+  type Moment,
+  type MomentSources,
+  momentAt,
+  ownerFromMoon,
+  POINTS,
+} from "../../rules/index.ts";
+import {
+  dayPartAt,
+  lagnamAt,
+  limbAt,
+  limbStays,
+  signIn,
+  staysOf,
+  tamilDateAt,
+} from "../../rules/testing/stand-ins.ts";
+import { type Mas, wrapMas } from "../../units/angle.ts";
 import { type Interval, interval, type UtcMs, utcMs } from "../../units/instant.ts";
 import type { SearchSources } from "../readers.ts";
 import { SkyIndex } from "../sky-index.ts";
@@ -33,13 +48,37 @@ export function sourcesFor(sky: Sky, pace = 1, latitude = 13, east = 80): Source
   const day = DAY / pace;
   const lagnam = lagnamAt(sky, latitude, east);
   const index = new SkyIndex(sky, signIn, pace);
+  const partAt = dayPartAt(day);
+  const dateAt = tamilDateAt(sky, day);
+  // An invented person, with the Moon in the last quarter of Uthiradam, in Magaram.
+  const owner = ownerFromMoon(wrapMas(1_000_000_000));
   return {
     search: {
       index,
       limbStays: limbStays(sky, day),
       lagnamAt: lagnam,
+      owner,
+      dayPartStays: (within) => staysOf((at) => partAt(at) ?? 0, day / 32, within),
+      tamilDayStays: (month, within) =>
+        staysOf(
+          (at) => {
+            const date = dateAt(at);
+            return date?.month === month ? date.day : 0;
+          },
+          day / 2,
+          within,
+        ),
     },
-    moment: { sky, signIn, limbAt: limbAt(sky, day), lagnamAt: lagnam, probe: index.probe },
+    moment: {
+      sky,
+      signIn,
+      limbAt: limbAt(sky, day),
+      lagnamAt: lagnam,
+      probe: index.probe,
+      owner,
+      dayPartAt: partAt,
+      tamilDateAt: dateAt,
+    },
   };
 }
 
@@ -55,7 +94,11 @@ export function everyMoment(sources: MomentSources, range: Interval): readonly M
     const ahead = new Map(BODIES.map((body) => [body, live.aheadOfSun(body)]));
     const backward = new Set(BODIES.filter((body) => live.isBackward(body)));
     const limbs = new Map(LIMBS.map((limb) => [limb, live.limb(limb)]));
+    const [part, date] = [live.dayPart(), live.tamilDate()];
     moments.push({
+      owner: live.owner,
+      dayPart: () => part,
+      tamilDate: () => date,
       signIn: sources.signIn,
       longitude: (point) => longitudes.get(point) as Mas,
       aheadOfSun: (body) => ahead.get(body) as Mas,

@@ -4,8 +4,11 @@ import {
   CHARTS,
   type Condition,
   DIGNITIES,
+  isLord,
   LIMB_VALUES,
   LIMBS,
+  LONGEST_MONTH,
+  type LordOf,
   POINTS,
   REFERENCES,
 } from "./condition.ts";
@@ -115,6 +118,14 @@ export class Reader {
     return this.oneOf(data, path, BODIES);
   }
 
+  /** A planet, or `{ lordOf: house }`. */
+  named(data: unknown, path: string): Body | LordOf | undefined {
+    if (!isObject(data)) return this.body(data, path);
+    const fields = this.record(data, path, ["lordOf"]);
+    const lordOf = fields && this.whole(fields.lordOf, join(path, "lordOf"), 1, 12);
+    return lordOf === undefined ? undefined : { lordOf: lordOf as House };
+  }
+
   longitude(data: unknown, path: string): Mas | undefined {
     return this.whole(data, path, 0, FULL_CIRCLE_MAS - 1) as Mas | undefined;
   }
@@ -133,6 +144,9 @@ const REQUIRED_KEYS: Readonly<Record<Condition["kind"], readonly string[]>> = {
   dignity: ["body", "oneOf"],
   clearOfSun: ["body"],
   panchangam: ["limb", "oneOf"],
+  starCount: ["oneOf"],
+  dayPart: ["oneOf"],
+  tamilDate: ["month", "days"],
 };
 const KINDS = Object.keys(REQUIRED_KEYS) as readonly Condition["kind"][];
 
@@ -169,10 +183,9 @@ function readFields(
 ): Condition | undefined {
   const at = (key: string): string => join(path, key);
   const part = (item: unknown, where: string) => readCondition(reader, item, where, depth + 1);
-  const houses = (key: string) =>
-    reader.list(fields[key], at(key), (item, where) => reader.whole(item, where, 1, 12)) as
-      | readonly House[]
-      | undefined;
+  const numbers = (key: string, last: number) =>
+    reader.list(fields[key], at(key), (item, where) => reader.whole(item, where, 1, last));
+  const houses = (key: string) => numbers(key, 12) as readonly House[] | undefined;
   switch (kind) {
     case "all":
     case "any": {
@@ -190,19 +203,19 @@ function readFields(
       return of && count !== undefined ? { kind, count, of } : undefined;
     }
     case "inSign": {
-      const body = reader.oneOf(fields.body, at("body"), POINTS);
+      const body = isObject(fields.body)
+        ? reader.named(fields.body, at("body"))
+        : reader.oneOf(fields.body, at("body"), POINTS);
       const chart = reader.oneOf(fields.chart, at("chart"), CHARTS);
-      const signs = reader.list(fields.signs, at("signs"), (item, where) =>
-        reader.whole(item, where, 1, 12),
-      ) as readonly Sign[] | undefined;
+      const signs = numbers("signs", 12) as readonly Sign[] | undefined;
       return body && chart && signs && { kind, body, chart, signs };
     }
     case "inHouse": {
-      const body = reader.body(fields.body, at("body"));
+      const body = reader.named(fields.body, at("body"));
       const from = reader.oneOf(fields.from, at("from"), REFERENCES);
       const list = houses("houses");
       if (body && body === from) {
-        return reader.reject(at("from"), `${body} is always in house 1 from itself`);
+        return reader.reject(at("from"), `${String(body)} is always in house 1 from itself`);
       }
       return body && from && list && { kind, body, from, houses: list };
     }
@@ -210,37 +223,41 @@ function readFields(
       const bodies = reader.list(
         fields.bodies,
         at("bodies"),
-        (b, where) => reader.body(b, where),
+        (b, where) => reader.named(b, where),
         2,
       );
       if (bodies?.includes("rahu") && bodies.includes("ketu")) {
         return reader.reject(at("bodies"), "rahu and ketu are always opposite, never together");
+      }
+      const lords = bodies?.filter(isLord).map(({ lordOf }) => lordOf) ?? [];
+      if (new Set(lords).size < lords.length) {
+        return reader.reject(at("bodies"), "one lord is named twice");
       }
       return bodies && { kind, bodies };
     }
     case "aspects":
       return readAspects(reader, fields, at);
     case "ownsHouse": {
-      const body = reader.body(fields.body, at("body"));
+      const body = reader.named(fields.body, at("body"));
       const list = houses("houses");
-      if (body && signsOwnedBy(body).length === 0) {
+      if (body && !isLord(body) && signsOwnedBy(body).length === 0) {
         return reader.reject(at("body"), `${body} rules no sign`);
       }
       return body && list && { kind, body, houses: list };
     }
     case "dignity": {
-      const body = reader.body(fields.body, at("body"));
+      const body = reader.named(fields.body, at("body"));
       const oneOf = reader.list(fields.oneOf, at("oneOf"), (item, where) =>
         reader.oneOf(item, where, DIGNITIES),
       );
-      if (body && EXALTATION.values[body] === undefined) {
+      if (body && !isLord(body) && EXALTATION.values[body] === undefined) {
         return reader.reject(at("body"), `${body} has no agreed dignity`);
       }
       return body && oneOf && { kind, body, oneOf };
     }
     case "clearOfSun": {
-      const body = reader.body(fields.body, at("body"));
-      if (body && sunLimitOf(body) === undefined) {
+      const body = reader.named(fields.body, at("body"));
+      if (body && !isLord(body) && sunLimitOf(body) === undefined) {
         return reader.reject(at("body"), `${body} has no limit from the Sun`);
       }
       return body && { kind, body };
@@ -248,10 +265,18 @@ function readFields(
     case "panchangam": {
       const limb = reader.oneOf(fields.limb, at("limb"), LIMBS);
       const last = limb === undefined ? 60 : LIMB_VALUES[limb];
-      const oneOf = reader.list(fields.oneOf, at("oneOf"), (item, where) =>
-        reader.whole(item, where, 1, last),
-      );
+      const oneOf = numbers("oneOf", last);
       return limb && oneOf && { kind, limb, oneOf };
+    }
+    case "starCount":
+    case "dayPart": {
+      const oneOf = numbers("oneOf", kind === "dayPart" ? 8 : 27);
+      return oneOf && { kind, oneOf };
+    }
+    case "tamilDate": {
+      const month = reader.whole(fields.month, at("month"), 1, 12);
+      const days = numbers("days", LONGEST_MONTH);
+      return month !== undefined && days ? { kind, month, days } : undefined;
     }
   }
 }
@@ -261,17 +286,29 @@ function readAspects(
   fields: Readonly<Record<string, unknown>>,
   at: (key: string) => string,
 ): Condition | undefined {
-  const from = reader.body(fields.from, at("from"));
+  const from = reader.named(fields.from, at("from"));
   const to =
     typeof fields.to === "number"
       ? (reader.whole(fields.to, at("to"), 1, 12) as House | undefined)
-      : reader.body(fields.to, at("to"));
-  if (from && from === to) return reader.reject(at("to"), `${from} does not aspect itself`);
+      : reader.named(fields.to, at("to"));
+  if (from && to && JSON.stringify(from) === JSON.stringify(to)) {
+    return reader.reject(at("to"), `${isLord(from) ? "a lord" : from} does not aspect itself`);
+  }
   if (!Object.hasOwn(fields, "by")) return from && to && { kind: "aspects", from, to };
+  // Any planet that rules a house may stand for a lord.
+  const cast = isLord(from)
+    ? Object.values(ASPECTS.values).flat()
+    : from === undefined
+      ? []
+      : ASPECTS.values[from];
   const by = reader.list(fields.by, at("by"), (item, where) => {
     const aspect = reader.whole(item, where, 1, 12) as House | undefined;
-    if (!from || !aspect || ASPECTS.values[from].includes(aspect)) return aspect;
-    return reader.reject(where, `${from} has no aspect on house ${aspect}`);
+    if (!from || !aspect || cast.includes(aspect)) return aspect;
+    const who = isLord(from) ? "no planet" : from;
+    return reader.reject(
+      where,
+      `${who} has ${isLord(from) ? "an" : "no"} aspect on house ${aspect}`,
+    );
   });
   return from && to && by && { kind: "aspects", from, to, by };
 }

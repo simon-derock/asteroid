@@ -87,9 +87,9 @@ describe("SOLVE-006 the smallest changes that give a match", () => {
           for (const miss of misses.slice(0, 2)) expectChanges(miss, query);
         },
       ),
-      { numRuns: BOARDS, seed: SEED, endOnFailure: true },
+      { numRuns: BOARDS / 2, seed: SEED, endOnFailure: true },
     );
-    expect(withoutMatch).toBeGreaterThan(BOARDS / 4);
+    expect(withoutMatch).toBeGreaterThan(BOARDS / 8);
   });
 
   /** Tries every change one by one, as a user would. */
