@@ -26,7 +26,7 @@ The first two examples were written by hand from the verse. The others sit exact
 ## Checking
 
 ```sh
-npx vitest run --config rulebook/vitest.config.ts
+npx vitest run rulebook
 ```
 
 ## Reviewing a rule
