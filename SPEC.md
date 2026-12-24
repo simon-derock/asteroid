@@ -245,7 +245,7 @@ Asteroid shows strengths. It does not show negative findings.
 ## 13. Shared with well-known people
 
 - **FAME-001 [v1]** Beside a chart, a small widget names one well-known person and one thing the two charts share. A tap shows the next.
-- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, and the data set is named.
+- **FAME-002 [v1]** The rarest shared feature comes first. Rarity is the share of people in the data set who have it, among those for whom it is certain, and the data set is named. The person's recorded birth date is shown.
 - **FAME-003 [v1]** When a person's birth time is unknown, only features that stay the same for that whole day are compared. Lagnam and houses are never shown for them.
 - **FAME-004 [v1]** People are ordered by how widely known they are, with Tamil and Indian people first for Tamil users.
 - **FAME-005 [v1]** The widget states a shared feature. It never says the user will become like that person.
@@ -294,7 +294,7 @@ The project's own code and rule texts are under the [Apache License 2.0](LICENSE
 | IANA time zone database | Local time | Public domain |
 | GeoNames | Places | CC BY 4.0, credit shown in the app |
 | Wikidata | Well-known people and organisations | CC0 |
-| Noto Sans Tamil | Font | SIL Open Font License 1.1 |
+| Anek Tamil | Font | SIL Open Font License 1.1 |
 | Open Gauquelin Database | People with birth times `[v2]` | CC BY-SA 4.0, kept as a separate file |
 
 - **DATA-001 [v1]** A source enters the project only with a recorded licence, origin, version and hash.
