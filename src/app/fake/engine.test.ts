@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import type { Board, Engine, SearchEvent } from "../../present/contract.ts";
+import { termsIn } from "../../present/terms.ts";
+import { createFakeEngine } from "./engine.ts";
+
+const WHEN = { from: "2027-01-01", to: "2027-12-31" };
+
+async function start(): Promise<{ engine: Engine; empty: Board }> {
+  const engine = createFakeEngine(0);
+  const [place] = await engine.findPlaces("Chennai");
+  if (!place) throw new Error("the fake has no Chennai");
+  return { engine, empty: { ...WHEN, place, placements: [] } };
+}
+
+async function all(events: AsyncIterable<SearchEvent>): Promise<readonly SearchEvent[]> {
+  const list: SearchEvent[] = [];
+  for await (const event of events) list.push(event);
+  return list;
+}
+
+describe("fake engine", () => {
+  it("finds as many windows as it promised on the square", async () => {
+    const { engine, empty } = await start();
+    const { squares } = await engine.squares(empty, "moon");
+    const square = squares.D1.find((s) => s.matches > 0);
+    if (!square) throw new Error("no square for the Moon");
+    const board: Board = {
+      ...empty,
+      placements: [{ body: "moon", chart: "D1", sign: square.sign, wish: "must" }],
+    };
+    const events = await all(engine.search([board], new AbortController().signal));
+    expect(events.filter((e) => e.kind === "window")).toHaveLength(square.matches);
+    expect(events.at(-1)).toMatchObject({ kind: "finished", total: square.matches });
+  });
+
+  it("ends quietly when a search is cancelled", async () => {
+    const { engine, empty } = await start();
+    const control = new AbortController();
+    const seen: SearchEvent[] = [];
+    const placements: Board["placements"] = [{ body: "moon", chart: "D1", sign: 2, wish: "must" }];
+    for await (const event of engine.search([{ ...empty, placements }], control.signal)) {
+      seen.push(event);
+      control.abort();
+    }
+    expect(seen).toHaveLength(1);
+  });
+
+  it("explains closed squares and offers a change that works when nothing fits", async () => {
+    const { engine, empty } = await start();
+    const { locked, squares } = await engine.squares(empty, "saturn");
+    expect(locked).toBe(squares.D1.filter((s) => s.matches > 0).length === 1);
+    const closed = squares.D1.find((s) => s.matches === 0);
+    if (!closed) throw new Error("Saturn reaches every sign in a year");
+    expect(closed.why).toBeTruthy();
+    const board: Board = {
+      ...empty,
+      placements: [{ body: "saturn", chart: "D1", sign: closed.sign, wish: "must" }],
+    };
+    const [last] = (await all(engine.search([board], new AbortController().signal))).slice(-1);
+    if (last?.kind !== "finished") throw new Error("the search did not finish");
+    const [change] = last.suggestions;
+    if (!change) throw new Error("no suggestion");
+    const again = await all(engine.search([change.board], new AbortController().signal));
+    expect(again.at(-1)).toMatchObject({ kind: "finished", total: change.matches });
+  });
+
+  it("reads a planet and a sign in both languages, and keeps what it did not read", async () => {
+    const { engine, empty } = await start();
+    for (const text of ["Jupiter in Kadagam next quickly", "அடுத்த ஆண்டு கடகத்தில் குரு"]) {
+      const { boards } = await engine.ask(text, empty);
+      expect(boards[0]?.placements).toEqual([
+        { body: "jupiter", chart: "D1", sign: 4, wish: "must" },
+      ]);
+      expect(boards[0]?.from).toBe("2028-01-01");
+    }
+    expect((await engine.ask("Jupiter in Kadagam quickly", empty)).notUnderstood).toEqual([
+      "quickly",
+    ]);
+    expect((await engine.ask("Jupiter in Kadagam or Simmam", empty)).boards).toHaveLength(2);
+  });
+
+  it("asks which of two times is meant when the clocks went back", async () => {
+    const { engine } = await start();
+    const [place] = await engine.findPlaces("London");
+    if (!place) throw new Error("the fake has no London");
+    // An invented birth, on a night when the clocks went back.
+    const birth = { place, when: { date: "2001-10-28", time: "01:30" } };
+    const question = await engine.chart(birth);
+    if (question.kind !== "timeQuestion") throw new Error("no question");
+    const [first] = question.choices;
+    expect(await engine.chart({ ...birth, timeChoice: first?.id ?? "" })).toMatchObject({
+      kind: "chart",
+    });
+  });
+
+  it("the stand-in glossary fills the shape of the real one", () => {
+    for (const language of ["ta", "en"] as const) {
+      const { signs, nakshatras } = termsIn(language);
+      expect(signs).toHaveLength(12);
+      expect(new Set(signs.map((s) => s.short)).size).toBe(12);
+      expect(nakshatras).toHaveLength(27);
+    }
+  });
+});

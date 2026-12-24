@@ -1,0 +1,213 @@
+{
+  "id": "yoga.vesi.b",
+  "name": {
+    "ta": "வேசி யோகம்",
+    "en": "Vesi Yoga"
+  },
+  "source": {
+    "text": "Kalaprakasika",
+    "verse": "2.103",
+    "link": "https://archive.org/details/in.ernet.dli.2015.45999/page/n303"
+  },
+  "variant": "Any planet but the Moon in the 12th from the Sun, none in the 2nd",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியனுக்கு முந்தைய ராசியில் சந்திரன் அல்லாத ஒரு கிரகம் இருக்கிறது. பரவலான நற்பெயரை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "A planet other than the Moon stands in the sign before the Sun. The text links this with a widely known good name."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "sun",
+            "houses": [12]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "sun",
+            "houses": [12]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "sun",
+              "houses": [2]
+            },
+            {
+              "kind": "inHouse",
+              "body": "mercury",
+              "from": "sun",
+              "houses": [2]
+            },
+            {
+              "kind": "inHouse",
+              "body": "jupiter",
+              "from": "sun",
+              "houses": [2]
+            },
+            {
+              "kind": "inHouse",
+              "body": "venus",
+              "from": "sun",
+              "houses": [2]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "sun",
+              "houses": [2]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The names change places between texts. Brihat Jataka 1.20 and Jataka Parijata call the 2nd from the Sun Vesi. Kalaprakasika calls the 12th Vesi, and so does Sadhagalankaram 277. Which one do Tamil astrologers use?",
+    "Kalaprakasika 2.103 names the yogas, and its English part on page 14 gives the definition. It makes no difference between benefics and malefics."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 144000000,
+        "mars": 684000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 180000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 36000000,
+        "mars": 576000000,
+        "mercury": 54000000,
+        "jupiter": 684000000,
+        "venus": 72000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 756000000,
+        "mars": 637200000,
+        "mercury": 752400000,
+        "jupiter": 756000000,
+        "venus": 838800000,
+        "saturn": 547200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 1080000000,
+        "mars": 979200000,
+        "mercury": 1080000000,
+        "jupiter": 475200000,
+        "venus": 921600000,
+        "saturn": 1141200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 108000000,
+        "mars": 108000000,
+        "mercury": 180000000,
+        "jupiter": 79200000,
+        "venus": 43200000,
+        "saturn": 691200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 324000000,
+        "mars": 457200000,
+        "mercury": 248400000,
+        "jupiter": 439200000,
+        "venus": 165600000,
+        "saturn": 7200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "mars": 684000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 216000000,
+        "saturn": 1008000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "mars": 684000000,
+        "mercury": 100800000,
+        "jupiter": 792000000,
+        "venus": 180000000,
+        "saturn": 216000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 36000000,
+        "mars": 576000000,
+        "mercury": 54000000,
+        "jupiter": 684000000,
+        "venus": 72000000,
+        "saturn": 1188000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 1112400000,
+        "mars": 745200000,
+        "mercury": 1188000000,
+        "jupiter": 601200000,
+        "venus": 1076400000,
+        "saturn": 439200000
+      }
+    }
+  ]
+}

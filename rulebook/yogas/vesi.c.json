@@ -1,0 +1,58 @@
+{
+  "id": "yoga.vesi.c",
+  "name": {
+    "ta": "வேசி யோகம்",
+    "en": "Vesi Yoga"
+  },
+  "source": {
+    "text": "Sadhagalankaram",
+    "verse": "277",
+    "link": "https://archive.org/details/rmrl_06738_1903/page/n61"
+  },
+  "variant": "Venus in the 12th from the Sun",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியனுக்கு முந்தைய ராசியில் சுக்கிரன் இருக்கிறார். நல்ல யோசனை, அறிவு, நற்பெயர் ஆகியவற்றை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Venus stands in the sign before the Sun. The text links this with good counsel, intelligence and a good name."
+  },
+  "when": {
+    "kind": "inHouse",
+    "body": "venus",
+    "from": "sun",
+    "houses": [12]
+  },
+  "notes": [
+    "The names change places between texts. Brihat Jataka 1.20 and Jataka Parijata call the 2nd from the Sun Vesi. Kalaprakasika calls the 12th Vesi, and so does Sadhagalankaram 277. Which one do Tamil astrologers use?"
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 144000000,
+        "venus": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "venus": 180000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "sun": 108000000,
+        "venus": 36000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "sun": 144000000,
+        "venus": 108000000
+      }
+    }
+  ]
+}

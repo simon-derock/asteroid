@@ -1,0 +1,174 @@
+{
+  "id": "yoga.akhanda-samrajya.a",
+  "name": {
+    "ta": "அகண்ட சாம்ராஜ்ய யோகம்",
+    "en": "Akhanda Samrajya Yoga"
+  },
+  "source": {
+    "text": "Jataka Parijata",
+    "verse": "7.61",
+    "link": "https://archive.org/details/in.ernet.dli.2015.303816/page/n220"
+  },
+  "variant": "Jupiter rules the 11th, and the lord of the 9th, 11th or 2nd is in an angle from the Moon",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "குரு 11-ஆம் வீட்டு அதிபதியாக இருக்க, 9, 11, 2-ஆம் வீட்டு அதிபதிகளில் ஒருவர் சந்திரனிலிருந்து 1, 4, 7, 10-ஆம் ராசியில் இருக்கிறார். பரந்த பொறுப்பை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "Jupiter rules the 11th house, and the lord of the 9th, 11th or 2nd stands in the 1st, 4th, 7th or 10th from the Moon. The text links this with wide responsibility."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "ownsHouse",
+        "body": "jupiter",
+        "houses": [11]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": {
+              "lordOf": 9
+            },
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "inHouse",
+            "body": {
+              "lordOf": 11
+            },
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "inHouse",
+            "body": {
+              "lordOf": 2
+            },
+            "from": "moon",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": ["Only possible for Rishabam and Kumbam as the Lagnam, where Jupiter rules the 11th."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 36000000,
+        "jupiter": 252000000,
+        "saturn": 360000000,
+        "venus": 1224000000,
+        "mercury": 1116000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 36000000,
+        "jupiter": 252000000,
+        "saturn": 468000000,
+        "venus": 1224000000,
+        "mercury": 1116000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 108000000,
+        "moon": 241200000,
+        "jupiter": 313200000,
+        "saturn": 205200000,
+        "venus": 972000000,
+        "mercury": 1072800000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1141200000,
+        "moon": 216000000,
+        "jupiter": 619200000,
+        "saturn": 457200000,
+        "venus": 612000000,
+        "mercury": 586800000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 216000000,
+        "moon": 36000000,
+        "jupiter": 252000000,
+        "saturn": 360000000,
+        "venus": 1224000000,
+        "mercury": 1116000000,
+        "mars": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1159200000,
+        "moon": 0,
+        "jupiter": 223200000,
+        "saturn": 565200000,
+        "venus": 439200000,
+        "mercury": 298800000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 144000000,
+        "moon": 36000000,
+        "jupiter": 252000000,
+        "saturn": 0,
+        "venus": 1224000000,
+        "mercury": 1116000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1080000000,
+        "moon": 79200000,
+        "jupiter": 313200000,
+        "saturn": 493200000,
+        "venus": 1054800000,
+        "mercury": 1062000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 1188000000,
+        "moon": 79200000,
+        "jupiter": 313200000,
+        "saturn": 493200000,
+        "venus": 1054800000,
+        "mercury": 1062000000,
+        "mars": 144000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 324000000,
+        "moon": 36000000,
+        "jupiter": 252000000,
+        "saturn": 360000000,
+        "venus": 1224000000,
+        "mercury": 1116000000,
+        "sun": 1008000000
+      }
+    }
+  ]
+}

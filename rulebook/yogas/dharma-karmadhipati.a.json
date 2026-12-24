@@ -1,0 +1,275 @@
+{
+  "id": "yoga.dharma-karmadhipati.a",
+  "name": {
+    "ta": "தர்ம கர்மாதிபதி யோகம்",
+    "en": "Dharma Karmadhipati Yoga"
+  },
+  "source": {
+    "text": "Jataka Chandrika",
+    "verse": "15, second part",
+    "link": "https://archive.org/details/dli.ministry.03343/page/n21"
+  },
+  "variant": "The lords of the 9th and 10th together in the 9th or 10th, unless one also rules the 8th or 11th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "9, 10-ஆம் வீடுகளின் அதிபதிகள் சேர்ந்து அந்த வீடுகளில் ஒன்றில் இருக்கிறார்கள். தொழிலில் உயர்வை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "The lords of the 9th and 10th houses stand together in one of these two houses. The text links this with success in one's work."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "together",
+        "bodies": [
+          {
+            "lordOf": 9
+          },
+          {
+            "lordOf": 10
+          }
+        ]
+      },
+      {
+        "kind": "inHouse",
+        "body": {
+          "lordOf": 9
+        },
+        "from": "lagnam",
+        "houses": [9, 10]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [9, 10]
+            },
+            {
+              "kind": "ownsHouse",
+              "body": "saturn",
+              "houses": [8, 11]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "The seven pairs are the lords of the 9th and 10th for eleven Lagnams. For Rishabam, Saturn rules both, and the texts treat that case apart.",
+    "Stanza 21 sets the yoga aside when the two lords also rule the 8th or 11th. By whole signs that is only Saturn, for Mesham and Mithunam, and the last part of this rule says so. The English translation reads the stanza differently: when the lords of the 8th and 11th join them. Sundarasekaram names both cases."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 468000000,
+        "jupiter": 792000000,
+        "saturn": 1116000000,
+        "mars": 36000000,
+        "venus": 72000000,
+        "mercury": 288000000,
+        "moon": 1224000000,
+        "sun": 219600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 468000000,
+        "jupiter": 792000000,
+        "saturn": 1116000000,
+        "mars": 360000000,
+        "venus": 367200000,
+        "mercury": 288000000,
+        "moon": 1224000000,
+        "sun": 219600000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 756000000,
+        "jupiter": 529200000,
+        "saturn": 547200000,
+        "mars": 547200000,
+        "venus": 500400000,
+        "mercury": 432000000,
+        "moon": 457200000,
+        "sun": 464400000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 972000000,
+        "jupiter": 529200000,
+        "saturn": 547200000,
+        "mars": 547200000,
+        "venus": 500400000,
+        "mercury": 432000000,
+        "moon": 457200000,
+        "sun": 464400000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 540000000,
+        "jupiter": 493200000,
+        "saturn": 745200000,
+        "mars": 25200000,
+        "venus": 255600000,
+        "mercury": 324000000,
+        "moon": 331200000,
+        "sun": 367200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1188000000,
+        "jupiter": 907200000,
+        "saturn": 763200000,
+        "mars": 925200000,
+        "venus": 115200000,
+        "mercury": 0,
+        "moon": 259200000,
+        "sun": 86400000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 324000000,
+        "jupiter": 1249200000,
+        "saturn": 925200000,
+        "mars": 1195200000,
+        "venus": 817200000,
+        "mercury": 640800000,
+        "moon": 385200000,
+        "sun": 705600000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 432000000,
+        "jupiter": 792000000,
+        "saturn": 1116000000,
+        "mars": 36000000,
+        "venus": 72000000,
+        "mercury": 288000000,
+        "moon": 1224000000,
+        "sun": 219600000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 864000000,
+        "jupiter": 1033200000,
+        "saturn": 403200000,
+        "mars": 277200000,
+        "venus": 511200000,
+        "mercury": 615600000,
+        "moon": 583200000,
+        "sun": 540000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 763200000,
+        "jupiter": 295200000,
+        "saturn": 475200000,
+        "mars": 853200000,
+        "venus": 504000000,
+        "mercury": 496800000,
+        "moon": 540000000,
+        "sun": 507600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 648000000,
+        "jupiter": 907200000,
+        "saturn": 1231200000,
+        "mars": 151200000,
+        "venus": 136800000,
+        "mercury": 140400000,
+        "moon": 1213200000,
+        "sun": 86400000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 925200000,
+        "jupiter": 324000000,
+        "saturn": 403200000,
+        "mars": 277200000,
+        "venus": 511200000,
+        "mercury": 615600000,
+        "moon": 583200000,
+        "sun": 540000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 0,
+        "jupiter": 907200000,
+        "saturn": 763200000,
+        "mars": 925200000,
+        "venus": 115200000,
+        "mercury": 0,
+        "moon": 259200000,
+        "sun": 86400000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1195200000,
+        "jupiter": 864000000,
+        "saturn": 763200000,
+        "mars": 925200000,
+        "venus": 115200000,
+        "mercury": 0,
+        "moon": 259200000,
+        "sun": 86400000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 1069200000,
+        "jupiter": 25200000,
+        "saturn": 529200000,
+        "mars": 540000000,
+        "venus": 604800000,
+        "mercury": 540000000,
+        "moon": 961200000,
+        "sun": 471600000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 468000000,
+        "jupiter": 792000000,
+        "saturn": 1116000000,
+        "mars": 108000000,
+        "venus": 72000000,
+        "mercury": 288000000,
+        "moon": 1224000000,
+        "sun": 219600000
+      }
+    }
+  ]
+}

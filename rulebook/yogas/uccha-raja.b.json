@@ -1,0 +1,258 @@
+{
+  "id": "yoga.uccha-raja.b",
+  "name": {
+    "ta": "உச்ச ராஜ யோகம்",
+    "en": "Raja Yoga of exalted planets"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "11.2, second half",
+    "link": "https://archive.org/details/b2488442x/page/n154"
+  },
+  "variant": "One of Mars, Saturn, the Sun and Jupiter exalted in the Lagnam, with the Moon in Kadagam",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "செவ்வாய், சனி, சூரியன், குரு ஆகியோரில் ஒருவர் உச்சமாக லக்னத்தில் இருக்க, சந்திரன் கடகத்தில் இருக்கிறார். மிக உயர்ந்த நிலையை நூல் இதனுடன் இணைக்கிறது.",
+    "en": "One of Mars, Saturn, the Sun and Jupiter is exalted in the Lagnam, and the Moon stands in Kadagam. The text links this with a very high position."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "mars",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "mars",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "saturn",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "saturn",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "sun",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "sun",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          },
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "dignity",
+                "body": "jupiter",
+                "oneOf": ["exalted"]
+              },
+              {
+                "kind": "inHouse",
+                "body": "jupiter",
+                "from": "lagnam",
+                "houses": [1]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "inSign",
+        "body": "moon",
+        "chart": "D1",
+        "signs": [4]
+      }
+    ]
+  },
+  "notes": [
+    "The stanza counts 16 forms of this kind, with one or two exalted planets. It gives no name; the one here only describes it."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1044000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 360000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1044000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 468000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 61200000,
+        "lagnam": 108000000,
+        "saturn": 835200000,
+        "sun": 54000000,
+        "jupiter": 115200000,
+        "moon": 349200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 97200000,
+        "lagnam": 0,
+        "saturn": 97200000,
+        "sun": 57600000,
+        "jupiter": 655200000,
+        "moon": 349200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 943200000,
+        "lagnam": 367200000,
+        "saturn": 97200000,
+        "sun": 396000000,
+        "jupiter": 432000000,
+        "moon": 331200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 133200000,
+        "lagnam": 709200000,
+        "saturn": 756000000,
+        "sun": 846000000,
+        "jupiter": 421200000,
+        "moon": 349200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 972000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 360000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1080000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 360000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 1044000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 324000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 1044000000,
+        "lagnam": 1008000000,
+        "saturn": 144000000,
+        "sun": 252000000,
+        "jupiter": 576000000,
+        "moon": 432000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 943200000,
+        "lagnam": 367200000,
+        "saturn": 97200000,
+        "sun": 396000000,
+        "jupiter": 324000000,
+        "moon": 331200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 727200000,
+        "lagnam": 43200000,
+        "saturn": 781200000,
+        "sun": 0,
+        "jupiter": 583200000,
+        "moon": 349200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "mars": 727200000,
+        "lagnam": 43200000,
+        "saturn": 781200000,
+        "sun": 108000000,
+        "jupiter": 583200000,
+        "moon": 349200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "mars": 133200000,
+        "lagnam": 709200000,
+        "saturn": 648000000,
+        "sun": 846000000,
+        "jupiter": 421200000,
+        "moon": 349200000
+      }
+    }
+  ]
+}

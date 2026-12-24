@@ -29,6 +29,7 @@ src/
   fame/         Shared features with well-known people.
   present/      The only door to the interface. Enforces positive-only.
   ask/          Turns a question into a board.
+  engine/       Joins all of the above behind the interface's contract.
   app/          React interface, Tamil and English.
 rulebook/       Rules as data, with sources and examples.
 data/           Built packs, each with a manifest (version, source, licence, hash).

@@ -1,0 +1,22 @@
+{
+  "id": "moolatrikona.v1",
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "1.14",
+    "link": "https://archive.org/details/b2488442x/page/n49"
+  },
+  "status": "draft",
+  "notes": [
+    "Whole signs, as in the text. Later works give only part of each sign.",
+    "Each of these signs is also the planet's own or exaltation sign, so by whole signs a test for own or exalted already covers it."
+  ],
+  "values": {
+    "sun": 5,
+    "moon": 2,
+    "mars": 1,
+    "mercury": 6,
+    "jupiter": 9,
+    "venus": 7,
+    "saturn": 11
+  }
+}

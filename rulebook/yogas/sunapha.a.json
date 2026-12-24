@@ -1,0 +1,203 @@
+{
+  "id": "yoga.sunapha.a",
+  "name": {
+    "ta": "சுனபா யோகம்",
+    "en": "Sunapha Yoga"
+  },
+  "source": {
+    "text": "Brihat Jataka",
+    "verse": "13.3",
+    "link": "https://archive.org/details/b2488442x/page/n178"
+  },
+  "variant": "Any planet but the Sun in the 2nd from the Moon, none in the 12th",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சந்திரனுக்கு அடுத்த ராசியில் சூரியன் அல்லாத ஒரு கிரகம் இருக்கிறது. சொந்த முயற்சியால் வரும் பொருளையும் நல்ல பெயரையும் நூல் இதனுடன் இணைக்கிறது.",
+    "en": "A planet other than the Sun stands in the sign after the Moon. The text links this with wealth earned by oneself and a good name."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "mars",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "mercury",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "moon",
+            "houses": [2]
+          },
+          {
+            "kind": "inHouse",
+            "body": "saturn",
+            "from": "moon",
+            "houses": [2]
+          }
+        ]
+      },
+      {
+        "kind": "not",
+        "of": {
+          "kind": "any",
+          "of": [
+            {
+              "kind": "inHouse",
+              "body": "mars",
+              "from": "moon",
+              "houses": [12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "mercury",
+              "from": "moon",
+              "houses": [12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "jupiter",
+              "from": "moon",
+              "houses": [12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "venus",
+              "from": "moon",
+              "houses": [12]
+            },
+            {
+              "kind": "inHouse",
+              "body": "saturn",
+              "from": "moon",
+              "houses": [12]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Read as one side only: with planets on both sides the text uses the name Durudhura. Stanza 13.4 counts the three separately, which supports this.",
+    "Jataka Parijata 7.107 says the result is mixed when the Moon is with Rahu or Ketu, when Rahu is in the 12th from it, or when the planet forming the yoga is debilitated or hidden by the Sun: see yoga.chandra-mixed.a.",
+    "Jataka Parijata 7.72-73 and Kalaprakasika 2.101 agree. Sadhagalankaram 282 speaks of a pleasant planet in the 2nd, which may mean a benefic only."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 144000000,
+        "mercury": 576000000,
+        "jupiter": 684000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 252000000,
+        "mercury": 576000000,
+        "jupiter": 684000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 864000000,
+        "mars": 1015200000,
+        "mercury": 1072800000,
+        "jupiter": 979200000,
+        "venus": 950400000,
+        "saturn": 853200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 648000000,
+        "mars": 601200000,
+        "mercury": 716400000,
+        "jupiter": 565200000,
+        "venus": 759600000,
+        "saturn": 151200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 432000000,
+        "mars": 223200000,
+        "mercury": 219600000,
+        "jupiter": 871200000,
+        "venus": 306000000,
+        "saturn": 583200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 432000000,
+        "mars": 1231200000,
+        "mercury": 381600000,
+        "jupiter": 97200000,
+        "venus": 349200000,
+        "saturn": 529200000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 0,
+        "mars": 97200000,
+        "mercury": 460800000,
+        "jupiter": 187200000,
+        "venus": 334800000,
+        "saturn": 1087200000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "moon": 648000000,
+        "mars": 144000000,
+        "mercury": 576000000,
+        "jupiter": 684000000,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "moon": 36000000,
+        "mars": 144000000,
+        "mercury": 576000000,
+        "jupiter": 0,
+        "venus": 792000000,
+        "saturn": 900000000
+      }
+    }
+  ]
+}
