@@ -1,0 +1,279 @@
+import type { BoardChart, BodyId, Language, SignNumber } from "../contract.ts";
+import type { BoardChange, Phrasebook, PracticalLimit, SquareReason } from "../phrasebook.ts";
+import { phrasesIn } from "../phrases.ts";
+import type { SkyFact } from "../sky-facts.ts";
+import {
+  CALENDAR_MONTHS,
+  CHART_NAMES,
+  CONCEPTS,
+  DASA_LEVELS,
+  KARANAS,
+  type KaranaId,
+  NAKSHATRAS,
+  PAKSHAS,
+  PIECES,
+  type PieceId,
+  SIGNS,
+  SOURCE_TITLES,
+  TAMIL_MONTHS,
+  TITHIS,
+  WEEKDAYS,
+  YOGAS,
+} from "../terms.ts";
+
+// Every text that `src/present` can show, for tests that must see all of them. The types below ask
+// for a sample of each phrase and of each kind of fact, so a new one cannot be forgotten.
+
+type Samples<Union extends { kind: string }> = {
+  readonly [K in Union["kind"]]: readonly [
+    Extract<Union, { kind: K }>,
+    ...Extract<Union, { kind: K }>[],
+  ];
+};
+
+const range = (count: number) => Array.from({ length: count }, (_, i) => i + 1);
+const pieces = Object.keys(PIECES) as readonly PieceId[];
+const bodies = pieces.filter((piece): piece is BodyId => piece !== "lagnam");
+const signs = range(12) as readonly SignNumber[];
+const houses = range(12);
+const charts: readonly BoardChart[] = ["D1", "D9", "D10"];
+
+type AtLeastOne<T> = readonly [T, ...T[]];
+function every<T>(values: readonly T[]): AtLeastOne<T> {
+  if (values.length === 0) throw new Error("no samples");
+  return values as unknown as AtLeastOne<T>;
+}
+
+const FACTS: Samples<SkyFact> = {
+  inSign: every(
+    pieces.flatMap((piece) =>
+      charts.flatMap((chart) =>
+        signs.map((sign) => ({ kind: "inSign" as const, piece, chart, sign })),
+      ),
+    ),
+  ),
+  inHouse: every(
+    bodies.flatMap((body) =>
+      (["lagnam", "moon", "sun"] as const).flatMap((from) =>
+        houses.map((house) => ({ kind: "inHouse" as const, body, from, house })),
+      ),
+    ),
+  ),
+  together: [
+    { kind: "together", bodies: ["sun", "mercury"], sign: 10 },
+    { kind: "together", bodies: ["moon", "mars", "jupiter"], sign: 4 },
+  ],
+  aspectsBody: every(
+    bodies.map((from) => ({
+      kind: "aspectsBody" as const,
+      from,
+      to: from === "moon" ? "venus" : "moon",
+    })),
+  ),
+  aspectsHouse: every(houses.map((house) => ({ kind: "aspectsHouse", from: "jupiter", house }))),
+  ownsHouse: [
+    { kind: "ownsHouse", body: "sun", houses: [5] },
+    { kind: "ownsHouse", body: "venus", houses: [1, 8] },
+  ],
+  dignity: every(
+    bodies.flatMap((body) =>
+      (["exalted", "own"] as const).map((dignity) => ({
+        kind: "dignity" as const,
+        body,
+        sign: 4 as const,
+        dignity,
+      })),
+    ),
+  ),
+  clearOfSun: every(bodies.map((body) => ({ kind: "clearOfSun", body }))),
+  limb: every([
+    ...(
+      [
+        ["vaaram", 7],
+        ["tithi", 30],
+        ["nakshatra", 27],
+        ["yoga", 27],
+      ] as const
+    ).flatMap(([limb, count]) =>
+      range(count).map((number) => ({ kind: "limb" as const, value: { limb, number } })),
+    ),
+    ...(Object.keys(KARANAS) as KaranaId[]).map((name) => ({
+      kind: "limb" as const,
+      value: { limb: "karana" as const, name },
+    })),
+  ]),
+};
+
+const wednesday = { weekday: 4, date: { month: 9, day: 8 } };
+const thursday = { weekday: 5, date: { month: 9, day: 9 } };
+const from = { year: 2026, month: 12, day: 24 };
+const to = { year: 2028, month: 1, day: 5 };
+
+const LIMITS: Samples<PracticalLimit> = {
+  birthTimeWithin: [
+    { kind: "birthTimeWithin", minutes: 1 },
+    { kind: "birthTimeWithin", minutes: 15 },
+  ],
+  birthTimeUnknown: [{ kind: "birthTimeUnknown" }],
+  placeUnknown: [{ kind: "placeUnknown" }],
+  nearSunrise: [
+    { kind: "nearSunrise", sunrise: 387, within: 5, days: [wednesday, thursday] },
+    { kind: "nearSunrise", sunrise: 387, within: 12, days: [{ weekday: 4 }, { weekday: 5 }] },
+  ],
+  noSunrise: [{ kind: "noSunrise" }],
+  oldZoneRecords: [{ kind: "oldZoneRecords" }],
+  monthNearSunset: [{ kind: "monthNearSunset" }],
+  dateInChennai: [{ kind: "dateInChennai", month: 9, day: 9 }],
+  noLagnam: [{ kind: "noLagnam" }],
+  d60Lagnam: [{ kind: "d60Lagnam" }],
+  dasaDates: [
+    { kind: "dasaDates", days: 1 },
+    { kind: "dasaDates", days: 6 },
+  ],
+  datesCovered: [{ kind: "datesCovered", from: 1900, to: 2099 }],
+  doctorsRange: [{ kind: "doctorsRange" }],
+};
+
+const CHANGES: Samples<BoardChange> = {
+  move: every(
+    pieces.flatMap((piece) =>
+      signs.map((sign) => ({ kind: "move" as const, piece, chart: "D1" as const, to: sign })),
+    ),
+  ),
+  takeOff: every(charts.map((chart) => ({ kind: "takeOff", piece: "saturn", chart }))),
+  makePrefer: every(charts.map((chart) => ({ kind: "makePrefer", piece: "moon", chart }))),
+  widenDates: [{ kind: "widenDates", from, to }],
+  anyHour: [{ kind: "anyHour" }],
+};
+
+const REASONS: Samples<SquareReason> = {
+  staysNearSun: [
+    { kind: "staysNearSun", body: "mercury", degrees: 28 },
+    { kind: "staysNearSun", body: "venus", degrees: 47 },
+  ],
+  notOnTheseDates: every(
+    pieces.flatMap((piece) =>
+      signs.map((sign) => ({ kind: "notOnTheseDates" as const, piece, sign })),
+    ),
+  ),
+  linkedCharts: every(
+    pieces.flatMap((piece) =>
+      (["D9", "D10"] as const).map((chart) => ({
+        kind: "linkedCharts" as const,
+        piece,
+        signInD1: 1 as const,
+        chart,
+      })),
+    ),
+  ),
+  withOtherPieces: [{ kind: "withOtherPieces" }],
+};
+
+const allOf = <T extends { kind: string }>(samples: Samples<T>): readonly T[] =>
+  Object.values(samples).flat() as T[];
+
+export const EVERY_FACT = allOf<SkyFact>(FACTS);
+const everyFact = EVERY_FACT.map((fact) => [fact] as const);
+
+/** Arguments for each phrase. Texts that go into a phrase are made by the phrasebook itself. */
+function phraseSamples(book: Phrasebook, language: Language) {
+  const time = book.clock(387);
+  const later = book.dateAndClock(book.date(to), book.clock(1155));
+  const rule = { ta: "கஜகேசரி யோகம்", en: "Gajakesari Yoga" }[language];
+  const twoFacts = EVERY_FACT.slice(0, 2).map(book.fact);
+  const once = [[]] as const;
+  const withTime = [[time]] as const;
+  return {
+    clock: range(24).map((hour) => [hour * 60 - 1] as const),
+    date: range(12).map((month) => [{ ...from, month }] as const),
+    dateWithoutYear: [[from]],
+    dateAndClock: [[book.date(from), time]],
+    weekdayAndDate: range(7).map((weekday) => [weekday, book.date(from)] as const),
+    tamilDate: range(12).map((month) => [month, 32] as const),
+    at: withTime,
+    until: [[time], [later]],
+    since: withTime,
+    fromTo: [[time, later]],
+    length: [[0], [1], [60], [128], [1440], [4560], [2_000_000]],
+    nakshatraAndPada: range(27).map((nakshatra) => [nakshatra, 4] as const),
+    holds: pieces.flatMap((piece) =>
+      (Object.keys(CHART_NAMES) as (keyof typeof CHART_NAMES)[]).map(
+        (chart) => [piece, chart, book.fromTo(time, later)] as const,
+      ),
+    ),
+    fact: everyFact,
+    reason: [[twoFacts.slice(0, 1)], [twoFacts]],
+    everyConditionMet: once,
+    source: Object.values(SOURCE_TITLES).map((title) => [title[language], "36.3–4"] as const),
+    inThisChart: [[rule]],
+    notInThisChart: [[rule]],
+    supportiveOnly: once,
+    thisChartHas: once,
+    thisChartShows: [[twoFacts]],
+    limit: allOf<PracticalLimit>(LIMITS).map((limit) => [limit] as const),
+    repeatedTime: withTime,
+    firstOfTwo: withTime,
+    secondOfTwo: withTime,
+    skippedTime: withTime,
+    clockNotYetMoved: withTime,
+    clockAlreadyMoved: withTime,
+    suggestion: allOf<BoardChange>(CHANGES).flatMap(
+      (change) =>
+        [
+          [change, 1],
+          [change, 1234],
+        ] as const,
+    ),
+    whyUnavailable: allOf<SquareReason>(REASONS).map((reason) => [reason] as const),
+    placement: charts.flatMap(
+      (chart) =>
+        [
+          ["lagnam", chart, 5, "must"],
+          ["jupiter", chart, 4, "prefer"],
+        ] as const,
+    ),
+    inBothCharts: everyFact,
+    onBoardAndInChart: everyFact,
+    rarity: [
+      [{ having: 1, among: 1, exact: true }],
+      [{ having: 10, among: 10, exact: false }],
+      [{ having: 1, among: 100, exact: true }],
+      [{ having: 3, among: 10, exact: false }],
+      [{ having: 1, among: 1400, exact: false }],
+    ],
+  } satisfies { readonly [K in keyof Phrasebook]: readonly Readonly<Parameters<Phrasebook[K]>>[] };
+}
+
+/** Where a text comes from, and the text. */
+export type NamedText = readonly [from: string, text: string];
+
+export function everyTerm(language: Language): readonly NamedText[] {
+  const lists = {
+    SIGNS: Object.values(SIGNS),
+    PIECES: Object.values(PIECES),
+    SHORT: [...Object.values(SIGNS), ...Object.values(PIECES)].map(({ short }) => short),
+    NAKSHATRAS,
+    PAKSHAS: Object.values(PAKSHAS),
+    TITHIS,
+    YOGAS,
+    KARANAS: Object.values(KARANAS),
+    WEEKDAYS,
+    TAMIL_MONTHS,
+    CALENDAR_MONTHS,
+    CHART_NAMES: Object.values(CHART_NAMES),
+    DASA_LEVELS,
+    CONCEPTS: Object.values(CONCEPTS),
+    SOURCE_TITLES: Object.values(SOURCE_TITLES),
+  };
+  return Object.entries(lists).flatMap(([list, terms]) =>
+    terms.map((term): NamedText => [list, term[language]]),
+  );
+}
+
+export function everyPhrase(language: Language): readonly NamedText[] {
+  const book = phrasesIn(language);
+  return Object.entries(phraseSamples(book, language)).flatMap(([name, samples]) => {
+    const write = book[name as keyof Phrasebook] as (...args: readonly unknown[]) => string;
+    return samples.map((args): NamedText => [name, write(...args)]);
+  });
+}
