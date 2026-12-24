@@ -75,11 +75,13 @@ for (const language of ["ta", "en"] as const) {
     }
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
-      const [first, second] = await Promise.all(
-        [0, 1].map((index) => page.locator(".column").nth(index).boundingBox()),
-      );
-      const sideBySide = first?.y === second?.y;
-      expect(sideBySide, `${width}`).toBe(width >= 768);
+      // Both are measured in one step, because the page may still be settling into its new width.
+      const sideBySide = () =>
+        page.locator(".column").evaluateAll((columns) => {
+          const [first, second] = columns.map((column) => column.getBoundingClientRect().top);
+          return first === second;
+        });
+      await expect.poll(sideBySide, `${width}`).toBe(width >= 768);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(over, `${width}`).toBeLessThanOrEqual(0);
       const { violations } = await new AxeBuilder({ page }).analyze();
