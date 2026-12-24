@@ -78,6 +78,10 @@ export function Results({
   const [pages, setPages] = useState(1);
   const { windows, state, suggestions } = found;
   const shown = windows.slice(0, pages * PAGE);
+  const canChange =
+    state === "finished" &&
+    windows.length === 0 &&
+    (suggestions.length > 0 || found.facts.length === 0);
 
   return (
     <div ref={panelRef} className="results" tabIndex={-1}>
@@ -95,7 +99,14 @@ export function Results({
           {windows.length > 0 && words.results.count(windows.length)}
         </p>
         {state === "failed" && <Retry onRetry={found.again} />}
-        {state === "finished" && windows.length === 0 && (
+        {state === "finished" &&
+          found.facts.map((fact) => (
+            <p key={fact.id} className="hint">
+              {fact.text}
+            </p>
+          ))}
+        {/* When a fact says why nothing is found, other dates would not change it. */}
+        {canChange && (
           <div className="suggestions">
             <h3>{words.results.suggestions}</h3>
             <p className="hint">{words.results.suggestionsHint}</p>

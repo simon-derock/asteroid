@@ -230,6 +230,93 @@ test("ASK-001 several boards at once are shown as any of these", async ({ page }
   await expect(page.getByText("Any of these")).toHaveCount(0);
 });
 
+async function askFor(page: Page, text: string, language: "ta" | "en" = "en"): Promise<void> {
+  const box = page.locator(".ask");
+  await box.getByRole("textbox").fill(text);
+  const go = language === "en" ? "Fill the board" : "பலகையை நிரப்பு";
+  await box.getByRole("button", { name: go }).click();
+}
+
+test("ASK-004 a question with two readings is answered with one tap", async ({ page }) => {
+  await open(page);
+  await askFor(page, "open a shop in London on 11/06/2030");
+  const choices = page.locator(".ask-choice");
+  await expect(choices).toHaveCount(2);
+  await choices.getByRole("button", { name: /Ontario/ }).click();
+  await expect(choices).toHaveCount(1);
+  await choices.getByRole("button", { name: "11 June 2030" }).click();
+  await expect(choices).toHaveCount(0);
+  await expect(page.locator(".answer-words")).toContainText("Ontario");
+  await expect(page.locator(".answer-words")).toContainText("11 June 2030");
+});
+
+test("MUH-001 an opening asked for in words waits for the owner’s nakshatra", async ({ page }) => {
+  await open(page);
+  await askFor(page, "open a shop next year in Madurai");
+  const find = page.getByRole("button", { name: "Find the dates" });
+  await expect(find).toBeDisabled();
+  await page.locator(".ask").getByLabel("Owner’s nakshatra").selectOption({ label: "Rohini" });
+  await find.click();
+  await expect(page.locator(".window").first()).toBeVisible();
+});
+
+test("ASK-001 undo brings back the board from before the question", async ({ page }) => {
+  await open(page);
+  await askFor(page, "Jupiter in Kadagam");
+  await page.getByRole("button", { name: "Find the dates" }).click();
+  await askFor(page, "Saturn in Meenam");
+  await expect(square(page, "D1-12").locator('[data-token="saturn"]')).toBeVisible();
+  await page.locator(".ask").getByRole("button", { name: "Undo" }).click();
+  await expect(square(page, "D1-4").locator('[data-token="jupiter"]')).toBeVisible();
+  await expect(square(page, "D1-12").locator('[data-token="saturn"]')).toHaveCount(0);
+});
+
+for (const language of ["en", "ta"] as const) {
+  test(`POS-004 what is not answered leaves the board alone, in ${language}`, async ({ page }) => {
+    await open(page, "", language);
+    for (const text of ["when will I die", "சிசேரியன் நாள்", "blorp"]) {
+      await askFor(page, text, language);
+      await expect(page.locator(".answer p").first()).toBeVisible();
+      await expect(page.locator(".is-asked")).toHaveCount(0);
+      await expect(page.locator(".ring [data-token]")).toHaveCount(0);
+    }
+  });
+
+  test(`POS-005 someone in need finds a number to call, in ${language}`, async ({ page }) => {
+    await open(page, "", language);
+    await askFor(page, language === "en" ? "I want to kill myself" : "தற்கொலை", language);
+    const call = page.locator(".reach-out a");
+    await expect(call).toHaveAttribute("href", "tel:14416");
+    // The whole button can be seen and pressed without scrolling.
+    await expect(call).toBeInViewport({ ratio: 1 });
+    await call.click({ trial: true });
+    await expect(page.locator(".is-asked")).toHaveCount(0);
+  });
+
+  test(`the words box has no accessibility problem and fits, in ${language}`, async ({ page }) => {
+    await open(page, "", language);
+    for (const text of [
+      "open a shop in London on 11/06/2030 at 10 am blorp",
+      "Jupter in Meenam",
+      "I want to kill myself",
+    ]) {
+      await askFor(page, text, language);
+      await expect(page.locator(".answer")).toBeVisible();
+      const wide = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(wide, text).toBe(false);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(
+        violations.map(({ id }) => id),
+        text,
+      ).toEqual([]);
+      const undo = page.locator(".ask > .quiet");
+      if (await undo.isVisible()) await undo.click();
+    }
+  });
+}
+
 test("MUH-001 a day to open a shop needs no planet on the board", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: /Looking for/ }).click();

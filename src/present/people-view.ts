@@ -2,6 +2,7 @@ import type { Sign } from "../units/angle.ts";
 import type { Bilingual } from "./bilingual.ts";
 import type { BodyId, Language, SharedView, SignNumber } from "./contract.ts";
 import { rarityOf } from "./numbers.ts";
+import type { CalendarDate } from "./phrasebook.ts";
 import { phrasesIn } from "./phrases.ts";
 import type { SkyFact } from "./sky-facts.ts";
 
@@ -30,6 +31,8 @@ export interface SharedInput {
     readonly id: string;
     readonly name: Bilingual;
     readonly knownFor: readonly Bilingual[];
+    /** `YYYY-MM-DD` */
+    readonly born: string;
   };
   readonly shared: SharedFeature;
   /** `have` of the `known` people for whom this can be told have it too. */
@@ -47,11 +50,17 @@ export function sharedView(input: SharedInput, language: Language): SharedView {
   return {
     id: person.id,
     person: person.name[language],
+    born: phrases.date(dateOf(person.born)),
     known: person.knownFor.map((work) => work[language]).join(", "),
     shared: input.with === "birth" ? phrases.inBothCharts(facts) : phrases.onBoardAndInChart(facts),
     rarity: phrases.rarity(rarityOf(rarity.have, rarity.known)),
     source: input.source[language],
   };
+}
+
+function dateOf(born: string): CalendarDate {
+  const [year = 0, month = 0, day = 0] = born.split("-").map(Number);
+  return { year, month, day };
 }
 
 function factsOf(shared: SharedFeature): readonly SkyFact[] {

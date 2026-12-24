@@ -1,8 +1,14 @@
+import { readPeople } from "../fame/index.ts";
+import { readPlaceData } from "../places/index.ts";
 import type { Engine, Language, SearchEvent } from "../present/contract.ts";
 import { chartOf } from "./birth.ts";
 import { type EngineData, type Loaded, load } from "./data.ts";
 import { dayOn } from "./day.ts";
+import { openingsOn } from "./openings.ts";
+import { peopleLike } from "./people.ts";
+import { placesFor } from "./places.ts";
 import { preparing } from "./prepare.ts";
+import { questionReader } from "./questions.ts";
 import { searchBoards } from "./search.ts";
 import { squaresOf } from "./squares.ts";
 
@@ -17,17 +23,27 @@ export function createEngine(data: EngineData): Engine {
   const loading = load(data);
   // Every call reports a failure, so it is not also an unhandled one.
   loading.catch(() => undefined);
+  const places = once(async () => readPlaceData(await data.places()));
+  const people = once(async () => readPeople(await data.people()));
+  let questions: ReturnType<typeof questionReader> | undefined;
   let searches = 0;
   if (data.rest) void prepare(data.rest).catch(() => undefined);
 
   /** Works ahead while nobody waits for an answer. */
   async function prepare(rest: () => Promise<void>): Promise<void> {
     const { index, now } = await loading;
-    const steps = preparing(index, now());
-    for (;;) {
-      await rest();
-      if (searches === 0 && steps.next().done) return;
-    }
+    const { near, far } = preparing(index, now());
+    const work = async (steps: Iterator<void>): Promise<void> => {
+      for (;;) {
+        await rest();
+        if (searches === 0 && steps.next().done) return;
+      }
+    };
+    await work(near);
+    // Reading them takes a moment, so it is done before anybody types the name of a town. If it
+    // fails, the search for a town tries again and says why.
+    await places().catch(() => undefined);
+    await work(far);
   }
 
   /** Hands on one event after the other and stops, without a last event, once it is cancelled. */
@@ -68,17 +84,36 @@ export function createEngine(data: EngineData): Engine {
       const spoken = language;
       return until(signal, (loaded) => searchBoards(loaded, boards, spoken));
     },
-    findPlaces: () => notYet("the places"),
-    sharedWith: () => notYet("the well-known people"),
-    ask: () => notYet("the questions"),
-    // biome-ignore lint/correctness/useYield: it stands here until the opening rules are connected.
-    async *openingTimes() {
-      await notYet("the opening rules");
+    openingTimes(boards, owner, signal) {
+      const spoken = language;
+      return until(signal, (loaded) => openingsOn(loaded, boards, owner.nakshatra, spoken));
+    },
+    async findPlaces(text) {
+      const spoken = language;
+      return placesFor(await places(), text, spoken);
+    },
+    async sharedWith(subject) {
+      const spoken = language;
+      return peopleLike(await loading, await people(), subject, spoken);
+    },
+    async ask(text, current, answers = {}) {
+      const spoken = language;
+      const loaded = await loading;
+      const towns = await places().catch(() => undefined);
+      questions ??= questionReader();
+      return questions(loaded, towns, text, current, answers, spoken);
     },
   };
 }
 
-/** A clear failure is better than an empty answer, which would look like a result. */
-async function notYet(what: string): Promise<never> {
-  throw new Error(`${what} are not connected yet`);
+/** Keeps what was made, but tries again after a failure, such as a lost connection. */
+function once<T>(make: () => Promise<T>): () => Promise<T> {
+  let made: Promise<T> | undefined;
+  return () => {
+    made ??= make().catch((error: unknown) => {
+      made = undefined;
+      throw error;
+    });
+    return made;
+  };
 }

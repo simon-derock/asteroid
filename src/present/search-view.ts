@@ -35,6 +35,8 @@ export function goodWindows(
     .map((window) => windowView(window, clock, language));
 }
 
+const two = (value: number): string => String(value).padStart(2, "0");
+
 function windowView(window: JudgedWindow, clock: LocalClock, language: Language): WindowView {
   const phrases = phrasesIn(language);
   const { date, minute, weekday } = readingAt(window.start, clock);
@@ -45,6 +47,7 @@ function windowView(window: JudgedWindow, clock: LocalClock, language: Language)
     start: phrases.clock(minute),
     end: timeText(window.end, date, clock, phrases),
     length: lengthText(window, clock, phrases),
+    date: [date.year, two(date.month), two(date.day)].join("-"),
     day: phrases.weekdayAndDate(weekday, phrases.date(date)),
     ...letThrough(window.findings, language),
   };

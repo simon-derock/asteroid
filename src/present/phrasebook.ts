@@ -45,6 +45,8 @@ export type PracticalLimit =
   /** PAN-011. */
   | { readonly kind: "dateInChennai"; readonly month: number; readonly day: number }
   | { readonly kind: "noLagnam" }
+  /** RULE-005. Every rule for openings is still a draft. */
+  | { readonly kind: "noOpeningRule" }
   /** VARGA-003. */
   | { readonly kind: "d60Lagnam" }
   /** CHART-005. How far one minute of birth time can move the dates. */
@@ -98,6 +100,39 @@ export interface Rarity {
   readonly exact: boolean;
 }
 
+/** Where a question wants a piece. `Wanted` of `src/ask` fits. */
+export interface WantedPiece {
+  readonly piece: PieceId;
+  readonly chart: BoardChart;
+  readonly where:
+    | { readonly kind: "signs"; readonly signs: readonly SignNumber[] }
+    | { readonly kind: "houses"; readonly houses: readonly number[]; readonly from: PieceId };
+  readonly wish: Wish;
+  readonly not: boolean;
+}
+
+/** What a question can leave to the user to choose. */
+export type AskTopic = "pieces" | "dates" | "hours" | "place" | "word" | "spelling";
+
+/** Parts of a board that a question may not have named. `to` is the last day alone. */
+export type BoardPart = "pieces" | "dates" | "to" | "place" | "hours";
+
+/** Why words of a question are not on the board (ASK-004). */
+export type LeftOutReason =
+  | "unknown"
+  | "incomplete"
+  | "contradiction"
+  | "noSuchDate"
+  | "tooManyBoards"
+  | "tooManyReadings"
+  /** Understood, but a board has no room for it. The more special ones follow. */
+  | "noRoom"
+  | "singleMoment"
+  | "feastDate"
+  | "otherPurpose"
+  | "weekday"
+  | "timeToSkip";
+
 export interface Phrasebook {
   // Time. `minute` counts from midnight, 0 to 1439. Times that go into other phrases are texts
   // made by `clock`, `date` or `dateAndClock`.
@@ -145,6 +180,28 @@ export interface Phrasebook {
   suggestion(changes: readonly BoardChange[], count: number): string;
   whyUnavailable(square: Placed, reason: SquareReason): string;
   placement(piece: PieceId, chart: BoardChart, sign: SignNumber, wish: Wish): string;
+
+  // Questions in words
+  wanted(piece: WantedPiece): string;
+  allOf(texts: readonly string[]): string;
+  anyOf(texts: readonly string[]): string;
+  opening(): string;
+  ownerNakshatra(nakshatra: number): string;
+  /** A choice that the board cannot hold yet. */
+  everyWeek(): string;
+  aNakshatra(): string;
+  askWhich(topic: AskTopic): string;
+  leftOut(reason: LeftOutReason): string;
+  keptAsBefore(parts: readonly BoardPart[]): string;
+  /** Neutral, short, and followed by what the app does offer (POS-004). */
+  notAnswered(): string;
+  notAnsweredHealth(): string;
+  doctorFirst(): string;
+  questionTooLong(limit: number): string;
+  nothingUnderstood(): string;
+  /** For someone who may be thinking of harming themselves. */
+  reachOut(): string;
+  callForSupport(number: string): string;
 
   // Well-known people
   inBothCharts(facts: readonly string[]): string;

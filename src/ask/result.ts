@@ -1,4 +1,5 @@
 import type { Board, PlaceChoice } from "../present/contract.ts";
+import type { AskTopic, BoardPart } from "../present/index.ts";
 import type { Together } from "./boards.ts";
 import type { Beyond, Refusal } from "./sense.ts";
 import type { Span } from "./text.ts";
@@ -21,17 +22,23 @@ export type Asked =
 
 export interface AskedBoards extends Unclear {
   readonly kind: "boards";
-  /** `opening` is a search for good times to open a shop or business (MUH-001). */
-  readonly purpose: "arrangement" | "opening";
+  /**
+   * `opening` is a search for good times to open a shop or business (MUH-001). Missing when the
+   * question names neither pieces nor an opening, such as "in Madurai".
+   */
+  readonly purpose?: "arrangement" | "opening";
   /** The owner's star, 1 to 27, when the question names it. */
   readonly ownerNakshatra?: number;
   /**
    * At least one. "Jupiter in the 1st house" with a free Lagnam gives one board for each Lagnam
-   * sign. A time fits when it fits any of them. All share one place and one date range.
+   * sign. A time fits when it fits any of them. They differ only in their placements.
    */
   readonly boards: readonly [Board, ...Board[]];
   readonly understood: readonly Understood[];
-  /** Parts of the boards that the question did not say. They are still as they were. */
+  /**
+   * Parts of the boards that the question did not say. They are still as they were. `to` alone
+   * means that the range has a start but no end: "after Pongal".
+   */
   readonly kept: readonly BoardPart[];
 }
 
@@ -40,10 +47,12 @@ export interface Unclear {
   readonly notUnderstood: readonly NotUnderstood[];
   /** What the user has to choose. The boards leave that part out until then. */
   readonly questions: readonly Question[];
+  /**
+   * Words that change nothing, such as "please" and எனக்கு. With the words above and those in
+   * `understood` this is the whole question, so no word can get lost.
+   */
+  readonly passedOver: readonly string[];
 }
-
-/** `to` alone means that the range has a start but no end: "after Pongal". */
-export type BoardPart = "pieces" | "dates" | "to" | "place" | "hours";
 
 export interface Understood {
   /** The user's own words. "…" stands for words between them that belong to something else. */
@@ -85,7 +94,7 @@ export interface NotUnderstood extends Span {
 export interface Question extends Span {
   /** Stays the same while the text does. Give it back in `answers` with the number of an option. */
   readonly id: string;
-  readonly about: "pieces" | "dates" | "hours" | "place" | "word" | "spelling";
-  /** Two or more, except for `spelling`, where one means "did you mean this?". */
+  readonly about: AskTopic;
+  /** Two or more, except that a spelling or a place may have one: "did you mean this?". */
   readonly options: readonly Meaning[];
 }

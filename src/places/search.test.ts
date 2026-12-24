@@ -37,7 +37,7 @@ describe("TIME-001 the place people mean comes first", () => {
     ["bombay", "Mumbai | Maharashtra, India"],
     ["lon", "London | England, United Kingdom"],
     ["sin", "Singapore | Singapore"],
-    ["New York", "New York City | New York, United States"],
+    ["New York", "New York | New York, United States"],
     ["zurich", "Zürich | Zurich, Switzerland"],
     ["h", "Hosur | Krishnagiri, Tamil Nadu, India"],
   ])("%j", (text, expected) => {

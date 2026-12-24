@@ -76,8 +76,21 @@ GONE = {"PPLQ", "PPLH", "PPLW", "PPLCH"}
 PUDUCHERRY_DISTRICTS = {"634", "635", "636", "637"}
 # GeoNames cuts "Tirunelveli Kattabomman" short here. Its own English name is Tirunelveli.
 AREA_NAMES = {"IN.25.628": "Tirunelveli"}
-# The seat of Theni district. Allinagaram is a part of it; people look for Theni.
-PLACE_NAMES = {"1278983": "Theni"}
+# The seat of Theni district is Allinagaram, a part of it; people look for Theni. They also write
+# New York without "City", and a question compares whole names.
+PLACE_NAMES = {"1278983": "Theni", "5128581": "New York"}
+# What people call these towns every day. Neither source records it, and without it the nearest
+# sound wins: தஞ்சை found Danshui in Taiwan. Only for searching; the full name is shown.
+EVERYDAY_NAMES = {
+    "1254361": "நெல்லை",
+    "1254388": "திருச்சி",
+    "1254649": "தஞ்சை",
+    "1259425": "பாண்டி",
+    "1262260": "நாகை",
+    "1264527": "மதராஸ்",
+    "1268159": "காஞ்சி",
+    "5128581": "நியூயார்க்",
+}
 # "District", "taluk", "mandal" and "village council" at the end of a Tamil name.
 AREA_WORDS = re.compile(" (?:மாவட்டம்|வட்டம்|மண்டலம்|ஊராட்சி)$")
 
@@ -206,7 +219,14 @@ def town(r: list[str], name: str, codes: list[str], district: str) -> tuple[Town
         areas.append(f"{areas[-1]}.{code}")
     spelled = name if is_latin(name) else r[2]
     place = Town(
-        r[0], tidy(spelled), float(r[4]), float(r[5]), r[7], tuple(areas), int(r[14]), r[17]
+        r[0],
+        tidy(PLACE_NAMES.get(r[0], spelled)),
+        float(r[4]),
+        float(r[5]),
+        r[7],
+        tuple(areas),
+        int(r[14]),
+        r[17],
     )
     return place, district
 
@@ -588,6 +608,10 @@ def build(folder: Path, label_folder: Path) -> dict[str, bytes]:
         names[key] += [label for label in labels if label.name not in have]
     towns = without_twins(towns, names, seen)
     names = share_tamil_names(towns, areas, names)
+    for number, (key, name) in enumerate(EVERYDAY_NAMES.items(), 1):
+        if key in names:
+            everyday = AltName(last_id + number, "ta", name, False, True, False)
+            names[key] = [*names[key], everyday]
 
     with zipfile.ZipFile(folder / "IN.zip") as packed:
         version = "{:04}-{:02}-{:02}".format(*packed.getinfo("IN.txt").date_time)

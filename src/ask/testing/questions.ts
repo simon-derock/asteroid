@@ -154,7 +154,7 @@ const OPENINGS: readonly Question[] = [
     "9 to 5 shop opening before Pongal in Chennai",
     { opening: true, dates: "2026-12-24 2027-01-14", hours: "09:00 17:00" },
   ],
-  ["morning or evening shop opening", { opening: true, hours: "06:00 12:00 or 16:00 20:00" }],
+  ["morning or evening shop opening", { opening: true, ask: ["hours"] }],
   ["காலை 9 மணிக்கு மேல் கடை திறக்க", { opening: true, hours: "09:00 00:00" }],
   ["night 8 to 6 am", { hours: "20:00 06:00" }],
   ["shop opening 9.30 am to 1 pm", { opening: true, hours: "09:30 13:00" }],

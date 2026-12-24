@@ -57,7 +57,10 @@ export function DayScreen({
           <Arrow />
         </button>
       </div>
-      <p className="day-place">{`${place.name}, ${place.detail}`}</p>
+      <p className="day-place">
+        <span lang={place.nameLanguage}>{place.name}</span>
+        {`, ${place.detail}`}
+      </p>
       {failed && <Retry onRetry={retry} />}
       <div aria-live="polite">
         {day ? <Day day={day} date={date} isToday={date === today} /> : <DayWaiting />}

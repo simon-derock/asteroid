@@ -1,5 +1,12 @@
 import type { Board, Language, SearchEvent, Suggestion } from "../present/contract.ts";
-import { type BoardMiss, goodWindows, suggestions } from "../present/index.ts";
+import {
+  type BoardMiss,
+  goodWindows,
+  type PracticalLimit,
+  plainFact,
+  suggestions,
+} from "../present/index.ts";
+import type { Condition, Owner } from "../rules/index.ts";
 import {
   type Found,
   type NearMiss,
@@ -13,13 +20,29 @@ import {
 } from "../solver/index.ts";
 import { type Interval, utcMs } from "../units/instant.ts";
 import type { Loaded } from "./data.ts";
-import { findingsDuring } from "./findings.ts";
+import { findingsDuring, type RuleGroup } from "./findings.ts";
 import { openTimes } from "./hours.ts";
 import { type Site, siteOf } from "./site.ts";
 import { canBeJudged, piecesOf } from "./squares.ts";
 
 /** A longer list would not be read, and the best changes come first. */
 const MOST_SUGGESTIONS = 10;
+
+/** What a search is for, beside the pieces on the board. */
+export interface Aim {
+  /** The rules that may explain a window. */
+  readonly group: RuleGroup;
+  /** Added to every board. */
+  readonly must: readonly Condition[];
+  readonly prefer: readonly Condition[];
+  readonly owner?: Owner;
+  /** The whole window, or the first stretch of it in which most preferences hold. */
+  readonly show: "window" | "best";
+  /** Said once about the whole result. */
+  readonly facts: readonly PracticalLimit[];
+}
+
+const ANY_TIME: Aim = { group: "yoga", must: [], prefer: [], show: "window", facts: [] };
 
 /**
  * Every time that fits any of the boards (SOLVE-009). Between two events there are only a few
@@ -32,20 +55,25 @@ export function* searchBoards(
   loaded: Loaded,
   boards: readonly Board[],
   language: Language,
+  aim: Aim = ANY_TIME,
 ): Generator<SearchEvent, void> {
+  const said = aim.facts.map((limit) => plainFact(limit, language));
+  const about = said.length === 0 ? {} : { facts: said };
   const [first] = boards;
   if (first === undefined) {
-    yield { kind: "finished", total: 0, suggestions: [] };
+    yield { kind: "finished", total: 0, suggestions: [], ...about };
     return;
   }
   const site = siteOf(loaded.zones, first.place);
-  const sources = sourcesAt(loaded.index, site);
-  const parts = partsOf(boards, site, sources);
+  const sources = sourcesAt(loaded.index, site, aim.owner);
+  const parts = partsOf(boards, site, sources, aim);
   const view = (found: Found): readonly SearchEvent[] =>
-    goodWindows([judged(loaded, found.window, sources)], site.clock, language).map((window) => ({
-      kind: "window",
-      window,
-    }));
+    goodWindows([judged(loaded, found[aim.show], sources, aim.group)], site.clock, language).map(
+      (window) => ({
+        kind: "window",
+        window,
+      }),
+    );
 
   const inOrder = parts.length < 2 && parts.every(({ query }) => hasNoPreference(query));
   const kept: Found[] = [];
@@ -65,7 +93,7 @@ export function* searchBoards(
     for (const one of all) yield* view(one);
   }
   const better = total === 0 ? yield* changesFor(parts, boards, sources, language) : [];
-  yield { kind: "finished", total, suggestions: better };
+  yield { kind: "finished", total, suggestions: better, ...about };
 }
 
 /** The boards that are open at the same hours. Together they make one query for the solver. */
@@ -75,7 +103,12 @@ interface Part {
   readonly positions: readonly number[];
 }
 
-function partsOf(boards: readonly Board[], site: Site, sources: Sources): readonly Part[] {
+function partsOf(
+  boards: readonly Board[],
+  site: Site,
+  sources: Sources,
+  aim: Aim,
+): readonly Part[] {
   const byTime = new Map<string, number[]>();
   boards.forEach((board, position) => {
     if (!canBeJudged(piecesOf(board), sources)) return;
@@ -91,7 +124,8 @@ function partsOf(boards: readonly Board[], site: Site, sources: Sources): readon
       const canPrefer = pieces.filter(
         ({ body }) => body !== "lagnam" || sources.lagnamAt !== undefined,
       );
-      return wishesOf(canPrefer);
+      const { must, prefer } = wishesOf(canPrefer);
+      return { must: [...must, ...aim.must], prefer: [...prefer, ...aim.prefer] };
     });
     return [{ query: { boards: wishes, within: openTimes(first, site) }, positions }];
   });
@@ -122,8 +156,8 @@ function joined(found: readonly Found[]): readonly Found[] {
   return merged;
 }
 
-function judged(loaded: Loaded, window: Interval, sources: Sources) {
-  const findings = findingsDuring(loaded, window, "yoga", sources);
+function judged(loaded: Loaded, window: Interval, sources: Sources, group: RuleGroup) {
+  const findings = findingsDuring(loaded, window, group, sources);
   return { ...window, id: String(window.start), fits: true, findings };
 }
 

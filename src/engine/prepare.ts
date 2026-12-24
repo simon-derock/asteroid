@@ -14,13 +14,15 @@ const FACTS = CHARTS.flatMap((chart) =>
 );
 
 /**
- * Finds every change of sign ahead of time, the near years first. Each step is a few milliseconds
+ * Finds every change of sign ahead of time: first in the near years, then in all. Each step is a few milliseconds
  * of work or less, so the caller can answer questions in between.
  */
-export function* preparing(index: SkyIndex, now: UtcMs): Generator<void, void> {
+export function preparing(index: SkyIndex, now: UtcMs) {
   const { range } = index.sky;
-  yield* index.prepare(FACTS, yearsAround(now, range));
-  yield* index.prepare(FACTS, range);
+  return {
+    near: index.prepare(FACTS, yearsAround(now, range)),
+    far: index.prepare(FACTS, range),
+  };
 }
 
 function yearsAround(now: UtcMs, range: Interval): Interval {

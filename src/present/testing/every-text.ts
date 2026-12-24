@@ -2,11 +2,14 @@ import { sign } from "../../units/angle.ts";
 import { citation } from "../citation.ts";
 import type { BoardChart, BodyId, Language, SignNumber } from "../contract.ts";
 import type {
+  AskTopic,
   BoardChange,
+  LeftOutReason,
   Phrasebook,
   Placed,
   PracticalLimit,
   SquareReason,
+  WantedPiece,
 } from "../phrasebook.ts";
 import { phrasesIn } from "../phrases.ts";
 import type { SkyFact } from "../sky-facts.ts";
@@ -135,6 +138,7 @@ const LIMITS: Samples<PracticalLimit> = {
   ],
   dateInChennai: [{ kind: "dateInChennai", month: 9, day: 9 }],
   noLagnam: [{ kind: "noLagnam" }],
+  noOpeningRule: [{ kind: "noOpeningRule" }],
   d60Lagnam: [{ kind: "d60Lagnam" }],
   dasaDates: [
     { kind: "dasaDates", days: 1 },
@@ -184,6 +188,51 @@ const REASONS: Samples<SquareReason> = {
 const SQUARES = pieces.flatMap((body) =>
   charts.map((chart): Placed => ({ body, chart, sign: sign(5) })),
 );
+
+const WANTED = pieces.flatMap((piece) =>
+  charts.flatMap((chart): readonly WantedPiece[] => [
+    { piece, chart, where: { kind: "signs", signs: [4] }, wish: "must", not: false },
+    { piece, chart, where: { kind: "signs", signs: [4, 5, 12] }, wish: "prefer", not: false },
+    {
+      piece,
+      chart,
+      where: { kind: "houses", houses: [1], from: "lagnam" },
+      wish: "must",
+      not: true,
+    },
+    {
+      piece,
+      chart,
+      where: { kind: "houses", houses: [2, 3], from: "moon" },
+      wish: "must",
+      not: false,
+    },
+  ]),
+);
+/** Every key of a record that has to name all of them. */
+const keysOf = <K extends string>(all: Readonly<Record<K, true>>) => Object.keys(all) as K[];
+const ASK_TOPICS = keysOf<AskTopic>({
+  pieces: true,
+  dates: true,
+  hours: true,
+  place: true,
+  word: true,
+  spelling: true,
+});
+const LEFT_OUT_REASONS = keysOf<LeftOutReason>({
+  unknown: true,
+  incomplete: true,
+  contradiction: true,
+  noSuchDate: true,
+  tooManyBoards: true,
+  tooManyReadings: true,
+  noRoom: true,
+  singleMoment: true,
+  feastDate: true,
+  otherPurpose: true,
+  weekday: true,
+  timeToSkip: true,
+});
 
 const CITATIONS = [
   "274",
@@ -265,6 +314,23 @@ function phraseSamples(book: Phrasebook, language: Language) {
           ["jupiter", chart, 4, "prefer"],
         ] as const,
     ),
+    wanted: WANTED.map((wanted) => [wanted] as const),
+    allOf: [[WANTED.slice(0, 2).map(book.wanted)]],
+    anyOf: [[WANTED.slice(0, 2).map(book.wanted)]],
+    opening: once,
+    ownerNakshatra: range(27).map((nakshatra) => [nakshatra] as const),
+    everyWeek: once,
+    aNakshatra: once,
+    askWhich: ASK_TOPICS.map((topic) => [topic] as const),
+    leftOut: LEFT_OUT_REASONS.map((reason) => [reason] as const),
+    keptAsBefore: [[["place"]], [["pieces", "dates", "to", "place", "hours"]]],
+    notAnswered: once,
+    notAnsweredHealth: once,
+    doctorFirst: once,
+    questionTooLong: [[600]],
+    nothingUnderstood: once,
+    reachOut: once,
+    callForSupport: [["14416"]],
     inBothCharts: [[twoFacts.slice(0, 1)], [twoFacts]],
     onBoardAndInChart: [[twoFacts.slice(0, 1)], [twoFacts]],
     rarity: [

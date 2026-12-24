@@ -85,6 +85,7 @@ export function PlaceField({
         aria-autocomplete="list"
         aria-activedescendant={open ? `${id}-${active}` : undefined}
         aria-describedby={`${id}-hint`}
+        lang={value && text === value.name ? value.nameLanguage : undefined}
         value={text}
         onChange={(e) => {
           setText(e.target.value);
@@ -112,7 +113,7 @@ export function PlaceField({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => choose(place)}
           >
-            <strong>{place.name}</strong>
+            <strong lang={place.nameLanguage}>{place.name}</strong>
             <span>{place.detail}</span>
           </div>
         ))}

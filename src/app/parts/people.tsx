@@ -25,6 +25,7 @@ export function People({
         <p className="person">
           <strong>{person.person}</strong>
           <span>{person.known}</span>
+          <span>{words.people.born(person.born)}</span>
         </p>
         <p className="shared">{person.shared}</p>
         <p className="hint">{person.rarity}</p>

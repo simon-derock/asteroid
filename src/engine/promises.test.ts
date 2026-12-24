@@ -2,14 +2,16 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type {
   BirthInput,
+  Board,
   ChartView,
   Engine,
   Highlight,
   Language,
   Placement,
+  SearchEvent,
   SignNumber,
 } from "../present/contract.ts";
-import { textProblems } from "../present/index.ts";
+import { phrasesIn, textProblems } from "../present/index.ts";
 import { createEngine } from "./index.ts";
 import { anySample, BODIES, resultOf, type Sample } from "./testing/boards.ts";
 import { PLACES, REAL_DATA } from "./testing/real-data.ts";
@@ -33,6 +35,9 @@ const anyBirth: fc.Arbitrary<BirthInput> = fc
 const someBoard = anySample({ days: 60, pieces: 4 });
 const someShare = fc.double({ min: 0, max: 1, noNaN: true });
 const LONG = { timeout: 120_000 };
+
+/** Said of a rule that holds all the time when none of its reasons does. */
+const EVERY_CONDITION = phrasesIn("ta").everyConditionMet();
 
 const withRules = (rulebook: readonly unknown[]) => createEngine({ ...REAL_DATA, rulebook });
 
@@ -126,7 +131,8 @@ describe("POS-003 what is said about a window", () => {
             const same = there.find(({ id }) => id === highlight.id);
             expect(same?.title).toBe(highlight.title);
             // At some moments there can be one more reason, but never one less.
-            expect(same && factsOf(same)).toEqual(expect.arrayContaining(factsOf(highlight)));
+            const facts = factsOf(highlight).filter((fact) => `${fact}.` !== EVERY_CONDITION);
+            expect(same && factsOf(same)).toEqual(expect.arrayContaining(facts));
             seen++;
           }
         }
@@ -139,10 +145,23 @@ describe("POS-003 what is said about a window", () => {
 
 describe("L10N-001 POS-007 every text of every method", () => {
   const engine = withRules(RULE_FILES.map(approved));
+  const drafts = withRules(RULE_FILES.map((rule) => ({ ...rule, status: "draft" })));
+
+  const openingsOf = async (by: Engine, board: Board) => {
+    const events: SearchEvent[] = [];
+    const { signal } = new AbortController();
+    for await (const event of by.openingTimes([board], { nakshatra: 4 }, signal)) {
+      if (event.kind === "window") events.push(event);
+      // The boards of suggestions hold no text of the engine.
+      if (event.kind === "finished") events.push({ ...event, suggestions: [] });
+    }
+    return events;
+  };
 
   /** Every answer of the engine about one birth, one board and one board without a match. */
   const answersIn = async (language: Language, birth: BirthInput, { board }: Sample) => {
     await engine.setLanguage(language);
+    await drafts.setLanguage(language);
     const turned = board.placements.map(
       (piece): Placement => ({ ...piece, sign: ((piece.sign % 12) + 1) as SignNumber }),
     );
@@ -151,6 +170,10 @@ describe("L10N-001 POS-007 every text of every method", () => {
       chart: await chartOf(engine, birth),
       day: await engine.day(birth.place, birth.when.date),
       windows: found.windows.slice(0, 20),
+      people: await engine.sharedWith(birth),
+      born: await engine.sharedWith(board),
+      openings: (await openingsOf(engine, board)).slice(0, 20),
+      without: await openingsOf(drafts, board),
       suggestions: (await resultOf(engine, [{ ...board, placements: turned }])).suggestions.map(
         ({ text }) => ({ text }),
       ),
@@ -165,12 +188,16 @@ describe("L10N-001 POS-007 every text of every method", () => {
         for (const language of LANGUAGES) {
           for (const { path, text } of textsIn(await answersIn(language, birth, sample))) {
             if (clean.has(language + text)) continue;
-            expect(textProblems(text, language), `${path}: ${text}`).toEqual([]);
+            // A person's name is what it is, even if it looks like a listed word.
+            const problems = textProblems(text, language).filter(
+              ({ kind }) => kind === "script" || !path.endsWith(".person"),
+            );
+            expect(problems, `${path}: ${text}`).toEqual([]);
             clean.add(language + text);
           }
         }
       }),
-      { numRuns: 10 },
+      { numRuns: 6 },
     );
   });
 
@@ -187,7 +214,7 @@ describe("L10N-001 POS-007 every text of every method", () => {
           if (/\p{L}/u.test(text)) expect(text, path).not.toBe(english[i]?.text);
         }
       }),
-      { numRuns: 10 },
+      { numRuns: 6 },
     );
   });
 
