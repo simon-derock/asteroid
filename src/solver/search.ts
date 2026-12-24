@@ -41,7 +41,7 @@ const LOCAL_STEP = 8 * DAY;
 
 /** Every match, best first: more preferences met, then earlier (SOLVE-007, SOLVE-008). */
 export function search(query: Query, sources: SearchSources): readonly Found[] {
-  return ranked([...searchInSteps(query, sources)].flatMap((step) => step.found));
+  return ranked(matchesIn(query.boards, query.within, sources));
 }
 
 /** Starts are all different, so the order never depends on how the list was made. */

@@ -18,8 +18,8 @@ export type SkyFact =
 
 const MINUTE = 60_000;
 const DAY = 86_400_000;
-/** 365.25 days. Small enough to fill between two frames of the interface. */
-const BLOCK = 365.25 * DAY;
+/** Steps in one block. Filling a block takes a millisecond or two for any body and chart. */
+const BLOCK_STEPS = 64;
 
 /**
  * Days in which a body turns at most once and moves less than half a circle.
@@ -48,15 +48,14 @@ const PART_MAS: Readonly<Record<Chart, number>> = {
 };
 
 /**
- * Remembers when each body changes sign. Blocks of a year are filled when first asked for, so a
- * search pays only for what it looks at, and `prepare` can fill them ahead of time.
+ * Remembers when each body changes sign. Each stretch of time is worked out when first asked for,
+ * so a search pays only for what it looks at, and `prepare` can do it ahead of time.
  */
 export class SkyIndex {
   readonly sky: Sky;
   readonly signIn: SignIn;
   /** How many times faster than the real sky this one moves. Always 1 outside tests. */
   readonly pace: number;
-  private readonly block: number;
   private readonly charts = new Map<Chart, Division>();
   private readonly tracks = new Map<string, Track>();
 
@@ -65,7 +64,6 @@ export class SkyIndex {
     this.sky = sky;
     this.signIn = signIn;
     this.pace = pace;
-    this.block = Math.round(BLOCK / pace);
   }
 
   /** The stays of the block that holds `at`. */
@@ -73,11 +71,12 @@ export class SkyIndex {
     const { range } = this.sky;
     if (at < range.start || at >= range.end) throw new RangeError(`outside the sky: ${at}`);
     const track = this.trackOf(fact);
-    const number = Math.floor((at - range.start) / this.block);
+    const length = track.motion.step * BLOCK_STEPS;
+    const number = Math.floor((at - range.start) / length);
     const known = track.blocks[number];
     if (known !== undefined) return known;
-    const start = range.start + number * this.block;
-    const end = Math.min(start + this.block, range.end);
+    const start = range.start + number * length;
+    const end = Math.min(start + length, range.end);
     const stays = staysBetween(track.motion, track.division, start, end);
     track.blocks[number] = stays;
     return stays;

@@ -7,12 +7,22 @@ export interface Slice {
   readonly end: UtcMs;
 }
 
-/** Cuts the time to search into stretches of at most `length`, and skips the empty ones. */
-export function* slicesOf(within: Windows, length: number): Generator<Slice, void> {
+/**
+ * Cuts the time to search into stretches of at most `length`, and skips the empty ones.
+ * With `growth` 2 each stretch may be twice as long as the last, for a search that stops at the
+ * first match: it finds an early one at once and still gets through 200 years in a few steps.
+ */
+export function* slicesOf(
+  within: Windows,
+  length: number,
+  growth: 1 | 2 = 1,
+): Generator<Slice, void> {
+  let span = length;
   let next = 0;
   let from = within[0]?.start;
   while (from !== undefined) {
-    const end = (from + length) as UtcMs;
+    const end = (from + span) as UtcMs;
+    span *= growth;
     const cut: Interval[] = [];
     let window = within[next];
     while (window !== undefined && window.start < end) {

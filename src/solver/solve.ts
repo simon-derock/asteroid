@@ -98,7 +98,7 @@ function cheapestFirst(conditions: readonly Condition[]): readonly Condition[] {
   return [...conditions].sort((a, b) => costOf(a) - costOf(b));
 }
 
-function costOf(condition: Condition): number {
+export function costOf(condition: Condition): number {
   return Math.max(...leavesOf(condition).flatMap((leaf) => leafTest(leaf).facts.map(factCost)));
 }
 
