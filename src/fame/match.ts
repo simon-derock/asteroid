@@ -64,9 +64,9 @@ export function matchChart(people: People, chart: Arrangement, options: MatchOpt
   people.list.forEach((person, row) => {
     const shared = compared.shared[row] ?? 0;
     let rarest: Found | undefined;
-    for (const { slots, whole } of things) {
+    for (const slots of things) {
       const both = shared & slots;
-      if (both === 0 || (whole && both !== slots)) continue;
+      if (both === 0) continue;
       const next: Found = { person, slots: both, rarity: rarityOf(both) };
       if (!rarest || byRarity(next, rarest) < 0) rarest = next;
     }
@@ -143,24 +143,16 @@ function rarities({ shared, certain }: Compared): (slots: SlotSet) => Rarity {
 }
 
 /** What can be said in one breath: the bodies in one sign, or a body with one sign in both charts. */
-function comparable(subject: readonly number[]): { slots: SlotSet; whole: boolean }[] {
-  const bySign = new Map<string, SlotSet>();
-  const byBody = new Map<string, SlotSet>();
+function comparable(subject: readonly number[]): SlotSet[] {
+  const sets = new Map<string, SlotSet>();
   subject.forEach((sign, slot) => {
     if (!sign) return;
     const { chart, body } = slotAt(slot);
-    for (const [sets, key] of [
-      [bySign, `${chart} ${sign}`],
-      [byBody, `${body} ${sign}`],
-    ] as const) {
+    for (const key of [`${chart} ${sign}`, `${body} ${sign}`]) {
       sets.set(key, (sets.get(key) ?? 0) | (1 << slot));
     }
   });
-  const pairs = [...byBody.values()].filter((slots) => (slots & (slots - 1)) !== 0);
-  return [
-    ...[...bySign.values()].map((slots) => ({ slots, whole: false })),
-    ...pairs.map((slots) => ({ slots, whole: true })),
-  ];
+  return [...sets.values()];
 }
 
 function ordered(found: Found[], subject: readonly number[], options: MatchOptions): Match[] {
