@@ -101,13 +101,13 @@ describe("a search", () => {
   it("SOLVE-009 shows each result as it is found", async () => {
     const more = gate();
     const engine = behindPort({
-      async *search(board) {
-        yield progress(board.placements.length);
+      async *search(boards) {
+        yield progress(boards.length);
         await more.opened;
         yield FINISHED;
       },
     });
-    const events = engine.search(BOARD, never())[Symbol.asyncIterator]();
+    const events = engine.search([BOARD], never())[Symbol.asyncIterator]();
     // The engine is still held back here, so this event cannot have waited for the end.
     expect((await events.next()).value).toEqual(progress(1));
     more.open();
@@ -118,7 +118,7 @@ describe("a search", () => {
   it("SOLVE-009 stops the engine when it is cancelled", async () => {
     const stopped = gate();
     const engine = behindPort({
-      async *search(_board, signal) {
+      async *search(_boards, signal) {
         signal.addEventListener("abort", stopped.open);
         yield progress(0);
         await stopped.opened;
@@ -127,7 +127,7 @@ describe("a search", () => {
     });
     const control = new AbortController();
     const seen: SearchEvent[] = [];
-    for await (const event of engine.search(BOARD, control.signal)) {
+    for await (const event of engine.search([BOARD], control.signal)) {
       seen.push(event);
       control.abort();
     }
@@ -138,14 +138,14 @@ describe("a search", () => {
   it("SOLVE-009 is cancelled at once, even while nobody is reading", async () => {
     const stopped = gate();
     const engine = behindPort({
-      async *search(_board, signal) {
+      async *search(_boards, signal) {
         signal.addEventListener("abort", stopped.open);
         yield progress(0);
         await stopped.opened;
       },
     });
     const control = new AbortController();
-    const events = engine.search(BOARD, control.signal)[Symbol.asyncIterator]();
+    const events = engine.search([BOARD], control.signal)[Symbol.asyncIterator]();
     await events.next();
     control.abort();
     await stopped.opened;
@@ -160,7 +160,7 @@ describe("a search", () => {
       },
     });
     const control = new AbortController();
-    for await (const _ of engine.search(BOARD, control.signal)) control.abort();
+    for await (const _ of engine.search([BOARD], control.signal)) control.abort();
     // The endless search shares its thread with this answer, so it must have stopped or paused.
     await expect(engine.findPlaces("x")).rejects.toThrow();
     const reached = calculated;
@@ -171,13 +171,13 @@ describe("a search", () => {
   it("SOLVE-009 stops the engine when the reader leaves early", async () => {
     const stopped = gate();
     const engine = behindPort({
-      async *search(_board, signal) {
+      async *search(_boards, signal) {
         signal.addEventListener("abort", stopped.open);
         yield progress(0);
         await stopped.opened;
       },
     });
-    for await (const _ of engine.search(BOARD, never())) break;
+    for await (const _ of engine.search([BOARD], never())) break;
     await stopped.opened;
   });
 
@@ -189,22 +189,22 @@ describe("a search", () => {
         started = true;
       },
     });
-    expect(await collect(engine.search(BOARD, AbortSignal.abort()))).toEqual([]);
+    expect(await collect(engine.search([BOARD], AbortSignal.abort()))).toEqual([]);
     await expect(engine.findPlaces("x")).rejects.toThrow();
     expect(started).toBe(false);
   });
 
   it("SOLVE-009 keeps two searches apart", async () => {
     const engine = behindPort({
-      async *search(board) {
-        for (let done = 0; done < 3; done++) yield progress(board.placements.length * 10 + done);
+      async *search(boards) {
+        for (let done = 0; done < 3; done++) yield progress(boards.length * 10 + done);
       },
       async *openingTimes(_board, owner) {
         for (let done = 0; done < 3; done++) yield progress(owner.nakshatra * 100 + done);
       },
     });
     const [board, opening] = await Promise.all([
-      collect(engine.search(BOARD, never())),
+      collect(engine.search([BOARD], never())),
       collect(engine.openingTimes(BOARD, { nakshatra: 4 }, never())),
     ]);
     expect(board).toEqual([10, 11, 12].map(progress));
@@ -218,7 +218,7 @@ describe("a search", () => {
         throw new Error("outside the sky");
       },
     });
-    const events = engine.search(BOARD, never())[Symbol.asyncIterator]();
+    const events = engine.search([BOARD], never())[Symbol.asyncIterator]();
     expect((await events.next()).value).toEqual(progress(1));
     await expect(events.next()).rejects.toThrow("outside the sky");
   });
@@ -238,6 +238,6 @@ describe("a worker that cannot start", () => {
     breakDown(new Event("error"));
     await expect(waiting).rejects.toThrow("The engine stopped");
     await expect(engine.findPlaces("y")).rejects.toThrow("The engine stopped");
-    await expect(collect(engine.search(BOARD, never()))).rejects.toThrow("The engine stopped");
+    await expect(collect(engine.search([BOARD], never()))).rejects.toThrow("The engine stopped");
   });
 });
