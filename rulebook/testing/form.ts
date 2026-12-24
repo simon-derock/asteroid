@@ -1,4 +1,4 @@
-import { bordersOf, type Condition, type Example, holds, inputsOf, leavesOf } from "./judge.ts";
+import { bordersOf, type Condition, type Example, holds, isComplete, leavesOf } from "./judge.ts";
 
 // Checks a rule file against SPEC.md section 8 and gives every problem it finds as one line.
 
@@ -28,6 +28,9 @@ const KEYS: Readonly<Record<string, readonly string[]>> = {
   dignity: ["body", "oneOf"],
   clearOfSun: ["body"],
   panchangam: ["limb", "oneOf"],
+  starCount: ["oneOf"],
+  dayPart: ["oneOf"],
+  tamilDate: ["month", "days"],
 };
 
 export interface RuleFile {
@@ -122,14 +125,20 @@ function valueFits(condition: Fields, key: string, value: unknown): boolean {
       if (condition.kind === "dignity") {
         return list((item) => ["exalted", "own", "debilitated"].includes(String(item)));
       }
-      return list((item) => isWhole(item, 1, LAST[String(condition.limb)] ?? 0));
+      return list((item) => isWhole(item, 1, lastOf(condition)));
+    case "month":
+      return isWhole(value, 1, 12);
+    case "days":
+      return list((item) => isWhole(item, 1, 32));
     case "chart":
       return ["D1", "D9", "D10"].includes(String(value));
     case "limb":
       return String(value) in LAST;
     case "from":
       if (condition.kind === "aspects") return BODIES.includes(String(value)) || isLord(value);
-      return ["lagnam", "moon", "sun"].includes(String(value)) && value !== condition.body;
+      return (
+        ["lagnam", "moon", "sun", "birthMoon"].includes(String(value)) && value !== condition.body
+      );
     case "to":
       if (isLord(value)) return JSON.stringify(value) !== JSON.stringify(condition.from);
       return isWhole(value, 1, 12) || (BODIES.includes(String(value)) && value !== condition.from);
@@ -150,14 +159,11 @@ function exampleProblems(rule: RuleFile): string[] {
   const usable = rule.examples.filter((example, i) => {
     const values = Object.values(example.longitudes);
     const whole = values.every((value) => isWhole(value, 0, CIRCLE - 1));
-    const complete = leaves.every((leaf) => {
-      const { points, limb } = inputsOf(leaf, example);
-      const known = points.every((point) => example.longitudes[point] !== undefined);
-      return known && (limb === undefined || example.limbs?.[limb] !== undefined);
-    });
-    if (!whole || !complete) found.push(`example ${i}: a value is missing or not whole`);
+    const complete = leaves.every((leaf) => isComplete(leaf, example));
+    const inRange = whole && othersFit(example);
+    if (!inRange || !complete) found.push(`example ${i}: a value is missing or out of range`);
     else if (holds(rule.when, example) !== example.holds) found.push(`example ${i}: wrong answer`);
-    return whole && complete;
+    return inRange && complete;
   });
   for (const answer of [true, false]) {
     if (!usable.some((example) => example.holds === answer)) found.push(`no example is ${answer}`);
@@ -167,6 +173,24 @@ function exampleProblems(rule: RuleFile): string[] {
     if (shown.size < 2) found.push(`condition ${i} (${leaf.kind}): a border has no example`);
   });
   return found;
+}
+
+function lastOf({ kind, limb }: Fields): number {
+  if (kind === "starCount") return 27;
+  return kind === "dayPart" ? 8 : (LAST[String(limb)] ?? 0);
+}
+
+/** The values of an example that are not longitudes. */
+function othersFit({ limbs = {}, owner = {}, dayPart = 0, tamilDate, backward }: Example): boolean {
+  return (
+    Object.entries(limbs).every(([limb, value]) => isWhole(value, 1, LAST[limb] ?? 0)) &&
+    isWhole(owner.nakshatra ?? 1, 1, 27) &&
+    isWhole(owner.moonSign ?? 1, 1, 12) &&
+    isWhole(dayPart, 0, 8) &&
+    isWhole(tamilDate?.month ?? 1, 1, 12) &&
+    isWhole(tamilDate?.day ?? 1, 1, 32) &&
+    (backward ?? []).every((body) => LORDS.includes(body))
+  );
 }
 
 function sameKeys(data: unknown, keys: readonly string[]): boolean {
