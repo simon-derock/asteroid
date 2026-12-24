@@ -1,0 +1,109 @@
+{
+  "id": "opening.any-work.a",
+  "name": {
+    "ta": "தொடங்கும் வேலை நிறைவேறும் அமைப்பு",
+    "en": "Planets for work that succeeds"
+  },
+  "source": {
+    "text": "Brihat Samhita",
+    "verse": "98.18",
+    "link": "https://archive.org/details/b29353130/page/n465"
+  },
+  "variant": "Malefics in the 3rd, 6th or 11th, Jupiter or Venus in an angle",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "சூரியன், செவ்வாய், சனி ஆகியோர் 3, 6, 11-ஆம் வீடுகளில் இருக்க, குருவோ சுக்கிரனோ 1, 4, 7, 10-ஆம் வீட்டில் இருக்கிறார். தொடங்கும் வேலை நன்றாக முடிய நூல் இந்த அமைப்பைச் சொல்கிறது.",
+    "en": "The Sun, Mars and Saturn stand in the 3rd, 6th or 11th house, and Jupiter or Venus in the 1st, 4th, 7th or 10th. The text gives this for work that is to end well."
+  },
+  "when": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "inHouse",
+        "body": "sun",
+        "from": "lagnam",
+        "houses": [3, 6, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "mars",
+        "from": "lagnam",
+        "houses": [3, 6, 11]
+      },
+      {
+        "kind": "inHouse",
+        "body": "saturn",
+        "from": "lagnam",
+        "houses": [3, 6, 11]
+      },
+      {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "inHouse",
+            "body": "jupiter",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          },
+          {
+            "kind": "inHouse",
+            "body": "venus",
+            "from": "lagnam",
+            "houses": [1, 4, 7, 10]
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "The translation first says that the 12th, the angles and the 8th should hold no planets, and then asks for Jupiter or Venus in an angle. The first part is read as meaning malefics. The Sanskrit has not been checked.",
+    "This edition prints the chapter as 51 (98)."
+  ],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 1116000000,
+        "mars": 252000000,
+        "saturn": 576000000,
+        "jupiter": 360000000,
+        "venus": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 36000000,
+        "sun": 1224000000,
+        "mars": 252000000,
+        "saturn": 576000000,
+        "jupiter": 360000000,
+        "venus": 1260000000
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 0,
+        "sun": 1116000000,
+        "mars": 252000000,
+        "saturn": 576000000,
+        "jupiter": 360000000,
+        "venus": 1224000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 324000000,
+        "sun": 788400000,
+        "mars": 439200000,
+        "saturn": 7200000,
+        "jupiter": 313200000,
+        "venus": 752400000
+      }
+    }
+  ]
+}

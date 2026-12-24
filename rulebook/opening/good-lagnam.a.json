@@ -1,0 +1,52 @@
+{
+  "id": "opening.good-lagnam.a",
+  "name": {
+    "ta": "நற்காரியங்களுக்கான லக்னம்",
+    "en": "Lagnam for good work"
+  },
+  "source": {
+    "text": "Pachai Segaram",
+    "verse": "page 17",
+    "link": "https://archive.org/details/rmrl_13235_1916/page/n18"
+  },
+  "variant": "The seven signs ruled by benefics",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "ரிஷபம், மிதுனம், கடகம், கன்னி, துலாம், தனுசு அல்லது மீன லக்னம். நற்காரியங்களுக்கு நூல் இவற்றைச் சொல்கிறது.",
+    "en": "The Lagnam is Rishabam, Mithunam, Kadagam, Kanni, Thulam, Dhanusu or Meenam. The text gives these for good work."
+  },
+  "when": {
+    "kind": "inSign",
+    "body": "lagnam",
+    "chart": "D1",
+    "signs": [2, 3, 4, 6, 7, 9, 12]
+  },
+  "notes": ["The page speaks of signs. They are read as the Lagnam."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 576000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 468000000
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {
+        "lagnam": 0
+      }
+    },
+    {
+      "holds": true,
+      "longitudes": {
+        "lagnam": 108000000
+      }
+    }
+  ]
+}

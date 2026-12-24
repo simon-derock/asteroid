@@ -1,0 +1,48 @@
+{
+  "id": "opening.trade-karana.a",
+  "name": {
+    "ta": "வணிகர்களுடன் செயல்பட ஏற்ற கரணம்",
+    "en": "Karana for dealing with merchants"
+  },
+  "source": {
+    "text": "Brihat Samhita",
+    "verse": "99.7",
+    "link": "https://archive.org/details/b29353130/page/n466"
+  },
+  "variant": "Vanija karana",
+  "effect": "supports",
+  "status": "draft",
+  "explanation": {
+    "ta": "வணிசை கரணம் நடக்கிறது. வணிகர்களுடன் செயல்படவும் நிலைத்து நிற்கும் வேலைகளைத் தொடங்கவும் நூல் இதைச் சொல்கிறது.",
+    "en": "Vanija karana is running. The text gives it for dealing with merchants and for work meant to last."
+  },
+  "when": {
+    "kind": "panchangam",
+    "limb": "karana",
+    "oneOf": [7, 14, 21, 28, 35, 42, 49, 56]
+  },
+  "notes": ["This edition prints the chapter as 52 (99)."],
+  "examples": [
+    {
+      "holds": true,
+      "longitudes": {},
+      "limbs": {
+        "karana": 7
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "karana": 9
+      }
+    },
+    {
+      "holds": false,
+      "longitudes": {},
+      "limbs": {
+        "karana": 8
+      }
+    }
+  ]
+}
