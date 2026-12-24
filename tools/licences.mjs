@@ -82,7 +82,7 @@ export function checkManifest(manifest, content) {
   for (const field of ["file", "version", "sha256"]) {
     if (!manifest[field]) problems.push(`no ${field}`);
   }
-  for (const source of manifest.sources ?? [manifest]) {
+  for (const source of Array.isArray(manifest.sources) ? manifest.sources : [manifest]) {
     const name = source.name ? `${source.name}: ` : "";
     if (!source.origin) problems.push(`${name}no origin`);
     if (!source.licence) problems.push(`${name}no licence`);

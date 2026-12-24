@@ -28,9 +28,16 @@ describe("keys and personal details", () => {
     "https://example.org/home/page/",
     "2026-12-24T06:27:36+05:30",
     'const token = ""',
+    `[data-token="$\{current.body}"]`,
   ])("PRIV-005 leaves %s alone", (text) => {
     expect(findPrivateData(text)).toEqual([]);
   });
+});
+
+it("PRIV-005 finds keys in packed data, but no addresses that are there by chance", () => {
+  const packed = "#$%".repeat(400);
+  expect(what(packed + join("a.b", "@", "c.de"))).toEqual([]);
+  expect(what(packed + join("gh", "p_", "a1B2".repeat(9)))).toEqual(["1: GitHub token"]);
 });
 
 describe("birth details", () => {
