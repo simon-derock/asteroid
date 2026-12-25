@@ -169,6 +169,11 @@
   line-height: 1.2;
 }
 
+/* A lone tile is taken by its whole square, so a finger there must not scroll the page. */
+.square:has([data-token]:only-child) {
+  touch-action: none;
+}
+
 /* Tiles stand in rows under the name of the square, and leave its number free. */
 .square-tokens {
   display: flex;

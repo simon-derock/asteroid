@@ -151,6 +151,49 @@ test("BOARD-008 dragging a planet to a lit square places it, also from square to
   await expect(piece(page, "moon")).toHaveAccessibleName(/not placed/);
 });
 
+test("BOARD-008 a finger drags a tile, and takes a lone tile by its square", async ({ page }) => {
+  test.skip(!(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)), "needs touch");
+  await open(page);
+  await expect(piece(page, "moon")).toBeEnabled();
+  const touch = await page.context().newCDPSession(page);
+  const point = async (target: Locator, across: number, down: number) => {
+    const box = await target.boundingBox();
+    if (!box) throw new Error("nothing to touch");
+    return { x: box.x + box.width * across, y: box.y + box.height * down };
+  };
+  type Point = Awaited<ReturnType<typeof point>>;
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", at?: Point) =>
+    touch.send("Input.dispatchTouchEvent", { type, touchPoints: at ? [at] : [] });
+  const drag = async (from: Point, to: () => Promise<Point>) => {
+    await send("touchStart", from);
+    for (const step of [6, 14, 24]) await send("touchMove", { x: from.x, y: from.y - step });
+    await expect(page.locator(".in-hand")).toHaveCount(1);
+    await expect(lit(page).first()).toBeVisible();
+    const end = await to();
+    for (const part of [0.3, 0.6, 1]) {
+      await send("touchMove", {
+        x: from.x + (end.x - from.x) * part,
+        y: from.y + (end.y - from.y) * part,
+      });
+    }
+    await send("touchEnd");
+  };
+  const moon = page.locator('.slide-D1 [data-token="moon"]');
+
+  await drag(await point(piece(page, "moon"), 0.5, 0.5), () =>
+    point(square(page, "D1-5"), 0.5, 0.5),
+  );
+  await expect(square(page, "D1-5").locator('[data-token="moon"]')).toBeVisible();
+  await expect(page.locator(".in-hand")).toHaveCount(0);
+
+  // Not on the tile, but in the free corner of its square.
+  await drag(await point(square(page, "D1-5"), 0.85, 0.75), () =>
+    point(square(page, "D1-8"), 0.5, 0.5),
+  );
+  await expect(square(page, "D1-8").locator('[data-token="moon"]')).toBeVisible();
+  await expect(moon).toHaveCount(1);
+});
+
 test("BOARD-008 many tiles share one square without leaving it", async ({ page }) => {
   // The Sun, the Moon, Mercury, Venus and Jupiter are all asked for in Kadagam.
   await open(page, "#/board/1.sua04m.moa04m.mea04m.vea04m.jua04m");
