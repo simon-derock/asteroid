@@ -78,7 +78,7 @@ test("FAME-001 one person and one shared thing, and a tap shows the next", async
   await expect(name).not.toHaveText(first ?? "");
 });
 
-test("CHART-003 CHART-005 the sheet has a table of planets, of houses and of each dasa level", async ({
+test("CHART-003 CHART-005 CHART-006 the sheet has a table of planets, of houses and of each dasa level", async ({
   page,
 }) => {
   await open(page, "#/birth");
@@ -88,19 +88,28 @@ test("CHART-003 CHART-005 the sheet has a table of planets, of houses and of eac
   await expect(table("Houses").locator("tbody tr")).toHaveCount(12);
   await expect(table("Vimshottari dasa").locator(".is-now")).toHaveCount(1);
   await expect(page.locator(".is-dasa")).toHaveCount(4);
-  // Nothing on the sheet runs past the edge of its frame, however wide the screen is.
-  for (const width of [320, 412, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 800 });
-    const cut = () =>
-      page
-        .locator(".sheet > .panel, .sheet .square, .sheet .page")
-        .evaluateAll((boxes) => [
-          ...boxes
-            .filter((box) => box.scrollWidth > box.clientWidth + 1)
-            .map((box) => box.textContent),
-          ...(document.documentElement.scrollWidth > innerWidth ? ["the page"] : []),
-        ]);
-    await expect.poll(cut, `${width}`).toEqual([]);
+  const numbers = table("Houses").locator("tbody tr td:last-child");
+  const points = (await numbers.allTextContents()).map(Number);
+  expect(points.reduce((sum, one) => sum + one, 0)).toBe(337);
+
+  // Nothing on the sheet runs past the edge of its frame, in either language, on any screen.
+  for (const language of ["en", "ta"]) {
+    if (language === "ta") await page.getByRole("button", { name: "தமிழ்" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(page.locator(".sheet .table").first()).toBeVisible();
+    for (const width of [320, 412, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const cut = () =>
+        page
+          .locator(".sheet > .panel, .sheet .square, .sheet .page")
+          .evaluateAll((boxes) => [
+            ...boxes
+              .filter((box) => box.scrollWidth > box.clientWidth + 1)
+              .map((box) => box.textContent),
+            ...(document.documentElement.scrollWidth > innerWidth ? ["the page"] : []),
+          ]);
+      await expect.poll(cut, `${language} ${width}`).toEqual([]);
+    }
   }
 });
 

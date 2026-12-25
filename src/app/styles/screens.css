@@ -345,6 +345,11 @@
   border-block-end: 0;
 }
 
+.has-6 :is(th, td) {
+  padding-inline: 0.3rem;
+}
+
+.has-6 :is(th, td),
 .is-dasa :is(th, td) {
   font-stretch: 62.5%;
 }
@@ -389,7 +394,7 @@
 }
 
 @container (width > 26rem) {
-  .has-5 td:not(:last-child),
+  .has-6 td:nth-child(-n + 3),
   .has-8 td {
     white-space: nowrap;
   }
@@ -409,6 +414,9 @@
 }
 
 @container (width < 26rem) {
+  .has-6 {
+    font-size: 0.875rem;
+  }
   .table {
     font-stretch: 62.5%;
   }
@@ -420,7 +428,7 @@
 
 @container (width < 21rem) {
   .has-8 :is(th, td):nth-child(6),
-  .has-5 :is(th, td):nth-child(4) {
+  .has-6 :is(th, td):nth-child(3) {
     display: none;
   }
   /* With enlarged text even one word can be wider than its column. */

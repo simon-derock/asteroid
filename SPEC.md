@@ -120,6 +120,7 @@ The panchangam is the base layer. The board, the search and the rules all use it
 - **CHART-003 [v1]** Each planet shows sign, degree, nakshatra, pada and house.
 - **CHART-004 [v1]** The app shows how long each part of the chart stays the same around the given time. Example: "The Lagnam holds from 05:12 to 07:20; the D9 Lagnam holds from 05:58 to 06:11."
 - **CHART-005 [v1]** Vimshottari periods are given at four levels: dasa, bukthi, antharam and sookshmam. The app notes that one minute of birth time can move these dates by up to 6 days.
+- **CHART-006 [v1]** Beside the charts stands a table of the twelve houses: sign, lord, the house in which the lord stands, the planets in it, the planets that aspect it, and its Sarvashtakavarga points. The points of a chart always add up to 337. The table gives the numbers and does not judge them.
 
 ### 7.1 Divisional charts
 
@@ -267,7 +268,7 @@ Asteroid shows strengths. It does not show negative findings.
 - **BOOK-001 [v2]** A complete Tamil or English chart book as a printable PDF with selectable text.
 - **KP-001 [v2]** KP sub-lords: 249 divisions, which is 243 plus the 6 split by sign borders.
 - **TRAD-001 [v2]** Panchapakshi, Jamakkol, Maandhi and Gulikan, and the ten poruthams, each under the positive-only rules.
-- **STR-001 [v2]** Shadbala, Ashtakavarga and Jaimini karakas.
+- **STR-001 [v2]** Shadbala, the Ashtakavarga of each planet and Jaimini karakas.
 - **VAKYA-001 [later]** Vakya panchangam as a second system.
 
 ## 16. Languages

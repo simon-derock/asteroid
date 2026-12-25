@@ -232,9 +232,11 @@ export interface Words {
     readonly starLord: string;
     readonly house: string;
     readonly houses: string;
+    /** The lord of a house, with the house it stands in. */
     readonly lord: string;
-    readonly lordIn: string;
     readonly standing: string;
+    readonly seenBy: string;
+    readonly points: string;
     readonly meetings: string;
     readonly starts: string;
     readonly ends: string;

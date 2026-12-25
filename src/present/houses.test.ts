@@ -29,6 +29,8 @@ const pieces = (Object.keys(SIGNS) as PieceId[]).map(
 );
 const withoutLagnam = pieces.filter(({ body }) => body !== "lagnam");
 
+const POINTS = [23, 25, 35, 30, 20, 35, 29, 27, 26, 29, 36, 22];
+
 describe("CHART-002 the houses of a chart", () => {
   it("counts whole signs from the Lagnam, all the way around", () => {
     expect([2, 3, 12, 1].map((sign) => houseOf(sign as SignNumber, pieces))).toEqual([
@@ -46,10 +48,26 @@ describe("CHART-002 the houses of a chart", () => {
       sign: "Rishabam",
       lord: "Venus",
       lordIn: 11,
-      standing: ["Moon", "Jupiter", "Saturn"],
+      standing: ["Mo", "Ju", "Sa"],
+      // Mars aspects the 8th sign from its own, and no other planet reaches this one.
+      seenBy: ["Ma"],
+      points: 23,
     });
     expect(seventh).toMatchObject({ sign: "Viruchigam", lord: "Mars", lordIn: 6, standing: [] });
+    expect(seventh?.seenBy).toEqual(["Mo", "Ju", "Sa"]);
     expect(housesOf(pieces, "ta")[0]).toMatchObject({ sign: "ரிஷபம்", lord: "சுக்கிரன்" });
+  });
+
+  it("CHART-006 counts the points as a separate calculation does, and always to 337", () => {
+    // Counted in Python from the same verses, for this invented chart.
+    const points = housesOf(pieces, "en").map((row) => row.points);
+    expect(points).toEqual(POINTS);
+    expect(points.reduce((sum, one) => sum + one, 0)).toBe(337);
+  });
+
+  it("CHART-006 gives Rahu and Ketu no aspect", () => {
+    const seen = new Set(housesOf(pieces, "en").flatMap((row) => row.seenBy));
+    expect(seen).toEqual(new Set(["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa"]));
   });
 
   it("has no houses without a Lagnam", () => {

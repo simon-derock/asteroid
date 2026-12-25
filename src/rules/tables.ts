@@ -90,7 +90,94 @@ export const ASPECTS: ReviewTable<Readonly<Record<Body, readonly House[]>>> = {
   },
 };
 
-export const TABLES = [SIGN_LORDS, EXALTATION, SUN_LIMIT_DEGREES, ASPECTS] as const;
+/** The seven planets that give and receive points. Rahu and Ketu take no part. */
+export const COUNTED = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"] as const;
+export type Counted = (typeof COUNTED)[number];
+
+const places = (...numbers: readonly number[]): readonly House[] => numbers.map(house);
+
+/** For each planet, the houses that give it a point, counted from every planet and the Lagnam. */
+export const BENEFIC_PLACES: ReviewTable<
+  Readonly<Record<Counted, Readonly<Record<Counted | "lagnam", readonly House[]>>>>
+> = {
+  id: "beneficPlaces.v1",
+  source: "Brihat Jataka 9.1-7",
+  review: "waiting",
+  values: {
+    sun: {
+      sun: places(1, 2, 4, 7, 8, 9, 10, 11),
+      moon: places(3, 6, 10, 11),
+      mars: places(1, 2, 4, 7, 8, 9, 10, 11),
+      mercury: places(3, 5, 6, 9, 10, 11, 12),
+      jupiter: places(5, 6, 9, 11),
+      venus: places(6, 7, 12),
+      saturn: places(1, 2, 4, 7, 8, 9, 10, 11),
+      lagnam: places(3, 4, 6, 10, 11, 12),
+    },
+    moon: {
+      sun: places(3, 6, 7, 8, 10, 11),
+      moon: places(1, 3, 6, 7, 10, 11),
+      mars: places(2, 3, 5, 6, 9, 10, 11),
+      mercury: places(1, 3, 4, 5, 7, 8, 10, 11),
+      jupiter: places(1, 4, 7, 8, 10, 11, 12),
+      venus: places(3, 4, 5, 7, 9, 10, 11),
+      saturn: places(3, 5, 6, 11),
+      lagnam: places(3, 6, 10, 11),
+    },
+    mars: {
+      sun: places(3, 5, 6, 10, 11),
+      moon: places(3, 6, 11),
+      mars: places(1, 2, 4, 7, 8, 10, 11),
+      mercury: places(3, 5, 6, 11),
+      jupiter: places(6, 10, 11, 12),
+      venus: places(6, 8, 11, 12),
+      saturn: places(1, 4, 7, 8, 9, 10, 11),
+      lagnam: places(1, 3, 6, 10, 11),
+    },
+    mercury: {
+      sun: places(5, 6, 9, 11, 12),
+      moon: places(2, 4, 6, 8, 10, 11),
+      mars: places(1, 2, 4, 7, 8, 9, 10, 11),
+      mercury: places(1, 3, 5, 6, 9, 10, 11, 12),
+      jupiter: places(6, 8, 11, 12),
+      venus: places(1, 2, 3, 4, 5, 8, 9, 11),
+      saturn: places(1, 2, 4, 7, 8, 9, 10, 11),
+      lagnam: places(1, 2, 4, 6, 8, 10, 11),
+    },
+    jupiter: {
+      sun: places(1, 2, 3, 4, 7, 8, 9, 10, 11),
+      moon: places(2, 5, 7, 9, 11),
+      mars: places(1, 2, 4, 7, 8, 10, 11),
+      mercury: places(1, 2, 4, 5, 6, 9, 10, 11),
+      jupiter: places(1, 2, 3, 4, 7, 8, 10, 11),
+      venus: places(2, 5, 6, 9, 10, 11),
+      saturn: places(3, 5, 6, 12),
+      lagnam: places(1, 2, 4, 5, 6, 7, 9, 10, 11),
+    },
+    venus: {
+      sun: places(8, 11, 12),
+      moon: places(1, 2, 3, 4, 5, 8, 9, 11, 12),
+      mars: places(3, 5, 6, 9, 11, 12),
+      mercury: places(3, 5, 6, 9, 11),
+      jupiter: places(5, 8, 9, 10, 11),
+      venus: places(1, 2, 3, 4, 5, 8, 9, 10, 11),
+      saturn: places(3, 4, 5, 8, 9, 10, 11),
+      lagnam: places(1, 2, 3, 4, 5, 8, 9, 11),
+    },
+    saturn: {
+      sun: places(1, 2, 4, 7, 8, 10, 11),
+      moon: places(3, 6, 11),
+      mars: places(3, 5, 6, 10, 11, 12),
+      mercury: places(6, 8, 9, 10, 11, 12),
+      jupiter: places(5, 6, 11, 12),
+      venus: places(6, 11, 12),
+      saturn: places(3, 5, 6, 11),
+      lagnam: places(1, 3, 4, 6, 10, 11),
+    },
+  },
+};
+
+export const TABLES = [SIGN_LORDS, EXALTATION, SUN_LIMIT_DEGREES, ASPECTS, BENEFIC_PLACES] as const;
 
 /** Counts `steps` signs forward from `from`. */
 export function signAfter(from: Sign, steps: number): Sign {
@@ -117,6 +204,23 @@ export function sunLimitOf(body: Body): SunLimit | undefined {
   const degrees = SUN_LIMIT_DEGREES.values[body];
   if (degrees === undefined) return undefined;
   return { forward: degrees.forward * DEGREE_MAS, backward: degrees.backward * DEGREE_MAS };
+}
+
+/**
+ * Sarvashtakavarga: the points of all seven planets in each sign, Mesham first. They always add
+ * up to 337, so they compare the signs of one chart and are not a mark for the chart.
+ */
+export function pointsBySign(signs: Readonly<Record<Counted | "lagnam", Sign>>): readonly number[] {
+  const points = Array.from({ length: 12 }, () => 0);
+  for (const rows of Object.values(BENEFIC_PLACES.values)) {
+    for (const [from, houses] of Object.entries(rows)) {
+      for (const one of houses) {
+        const at = signAfter(signs[from as Counted | "lagnam"], one - 1);
+        points[at - 1] = (points[at - 1] ?? 0) + 1;
+      }
+    }
+  }
+  return points;
 }
 
 /** The ids of the tables that decide a condition. Results record them. */

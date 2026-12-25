@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { TABLES } from "../src/rules/index.ts";
 import { problemsIn, type RuleFile } from "./testing/form.ts";
 import { type Condition, holds, leavesOf, table } from "./testing/judge.ts";
 
@@ -210,6 +211,13 @@ describe("DATA-001 the supporting tables agree with the rules in their own texts
         enemies: group(false, true),
       });
     }
+  });
+
+  it("gives each planet the known number of points, 337 in all, as the engine does", () => {
+    const written = table<Record<string, Record<string, number[]>>>("benefic-places");
+    const totals = Object.values(written).map((rows) => Object.values(rows).flat().length);
+    expect(totals).toEqual([48, 49, 39, 54, 56, 52, 39]);
+    expect(TABLES.find(({ id }) => id === "beneficPlaces.v1")?.values).toEqual(written);
   });
 
   it("keeps every moolatrikona sign among the planet's own and exaltation signs", () => {

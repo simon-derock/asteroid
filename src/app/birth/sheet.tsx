@@ -170,12 +170,20 @@ export function HouseTable({ view }: { readonly view: ChartView }) {
           words.birth.house,
           words.birth.sign,
           words.birth.lord,
-          words.birth.lordIn,
           words.birth.standing,
+          words.birth.seenBy,
+          words.birth.points,
         ]}
         rows={houses.map((row: HouseRow) => ({
           id: String(row.house),
-          cells: [row.house, row.sign, row.lord, row.lordIn, row.standing.join(", ")],
+          cells: [
+            row.house,
+            row.sign,
+            `${row.lord} (${row.lordIn})`,
+            row.standing.join(", "),
+            row.seenBy.join(", "),
+            row.points,
+          ],
         }))}
       />
     </Panel>
@@ -189,7 +197,7 @@ export function MeetingTable({ view }: { readonly view: ChartView }) {
   return (
     <Panel title={words.birth.meetings} className="is-wide">
       <Table
-        head={[words.birth.sign, words.birth.house, words.birth.standing]}
+        head={[words.birth.sign, words.birth.house, words.board.tray]}
         rows={meetings.map(({ sign, house, names }) => ({
           id: sign,
           cells: [sign, house ?? "", names.join(", ")],

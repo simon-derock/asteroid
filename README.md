@@ -16,6 +16,7 @@ Asteroid is in development. There is no release and no public site yet.
 | Planet positions from 1900 to 2099, from NASA JPL DE440 | Works, compared with a separate calculation |
 | Time zones, sunrise, Tamil day, tithi, nakshatra, yoga, karana, Tamil date | Works, compared with a separate calculation |
 | Lagnam, 16 divisional charts, dasa periods | Works, compared with a separate calculation |
+| Houses with their lords, aspects and Sarvashtakavarga points | Works. The points were compared with a separate count |
 | Board and search over D1, D9 and D10 | Works, compared with a slow search that checks every step |
 | Finding a town, in Tamil or English | Works offline. Few small places have a recorded Tamil name |
 | Questions in words, in Tamil or English | Works for planets, signs, houses, towns and dates, with a fixed grammar |

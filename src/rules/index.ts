@@ -56,4 +56,14 @@ export {
   type Rule,
   rulesForUsers,
 } from "./rule.ts";
-export { type ReviewTable, sunLimitOf, TABLES, tablesUsed } from "./tables.ts";
+export {
+  ASPECTS,
+  COUNTED,
+  type Counted,
+  pointsBySign,
+  type ReviewTable,
+  SIGN_LORDS,
+  sunLimitOf,
+  TABLES,
+  tablesUsed,
+} from "./tables.ts";
